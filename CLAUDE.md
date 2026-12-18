@@ -97,6 +97,12 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Der Code ist nur eine Abkürzung:** Die Lehrperson öffnet damit ein Stockwerk früher, wenn ein Lernender unten noch nicht fertig ist. Neue Stockwerke bekommen deshalb `after:true` und `pre`.
 - Das ersetzt den früheren Entscheid «Stockwerke nur per QR-Code» (Abschnitte 2 und 3).
 
+## 4f. Shop-Specials (18.12.2026)
+
+- Bedienfeld **Regenbogen** (`k-regen`, ab Rang Prüfteam, 350): jede Taste eine Farbe (Klasse `rb`).
+- **Zeitlich begrenzte Specials:** Gegenstand mit `when:['MM-TT','MM-TT']` und `till` (Text). Nur in dieser Zeit im Shop sichtbar und kaufbar; gekauft bleibt er für immer. Das Spiel ändert nie selbst das Aussehen, nur was man kauft und auswählt.
+- Weihnachten (1.12.–6.1.): Bedienfeld **Winterzauber** (`k-winter`), Werkzeug **Tannenbaum** (`w-tanne`). Weitere Anlässe nach Wunsch der Lehrperson.
+
 ## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)
 
 Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwerke folgen dieser Reihenfolge; Fortschritt hängt an festen `id`s, nicht an der Nummer (Stocknummer wird in `floorName` gezählt, Zusatzräume zählen nicht).

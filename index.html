@@ -190,6 +190,14 @@ button.chip:hover{color:var(--ink)}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px auto 0}
 .pad button{min-height:62px;font-size:28px;font-weight:700;font-family:var(--hd);border-radius:14px;border:0;color:var(--kc,#e6ebf1);background:var(--kb,linear-gradient(#56616f,#3a434f));box-shadow:0 4px 0 var(--ks,#13171c),inset 0 1px 0 #ffffff33}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ks,#13171c)}
+/* Bedienfeld Regenbogen: jede Taste eine Farbe, schräg verteilt */
+.unit.rb .pad button[data-v="7"],.unit.rb #negb,.unit.rb .chs button:nth-child(1){--kb:linear-gradient(#ff8080,#e05252);--ks:#8f2a2a}
+.unit.rb .pad button[data-v="8"],.unit.rb .pad button[data-v="4"],.unit.rb #sepb{--kb:linear-gradient(#ffb766,#e8902f);--ks:#8a5214}
+.unit.rb .pad button[data-v="9"],.unit.rb .pad button[data-v="5"],.unit.rb .pad button[data-v="1"],.unit.rb #dotb,.unit.rb .chs button:nth-child(2){--kb:linear-gradient(#ffe36e,#e8c234);--ks:#8a7012}
+.unit.rb .pad button[data-v="6"],.unit.rb .pad button[data-v="2"],.unit.rb .pad button.del,.unit.rb .chs button:nth-child(3){--kb:linear-gradient(#86e39a,#4fbf68);--ks:#24703a}
+.unit.rb .pad button[data-v="3"],.unit.rb .pad button[data-v="0"]{--kb:linear-gradient(#7cc2ff,#3f92e0);--ks:#1d5186}
+.unit.rb .chs button:nth-child(4){--kb:linear-gradient(#c2a6ff,#8f6ae0);--ks:#4b2f8a}
+.item .tag{font-size:12px;font-weight:700;color:var(--lc);text-align:center}
 .unit.rim .pad button:not(.ok){box-shadow:0 4px 0 var(--ks),inset 0 0 0 2px var(--lc),0 0 10px color-mix(in srgb,var(--lc) 35%,transparent)}
 .unit.riv .pad button:not(.ok){background:radial-gradient(circle at 9px 9px,#0008 2.5px,#0000 3.5px),radial-gradient(circle at calc(100% - 9px) 9px,#0008 2.5px,#0000 3.5px),radial-gradient(circle at 9px calc(100% - 9px),#0008 2.5px,#0000 3.5px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#0008 2.5px,#0000 3.5px),var(--kb)}
 .pad .ok{background:linear-gradient(#e4b456,#b8862b);color:#2b1c03;font-size:22px}
@@ -1007,16 +1015,22 @@ SHOP.k=[
   {id:'k-alu',    n:'Gebürstetes Alu',p:140,u:'repeating-linear-gradient(0deg,#ffffff0d 0 1px,#0000 1px 3px),linear-gradient(160deg,#d3d9e0,#a7b0bb 45%,#8b95a1)',kb:'linear-gradient(#f2f4f7,#c8cfd7)',kc:'#1d232b',ks:'#69727e'},
   {id:'k-messing',n:'Messing',       p:220,u:'linear-gradient(160deg,#c99a4a,#8d6527 50%,#6a4a19)',kb:'linear-gradient(#e7c27a,#b98a3c)',kc:'#2b1c03',ks:'#573b11'},
   {id:'k-tresor', n:'Tresorraum',    p:300,a:'grund',riv:true},
-  {id:'k-karbon', n:'Karbon',        p:400,r:4,rim:true,u:'repeating-linear-gradient(45deg,#1b1d21 0 6px,#26292e 6px 12px)',kb:'linear-gradient(#202327,#131518)',kc:'var(--lc)',ks:'#000'}];
+  {id:'k-karbon', n:'Karbon',        p:400,r:4,rim:true,u:'repeating-linear-gradient(45deg,#1b1d21 0 6px,#26292e 6px 12px)',kb:'linear-gradient(#202327,#131518)',kc:'var(--lc)',ks:'#000'},
+  {id:'k-regen',  n:'Regenbogen',    p:350,r:3,rb:true,u:'linear-gradient(125deg,#c95a5a,#c98a3a 20%,#b89a30 38%,#4f9a62 56%,#3f74b0 76%,#7a5ab8)',kb:'linear-gradient(#ff8080,#e05252)',kc:'#15181d',ks:'#8f2a2a'},
+  /* Specials: when = [von, bis] als 'MM-TT', nur in dieser Zeit im Shop; gekauft bleibt es für immer */
+  {id:'k-winter', n:'Winterzauber',  p:150,when:['12-01','01-06'],till:'bis 6. Januar',u:'radial-gradient(circle at 30% 30%,#ffffff70 1.5px,#0000 2.5px) 0 0/34px 34px,radial-gradient(circle at 70% 75%,#ffffff50 1px,#0000 2px) 0 0/22px 22px,linear-gradient(160deg,#1f5c3e,#123826 55%,#0b2418)',kb:'linear-gradient(#e0524a,#a82a24)',kc:'#fff6e6',ks:'#5c1310'}];
+SHOP.w.push({id:'w-tanne',n:'Tannenbaum',p:120,when:['12-01','01-06'],till:'bis 6. Januar',s:'<path d="M12 1.5l4.5 6h-2.8l4.3 5.5h-2.6L20 19H4l4.6-6H6l4.3-5.5H7.5Z"/><rect x="10.6" y="19" width="2.8" height="3.5"/>'});
+const RBK=['#ff8080','#ffe36e','#86e39a','#7cc2ff'];
 /* Bedienfeld «Tresorraum» übernimmt die Farben des eigenen Tresor-Designs */
 function panelOf(eq){const it=item('k',eq.k);if(it.id!=='k-tresor')return it;const d=item('d',eq.d),h=d.b.slice(1),lum=(parseInt(h.slice(0,2),16)*.3+parseInt(h.slice(2,4),16)*.59+parseInt(h.slice(4,6),16)*.11)/255;
   return{...it,u:`linear-gradient(160deg,${d.b},${d.e})`,kb:`linear-gradient(${d.b},${d.e})`,kc:lum>.6?'#1d232b':'#f4f6f8',ks:'#0009'}}
 function applyPanel(eq){const k=panelOf(eq),u=document.querySelector('.unit');
   for(const[v,x]of[['--ub',k.u],['--kb',k.kb],['--kc',k.kc],['--ks',k.ks]])u.style.setProperty(v,x);
-  u.classList.toggle('rim',!!k.rim);u.classList.toggle('riv',!!k.riv)}
+  u.classList.toggle('rim',!!k.rim);u.classList.toggle('riv',!!k.riv);u.classList.toggle('rb',!!k.rb)}
 /* Freischaltung: r = ab Rang (Index in RANKS), a = wenn dieses Stockwerk fertig ist */
-const avail=(P,it)=>(it.r==null||rankOf(P.xp).i>=it.r)&&(it.a==null||areaDone(P,it.a));
-const needText=it=>it.r!=null?`Ab Rang ${RANKS[it.r][1]}`:`${floorName(it.a)} fertig`;
+const inSeason=it=>{if(!it.when)return true;const d=today().slice(5),[f,t]=it.when;return f<=t?d>=f&&d<=t:d>=f||d<=t};
+const avail=(P,it)=>(it.r==null||rankOf(P.xp).i>=it.r)&&(it.a==null||areaDone(P,it.a))&&inSeason(it);
+const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab Rang ${RANKS[it.r][1]}`:`${floorName(it.a)} fertig`;
 const availCount=P=>Object.values(SHOP).flat().filter(it=>avail(P,it)).length;
 const item=(k,id)=>SHOP[k].find(x=>x.id===id)||SHOP[k][0];
 const lightOf=eq=>item('l',eq.l).c;
@@ -1100,11 +1114,11 @@ function renderBadges(){const P=prof();
   $('p-badges').innerHTML=`<h2>Abzeichen</h2><p class="mut">${P.badges.length} von ${BADGES.length} gesammelt</p><div class="bgrid">${BADGES.map(b=>badgeCard(b,P.badges.includes(b.id))).join('')}</div>`}
 
 function renderShop(){const P=prof();
-  const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
+  const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].filter(it=>inSeason(it)||P.own.includes(it.id)).map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
     const kp=k==='k'?panelOf({...P.eq,k:it.id}):null;
-    const pv=k==='k'?`<span class="sw kp" style="background:${kp.u}">${`<i style="background:${kp.kb}"></i>`.repeat(4)}</span>`:k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:avatar({...P.eq,w:it.id});
+    const pv=k==='k'?`<span class="sw kp" style="background:${kp.u}">${kp.rb?RBK.map(c=>`<i style="background:${c}"></i>`).join(''):`<i style="background:${kp.kb}"></i>`.repeat(4)}</span>`:k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:avatar({...P.eq,w:it.id});
     const ok=own||avail(P,it);
-    return `<button class="item${eq?' eq':''}${ok?'':' lock'}" data-act="buy" data-v="${it.id}">${pv}<b>${it.n}</b><small>${eq?'Ausgerüstet':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+needText(it)}</small></button>`}).join('')}</div>`;
+    return `<button class="item${eq?' eq':''}${ok?'':' lock'}" data-act="buy" data-v="${it.id}">${pv}<b>${it.n}</b>${it.when&&!own?`<span class="tag">Special ${it.till}</span>`:''}<small>${eq?'Ausgerüstet':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+needText(it)}</small></button>`}).join('')}</div>`;
   $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Tresor-Designs, Lichtfarben und Bedienfelder für deinen Rechner und Werkzeuge für deinen Ausweis. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jedem neuen Rang und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P.eq)}${safeSvg(P.eq.d)}</div></div><div>${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('k','Bedienfeld')}${grp('w','Werkzeug')}</div></div>`}
 function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)return;
   if(!P.own.includes(id)){if(!avail(P,it)){toast(`Noch gesperrt: ${needText(it)}`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin();burst()}
