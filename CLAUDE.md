@@ -10,7 +10,9 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 3. Testen: lokaler Server (`python3 -m http.server 8765 --bind 127.0.0.1`), eine Testkopie `_test.html` mit `window.__T={AREAS,LV,fmt,get RD(){return RD}}` vor `H?.ready…` erlaubt, alle Generatoren zu prüfen und Tresore automatisch durchzuspielen. Testkopie danach löschen, localStorage leeren.
 4. README, diese Datei und das Abzeichen/den Shop-Gegenstand zum Stockwerk ergänzen, committen.
 
-**Noch offen:** Die Lehrperson setzt ihr Passwort im Lehrerbereich und schickt die Zeile `const CONFIG=…` (nur Prüfsummen); diese Zeile in `index.html` ersetzen. Nie nach dem Passwort selbst fragen. Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
+**Codes:** Seit 18.12.2026 ist die Zeile `const CONFIG=…` in `index.html` gesetzt (Passwort der Lehrperson, nur Prüfsummen). Bei einem neuen Stockwerk mit Code meldet sich die Lehrperson im Lehrerbereich an und schickt die neue CONFIG-Zeile; diese 1:1 ersetzen. Nie nach dem Passwort selbst fragen.
+
+**Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
 
