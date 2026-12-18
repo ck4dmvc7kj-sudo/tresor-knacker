@@ -77,6 +77,8 @@ button.chip:hover{color:var(--ink)}
 .mission{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--pan);border-left:6px solid var(--br);border-radius:14px;padding:16px 20px;margin-bottom:18px}
 .mission>div{flex:1 1 260px}
 .mission.place{border-color:var(--lc)}
+.mission.warm{border-color:var(--line)}
+.mission p{margin:4px 0 0}
 .bar{height:12px;border-radius:7px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
 .floor{background:linear-gradient(#1b222c,#151b23);border:2px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
 .fhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;background:#0c1015;border-bottom:2px solid var(--line)}
@@ -382,7 +384,7 @@ let DB={profiles:[],cur:null,sound:true};
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const prof=()=>DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');return n};
 
 /* ---------- 1×1-Kernaufgaben (adaptiv) ---------- */
@@ -808,6 +810,7 @@ function gQuader(){const u=pick(['cm','m','dm']);
   if(Math.random()<.3){const s=R(2,6);return S(`Ein Würfel hat die Kante ${s} ${u}. Wie gross ist das Volumen in ${u}³?`,s**3,fk(s,s),`Volumen = ${s} · ${s} · ${s} = ${s*s} · ${s} = <b>${s**3} ${u}³</b>`,boxSvg(s,s,s,`${s} ${u}`,`${s} ${u}`,`${s} ${u}`))}
   const a=R(2,10),b=R(2,6),c=R(2,5);
   return S(`Wie gross ist das Volumen des Quaders in ${u}³?`,a*b*c,fk(a,b),`Volumen = Länge · Breite · Höhe = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`))}
+const WARM_BONUS=10;
 const WARM_PVS=[gP1(false),gP1(true),gP2,gPH,gPH];
 const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
 
@@ -1067,6 +1070,8 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   let h=!P.placed&&!AREAS[0].levels.some(L=>P.stars[L.id])
     ?`<div class="mission place"><div><h3>Einstufung: Wo steigst du ein?</h3><p class="mut">20 kurze Aufgaben zum 1×1. Was du schon sicher kannst, wird gleich geöffnet, und du startest beim passenden Tresor.</p></div><div class="row"><button class="btn" data-act="place">Einstufung starten</button><button class="btn alt" data-act="noplace">Bei Tresor 1 beginnen</button></div></div>`
     :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: Tresor ${cur.i+1}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
+  const bon=P.warm!==today();
+  if(!h.startsWith('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
   h+=AREAS.map((A,a)=>{const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk wird gerade eingerichtet. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
@@ -1112,19 +1117,19 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   dlg({t:`Freigeschaltet: ${floorName(a)}, «${A.n}».`+(A.levels.length?' Die Tresore gehen dort wieder der Reihe nach auf.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
 /* ---------- Spielrunde ---------- */
-let RD=null,LAST=null,timerI=null,busy=false;const WARM=new Set();
+let RD=null,LAST=null,timerI=null,busy=false;
 function makeQs(g,n){const out=[],seen=new Set();let t=0;while(out.length<n&&t<300){t++;const q=g();if(seen.has(q.q)&&t<250)continue;seen.add(q.q);out.push(q)}return out}
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
-function warmQs(){const k=R(2,3),seen=new Set(),pv=[];while(pv.length<k){const q=pick(WARM_PVS)();if(!seen.has(q.q)){seen.add(q.q);pv.push(q)}}
-  const qs=fixQs().slice(0,10-k).concat(pv).sort(()=>Math.random()-.5);if(/[+−]/.test(qs[0].q))qs.push(qs.shift());return qs}
+function warmQs(){const k=R(1,2),seen=new Set(),pv=[];while(pv.length<k){const q=pick(WARM_PVS)();if(!seen.has(q.q)){seen.add(q.q);pv.push(q)}}
+  const qs=fixQs().slice(0,5-k).concat(pv).sort(()=>Math.random()-.5);if(/[+−]/.test(qs[0].q))qs.push(qs.shift());return qs}
 function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q.grp=gi;qs.push(q)}));return qs}
 function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex&&!L.nb)).g()}
 function startRound(mode,id){clearInterval(timerI);busy=false;
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
   if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||10);RD.title=`${floorName(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
-  else if(mode==='warm'){RD.qs=warmQs();RD.title='Aufwärmen: 10 Aufgaben zum Einstieg'}
+  else if(mode==='warm'){RD.qs=warmQs();RD.title='Aufwärmen: 5 Aufgaben'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
   else{RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
   RD.qs.forEach((q,i)=>q.ix=i);RD.n=RD.qs.length;
@@ -1203,7 +1208,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
     info.btns.push(['Nochmal','again']);info.btns.push(['Zum Gebäude','map',null,'alt'])}
-  else if(rd.mode==='warm'){WARM.add(P.id);P.rounds++;const c=curLevel();info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Jetzt bist du bereit für die nächsten Tresore.`;info.cheer=rd.ok>=7;
+  else if(rd.mode==='warm'){P.rounds++;const c=curLevel(),bon=P.warm!==today();if(bon){P.warm=today();rd.gold+=WARM_BONUS}info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig.${bon?` Dafür gibt es heute ${WARM_BONUS} Goldbarren Bonus.`:''} Jetzt bist du bereit für die nächsten Tresore.`;info.cheer=rd.ok>=4;
     info.btns.push([`Weiter: Tresor ${c.i+1}`,'level',c.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
   else{P.repairs++;P.rounds++;info.title='Wartung abgeschlossen';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Schau auf deiner 1×1-Tafel, welche Felder schon golden sind.`;info.cheer=rd.ok>=7;
     info.btns.push(['Nochmals warten','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
@@ -1268,7 +1273,7 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 
 /* ---------- Ereignisse ---------- */
 function enter(){const P=prof();if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
-  if(!WARM.has(P.id)&&P.rounds>0)startRound('warm');else home('map')}
+  home('map')}
 const ACT={
   ch:v=>choose(+v),
   pick:v=>{DB.cur=v;save();if(prof())enter()},
@@ -1284,6 +1289,7 @@ const ACT={
   noplace:()=>{prof().placed=true;save();home('map')},
   blitz:()=>startRound('blitz'),
   fix:()=>startRound('fix'),
+  warm:()=>startRound('warm'),
   again:()=>LAST&&startRound(LAST.mode,LAST.id),
   key:v=>key(v),
   quit:()=>dlg({t:'Runde abbrechen? Sie zählt dann nicht.',yes:'Abbrechen',no:'Weiterspielen',danger:true,fn:()=>{clearInterval(timerI);RD=null;home()}}),
