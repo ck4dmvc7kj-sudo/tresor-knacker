@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tresor-Knacker</title>
-<meta name="claude:search" content="Ein Kopfrechentrainer im Tresor-Look: Man prüft als Sicherheitsteam die Tresore einer Firma und öffnet sie mit richtigen Rechnungen, Stockwerk für Stockwerk, vom 1×1 über Rechnen mit Nullen und Rechentricks bis Punkt vor Strich. Die Aufgaben stehen auf einem leuchtenden Tresor-Display mit Zahlentastatur. Mit Sternen, Ruf, Rängen, Goldbarren, Ausrüstung, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel, einem Einstufungstest und einem Lehrerbereich, der weitere Stockwerke per QR-Code freischaltet. Ähnlich wie ein Lernspiel oder Mathe-Trainer mit Spielerprofilen.">
+<meta name="claude:search" content="Ein Kopfrechentrainer im Tresor-Look: Man prüft als Sicherheitsteam die Tresore einer Firma und öffnet sie mit richtigen Rechnungen, Stockwerk für Stockwerk, vom 1×1 über Rechnen mit Nullen und Rechentricks bis Punkt vor Strich. Die Aufgaben stehen auf einem leuchtenden Tresor-Display mit Zahlentastatur. Mit Sternen, Ruf, Rängen, Goldbarren, Ausrüstung für Tresor, Display und Bedienfeld, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel, einem Einstufungstest und einem Lehrerbereich, der weitere Stockwerke per QR-Code freischaltet. Ähnlich wie ein Lernspiel oder Mathe-Trainer mit Spielerprofilen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
@@ -130,6 +130,8 @@ button.chip:hover{color:var(--ink)}
 .item.lock{opacity:.55}
 .item.lock small{text-align:center}
 .item .sw{width:42px;height:42px;border-radius:10px}
+.item .kp{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:6px}
+.item .kp i{border-radius:3px}
 .item .av{width:42px;height:42px}
 .item small{display:flex;gap:4px;align-items:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--br);color:#2b1c03;font-weight:700;padding:12px 20px;border-radius:12px;z-index:50;box-shadow:0 8px 30px #000a;max-width:calc(100% - 32px);text-align:center}
@@ -141,7 +143,7 @@ button.chip:hover{color:var(--ink)}
 .ghost{background:transparent;border:2px solid var(--line);border-radius:12px;color:var(--mut);padding:8px 12px;min-height:44px}
 .streak{display:inline-flex;gap:4px;align-items:center;font-weight:700;color:var(--br);min-width:56px;justify-content:flex-end;font-size:18px;font-family:var(--hd)}
 .streak .ic{width:22px;height:22px}
-.unit{background:linear-gradient(160deg,#3a4452,#252c36 40%,#1c222b);border-radius:26px;padding:18px;box-shadow:inset 0 2px 0 #ffffff22,0 24px 50px #0009;border:2px solid #0006}
+.unit{background:var(--ub,linear-gradient(160deg,#3a4452,#252c36 40%,#1c222b));border-radius:26px;padding:18px;box-shadow:inset 0 2px 0 #ffffff22,0 24px 50px #0009;border:2px solid #0006}
 #timer{height:12px;border-radius:7px;background:#0b0e12;overflow:hidden;margin:0 0 12px}
 #tbar{height:100%;background:linear-gradient(90deg,var(--bad),var(--br));width:100%}
 .lcd{position:relative;background:color-mix(in srgb,var(--lc) 7%,#05080a);border-radius:14px;padding:20px 14px 16px;text-align:center;box-shadow:inset 0 0 0 3px #000,inset 0 0 30px #000c;color:var(--lc);font-family:var(--hd);transition:box-shadow .2s}
@@ -157,14 +159,17 @@ button.chip:hover{color:var(--ink)}
 .leds i.bad{background:var(--bad);box-shadow:0 0 10px var(--bad)}
 .leds i.now{box-shadow:inset 0 0 0 2px var(--br),0 0 0 2px var(--br)}
 #fb{min-height:28px;margin-top:8px;font-weight:700;font-size:18px;text-align:center}
+#fb:not(:empty){background:#0b0e12;border-radius:10px;padding:4px 12px}
 #fb.good{color:var(--lc)}#fb.bad{color:#ff8a8a}
 #hint{margin-top:6px;background:#0b0e12;border-radius:12px;padding:12px 14px;font-size:17px}
 #hint b{color:var(--br)}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px auto 0}
-.pad button{min-height:62px;font-size:28px;font-weight:700;font-family:var(--hd);border-radius:14px;border:0;color:#e6ebf1;background:linear-gradient(#56616f,#3a434f);box-shadow:0 4px 0 #13171c,inset 0 1px 0 #ffffff33}
-.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 #13171c}
+.pad button{min-height:62px;font-size:28px;font-weight:700;font-family:var(--hd);border-radius:14px;border:0;color:var(--kc,#e6ebf1);background:var(--kb,linear-gradient(#56616f,#3a434f));box-shadow:0 4px 0 var(--ks,#13171c),inset 0 1px 0 #ffffff33}
+.pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ks,#13171c)}
+.unit.rim .pad button:not(.ok){box-shadow:0 4px 0 var(--ks),inset 0 0 0 2px var(--lc),0 0 10px color-mix(in srgb,var(--lc) 35%,transparent)}
+.unit.riv .pad button:not(.ok){background:radial-gradient(circle at 9px 9px,#0008 2.5px,#0000 3.5px),radial-gradient(circle at calc(100% - 9px) 9px,#0008 2.5px,#0000 3.5px),radial-gradient(circle at 9px calc(100% - 9px),#0008 2.5px,#0000 3.5px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#0008 2.5px,#0000 3.5px),var(--kb)}
 .pad .ok{background:linear-gradient(#e4b456,#b8862b);color:#2b1c03;font-size:22px}
-.pad .del{font-size:22px;color:#c3ccd7}
+.pad .del{font-size:22px;opacity:.85}
 
 /* Ergebnis */
 .res{max-width:640px;margin:0 auto;text-align:center;padding-top:16px}
@@ -352,8 +357,8 @@ let DB={profiles:[],cur:null,sound:true};
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const prof=()=>DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},badges:[],own:['d-stahl','l-gruen','w-key'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key'}}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});return n};
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');return n};
 
 /* ---------- 1×1-Kernaufgaben (adaptiv) ---------- */
 const TEN=[1,2,3,4,5,6,7,8,9,10], CORE=[2,3,4,5,6,7,8,9];
@@ -539,6 +544,19 @@ const SHOP={
      {id:'w-drohne',n:'Drohne',p:320,r:4,s:'<rect x="8" y="10" width="8" height="5.5" rx="2"/><path d="M8 12.5H4.5V8M16 12.5h3.5V8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M1.5 7.5h6M16.5 7.5h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
 };
+SHOP.k=[
+  {id:'k-stahl',  n:'Stahl',         p:0,  u:'linear-gradient(160deg,#3a4452,#252c36 40%,#1c222b)',kb:'linear-gradient(#56616f,#3a434f)',kc:'#e6ebf1',ks:'#13171c'},
+  {id:'k-schwarz',n:'Mattschwarz',   p:80, u:'linear-gradient(160deg,#26292e,#141619 50%,#0b0c0e)',kb:'linear-gradient(#2e3137,#1b1d21)',kc:'#d7dbe0',ks:'#040506'},
+  {id:'k-alu',    n:'Gebürstetes Alu',p:140,u:'repeating-linear-gradient(0deg,#ffffff0d 0 1px,#0000 1px 3px),linear-gradient(160deg,#d3d9e0,#a7b0bb 45%,#8b95a1)',kb:'linear-gradient(#f2f4f7,#c8cfd7)',kc:'#1d232b',ks:'#69727e'},
+  {id:'k-messing',n:'Messing',       p:220,u:'linear-gradient(160deg,#c99a4a,#8d6527 50%,#6a4a19)',kb:'linear-gradient(#e7c27a,#b98a3c)',kc:'#2b1c03',ks:'#573b11'},
+  {id:'k-tresor', n:'Tresorraum',    p:300,a:0,riv:true},
+  {id:'k-karbon', n:'Karbon',        p:400,r:4,rim:true,u:'repeating-linear-gradient(45deg,#1b1d21 0 6px,#26292e 6px 12px)',kb:'linear-gradient(#202327,#131518)',kc:'var(--lc)',ks:'#000'}];
+/* Bedienfeld «Tresorraum» übernimmt die Farben des eigenen Tresor-Designs */
+function panelOf(eq){const it=item('k',eq.k);if(it.id!=='k-tresor')return it;const d=item('d',eq.d),h=d.b.slice(1),lum=(parseInt(h.slice(0,2),16)*.3+parseInt(h.slice(2,4),16)*.59+parseInt(h.slice(4,6),16)*.11)/255;
+  return{...it,u:`linear-gradient(160deg,${d.b},${d.e})`,kb:`linear-gradient(${d.b},${d.e})`,kc:lum>.6?'#1d232b':'#f4f6f8',ks:'#0009'}}
+function applyPanel(eq){const k=panelOf(eq),u=document.querySelector('.unit');
+  for(const[v,x]of[['--ub',k.u],['--kb',k.kb],['--kc',k.kc],['--ks',k.ks]])u.style.setProperty(v,x);
+  u.classList.toggle('rim',!!k.rim);u.classList.toggle('riv',!!k.riv)}
 /* Freischaltung: r = ab Rang (Index in RANKS), a = wenn dieses Stockwerk fertig ist */
 const avail=(P,it)=>(it.r==null||rankOf(P.xp).i>=it.r)&&(it.a==null||areaDone(P,it.a));
 const needText=it=>it.r!=null?`Ab Rang ${RANKS[it.r][1]}`:`${floorName(it.a)} fertig`;
@@ -624,10 +642,11 @@ function renderBadges(){const P=prof();
 
 function renderShop(){const P=prof();
   const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
-    const pv=k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:avatar({...P.eq,w:it.id});
+    const kp=k==='k'?panelOf({...P.eq,k:it.id}):null;
+    const pv=k==='k'?`<span class="sw kp" style="background:${kp.u}">${`<i style="background:${kp.kb}"></i>`.repeat(4)}</span>`:k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:avatar({...P.eq,w:it.id});
     const ok=own||avail(P,it);
     return `<button class="item${eq?' eq':''}${ok?'':' lock'}" data-act="buy" data-v="${it.id}">${pv}<b>${it.n}</b><small>${eq?'Ausgerüstet':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+needText(it)}</small></button>`}).join('')}</div>`;
-  $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Tresor-Designs, Lichtfarben für dein Display und Werkzeuge für deinen Ausweis. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jedem neuen Rang und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P.eq)}${safeSvg(P.eq.d)}</div></div><div>${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('w','Werkzeug')}</div></div>`}
+  $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Tresor-Designs, Lichtfarben und Bedienfelder für deinen Rechner und Werkzeuge für deinen Ausweis. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jedem neuen Rang und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P.eq)}${safeSvg(P.eq.d)}</div></div><div>${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('k','Bedienfeld')}${grp('w','Werkzeug')}</div></div>`}
 function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)return;
   if(!P.own.includes(id)){if(!avail(P,it)){toast(`Noch gesperrt: ${needText(it)}`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin();burst()}
   P.eq[k]=id;applyLight(P.eq);const nb=checkBadges(P);save();renderTop();renderShop();if(nb.length)toast('Neues Abzeichen: '+nb.map(b=>b.n).join(', '))}
@@ -662,7 +681,7 @@ function startRound(mode,id){clearInterval(timerI);busy=false;
   else{RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
   RD.qs.forEach((q,i)=>q.ix=i);RD.n=RD.qs.length;
   LAST={mode,id};startPlay()}
-function startPlay(){show('s-play');applyLight(prof().eq);$('ptitle').textContent=RD.title;
+function startPlay(){show('s-play');applyLight(prof().eq);applyPanel(prof().eq);$('ptitle').textContent=RD.title;
   const bl=RD.mode==='blitz';$('timer').hidden=!bl;$('leds').hidden=bl;
   if(bl)timerI=setInterval(tick,100);renderQ()}
 function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(timerI);finish()}}
