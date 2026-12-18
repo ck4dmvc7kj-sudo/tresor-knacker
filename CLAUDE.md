@@ -101,7 +101,13 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 - Bedienfeld **Regenbogen** (`k-regen`, ab Rang Prüfteam, 350): jede Taste eine Farbe (Klasse `rb`).
 - **Zeitlich begrenzte Specials:** Gegenstand mit `when:['MM-TT','MM-TT']` und `till` (Text). Nur in dieser Zeit im Shop sichtbar und kaufbar; gekauft bleibt er für immer. Das Spiel ändert nie selbst das Aussehen, nur was man kauft und auswählt.
-- Weihnachten (1.12.–6.1.): Bedienfeld **Winterzauber** (`k-winter`), Werkzeug **Tannenbaum** (`w-tanne`). Weitere Anlässe nach Wunsch der Lehrperson.
+- Specials (je ein Bedienfeld und ein Werkzeug, je 150 bzw. 120 Goldbarren):
+  - Weihnachten 1.12.–6.1.: **Winterzauber** (`k-winter`), **Tannenbaum** (`w-tanne`)
+  - Fasnacht 1.2.–10.3.: **Konfetti** (`k-fasnacht`), **Maske** (`w-maske`)
+  - Frühling 20.3.–30.4.: **Blütenzeit** (`k-fruehling`), **Blume** (`w-blume`)
+  - Sommer 15.6.–31.8.: **Sommerferien** (`k-sommer`), **Sonnenbrille** (`w-brille`)
+  - Herbst 1.10.–5.11.: **Herbstnacht** (`k-herbst`), **Kürbis** (`w-kuerbis`)
+- Testen mit anderem Datum: in der Testkopie `today` durch ein verstellbares Datum ersetzen.
 
 ## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)
 
