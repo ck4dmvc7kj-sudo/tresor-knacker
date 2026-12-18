@@ -2,9 +2,15 @@
 
 Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusammen, was beim Bau der «Einmaleins-Expedition» (Weltraum-Spiel für die 4. Klasse) entschieden und gelernt wurde, und was für dieses neue Spiel schon feststeht.
 
-**Erste Aufgabe in einer neuen Konversation:** Als Allererstes die offenen Fragen aus Abschnitt 4 stellen (mit Auswahlmöglichkeiten und einer Empfehlung), bevor irgendetwas gebaut wird. Die Lehrperson hat das ausdrücklich so gewünscht.
+**Stand (18.12.2026):** Die Anfangsfragen sind beantwortet (Abschnitte 4a–4d), das Spiel ist gebaut und läuft. **Nicht nochmals alle Grundsatzfragen stellen.** Aktueller Aufbau der Stockwerke: Abschnitt 4d und README.
 
-**Vor dem Bauen:** Zuerst die offenen Fragen in Abschnitt 4 mit der Lehrperson klären (sie möchte vorher gefragt werden), dann bauen.
+**So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
+1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
+2. Neues Stockwerk als Eintrag in `AREAS` mit fester `id` und Code-Präfix `pre`, eingefügt an der Stelle im Unterrichtsablauf. Freiwilliges ohne Code als Zusatzraum (`extra:true, after:true`).
+3. Testen: lokaler Server (`python3 -m http.server 8765 --bind 127.0.0.1`), eine Testkopie `_test.html` mit `window.__T={AREAS,LV,fmt,get RD(){return RD}}` vor `H?.ready…` erlaubt, alle Generatoren zu prüfen und Tresore automatisch durchzuspielen. Testkopie danach löschen, localStorage leeren.
+4. README, diese Datei und das Abzeichen/den Shop-Gegenstand zum Stockwerk ergänzen, committen.
+
+**Noch offen:** Die Lehrperson setzt ihr Passwort im Lehrerbereich und schickt die Zeile `const CONFIG=…` (nur Prüfsummen); diese Zeile in `index.html` ersetzen. Nie nach dem Passwort selbst fragen. Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
 
@@ -30,6 +36,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | Veröffentlichung | **Eigenes GitHub-Repository** mit GitHub Pages und eigenem Link für die Klasse (nicht im Repo der Einmaleins-Expedition). |
 
 ## 3. Grundstruktur
+
+*Die Tabelle unten ist der ursprüngliche Plan. Die aktuelle Reihenfolge steht in Abschnitt 4d.*
 
 Das Spiel ist ein Gebäude. Jeder **Bereich** ist ein Stockwerk, jedes Stockwerk hat mehrere **Tresore** (Levels). Inhalte richten sich nach dem Lehrmittel «Mathematik 1 Sekundarstufe I» (LMVZ), Materialseite: https://003.lmvz.ch/lehrmittelsites/mathe_sek/de/m1/index.html
 
