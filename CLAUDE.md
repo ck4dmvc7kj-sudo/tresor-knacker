@@ -122,7 +122,7 @@ Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwer
 - **3b → 4. Stock** (`groe`): Umrechnen, Vorsilben, gemischte Schreibweise, einfacher Dreisatz. **Einfache Prozente und Bruchteile freiwillig** im Zusatzraum `proz`. Kein eigenes Prozent-Stockwerk.
 - **3c → 5. Stock** (`flvo`): Flächen/Volumen umrechnen, Volumen ↔ Liter, Rechteck, Quader.
 - **Weglassen:** 3a Daten darstellen, Abschätzen, Beispiele nennen.
-- **Zusatzräume:** `extra:true` + `after:true`, kein Code, öffnen sich, wenn das Stockwerk davor ganz geöffnet ist.
+- **Zusatzräume:** `extra:true` + `after:true`, kein Code, öffnen sich **gleichzeitig mit dem Stockwerk davor** (auch wenn dieses per Code geöffnet wurde; geändert am 18.12.2026).
 - **Antwortarten:** Zahl (Standard), `dec` (Punkt-Taste), `pair`/`tap` (Koordinaten), `ch` (Auswahl-Knöpfe, sofortige Prüfung, Tasten 1–4 bzw. J/N), `word` (Wortfeld, Gross/Klein egal, `alt` = weitere richtige Wörter). Wort-Tresore (`nb:true`) kommen nicht in die Blitzrunde.
 
 ## 4. Ursprünglich offene Fragen (beantwortet, siehe 4a)

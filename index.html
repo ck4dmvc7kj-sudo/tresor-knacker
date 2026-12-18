@@ -945,7 +945,8 @@ const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels;return ls.length>0&&ls.every
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Zusatzraum öffnet sich, wenn das Stockwerk direkt davor ganz geöffnet ist. Der Code öffnet ein Stockwerk früher. */
 const prevFloor=a=>{let p=a-1;if(!AREAS[a].extra)while(p>0&&AREAS[p].extra)p--;return p};
-const areaOpen=(P,a)=>{const A=AREAS[a];return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
+const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||areaOpen(P,a-1); /* Zusatzraum öffnet mit seinem Stockwerk */
+  return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
 const unlocked=(P,L)=>areaOpen(P,L.a)&&(L.i===0||(P.stars[L.id]||0)>=1||(P.stars[AREAS[L.a].levels[L.i-1].id]||0)>=1);
 const starCount=P=>ALL.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 const openLevels=P=>ALL.filter(L=>unlocked(P,L));
@@ -1107,7 +1108,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   h+=AREAS.map((A,a)=>{const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk wird gerade eingerichtet. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
-    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?'Freiwilliger Zusatzraum. Öffnet sich, sobald du alle Tresore im Stockwerk darunter geöffnet hast.':A.after?'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.'+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p><button class="chip" data-act="code">Code eingeben</button>`;
+    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?'Freiwilliger Zusatzraum. Öffnet sich zusammen mit dem Stockwerk darunter.':A.after?'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.'+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p><button class="chip" data-act="code">Code eingeben</button>`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>`}).join('')}</div>`;
     return `<section class="floor${open?'':' shut'}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');

@@ -10,9 +10,9 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a: Begriffe auswählen, anwenden und schreiben, Quadratzahlen bis 15², Potenzen, Umkehroperation, Punkt vor Strich, Klammern) | nach der Prüfung im Erdgeschoss |
 | 2. Stock | Variablen 1 (Lernziele 2b: einsetzen, Term zum Text, Text zum Term, zwei Variablen) | nach der Prüfung im Stockwerk darunter oder mit Code |
 | 3. Stock | Teiler und Teilbarkeit (Lernziele 2c: Teiler/Vielfache, Teilbarkeitsregeln 2–10, Primzahlen) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| Zusatzraum | Freiwillig: ggT, kgV, Primfaktoren | wenn der 3. Stock fertig ist |
+| Zusatzraum | Freiwillig: ggT, kgV, Primfaktoren | zusammen mit dem 3. Stock |
 | 4. Stock | Grössen umrechnen (Lernziele 3b: Längen, Gewichte, Hohlmasse, Zeit, Vorsilben, gemischte Schreibweise, Dreisatz) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| Zusatzraum | Freiwillig: Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | wenn der 4. Stock fertig ist |
+| Zusatzraum | Freiwillig: Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | zusammen mit dem 4. Stock |
 | 5. Stock | Flächen und Volumen (Lernziele 3c: umrechnen, Volumen und Liter, Rechteck, Quader) | nach der Prüfung im Stockwerk darunter oder mit Code |
 | 6. Stock | Ganze Zahlen (Lernziele 6a und 6c) | nach der Prüfung im Stockwerk darunter oder mit Code |
 | 7. Stock | Überwachungsraum: Koordinaten (Lernziele 6b.2 und 6b.3) | nach der Prüfung im Stockwerk darunter oder mit Code |
