@@ -736,7 +736,7 @@ function why(n,d){const s=String(n);
   if(d===8)return `Letzte drei Ziffern: ${+s.slice(-3)}. ${+s.slice(-3)%8?'Nicht':'Ja,'} durch 8 teilbar.`;
   if(d===6)return `Durch 2: ${n%2?'nein':'ja'}. Quersumme ${qs(n)}, durch 3: ${n%3?'nein':'ja'}.`;
   return `Die letzte Ziffer ist ${s.slice(-1)}.`}
-function teilQ(ds){const d=pick(ds),yes=Math.random()<.5;let n;
+function teilQ(ds){const d=pick(ds),yes=Math.random()<(d===3||d===9?.35:.5);let n; /* bei 3 und 9 weniger «Ja» */
   do n=R(102,9998);while((n%d===0)!==yes);
   return JN(`Ist ${fmt(n)} durch ${d} teilbar?`,yes,`Regel für ${d}: ${RULE[d]} ${why(n,d)} Also <b>${yes?'Ja':'Nein'}</b>.`)}
 const gT2510=()=>teilQ([2,5,10]), gT39=()=>teilQ([3,9]), gT48=()=>teilQ([4,8]), gT6=()=>teilQ([6,3,2]);
@@ -870,7 +870,7 @@ const AREAS=[
     {id:'v-5', t:'Terme mit zwei Variablen',    g:gVar2T},
     {id:'v-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vari')},
   ]},
-  {id:'teil',n:'Teiler und Teilbarkeit',after:true,pre:'TEIL',levels:[
+  {id:'teil',n:'Teiler und Teilbarkeit',after:true,pre:'TEIL',len:5,levels:[
     {id:'t-1', t:'Teiler und Vielfache',        g:gTV},
     {id:'t-2', t:'Welche Zahl ist kein Teiler?',g:gTnot},
     {id:'t-3', t:'Teilbar durch 2, 5, 10',      g:gT2510},
@@ -879,7 +879,7 @@ const AREAS=[
     {id:'t-6', t:'Teilbar durch 6',             g:gT6},
     {id:'t-7', t:'Alle Regeln gemischt',        g:gTmix},
     {id:'t-8', t:'Primzahlen',                  g:gPrim},
-    {id:'t-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('teil')},
+    {id:'t-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('teil')},
   ]},
   {id:'teilx',n:'Freiwillig: ggT, kgV, Primfaktoren',after:true,extra:true,levels:[
     {id:'tx-1',t:'Grösster gemeinsamer Teiler', g:gGgT},
