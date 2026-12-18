@@ -9,7 +9,8 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
 | 1. Stock | Grundlagen: Punkt vor Strich (mit Hunderterzahlen und Klammern) | nach der Prüfung im Erdgeschoss oder mit Code |
 | 2. Stock | Ganze Zahlen (Lernziele 6a und 6c: Zahlengerade, Temperaturen, Vorzeichen, Diagramme, Grundoperationen, Potenzen) | Code der Lehrperson |
-| 3.–9. Stock | Brüche, Dezimalzahlen, Prozent, Variablen, Teiler & Primzahlen, Potenzen, Grössen umrechnen | Code der Lehrperson (Tresore folgen) |
+| 3. Stock | Überwachungsraum: Koordinaten (Lernziele 6b.2 und 6b.3: ablesen, antippen, spiegeln, verschieben) | Code der Lehrperson |
+| 4.–10. Stock | Brüche, Dezimalzahlen, Prozent, Variablen, Teiler & Primzahlen, Potenzen, Grössen umrechnen | Code der Lehrperson (Tresore folgen) |
 
 Dazu: Einstufung beim ersten Start, Aufwärmen, Sterne, Ruf und Ränge, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 
