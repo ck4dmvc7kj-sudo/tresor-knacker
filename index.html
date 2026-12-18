@@ -85,6 +85,7 @@ button.chip:hover{color:var(--ink)}
 .fhead h3{margin:0;font-size:22px}
 .fl{font-family:var(--hd);color:var(--br);font-size:15px;min-width:7.5em}
 .fhead small{margin-left:auto}
+.kap{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .fbody{padding:16px 18px}
 .floor.shut{opacity:.78}
 .floor.shut .fhead h3{color:var(--mut)}
@@ -346,6 +347,7 @@ button.chip:hover{color:var(--ink)}
    - g:  Funktion, die eine Aufgabe {q, a, k, h} liefert
          q = Aufgabentext, a = Lösung (Zahl), k = 1×1-Kernaufgaben, h = Tipp
    - len: optional, Anzahl Aufgaben (Standard 10)
+   - kap: optional, Kapitel im Lehrmittel (wird auf der Karte angezeigt)
    Neues Stockwerk: ein Objekt in AREAS mit fester id und Code-Präfix pre.
    Danach im Lehrerbereich anmelden: er zeigt die fehlende Prüfsumme an.
    ===================================================================== */
@@ -847,7 +849,7 @@ const AREAS=[
     {id:'g-tr',t:'Rechentricks: 25 · 16, 99 · 7',g:gTrick},
     {id:'g-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('grund')},
   ]},
-  {id:'pvs',n:'Grundlagen: Begriffe und Rechenregeln',after:true,levels:[
+  {id:'pvs',n:'Grundlagen: Begriffe und Rechenregeln',kap:'2a',after:true,levels:[
     {id:'p-b1',t:'Begriffe auswählen: Summand, Divisor …',g:gBeg1},
     {id:'p-b2',t:'Mit Begriffen rechnen',       g:gBeg2},
     {id:'p-b3',t:'Begriffe schreiben',          g:gBeg3,nb:true},
@@ -862,7 +864,7 @@ const AREAS=[
     {id:'p-5', t:'Klammern: (3 + 4) · 6',       g:gKl},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
   ]},
-  {id:'vari',n:'Variablen 1: Terme und Einsetzen',after:true,pre:'VARI',len:7,levels:[
+  {id:'vari',n:'Variablen 1: Terme und Einsetzen',kap:'2b',after:true,pre:'VARI',len:7,levels:[
     {id:'v-1', t:'Einsetzen: 3 · x + 5 für x = 4',g:gVar1},
     {id:'v-2', t:'Zwei Variablen einsetzen',    g:gVar2},
     {id:'v-3', t:'Welcher Term passt zum Text?',g:gVarT},
@@ -870,7 +872,7 @@ const AREAS=[
     {id:'v-5', t:'Terme mit zwei Variablen',    g:gVar2T},
     {id:'v-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vari')},
   ]},
-  {id:'teil',n:'Teiler und Teilbarkeit',after:true,pre:'TEIL',len:5,levels:[
+  {id:'teil',n:'Teiler und Teilbarkeit',kap:'2c',after:true,pre:'TEIL',len:5,levels:[
     {id:'t-1', t:'Teiler und Vielfache',        g:gTV},
     {id:'t-2', t:'Welche Zahl ist kein Teiler?',g:gTnot},
     {id:'t-3', t:'Teilbar durch 2, 5, 10',      g:gT2510},
@@ -881,12 +883,12 @@ const AREAS=[
     {id:'t-8', t:'Primzahlen',                  g:gPrim},
     {id:'t-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('teil')},
   ]},
-  {id:'teilx',n:'Freiwillig: ggT, kgV, Primfaktoren',after:true,extra:true,levels:[
+  {id:'teilx',n:'Freiwillig: ggT, kgV, Primfaktoren',kap:'2c',after:true,extra:true,levels:[
     {id:'tx-1',t:'Grösster gemeinsamer Teiler', g:gGgT},
     {id:'tx-2',t:'Kleinstes gemeinsames Vielfaches',g:gKgV},
     {id:'tx-3',t:'Primfaktoren: 60 = 2 · 2 · 3 · □',g:gPF},
   ]},
-  {id:'groe',n:'Grössen umrechnen',after:true,pre:'MASS',levels:[
+  {id:'groe',n:'Grössen umrechnen',kap:'3b',after:true,pre:'MASS',levels:[
     {id:'m-1', t:'Längen: mm, cm, dm, m, km',   g:gLen},
     {id:'m-2', t:'Gewichte: g, kg, t',          g:gGew},
     {id:'m-3', t:'Hohlmasse: ml, cl, dl, l',    g:gHohl},
@@ -896,13 +898,13 @@ const AREAS=[
     {id:'m-7', t:'Einfacher Dreisatz',          g:gDrei},
     {id:'m-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('groe')},
   ]},
-  {id:'proz',n:'Freiwillig: Prozente',after:true,extra:true,levels:[
+  {id:'proz',n:'Freiwillig: Prozente',kap:'3b',after:true,extra:true,levels:[
     {id:'pz-1',t:'50 %, 25 %, 10 % von …',      g:gPz1},
     {id:'pz-2',t:'20 %, 5 %, 1 %, 75 % von …',  g:gPz2},
     {id:'pz-3',t:'Prozent und Brüche',          g:gPzB},
     {id:'pz-4',t:'Bruchteile: ¾ von 48',        g:gBT},
   ]},
-  {id:'flvo',n:'Flächen und Volumen',after:true,pre:'RAUM',levels:[
+  {id:'flvo',n:'Flächen und Volumen',kap:'3c',after:true,pre:'RAUM',levels:[
     {id:'f-1', t:'Flächen: mm², cm², dm², m²',  g:gFl},
     {id:'f-2', t:'Grosse Flächen: a, ha, km²',  g:gFla},
     {id:'f-3', t:'Volumen: cm³, dm³, m³',       g:gVol},
@@ -911,7 +913,7 @@ const AREAS=[
     {id:'f-6', t:'Quader und Würfel',           g:gQuader},
     {id:'f-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('flvo')},
   ]},
-  {id:'ganz',n:'Ganze Zahlen',after:true,pre:'MINUS',neg:true,levels:[
+  {id:'ganz',n:'Ganze Zahlen',kap:'6a und 6c',after:true,pre:'MINUS',neg:true,levels:[
     {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
     {id:'z-2', t:'Temperaturen',                 g:gTemp},
     {id:'z-3', t:'Gegenzahl und Vergleichen',    g:gGeg},
@@ -924,7 +926,7 @@ const AREAS=[
     {id:'z-10',t:'Gemischt: −3 · 40 + 250',      g:gGM},
     {id:'z-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('ganz')},
   ]},
-  {id:'koord',n:'Überwachungsraum: Koordinaten',after:true,pre:'KOORD',levels:[
+  {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',levels:[
     {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  g:gKA},
     {id:'k-2', t:'Sensoren setzen',              g:gKE},
     {id:'k-3', t:'Zwischen den Linien: (2.5 | −1)',g:gKH},
@@ -944,6 +946,7 @@ const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Zusatzraum';const n=A
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels;return ls.length>0&&ls.every(L=>(P.stars[L.id]||0)>=1)};
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Zusatzraum öffnet sich, wenn das Stockwerk direkt davor ganz geöffnet ist. Der Code öffnet ein Stockwerk früher. */
+const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{let p=a-1;if(!AREAS[a].extra)while(p>0&&AREAS[p].extra)p--;return p};
 const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||areaOpen(P,a-1); /* Zusatzraum öffnet mit seinem Stockwerk */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
@@ -1111,7 +1114,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?'Freiwilliger Zusatzraum. Öffnet sich zusammen mit dem Stockwerk darunter.':A.after?'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.'+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p><button class="chip" data-act="code">Code eingeben</button>`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>`}).join('')}</div>`;
-    return `<section class="floor${open?'':' shut'}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
+    return `<section class="floor${open?'':' shut'}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h}
 
 function renderBlitz(){const P=prof();
@@ -1273,7 +1276,7 @@ function renderTeach(){const T=$('teach');
       <form class="tform" id="tf"><div><label for="tp1">Passwort</label><input id="tp1" type="password" autocomplete="current-password"></div><div class="err" id="terr"></div><button class="btn" type="submit">Anmelden</button></form>`;
     $('tp1').focus();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
-  const cards=codeAreas().map(A=>{const a=AREAS.indexOf(A),c=codeOf(TPW,A);return `<div class="qr"><small>${floorName(a)}</small><h3>${esc(A.n)}</h3><div class="qi" data-url="${esc(GAME_URL+'#code-'+normCode(c))}"></div><div class="code">${c}</div><small>Mit der iPad-Kamera scannen oder im Spiel unter «Code eingeben» eintippen.${A.levels.length?'':' Stockwerk noch ohne Tresore.'}</small></div>`}).join('');
+  const cards=codeAreas().map(A=>{const a=AREAS.indexOf(A),c=codeOf(TPW,A);return `<div class="qr"><small>${floorName(a)}${A.kap?' · Kapitel '+A.kap:''}</small><h3>${esc(A.n)}</h3><div class="qi" data-url="${esc(GAME_URL+'#code-'+normCode(c))}"></div><div class="code">${c}</div><small>Mit der iPad-Kamera scannen oder im Spiel unter «Code eingeben» eintippen.${A.levels.length?'':' Stockwerk noch ohne Tresore.'}</small></div>`}).join('');
   T.innerHTML=`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
     <div class="note noprint"><p><b>So funktioniert’s:</b> Ein Code öffnet ein ganzes Stockwerk für das Profil, mit dem er eingelöst wird. Darin gehen die Tresore der Reihe nach auf. Das Stockwerk «Punkt vor Strich» öffnet sich auch von selbst nach der Abschlussprüfung im Erdgeschoss.</p><p><b>Auf dem iPad:</b> Die Kamera öffnet den Link in Safari. Die Lernenden sollten das Spiel darum in Safari spielen, nicht über ein Symbol auf dem Home-Bildschirm. Sonst landet die Freischaltung in einem anderen Speicher; dann hilft der Kurzcode.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>

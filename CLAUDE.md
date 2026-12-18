@@ -6,7 +6,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
-2. Neues Stockwerk als Eintrag in `AREAS` mit fester `id` und Code-Präfix `pre`, eingefügt an der Stelle im Unterrichtsablauf. Freiwilliges ohne Code als Zusatzraum (`extra:true, after:true`).
+2. Neues Stockwerk als Eintrag in `AREAS` mit fester `id`, Code-Präfix `pre` und Kapitel `kap` (z.B. `'2c'`, steht auf der Karte), eingefügt an der Stelle im Unterrichtsablauf. Freiwilliges ohne Code als Zusatzraum (`extra:true, after:true`).
 3. Testen: lokaler Server (`python3 -m http.server 8765 --bind 127.0.0.1`), eine Testkopie `_test.html` mit `window.__T={AREAS,LV,fmt,get RD(){return RD}}` vor `H?.ready…` erlaubt, alle Generatoren zu prüfen und Tresore automatisch durchzuspielen. Testkopie danach löschen, localStorage leeren.
 4. README, diese Datei und das Abzeichen/den Shop-Gegenstand zum Stockwerk ergänzen, committen.
 
