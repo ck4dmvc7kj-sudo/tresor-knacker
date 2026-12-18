@@ -54,7 +54,26 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - QR-Codes im Lehrerbereich mit einer kleinen QR-Bibliothek von cdnjs erzeugen (fest gepinnte Version), Ausdruck als Seite mit allen Codes.
 - **Hinweis für iPads:** Die Kamera öffnet den Link in Safari. Die Lernenden sollten das Spiel deshalb in Safari spielen und nicht als Symbol auf dem Home-Bildschirm, sonst landet die Freischaltung in einem anderen Speicher. Für diesen Fall gibt es den Kurzcode.
 
-## 4. Noch offen (in der neuen Konversation zuerst fragen)
+## 4a. Entschieden am 18.12.2026
+
+| Frage | Entscheid |
+|---|---|
+| Zusätzliche Bereiche | **Teiler & Primzahlen** (2c), **Potenzen** (2a, nur einfache Potenzen und Quadratzahlen bis 15²), **Grössen umrechnen** (3b). Alle per QR-Code. |
+| Einstufungstest | **Nur in den Grundlagen**, ca. 20 Aufgaben beim ersten Start; wer gut rechnet, überspringt leichte 1×1-Tresore. |
+| Rahmengeschichte | **Sicherheitsprüferinnen und -prüfer**, die im Auftrag einer Firma Tresore testen. |
+| Belohnungen | Rang-Punkte heissen **Ruf**, Währung **Goldbarren**. |
+| Tresore 1×1 | **Mit Rechentricks:** Reihen 1/2/5/10, 3–4, 6–7, 8–9, gemischt, Geteilt, Lücken, Nullen, Zerlegen (7 · 48, 25 · 16, 99 · 7), Abschlussprüfung. |
+| Spielname | **Tresor-Knacker** (Repository `tresor-knacker`). |
+| Lehrer-Passwort | **Im Spiel einmal setzen:** Der Lehrerbereich zeigt ohne gesetztes Passwort eine Einrichtung, die aus dem Passwort die Prüfsummen berechnet; nur diese kommen in die Datei. |
+
+## 4b. Stand der ersten Version (18.12.2026)
+
+- `index.html` enthält Erdgeschoss (1×1, 14 Tresore inkl. Prüfung) und 1. Stock (Punkt vor Strich, 6 Tresore). Die Stockwerke 2–9 stehen in `AREAS` mit leerer `levels`-Liste («wird eingerichtet»).
+- **Codes:** `const CONFIG={teacher:'',codes:{}}` ist noch leer. Die Lehrperson setzt im Lehrerbereich ihr Passwort; das Spiel zeigt eine Zeile `const CONFIG=…` (nur Prüfsummen). Diese Zeile 1:1 in `index.html` ersetzen. Code = Präfix + 4 Zeichen aus SHA-256(Passwort, Bereichs-`id`); im Spiel steht nur SHA-256 des Codes. Neue Stockwerke: Lehrperson meldet sich an, der Lehrerbereich zeigt dann eine neue CONFIG-Zeile.
+- QR-Link zeigt auf `GAME_URL` (GitHub Pages), Format `#code-BRUCHK4FX`.
+- Einstufung: 10 Gruppen à 2 Aufgaben (`PLACE`), bestandene Gruppen von vorne geben 1 Stern; Abbruch nach 2 verpatzten Gruppen.
+
+## 4. Ursprünglich offene Fragen (beantwortet, siehe 4a)
 
 1. **Welche Bereiche genau?** Gesetzt sind die Grundlagen und die fünf Bereiche der Lehrperson. Die Frage nach zusätzlichen Bereichen aus dem Lehrmittel hat sie noch nicht beantwortet: «Teiler, Vielfache, Primzahlen» (2c, passt sehr gut zum 1×1), «Potenzen» (2a: Quadratzahlen, Zehnerpotenzen), «Grössen umrechnen» (3b).
 2. **Einstufungstest:** noch nötig, wenn die Lehrperson Bereiche selbst freischaltet? Möglich wäre, ihn nur innerhalb der Grundlagen zu nutzen, damit gute Rechnende nicht alle 1×1-Tresore durchspielen müssen.
