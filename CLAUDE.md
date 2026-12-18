@@ -73,6 +73,13 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - QR-Link zeigt auf `GAME_URL` (GitHub Pages), Format `#code-BRUCHK4FX`.
 - Einstufung: 10 Gruppen à 2 Aufgaben (`PLACE`), bestandene Gruppen von vorne geben 1 Stern; Abbruch nach 2 verpatzten Gruppen.
 
+## 4c. Entscheide zum 2. Stock und zu den Koordinaten (18.12.2026)
+
+- **Grundsatz der Lehrperson:** Nur einbauen, was im Spiel vernünftig geht und einen Mehrwert bringt. Der **1×1-Kern** nur dort, wo er natürlich drinsteckt (z.B. −6 · 7 → 6 · 7), nichts Gesuchtes. Aufgaben ohne echten Kern haben `k:[]`.
+- **2. Stock «Ganze Zahlen»** folgt den Lernzielen 6a und 6c (Datei «Lernziele 6.docx» der Lehrperson): Zahlengerade, Temperaturen, Gegenzahl und Vergleichen, Zahlen mit Eigenschaften, Zahlenfolgen, Vorzeichen/Rechenzeichen, Diagramme mit negativen Zahlen, Mal/Geteilt mit Vorzeichen, Potenzen mit ganzzahliger Basis, Gemischt bis ±1000, Prüfung. **Ordnen (6a.6) weglassen.**
+- **Stand:** 2. Stock gebaut (Tresore `z-1` bis `z-10`, Prüfung `z-ex`). Das Stockwerk hat `neg:true` → Minus-Taste auf der Tastatur. Aufgaben mit Satz statt Rechnung: `S(...)` mit `s:true`, Bild im Display über `img` (Zahlengerade `nline`, Thermometer `thermo`, Diagramm `chart`).
+- **6b Koordinatensystem:** als eigenes Stockwerk **«Überwachungsraum: Koordinaten»** (Sensoren/Kameras auf einem Grundriss): Punkte ablesen, auf dem Gitter antippen, Spiegeln und Verschieben. **Weglassen:** Massstab, Koordinatensystem zeichnen, Koordinaten mit Variablen.
+
 ## 4. Ursprünglich offene Fragen (beantwortet, siehe 4a)
 
 1. **Welche Bereiche genau?** Gesetzt sind die Grundlagen und die fünf Bereiche der Lehrperson. Die Frage nach zusätzlichen Bereichen aus dem Lehrmittel hat sie noch nicht beantwortet: «Teiler, Vielfache, Primzahlen» (2c, passt sehr gut zum 1×1), «Potenzen» (2a: Quadratzahlen, Zehnerpotenzen), «Grössen umrechnen» (3b).

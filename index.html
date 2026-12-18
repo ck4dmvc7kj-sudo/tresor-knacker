@@ -163,6 +163,10 @@ button.chip:hover{color:var(--ink)}
 #fb.good{color:var(--lc)}#fb.bad{color:#ff8a8a}
 #hint{margin-top:6px;background:#0b0e12;border-radius:12px;padding:12px 14px;font-size:17px}
 #hint b{color:var(--br)}
+#hint svg{display:block;width:100%;max-width:360px;margin:8px auto 0}
+#qimg svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
+#qtext.txt{font-size:clamp(19px,4.8vw,26px);line-height:1.3;text-shadow:0 0 8px currentColor}
+.pad .neg{grid-column:1/-1;min-height:50px;font-size:30px}
 .pad{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px auto 0}
 .pad button{min-height:62px;font-size:28px;font-weight:700;font-family:var(--hd);border-radius:14px;border:0;color:var(--kc,#e6ebf1);background:var(--kb,linear-gradient(#56616f,#3a434f));box-shadow:0 4px 0 var(--ks,#13171c),inset 0 1px 0 #ffffff33}
 .pad button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ks,#13171c)}
@@ -266,14 +270,14 @@ button.chip:hover{color:var(--ink)}
   <div class="unit">
     <div id="timer" hidden><div id="tbar"></div></div>
     <div id="card" class="lcd" aria-live="polite">
-      <div id="qtext"></div>
+      <div id="qimg"></div><div id="qtext"></div>
       <div id="ans" class="empty">?</div>
     </div>
     <div class="leds" id="leds"></div>
     <div id="fb"></div>
     <div id="hint" hidden></div>
     <div class="pad">
-      <button data-act="key" data-v="7">7</button><button data-act="key" data-v="8">8</button><button data-act="key" data-v="9">9</button>
+      <button data-act="key" data-v="neg" class="neg" id="negb" hidden aria-label="Minus">−</button><button data-act="key" data-v="7">7</button><button data-act="key" data-v="8">8</button><button data-act="key" data-v="9">9</button>
       <button data-act="key" data-v="4">4</button><button data-act="key" data-v="5">5</button><button data-act="key" data-v="6">6</button>
       <button data-act="key" data-v="1">1</button><button data-act="key" data-v="2">2</button><button data-act="key" data-v="3">3</button>
       <button data-act="key" data-v="del" class="del" aria-label="Löschen">⌫</button><button data-act="key" data-v="0">0</button><button data-act="key" data-v="ok" class="ok" id="okb">OK</button>
@@ -326,7 +330,8 @@ const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
 const pick=a=>a[Math.floor(Math.random()*a.length)];
-const fmt=n=>Math.abs(n)>=10000?String(n).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(n);
+const fmt=n=>{const t=Math.abs(n)>=10000?String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g,' '):String(Math.abs(n));return n<0?'−'+t:t};
+const Pz=n=>n<0?`(${fmt(n)})`:fmt(n);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ds(new Date());
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
@@ -443,6 +448,87 @@ function gKl(){const t=R(0,2);
     return Q(Math.random()<.5?`${inner} · ${c}`:`${c} · ${inner}`,s*c,fk(s,c),`Klammern zuerst: <b>${a} ${op} ${b} = ${s}</b>. Dann ${s} · ${c} = ${s*c}`)}
   const[c,s]=fact(CORE,CORE,false),p=c*s,a=R(1,p-1),b=p-a;
   return Q(`(${a} + ${b}) : ${c}`,s,fk(c,s),`Klammern zuerst: <b>${a} + ${b} = ${p}</b>. Dann ${p} : ${c} = ${s}`)}
+/* ---------- Ganze Zahlen (2. Stock) ---------- */
+const S=(q,a,k,h,img)=>({q,a,k:[].concat(k),h,s:true,img});
+const sg=()=>Math.random()<.5?-1:1;
+const nz=(a,b)=>{let v;do v=R(a,b);while(v===0);return v};
+const SVGF='font-family="Chakra Petch,sans-serif" font-weight="700"';
+/* Zahlengerade: Start a, Pfeil bis r, markierte Punkte */
+function nline(a,r,marks=[]){const all=[a,r,...marks].filter(v=>v!=null),lo=Math.min(...all,0)-1,hi=Math.max(...all,0)+1,W=340,x=v=>16+(v-lo)*(W-32)/(hi-lo);
+  const st=hi-lo>30?10:hi-lo>14?5:hi-lo>7?2:1;let g='';
+  for(let v=lo;v<=hi;v++){const lab=((v%st)+st)%st===0;if(hi-lo>40&&v%5)continue;g+=`<line x1="${x(v)}" y1="${v===0?38:lab?41:43}" x2="${x(v)}" y2="${v===0?56:lab?53:51}" stroke="currentColor" stroke-width="${v===0?2.5:1.5}"/>`;if(lab)g+=`<text x="${x(v)}" y="70" text-anchor="middle" font-size="12" fill="currentColor">${fmt(v)}</text>`}
+  if(a!=null&&r!=null&&a!==r){const m=(x(a)+x(r))/2;g+=`<path d="M${x(a)} 40Q${m} ${4} ${x(r)} 40" fill="none" stroke="#d9a441" stroke-width="2.5"/><circle cx="${x(r)}" cy="47" r="5" fill="#d9a441"/><circle cx="${x(a)}" cy="47" r="4" fill="none" stroke="#d9a441" stroke-width="2"/>`}
+  for(const v of marks)g+=`<circle cx="${x(v)}" cy="47" r="5" fill="#d9a441"/>`;
+  return `<svg viewBox="0 0 ${W} 76" ${SVGF} aria-hidden="true"><line x1="6" y1="47" x2="${W-6}" y2="47" stroke="currentColor" stroke-width="2"/>${g}</svg>`}
+/* Thermometer, waagrecht, −10 bis 10 °C */
+function thermo(t){const x=v=>46+(v+10)*14.2;let g='';
+  for(let v=-10;v<=10;v++){const big=v%5===0;g+=`<line x1="${x(v)}" y1="${big?38:43}" x2="${x(v)}" y2="52" stroke="currentColor" stroke-width="${big?2.4:1.6}"/>`;if(big)g+=`<text x="${x(v)}" y="70" text-anchor="middle" font-size="14" fill="currentColor">${fmt(v)}°</text>`}
+  return `<svg viewBox="0 0 350 76" ${SVGF} aria-hidden="true"><rect x="28" y="16" width="${x(10)-20}" height="16" rx="8" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="24" cy="24" r="13" fill="#ff5a5a"/><rect x="24" y="20" width="${x(t)-24}" height="8" rx="4" fill="#ff5a5a"/>${g}</svg>`}
+const ganzHint=(a,b,word)=>`Von <b>${fmt(a)}</b> bis <b>${fmt(b)}</b> sind es ${Math.abs(b-a)} ${word}.`+(a<0&&b>0||a>0&&b<0?` Rechne in zwei Teilen: bis zur Null ${Math.abs(a)}, dann noch ${Math.abs(b)}.`:'')+nline(a,b);
+/* 1 Zahlengerade: −3 − 7 */
+function gZG(){const a=R(-12,12),b=R(2,12),m=Math.random()<.6,r=m?a-b:a+b;if(a>=0&&r>=0)return gZG();
+  return Q(`${fmt(a)} ${m?'−':'+'} ${b}`,r,[],`Starte bei ${fmt(a)} und gehe ${b} Schritte nach ${m?'links':'rechts'}. Du landest bei <b>${fmt(r)}</b>.`+nline(a,r))}
+/* 2 Temperaturen */
+function gTemp(){const t=R(0,3);
+  if(t===0){const v=nz(-9,9);return S('Wie viel Grad zeigt das Thermometer?',v,[],`Jeder kleine Strich ist 1 Grad, die langen Striche sind 5er-Schritte. Das Thermometer zeigt <b>${fmt(v)} °C</b>.`,thermo(v))}
+  if(t===1){const a=R(-12,-1),b=R(1,15);return S(`Am Morgen zeigt das Thermometer ${fmt(a)} °C, am Mittag ${b} °C. Um wie viel Grad ist es wärmer geworden?`,b-a,[],ganzHint(a,b,'Grad'))}
+  if(t===2){const a=R(-5,9),d=R(4,15),r=a-d;return S(`Es ist ${fmt(a)} °C. In der Nacht wird es ${d} Grad kälter. Wie viel Grad zeigt das Thermometer dann?`,r,[],`Von ${fmt(a)} aus ${d} Grad nach unten: <b>${fmt(a)} − ${d} = ${fmt(r)}</b>.`+nline(a,r))}
+  let a=R(-15,-2),b=R(-10,8);if(b<=a)b=a+R(3,12);
+  return S(`Auf dem Säntis ist es ${fmt(a)} °C, in Herisau ${fmt(b)} °C. Wie gross ist der Unterschied?`,b-a,[],ganzHint(a,b,'Grad'))}
+/* 3 Gegenzahl und Vergleichen */
+function gGeg(){const t=R(0,2);
+  if(t===0){const v=nz(-60,60);return S(`Wie heisst die Gegenzahl von ${fmt(v)}?`,-v,[],`Die Gegenzahl liegt auf der anderen Seite der Null, gleich weit weg. Gegenzahl von ${fmt(v)}: <b>${fmt(-v)}</b>.`+nline(null,null,[v,-v]))}
+  let a=nz(-30,15),b=nz(-30,15);while(b===a)b=nz(-30,15);if(Math.random()<.6){a=-Math.abs(a);b=-Math.abs(b)}
+  const big=t===1,r=big?Math.max(a,b):Math.min(a,b);
+  return S(`Welche Zahl ist ${big?'grösser':'kleiner'}: ${fmt(a)} oder ${fmt(b)}?`,r,[],`Auf der Zahlengeraden liegt die ${big?'grössere Zahl weiter rechts':'kleinere Zahl weiter links'}. Darum ist <b>${fmt(r)}</b> ${big?'grösser':'kleiner'}.`+(a<0&&b<0?` Achtung: Bei negativen Zahlen ist die mit dem grösseren Betrag die kleinere.`:'')+nline(null,null,[a,b]))}
+/* 4 Zahlen mit Eigenschaften */
+function gEig(){const t=R(0,2);
+  if(t===0){const a=R(-9,2),b=a+R(3,9),n=b-a-1,list=Array.from({length:n},(_,i)=>a+1+i);
+    return S(`Wie viele ganze Zahlen sind grösser als ${fmt(a)} und kleiner als ${fmt(b)}?`,n,[],`Die Zahlen sind ${list.map(fmt).join(', ')}. Die Grenzen ${fmt(a)} und ${fmt(b)} zählen nicht mit. Das sind <b>${n}</b>.`+nline(null,null,list))}
+  const a=nz(-20,6);
+  if(t===1)return S(`Welches ist die grösste ganze Zahl, die kleiner als ${fmt(a)} ist?`,a-1,[],`Gleich links von ${fmt(a)} liegt <b>${fmt(a-1)}</b>.`+nline(null,null,[a-1]))
+  return S(`Welches ist die kleinste ganze Zahl, die grösser als ${fmt(a)} ist?`,a+1,[],`Gleich rechts von ${fmt(a)} liegt <b>${fmt(a+1)}</b>.`+nline(null,null,[a+1]))}
+/* 5 Zahlenfolgen: −36, −29, −22, … */
+function gFolge(){const d=R(2,9)*sg(),s0=d>0?R(-50,-10):R(-5,25),f=[0,1,2,3].map(i=>s0+i*d);
+  return Q(`${f.slice(0,3).map(fmt).join(',  ')},  □`,f[3],[],`Muster: immer ${d>0?'+':'−'}${Math.abs(d)}. Also ${fmt(f[2])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[3])}</b>.`)}
+/* 6 Vorzeichen und Rechenzeichen: −17 − (−27), −39 + (−11) */
+function gVZ(){const t=pick([0,0,1,1,2,3]),b=R(2,50);let a=nz(-50,50),q,r,h;if(t>1)a=-Math.abs(a);
+  if(t===0){q=`${fmt(a)} − (−${b})`;r=a+b;h=`Minus eine negative Zahl heisst plus: <b>${fmt(a)} − (−${b}) = ${fmt(a)} + ${b} = ${fmt(r)}</b>`}
+  else if(t===1){q=`${fmt(a)} + (−${b})`;r=a-b;h=`Plus eine negative Zahl heisst minus: <b>${fmt(a)} + (−${b}) = ${fmt(a)} − ${b} = ${fmt(r)}</b>`}
+  else if(t===2){q=`${fmt(a)} − ${b}`;r=a-b;h=`Von ${fmt(a)} aus ${b} nach links: <b>${fmt(r)}</b>`}
+  else{q=`${fmt(a)} + ${b}`;r=a+b;h=`Von ${fmt(a)} aus ${b} nach rechts: <b>${fmt(r)}</b>`}
+  return Q(q,r,[],h+'. Das Minus in der Klammer ist ein Vorzeichen, das Zeichen dazwischen ein Rechenzeichen.')}
+/* 7 Diagramme mit negativen Zahlen */
+const MON=['Oktober','November','Dezember','Januar','Februar','März'];
+function chart(vals,line){const y=v=>14+(8-v)*11,X=i=>58+i*48;let g='';
+  for(let v=-8;v<=8;v+=2)g+=`<line x1="40" y1="${y(v)}" x2="336" y2="${y(v)}" stroke="currentColor" stroke-opacity="${v===0?1:.25}" stroke-width="${v===0?2:1}"/><text x="36" y="${y(v)+5}" text-anchor="end" font-size="13" fill="currentColor">${fmt(v)}°</text>`;
+  if(line)g+=`<polyline points="${vals.map((v,i)=>X(i)+','+y(v)).join(' ')}" fill="none" stroke="#d9a441" stroke-width="3"/>`+vals.map((v,i)=>`<circle cx="${X(i)}" cy="${y(v)}" r="4.5" fill="#d9a441"/>`).join('');
+  else g+=vals.map((v,i)=>`<rect x="${X(i)-14}" y="${Math.min(y(v),y(0))}" width="28" height="${Math.abs(y(v)-y(0))}" fill="#d9a441"/>`).join('');
+  g+=MON.map((m,i)=>`<text x="${X(i)}" y="212" text-anchor="middle" font-size="13" fill="currentColor">${m.slice(0,3)}</text>`).join('');
+  return `<svg viewBox="0 0 345 218" ${SVGF} aria-hidden="true">${g}</svg>`}
+function gDia(){let vals;do vals=MON.map(()=>2*R(-4,4));while(!vals.some(v=>v<0)||!vals.some(v=>v>0));
+  const line=Math.random()<.5,img=chart(vals,line),t=R(0,2),i=R(0,5);
+  if(t===0)return S(`Wie viel Grad war es im ${MON[i]}?`,vals[i],[],`Suche den ${MON[i]} und lies auf der Höhe ${line?'des Punktes':'des Säulenendes'} links ab: <b>${fmt(vals[i])} °C</b>.`,img);
+  if(t===1){const mx=Math.max(...vals),mn=Math.min(...vals);return S('Wie viele Grad liegen zwischen dem wärmsten und dem kältesten Monat?',mx-mn,[],ganzHint(mn,mx,'Grad'),img)}
+  let j=R(0,5);while(vals[j]===vals[i])j=(j+1)%6;const[w,k]=vals[i]>vals[j]?[i,j]:[j,i];
+  return S(`Um wie viel Grad war es im ${MON[w]} wärmer als im ${MON[k]}?`,vals[w]-vals[k],[],ganzHint(vals[k],vals[w],'Grad'),img)}
+/* 8 Mal und geteilt mit Vorzeichen */
+const sgRule=(x,y)=>x<0===y<0?'Gleiche Vorzeichen geben plus':'Verschiedene Vorzeichen geben minus';
+function gMD(){const[a,b]=fact(CORE,CORE),z=Math.random()<.3?10:1;let x=a*sg(),y=b*z*sg();if(x>0&&y>0)x=-x;const p=x*y,k=fk(a,b);
+  if(Math.random()<.5)return Q(`${fmt(x)} · ${Pz(y)}`,p,k,`Kernaufgabe: ${a} · ${b} = ${a*b}${z>1?', eine Null anhängen':''}. ${sgRule(x,y)}: <b>${fmt(p)}</b>`);
+  return Q(`${fmt(p)} : ${Pz(x)}`,y,k,`Kernaufgabe: ${a*b} : ${a} = ${b}${z>1?', die Null kommt dazu':''}. ${sgRule(p,x)}: <b>${fmt(y)}</b>`)}
+/* 9 Potenzen mit ganzzahliger Basis */
+function gPot(){const t=R(0,3);
+  if(t===3){const b=R(2,4),r=-(b**3);return Q(`(−${b})³`,r,fk(b,b),`(−${b})³ = (−${b}) · (−${b}) · (−${b}) = ${b*b} · (−${b}) = <b>${fmt(r)}</b>. Ungerade Hochzahl: das Minus bleibt.`)}
+  const b=R(2,12),k=b<=10?fk(b,b):[];
+  if(t===0)return Q(`(−${b})²`,b*b,k,`(−${b})² = (−${b}) · (−${b}). Minus mal minus gibt plus: <b>${b*b}</b>`);
+  if(t===1)return Q(`−${b}²`,-b*b,k,`Ohne Klammer wird nur die ${b} quadriert: −${b}² = −(${b} · ${b}) = <b>${fmt(-b*b)}</b>`);
+  return Q(`${b}²`,b*b,k,`${b}² = ${b} · ${b} = <b>${b*b}</b>`)}
+/* 10 Gemischt bis ±1000 mit Punkt vor Strich */
+function gGM(){const[a,b]=fact(CORE,CORE),z=pick([1,10,10,100]),y=b*z*sg(),x=y>0?-a:a*sg(),p=x*y,c=R(1,30)*10*sg(),k=fk(a,b);
+  if(Math.abs(p+c)>1000)return gGM();
+  const front=Math.random()<.5,T=`${front?fmt(x):Pz(x)} · ${Pz(y)}`,q=front?`${T} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${T}`;
+  return Q(q,p+c,k,`Punkt vor Strich: zuerst <b>${T} = ${fmt(p)}</b> (${a} · ${b} = ${a*b}). Dann ${front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`} = <b>${fmt(p+c)}</b>`)}
 const WARM_PVS=[gP1(false),gP1(true),gP2,gPH,gPH];
 const exam=ai=>()=>pick(AREAS[ai].levels.filter(L=>!L.ex)).g();
 
@@ -474,7 +560,19 @@ const AREAS=[
     {id:'p-5', t:'Klammern: (3 + 4) · 6',       g:gKl},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam(1)},
   ]},
-  {id:'ganz', n:'Ganze Zahlen',        pre:'MINUS',levels:[]},
+  {id:'ganz',n:'Ganze Zahlen',pre:'MINUS',neg:true,levels:[
+    {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
+    {id:'z-2', t:'Temperaturen',                 g:gTemp},
+    {id:'z-3', t:'Gegenzahl und Vergleichen',    g:gGeg},
+    {id:'z-4', t:'Zahlen mit Eigenschaften',     g:gEig},
+    {id:'z-5', t:'Zahlenfolgen: −36, −29, −22',  g:gFolge},
+    {id:'z-6', t:'Vorzeichen: −17 − (−27)',      g:gVZ},
+    {id:'z-7', t:'Diagramme',                    g:gDia},
+    {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
+    {id:'z-9', t:'Potenzen: (−3)², −3²',         g:gPot},
+    {id:'z-10',t:'Gemischt: −3 · 40 + 250',      g:gGM},
+    {id:'z-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam(2)},
+  ]},
   {id:'bruch',n:'Brüche',              pre:'BRUCH',levels:[]},
   {id:'dezi', n:'Dezimalzahlen',       pre:'DEZI', levels:[]},
   {id:'proz', n:'Prozent',             pre:'PROZ', levels:[]},
@@ -519,6 +617,7 @@ const BADGES=[
   {id:'b-r7',   s:'7',  n:'7er-Profi',        d:'Die ganze 7er-Reihe gemeistert',       c:P=>rowDone(P,7)},
   {id:'b-r689', s:'8',  n:'Knacknüsse',       d:'6er-, 8er- und 9er-Reihe gemeistert',  c:P=>[6,8,9].every(r=>rowDone(P,r))},
   {id:'b-a0',   s:'EG', n:'Erdgeschoss geprüft',d:'Alle Tresore im Erdgeschoss geöffnet',c:P=>areaDone(P,0)},
+  {id:'b-a2',   s:'−',  n:'Unter Null',       d:'Alle Tresore im 2. Stock geöffnet',    c:P=>areaDone(P,2)},
   {id:'b-a1',   s:'PS', n:'Punkt vor Strich', d:'Alle Tresore im 1. Stock geöffnet',    c:P=>areaDone(P,1)},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
@@ -530,7 +629,7 @@ const BADGES=[
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
 const SHOP={
   d:[{id:'d-stahl',n:'Stahl',p:0,b:'#5b6878',e:'#38414d'},{id:'d-graphit',n:'Graphit',p:60,b:'#30363f',e:'#1b1f25'},{id:'d-rot',n:'Signalrot',p:100,b:'#a3312f',e:'#621c1b'},{id:'d-messing',n:'Messing',p:150,b:'#b88a3a',e:'#765620'},{id:'d-chrom',n:'Chrom',p:200,b:'#c4ced8',e:'#7f8b99'},{id:'d-gold',n:'Gold',p:320,b:'#e3b53c',e:'#9c7417'},
-     {id:'d-bank',n:'Banktresor',p:120,b:'#2f5a46',e:'#1b382b',a:0},{id:'d-blau',n:'Tiefblau',p:160,b:'#2b4f8a',e:'#172f57',a:1},
+     {id:'d-bank',n:'Banktresor',p:120,b:'#2f5a46',e:'#1b382b',a:0},{id:'d-blau',n:'Tiefblau',p:160,b:'#2b4f8a',e:'#172f57',a:1},{id:'d-gletscher',n:'Gletscher',p:200,b:'#7fb8d6',e:'#3f6f8a',a:2},
      {id:'d-karbon',n:'Karbon',p:450,b:'#26292e',e:'#0e1013',r:4},{id:'d-diamant',n:'Diamant',p:800,b:'#bfe9f2',e:'#5f98a8',r:6}],
   l:[{id:'l-gruen',n:'Grün',p:0,c:'#46f08c'},{id:'l-amber',n:'Bernstein',p:50,c:'#ffb340'},{id:'l-eis',n:'Eisblau',p:80,c:'#5fd6ff'},{id:'l-rot',n:'Rot',p:110,c:'#ff6464'},{id:'l-violett',n:'Violett',p:150,c:'#c79bff'},{id:'l-weiss',n:'Weiss',p:200,c:'#f2f5f8'},
      {id:'l-tuerkis',n:'Türkis',p:250,c:'#2fe6d0',r:3},{id:'l-magenta',n:'Magenta',p:350,c:'#ff5fd2',r:4},{id:'l-gold',n:'Gold',p:600,c:'#ffd447',r:5}],
@@ -674,11 +773,11 @@ function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q
 function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex)).g()}
 function startRound(mode,id){clearInterval(timerI);busy=false;
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
-  if(mode==='lvl'){const L=LV[id];RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||10);RD.title=`${floorName(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
+  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||10);RD.title=`${floorName(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
   else if(mode==='warm'){RD.qs=warmQs();RD.title='Aufwärmen: 10 Aufgaben zum Einstieg'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
-  else{RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
+  else{RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
   RD.qs.forEach((q,i)=>q.ix=i);RD.n=RD.qs.length;
   LAST={mode,id};startPlay()}
 function startPlay(){show('s-play');applyLight(prof().eq);applyPanel(prof().eq);$('ptitle').textContent=RD.title;
@@ -687,15 +786,16 @@ function startPlay(){show('s-play');applyLight(prof().eq);applyPanel(prof().eq);
 function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(timerI);finish()}}
 function renderLeds(){if(RD.mode==='blitz')return;const q=RD.qs[RD.i];
   $('leds').innerHTML=Array.from({length:RD.n},(_,i)=>`<i class="${RD.res[i]||''}${q&&!q.rep&&q.ix===i&&!RD.res[i]?' now':''}"></i>`).join('')}
-function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.q.includes('=')?q.q:q.q+' =';
+function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.s||/[=□]/.test(q.q)?q.q:q.q+' =';$('qtext').classList.toggle('txt',!!q.s);$('qimg').innerHTML=q.img||'';$('negb').hidden=!RD.neg;
   $('card').className='lcd';$('fb').textContent=q.rep?'Nochmals, diesmal klappt’s.':'';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();renderLeds()}
-function renderAns(){$('ans').textContent=RD.inp?fmt(+RD.inp):'?';$('ans').classList.toggle('empty',!RD.inp)}
+function renderAns(){$('ans').textContent=RD.inp==='-'?'−':RD.inp?fmt(+RD.inp):'?';$('ans').classList.toggle('empty',!RD.inp)}
 function renderStreak(){$('pstreak').innerHTML=RD.streak?ic('fl')+RD.streak:''}
 function key(v){if(!RD||busy)return;
   if(RD.st==='wrong'){if(v==='ok')nextQ();return}
   if(v==='del')RD.inp=RD.inp.slice(0,-1);
-  else if(v==='ok'){if(RD.inp)check();return}
-  else if(RD.inp.length<7)RD.inp=(RD.inp==='0'?'':RD.inp)+v;
+  else if(v==='ok'){if(RD.inp&&RD.inp!=='-')check();return}
+  else if(v==='neg'){if(!RD.neg)return;RD.inp=RD.inp.startsWith('-')?RD.inp.slice(1):'-'+RD.inp}
+  else if(RD.inp.length<7)RD.inp=RD.inp.replace(/^(-?)0$/,'$1')+v;
   sKey();renderAns()}
 function touchDay(P){const t=today();if(P.days.last!==t){P.days.streak=P.days.last===yday()?P.days.streak+1:1;P.days.last=t}if(P.daily.date!==t)P.daily={date:t,n:0};P.daily.n++}
 function check(){const q=RD.qs[RD.i],ok=Math.abs(+RD.inp-q.a)<1e-9,P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
@@ -832,7 +932,7 @@ document.addEventListener('submit',e=>{if(e.target.id==='tf'){e.preventDefault()
 addEventListener('keydown',e=>{
   if(!$('modal').hidden){if(e.key==='Escape')closeModal();else if(e.key==='Enter'&&!$('myes').hidden&&document.activeElement===$('minp')){e.preventDefault();ACT.myes()}return}
   if($('s-play').hidden||!RD)return;
-  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='Backspace')key('del');else if(e.key==='Enter'){e.preventDefault();key('ok')}else if(e.key==='Escape')ACT.quit()});
+  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-'||e.key==='−')key('neg');else if(e.key==='Backspace')key('del');else if(e.key==='Enter'){e.preventDefault();key('ok')}else if(e.key==='Escape')ACT.quit()});
 $('newf').addEventListener('submit',e=>{e.preventDefault();const n=$('newname').value.trim().slice(0,16);if(!n){$('newname').focus();return}
   const p=newProfile(n);DB.profiles.push(p);DB.cur=p.id;$('newname').value='';save();enter()});
 addEventListener('hashchange',()=>{readHash();if(!PEND)return;if(prof()&&!$('s-home').hidden){const c=PEND;PEND=null;redeem(c)}else if(!$('s-prof').hidden)renderProfiles()});
