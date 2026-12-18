@@ -18,7 +18,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | 7. Stock | Überwachungsraum: Koordinaten (Lernziele 6b.2 und 6b.3) | Code der Lehrperson |
 | 8.–9. Stock | Brüche, Dezimalzahlen | Code der Lehrperson (Tresore folgen) |
 
-Dazu: Einstufung beim ersten Start, Aufwärmen, Sterne, Ruf und Ränge, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
+Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Ruf und Ränge, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 
 ## Lehrerbereich und Codes
 

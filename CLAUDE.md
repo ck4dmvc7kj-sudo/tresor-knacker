@@ -94,6 +94,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwerke folgen dieser Reihenfolge; Fortschritt hängt an festen `id`s, nicht an der Nummer (Stocknummer wird in `floorName` gezählt, Zusatzräume zählen nicht).
 
 - **2a → 1. Stock** (`pvs`): Begriffe zuerst **auswählen** (passiv), dann **anwenden** und **schreiben** (aktiv, Wortfeld), Quadratzahlen bis 15², einfache Potenzen, Potenz schreiben, Umkehroperation, dann Punkt vor Strich. **Weglassen:** schriftlich rechnen, Operator vertauschen, Worte zu Termen. Separates Stockwerk «Potenzen» entfällt.
+- **1. Stock, Tresor 2** (`p-b2`, «Mit Begriffen rechnen»): bewusst kleine Zahlen (Plus/Minus bis ca. 30, mal/geteilt nur mit 2–5), weil es um die Begriffe geht.
 - **2b → 2. Stock** (`vari`, «Variablen 1»): Einsetzen, Term zum Text, Text zum Term, zwei Variablen. Spätere Variablen-Kapitel kommen als eigenes Stockwerk.
 - **2c → 3. Stock** (`teil`): Teiler/Vielfache, Teilbarkeitsregeln 2, 3, 4, 5, 6, 8, 9, 10, Primzahlen. **ggT, kgV, Primfaktoren nur freiwillig** im Zusatzraum `teilx`.
 - **3b → 4. Stock** (`groe`): Umrechnen, Vorsilben, gemischte Schreibweise, einfacher Dreisatz. **Einfache Prozente und Bruchteile freiwillig** im Zusatzraum `proz`. Kein eigenes Prozent-Stockwerk.
@@ -132,7 +133,7 @@ Die fertige Einmaleins-Expedition liegt als Vorlage unter `../einmaleins-expedit
 - Jede Aufgabe kennt ihre **1×1-Kernaufgabe(n)**, zum Beispiel ist bei 800 · 30 die Kernaufgabe 8 · 3.
 - **Adaptiv:** Pro Kernaufgabe werden richtig/falsch und die Serie gespeichert. Falsch gelöste kommen häufiger, gemeisterte (3-mal hintereinander richtig) seltener, auch über die Levels hinweg.
 - **Falsche Antwort:** Lösung plus **Tipp mit Rechentrick** anzeigen (z.B. «10 · 7 − 7» für 9 · 7, «Kernaufgabe 8 · 3 = 24, dann 3 Nullen anhängen»). Die Aufgabe kommt **nach 3 anderen Aufgaben** nochmals, höchstens 5 Wiederholungen pro Runde. Für die Sterne zählt nur der erste Versuch.
-- **Warm-up** bei jedem Öffnen eines Profils: 10 Aufgaben aus den schwächsten Kernaufgaben, davon immer 2–3 Punkt-vor-Strich-Aufgaben, auch im Hunderterbereich (250 − 6 · 40).
+- **Aufwärmen** (geändert am 18.12.2026): **freiwillig**, als Karte unter dem Tagesziel, 5 Aufgaben aus den schwächsten Kernaufgaben, davon 1–2 Punkt vor Strich. Einmal pro Tag 10 Goldbarren Bonus (`WARM_BONUS`, Datum in `P.warm`). Kommt nicht mehr automatisch beim Öffnen eines Profils.
 - **1×1-Tafel:** 10 × 10 Felder, farbig nach Stand (gemeistert, im Training, wackelig, noch nicht geübt), mit einer «Reparatur-Mission» zu den wackeligen Feldern.
 
 **Motivation**

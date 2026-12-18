@@ -638,15 +638,17 @@ function gBeg1(){if(Math.random()<.3){const k=pick(['add','sub','mul','div']),O=
 function gBeg3(){if(Math.random()<.25){const k=pick(['add','sub','mul','div']),O=OPS[k];
     return WD(`Wie heisst das Resultat einer ${O.n}?`,O.w[2],`${O.n}: ${O.w[0]} ${O.z} ${O.w[1]} = <b>${O.w[2]}</b>`)}
   const t=begTask();return WD(`${t.ex}. Wie heisst die Zahl ${fmt(t.v[t.r])}?`,t.ans,t.rule,t.ans==='Exponent'?['Hochzahl']:[])}
+/* Kleine Zahlen: hier geht es um die Begriffe */
+const EASY=[2,3,4,5];
 function gBeg2(){const t=R(0,7);
-  if(t===0){const a=R(15,89),b=R(15,89);return S(`Berechne die Summe von ${a} und ${b}.`,a+b,[],`Summe heisst: zusammenzählen. ${a} + ${b} = <b>${a+b}</b>`)}
-  if(t===1){const b=R(12,69),c=R(12,89);return S(`Berechne die Differenz von ${b+c} und ${b}.`,c,[],`Differenz heisst: abziehen. ${b+c} − ${b} = <b>${c}</b>`)}
-  if(t===2){const[a,b]=fact(CORE,CORE);return S(`Berechne das Produkt von ${a} und ${b}.`,a*b,fk(a,b),`Produkt heisst: malrechnen. ${a} · ${b} = <b>${a*b}</b>`)}
-  if(t===3){const[a,b]=fact(CORE,CORE,false);return S(`Berechne den Quotienten von ${a*b} und ${a}.`,b,fk(a,b),`Quotient heisst: teilen. ${a*b} : ${a} = <b>${b}</b>`)}
-  if(t===4){const b=R(12,69),c=R(12,89);return S(`Der Minuend ist ${b+c}, der Subtrahend ist ${b}. Wie gross ist die Differenz?`,c,[],`Minuend − Subtrahend = Differenz: ${b+c} − ${b} = <b>${c}</b>`)}
-  if(t===5){const[a,b]=fact(CORE,CORE,false);return S(`Der Dividend ist ${a*b}, der Divisor ist ${a}. Wie gross ist der Quotient?`,b,fk(a,b),`Dividend : Divisor = Quotient: ${a*b} : ${a} = <b>${b}</b>`)}
-  if(t===6){const[a,b]=fact(CORE,CORE);return S(`Das Produkt ist ${a*b}, ein Faktor ist ${a}. Wie heisst der andere Faktor?`,b,fk(a,b),`${a} · □ = ${a*b}. Umkehren: ${a*b} : ${a} = <b>${b}</b>`)}
-  const s=R(60,150),a=R(15,s-15);return S(`Die Summe ist ${s}, ein Summand ist ${a}. Wie heisst der andere Summand?`,s-a,[],`${a} + □ = ${s}. Umkehren: ${s} − ${a} = <b>${s-a}</b>`)}
+  if(t===0){const a=R(3,20),b=R(3,20);return S(`Berechne die Summe von ${a} und ${b}.`,a+b,[],`Summe heisst: zusammenzählen. ${a} + ${b} = <b>${a+b}</b>`)}
+  if(t===1){const b=R(3,12),c=R(3,15);return S(`Berechne die Differenz von ${b+c} und ${b}.`,c,[],`Differenz heisst: abziehen. ${b+c} − ${b} = <b>${c}</b>`)}
+  if(t===2){const[a,b]=fact(EASY,CORE);return S(`Berechne das Produkt von ${a} und ${b}.`,a*b,fk(a,b),`Produkt heisst: malrechnen. ${a} · ${b} = <b>${a*b}</b>`)}
+  if(t===3){const[a,b]=fact(EASY,CORE,false);return S(`Berechne den Quotienten von ${a*b} und ${a}.`,b,fk(a,b),`Quotient heisst: teilen. ${a*b} : ${a} = <b>${b}</b>`)}
+  if(t===4){const b=R(3,12),c=R(3,15);return S(`Der Minuend ist ${b+c}, der Subtrahend ist ${b}. Wie gross ist die Differenz?`,c,[],`Minuend − Subtrahend = Differenz: ${b+c} − ${b} = <b>${c}</b>`)}
+  if(t===5){const[a,b]=fact(EASY,CORE,false);return S(`Der Dividend ist ${a*b}, der Divisor ist ${a}. Wie gross ist der Quotient?`,b,fk(a,b),`Dividend : Divisor = Quotient: ${a*b} : ${a} = <b>${b}</b>`)}
+  if(t===6){const[a,b]=fact(EASY,CORE);return S(`Das Produkt ist ${a*b}, ein Faktor ist ${a}. Wie heisst der andere Faktor?`,b,fk(a,b),`${a} · □ = ${a*b}. Umkehren: ${a*b} : ${a} = <b>${b}</b>`)}
+  const s=R(10,30),a=R(3,s-3);return S(`Die Summe ist ${s}, ein Summand ist ${a}. Wie heisst der andere Summand?`,s-a,[],`${a} + □ = ${s}. Umkehren: ${s} − ${a} = <b>${s-a}</b>`)}
 /* Umkehroperation */
 function gUmk(){const t=R(0,4);
   if(t===0){const b=R(15,89),x=R(15,99);return Q(`□ + ${b} = ${b+x}`,x,[],`Die Umkehrung von plus ist minus: □ = ${b+x} − ${b} = <b>${x}</b>`)}
