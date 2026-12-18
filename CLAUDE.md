@@ -134,8 +134,8 @@ Die fertige Einmaleins-Expedition liegt als Vorlage unter `../einmaleins-expedit
 
 **Aufbau**
 - Innerhalb eines Bereichs gehen die Tresore **nur der Reihe nach** auf. Bereiche ab «Ganze Zahlen» öffnet die Lehrperson per QR-Code.
-- Pro Level 10 Aufgaben, eine Abschlussprüfung mit 15.
-- **Sterne:** 1 Stern ab 70 %, 2 Sterne ab 90 %, 3 Sterne bei 100 % beim ersten Versuch. Mindestens 1 Stern öffnet das nächste Level.
+- Pro Level 10 Aufgaben, eine Abschlussprüfung mit 15. **Ab dem 2. Stock kürzer** (Wunsch der Lehrperson, 18.12.2026): 6–8 Aufgaben pro Tresor über `len` am Stockwerk (2. Stock `len:7`), Prüfung 10.
+- **Sterne:** 1 Stern ab 70 %, 2 Sterne ab 90 % oder bei genau einem Fehler (wichtig bei kurzen Tresoren), 3 Sterne bei 100 % beim ersten Versuch. Mindestens 1 Stern öffnet das nächste Level.
 - Jedes Level hat eine feste `id`, die sich nie ändern darf, weil die Sterne darunter gespeichert sind. Neue Levels sind ein Eintrag in einer `LEVELS`-Liste mit Generator-Funktion.
 
 **Lernen**

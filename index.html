@@ -818,6 +818,7 @@ const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
 
 /* ---------- Stockwerke und Tresore ----------
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
+   len = Anzahl Aufgaben pro Tresor in diesem Stockwerk (sonst 10).
    pre = Präfix des Freischalt-Codes: Damit öffnet die Lehrperson ein Stockwerk früher, wenn jemand unten noch nicht fertig ist. */
 const AREAS=[
   {id:'grund',n:'Grundlagen: 1×1',open:true,levels:[
@@ -851,13 +852,13 @@ const AREAS=[
     {id:'p-5', t:'Klammern: (3 + 4) · 6',       g:gKl},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
   ]},
-  {id:'vari',n:'Variablen 1: Terme und Einsetzen',after:true,pre:'VARI',levels:[
+  {id:'vari',n:'Variablen 1: Terme und Einsetzen',after:true,pre:'VARI',len:7,levels:[
     {id:'v-1', t:'Einsetzen: 3 · x + 5 für x = 4',g:gVar1},
     {id:'v-2', t:'Zwei Variablen einsetzen',    g:gVar2},
     {id:'v-3', t:'Welcher Term passt zum Text?',g:gVarT},
     {id:'v-4', t:'Welcher Text passt zum Term?',g:gVarR},
     {id:'v-5', t:'Terme mit zwei Variablen',    g:gVar2T},
-    {id:'v-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('vari')},
+    {id:'v-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vari')},
   ]},
   {id:'teil',n:'Teiler und Teilbarkeit',after:true,pre:'TEIL',levels:[
     {id:'t-1', t:'Teiler und Vielfache',        g:gTV},
@@ -1132,7 +1133,7 @@ function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q
 function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex&&!L.nb)).g()}
 function startRound(mode,id){clearInterval(timerI);busy=false;
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
-  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||10);RD.title=`${floorName(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
+  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${floorName(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
   else if(mode==='warm'){RD.qs=warmQs();RD.title='Aufwärmen: 5 Aufgaben'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
@@ -1196,11 +1197,11 @@ function nextQ(){RD.i++;RD.inp='';RD.st='ask';
   renderQ()}
 function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a0=AREAS.map((A,a)=>areaOpen(P,a)),v0=availCount(P);RD=null;
   const info={stars:null,rows:[],btns:[],badges:[],open:false};
-  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9?2:f>=.7?1:0,prev=P.stars[L.id]||0;
+  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0;
     if(s>prev)P.stars[L.id]=s;if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
     const need=Math.ceil(rd.n*.7);
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
-    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.ceil(rd.n*.9):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Ruf pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
+    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Ruf pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
     const nx=AREAS[L.a].levels[L.i+1];
     if(nx&&prev===0&&s>=1)info.sub+=` Neu geöffnet: ${nx.ex?'die Prüfung':'Tresor '+(nx.i+1)}.`;
     info.btns.push(['Nochmal','again',null,'alt']);if(nx&&unlocked(P,nx))info.btns.push([`Weiter zu ${nx.ex?'Prüfung':'Tresor '+(nx.i+1)}`,'level',nx.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
