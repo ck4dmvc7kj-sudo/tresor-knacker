@@ -95,6 +95,7 @@ Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwer
 
 - **2a → 1. Stock** (`pvs`): Begriffe zuerst **auswählen** (passiv), dann **anwenden** und **schreiben** (aktiv, Wortfeld), Quadratzahlen bis 15², einfache Potenzen, Potenz schreiben, Umkehroperation, dann Punkt vor Strich. **Weglassen:** schriftlich rechnen, Operator vertauschen, Worte zu Termen. Separates Stockwerk «Potenzen» entfällt.
 - **1. Stock, Tresor 2** (`p-b2`, «Mit Begriffen rechnen»): bewusst kleine Zahlen (Plus/Minus bis ca. 30, mal/geteilt nur mit 2–5), weil es um die Begriffe geht.
+- **1. Stock, Tresor 7** (`p-um`, Umkehroperation): kleinere Zahlen (Plus/Minus bis ca. 60, mal/geteilt nur im 1×1, ohne Nullen).
 - **2b → 2. Stock** (`vari`, «Variablen 1»): Einsetzen, Term zum Text, Text zum Term, zwei Variablen. Spätere Variablen-Kapitel kommen als eigenes Stockwerk.
 - **2c → 3. Stock** (`teil`): Teiler/Vielfache, Teilbarkeitsregeln 2, 3, 4, 5, 6, 8, 9, 10, Primzahlen. **ggT, kgV, Primfaktoren nur freiwillig** im Zusatzraum `teilx`.
 - **3b → 4. Stock** (`groe`): Umrechnen, Vorsilben, gemischte Schreibweise, einfacher Dreisatz. **Einfache Prozente und Bruchteile freiwillig** im Zusatzraum `proz`. Kein eigenes Prozent-Stockwerk.

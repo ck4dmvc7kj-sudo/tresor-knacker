@@ -651,10 +651,10 @@ function gBeg2(){const t=R(0,7);
   const s=R(10,30),a=R(3,s-3);return S(`Die Summe ist ${s}, ein Summand ist ${a}. Wie heisst der andere Summand?`,s-a,[],`${a} + □ = ${s}. Umkehren: ${s} − ${a} = <b>${s-a}</b>`)}
 /* Umkehroperation */
 function gUmk(){const t=R(0,4);
-  if(t===0){const b=R(15,89),x=R(15,99);return Q(`□ + ${b} = ${b+x}`,x,[],`Die Umkehrung von plus ist minus: □ = ${b+x} − ${b} = <b>${x}</b>`)}
-  if(t===1){const b=R(15,69),x=R(b+5,150);return Q(`□ − ${b} = ${x-b}`,x,[],`Die Umkehrung von minus ist plus: □ = ${x-b} + ${b} = <b>${x}</b>`)}
-  if(t===2){const a=R(80,180),x=R(15,a-15);return Q(`${a} − □ = ${a-x}`,x,[],`Wie viel fehlt? □ = ${a} − ${a-x} = <b>${x}</b>`)}
-  const[a,b]=fact(CORE,CORE,false),z=pick([1,1,10]);
+  if(t===0){const b=R(5,30),x=R(5,40);return Q(`□ + ${b} = ${b+x}`,x,[],`Die Umkehrung von plus ist minus: □ = ${b+x} − ${b} = <b>${x}</b>`)}
+  if(t===1){const b=R(5,30),x=R(b+5,60);return Q(`□ − ${b} = ${x-b}`,x,[],`Die Umkehrung von minus ist plus: □ = ${x-b} + ${b} = <b>${x}</b>`)}
+  if(t===2){const a=R(20,60),x=R(5,a-5);return Q(`${a} − □ = ${a-x}`,x,[],`Wie viel fehlt? □ = ${a} − ${a-x} = <b>${x}</b>`)}
+  const[a,b]=fact(CORE,CORE,false),z=1;
   if(t===3)return Q(`□ · ${a} = ${a*b*z}`,b*z,fk(a,b),`Die Umkehrung von mal ist geteilt: □ = ${a*b*z} : ${a} = <b>${b*z}</b>`);
   return Q(`□ : ${a} = ${b*z}`,a*b*z,fk(a,b),`Die Umkehrung von geteilt ist mal: □ = ${b*z} · ${a} = <b>${a*b*z}</b>`)}
 /* Quadratzahlen bis 15² */
