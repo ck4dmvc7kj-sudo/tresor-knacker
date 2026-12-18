@@ -1,0 +1,117 @@
+# Tresor-Knacker: Kopfrechentrainer für die Sek G
+
+Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusammen, was beim Bau der «Einmaleins-Expedition» (Weltraum-Spiel für die 4. Klasse) entschieden und gelernt wurde, und was für dieses neue Spiel schon feststeht.
+
+**Erste Aufgabe in einer neuen Konversation:** Als Allererstes die offenen Fragen aus Abschnitt 4 stellen (mit Auswahlmöglichkeiten und einer Empfehlung), bevor irgendetwas gebaut wird. Die Lehrperson hat das ausdrücklich so gewünscht.
+
+**Vor dem Bauen:** Zuerst die offenen Fragen in Abschnitt 4 mit der Lehrperson klären (sie möchte vorher gefragt werden), dann bauen.
+
+---
+
+## 1. Ziel und Zielgruppe
+
+- **Für wen:** Lernende der 1. Sekundarschule, Niveau G (13–15 Jahre), die mit den Rechengrundlagen Mühe haben.
+- **Was:** Ein Spiel mit Levels, das immer auf dem 1×1 beruht. Später kommen schwierigere Kopfrechnungen dazu, aber jede Aufgabe hat eine 1×1-Kernaufgabe im Hintergrund.
+- **Ton:** Darf nicht kindlich wirken. Die Lernenden sollen Lust bekommen zu üben, ohne blossgestellt zu werden.
+- **Sprache:** Schweizer Hochdeutsch (ss statt ß), Rechenzeichen `·` und `:`, Minus als `−`. Grosse Zahlen ab 10 000 mit schmalem Abstand (24 000).
+
+## 2. Schon entschieden
+
+| Thema | Entscheid |
+|---|---|
+| Thema / Look | **Tresor knacken.** Levels sind Tresore, Welten sind Stockwerke eines Gebäudes. |
+| Vergleich in der Klasse | **Nur persönlich.** Eigene Rekorde, Sterne, Ränge. Keine Rangliste, niemand wird blossgestellt. |
+| Lehrer-Übersicht | **Nicht nötig.** Die Lernenden zeigen ihren Stand bei Bedarf direkt am Gerät. |
+| Freischalten | **Die Lehrperson schaltet Bereiche mit QR-Codes frei.** Ein Code öffnet einen ganzen Bereich (z.B. «Brüche»); darin gehen die Tresore der Reihe nach über Sterne auf. Details in Abschnitt 3. |
+| Code einlösen | **QR-Code plus Kurzcode.** Der QR-Code öffnet das Spiel und schaltet frei; daneben steht ein kurzer Code zum Eintippen (z.B. `BRUCH-7K2`), etwa am Laptop. |
+| Codes für die Lehrperson | **Lehrerbereich mit Passwort im Spiel.** Dort sieht die Lehrperson alle Codes als QR und Text und kann sie ausdrucken oder am Beamer zeigen. |
+| Einstieg | Ein Einstufungstest war früher geplant (ca. 20 Aufgaben). Mit der Freischaltung per QR-Code ist offen, ob er noch nötig ist (siehe offene Fragen). |
+| Geräte | **Schul-iPads und Laptops.** Geteilte Geräte, also mehrere Profile pro Gerät. Tastatur-Eingabe (Ziffern, Enter, Backspace) muss genauso gut gehen wie die Bildschirmtasten. |
+| Veröffentlichung | **Eigenes GitHub-Repository** mit GitHub Pages und eigenem Link für die Klasse (nicht im Repo der Einmaleins-Expedition). |
+
+## 3. Grundstruktur
+
+Das Spiel ist ein Gebäude. Jeder **Bereich** ist ein Stockwerk, jedes Stockwerk hat mehrere **Tresore** (Levels). Inhalte richten sich nach dem Lehrmittel «Mathematik 1 Sekundarstufe I» (LMVZ), Materialseite: https://003.lmvz.ch/lehrmittelsites/mathe_sek/de/m1/index.html
+
+| Reihenfolge | Bereich | Freischaltung | Bezug zum Lehrmittel Mathematik 1 |
+|---|---|---|---|
+| 1 | **Grundlagen: 1×1** (Reihen, Geteilt, Lücken, Nullen) | von Anfang an offen | Voraussetzung |
+| 2 | **Grundlagen: Punkt vor Strich** | von Anfang an offen, nach Bereich 1 | Voraussetzung, 6c Grundoperationen |
+| 3 | **Ganze Zahlen** (negative Zahlen, Grundoperationen) | QR-Code | 6a Negative Zahlen, 6c Grundoperationen |
+| 4 | **Brüche** | QR-Code | 3b Bruch und Prozent, Anteile (kein eigenes Kapitel in M1) |
+| 5 | **Dezimalzahlen** | QR-Code | kein eigenes Kapitel in M1, u.a. 3b Grössen |
+| 6 | **Prozent** | QR-Code | 3b Grössen und Prozente |
+| 7 | **Variablen** (Terme, einfache Gleichungen) | QR-Code | 2b Variablen, 8a Terme, 8b Gleichungen |
+
+Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die erste Version enthält die Grundlagen (1×1 und Punkt vor Strich) sowie das Gerüst für die QR-Freischaltung und den Lehrerbereich. Jeder Bereich ist ein Eintrag in einer `AREAS`-Liste (mit fester `id`, Name, Code-Hash und eigener `LEVELS`-Liste), damit neue Bereiche ohne Umbau dazukommen. Auch in Bereichen ohne 1×1 im Namen hat jede Aufgabe eine 1×1-Kernaufgabe (z.B. ¾ von 48 → 48 : 4 = 12, 12 · 3; −6 · 7 → 6 · 7).
+
+**QR-Freischaltung, technisch**
+- Der QR-Code enthält einen Link auf das Spiel mit dem Code im Hash, z.B. `https://…github.io/<repo>/#code-BRUCH7K2`. Das Spiel liest ihn beim Öffnen, fragt nach dem Profil, schaltet den Bereich für dieses Profil frei und entfernt den Code wieder aus der Adresse.
+- Der Kurzcode ist derselbe Code zum Eintippen («Code eingeben» im Spiel).
+- Freigeschaltet wird **pro Profil**, nicht pro Gerät.
+- **Codes nicht im Klartext in die Datei schreiben.** Weil `index.html` öffentlich ist, stehen dort nur Prüfsummen (z.B. SHA-256) der Codes und des Lehrer-Passworts. Die Codes selbst werden im Lehrerbereich aus dem Passwort berechnet (z.B. Hash aus Passwort und Bereichs-`id`), damit nur wer das Passwort kennt, sie sehen kann.
+- Grenze ehrlich benennen: In einer reinen Webseite kann ein sehr geschickter Lernender die Sperre umgehen (z.B. über die Entwicklerwerkzeuge). Für den Unterricht reicht der Schutz.
+- QR-Codes im Lehrerbereich mit einer kleinen QR-Bibliothek von cdnjs erzeugen (fest gepinnte Version), Ausdruck als Seite mit allen Codes.
+- **Hinweis für iPads:** Die Kamera öffnet den Link in Safari. Die Lernenden sollten das Spiel deshalb in Safari spielen und nicht als Symbol auf dem Home-Bildschirm, sonst landet die Freischaltung in einem anderen Speicher. Für diesen Fall gibt es den Kurzcode.
+
+## 4. Noch offen (in der neuen Konversation zuerst fragen)
+
+1. **Welche Bereiche genau?** Gesetzt sind die Grundlagen und die fünf Bereiche der Lehrperson. Die Frage nach zusätzlichen Bereichen aus dem Lehrmittel hat sie noch nicht beantwortet: «Teiler, Vielfache, Primzahlen» (2c, passt sehr gut zum 1×1), «Potenzen» (2a: Quadratzahlen, Zehnerpotenzen), «Grössen umrechnen» (3b).
+2. **Einstufungstest:** noch nötig, wenn die Lehrperson Bereiche selbst freischaltet? Möglich wäre, ihn nur innerhalb der Grundlagen zu nutzen, damit gute Rechnende nicht alle 1×1-Tresore durchspielen müssen.
+3. **Welche Tresore pro Bereich,** und welche schwierigeren Kopfrechnungen gehören dazu? Kandidaten, alle mit dem 1×1 als Kern:
+   - Zerlegen und Rechentricks: 7 · 48 = 7 · 40 + 7 · 8, 25 · 16, 99 · 7
+   - Rechnen mit Nullen: 800 · 30, 2400 : 30, 600 · 0.4
+   - Teiler und Vielfache: Teilbarkeit, ggT/kgV, Primzahlen, Quadratzahlen bis 20², Wurzeln
+   - Brüche und Prozente: ¾ von 48, 25 % von 360, Kürzen und Erweitern
+   - Dezimalzahlen und negative Zahlen: 0.3 · 0.4, 2.4 : 0.6, −6 · 7
+   - Punkt vor Strich und Klammern mit all diesen Zahlen
+4. **Rahmengeschichte:** Vorschlag, damit es für die Schule passt: Die Lernenden sind **Sicherheitsprüferinnen und -prüfer**, die Tresore einer Firma testen, nicht Diebe. Bestätigen lassen.
+5. **Belohnungen im Tresor-Look:** Vorschlag: XP heissen hier «Erfahrung» oder «Ruf», die Währung «Goldbarren»; im Shop gibt es Werkzeuge, Outfits, Taschenlampen, Tresor-Designs. Bestätigen lassen.
+6. **Lehrer-Passwort:** Die Lehrperson legt es beim Bauen fest (nicht im Chat notieren, sondern direkt im Spiel setzen lassen oder nur den Hash speichern).
+7. **Spielname** und Name des GitHub-Repositorys (Arbeitstitel: «Tresor-Knacker»).
+
+## 5. Prinzipien aus der Einmaleins-Expedition, die übernommen werden
+
+Die fertige Einmaleins-Expedition liegt als Vorlage unter `../einmaleins-expedition/index.html`. Vor dem Bauen diese Datei lesen: Die Aufgaben-Generatoren, die adaptive Gewichtung, die Wiederholung und das Speichern lassen sich weitgehend übernehmen und im neuen Look neu gestalten.
+
+**Aufbau**
+- Innerhalb eines Bereichs gehen die Tresore **nur der Reihe nach** auf. Bereiche ab «Ganze Zahlen» öffnet die Lehrperson per QR-Code.
+- Pro Level 10 Aufgaben, eine Abschlussprüfung mit 15.
+- **Sterne:** 1 Stern ab 70 %, 2 Sterne ab 90 %, 3 Sterne bei 100 % beim ersten Versuch. Mindestens 1 Stern öffnet das nächste Level.
+- Jedes Level hat eine feste `id`, die sich nie ändern darf, weil die Sterne darunter gespeichert sind. Neue Levels sind ein Eintrag in einer `LEVELS`-Liste mit Generator-Funktion.
+
+**Lernen**
+- Jede Aufgabe kennt ihre **1×1-Kernaufgabe(n)**, zum Beispiel ist bei 800 · 30 die Kernaufgabe 8 · 3.
+- **Adaptiv:** Pro Kernaufgabe werden richtig/falsch und die Serie gespeichert. Falsch gelöste kommen häufiger, gemeisterte (3-mal hintereinander richtig) seltener, auch über die Levels hinweg.
+- **Falsche Antwort:** Lösung plus **Tipp mit Rechentrick** anzeigen (z.B. «10 · 7 − 7» für 9 · 7, «Kernaufgabe 8 · 3 = 24, dann 3 Nullen anhängen»). Die Aufgabe kommt **nach 3 anderen Aufgaben** nochmals, höchstens 5 Wiederholungen pro Runde. Für die Sterne zählt nur der erste Versuch.
+- **Warm-up** bei jedem Öffnen eines Profils: 10 Aufgaben aus den schwächsten Kernaufgaben, davon immer 2–3 Punkt-vor-Strich-Aufgaben, auch im Hunderterbereich (250 − 6 · 40).
+- **1×1-Tafel:** 10 × 10 Felder, farbig nach Stand (gemeistert, im Training, wackelig, noch nicht geübt), mit einer «Reparatur-Mission» zu den wackeligen Feldern.
+
+**Motivation**
+- XP und Ränge, eine Währung für einen Shop, Abzeichen für Meilensteine, Serienbonus ab 5 richtigen in Folge.
+- **Blitzrunde:** 60 Sekunden, eigener Rekord.
+- **Tagesziel** (30 richtige) und Tage in Folge.
+- **Kaum Belohnung beim Wiederholen von 3-Sterne-Levels:** nur 1 XP pro Aufgabe, keine Währung, damit niemand leichte Levels «farmt».
+
+**Technik**
+- Eine einzige `index.html` mit CSS und JavaScript, ohne Build-Schritt, lesbar und unminifiziert. Läuft auf GitHub Pages und als claude.ai-Artefakt.
+- Fortschritt im `localStorage` des Geräts, mehrere Profile pro Gerät.
+- **Spielstand als JSON-Datei speichern und laden** (im Artefakt über die `downloads`-Fähigkeit, auf GitHub Pages als normaler Download). Beim Laden fragen, bevor ein vorhandenes Profil ersetzt wird.
+- Ton-Effekte (abschaltbar), Konfetti; Animationen aus bei `prefers-reduced-motion`.
+- Keine Browser-Dialoge (`alert`, `confirm`), eigene Dialoge im Spiel.
+
+## 6. Arbeitsweise mit der Lehrperson
+
+- **Vor dem Bauen Fragen stellen** zum Aufbau.
+- Änderungen testen (lokal im Browser), dann **selbst committen** mit einer kurzen deutschen Commit-Nachricht.
+- **Nicht pushen** (Git hat hier keine GitHub-Anmeldung). Am Schluss nur sagen: **«Du kannst jetzt pushen.»** Die Lehrperson pusht in GitHub Desktop.
+- Erklärungen kurz und auf Deutsch, ohne Fachjargon.
+
+## 7. GitHub einrichten (einmalig, macht die Lehrperson)
+
+Dieser Ordner ist noch kein Git-Repository. Am einfachsten:
+
+1. GitHub Desktop öffnen, **File → Add Local Repository…**, diesen Ordner `tresor-knacker` wählen.
+2. GitHub Desktop meldet, dass es kein Repository ist: auf **create a repository** klicken, dann **Create Repository**.
+3. Oben auf **Publish repository** klicken, Haken bei «Keep this code private» **entfernen**, veröffentlichen.
+4. Sobald das Spiel gebaut und gepusht ist: auf github.com unter **Settings → Pages** den Branch `main` und `/ (root)` wählen, **Save**.
