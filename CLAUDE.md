@@ -91,6 +91,12 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Stand Koordinaten:** gebaut als 3. Stock (`koord`, Tresore `k-1` bis `k-7`, Prüfung `k-ex`, Code-Präfix `KOORD`). Antwort als Paar `q.pair` (Eingabe `x|y`, Tasten − | .) oder durch Antippen im Gitter `q.tap` (auch Pfeiltasten). Gitter `gridSvg(gp)`, Bereich −5 bis 5. Dadurch rücken die leeren Stockwerke eine Nummer nach oben (Brüche = 4. Stock).
 - **6b Koordinatensystem:** als eigenes Stockwerk **«Überwachungsraum: Koordinaten»** (Sensoren/Kameras auf einem Grundriss): Punkte ablesen, auf dem Gitter antippen, Spiegeln und Verschieben. **Weglassen:** Massstab, Koordinatensystem zeichnen, Koordinaten mit Variablen.
 
+## 4e. Freischalten geändert (18.12.2026)
+
+- **Alle Stockwerke öffnen sich automatisch** der Reihe nach: sobald das Stockwerk darunter ganz geöffnet ist (Prüfung bestanden). Zusatzräume zählen dabei nicht (`prevFloor` in `index.html`).
+- **Der Code ist nur eine Abkürzung:** Die Lehrperson öffnet damit ein Stockwerk früher, wenn ein Lernender unten noch nicht fertig ist. Neue Stockwerke bekommen deshalb `after:true` und `pre`.
+- Das ersetzt den früheren Entscheid «Stockwerke nur per QR-Code» (Abschnitte 2 und 3).
+
 ## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)
 
 Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwerke folgen dieser Reihenfolge; Fortschritt hängt an festen `id`s, nicht an der Nummer (Stocknummer wird in `floorName` gezählt, Zusatzräume zählen nicht).
