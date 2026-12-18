@@ -698,7 +698,7 @@ function gVarR(){const n=R(3,9),t=R(0,4);
   const L=[[`${n} · x`,'das Fache'],[`x + ${n}`,'mehr'],[`x − ${n}`,'weniger'],[`x : ${n}`,'geteilt'],[`${n} − x`,'minus x']];
   const txt={0:`das ${['','','Doppelte','Dreifache','Vierfache','Fünffache','Sechsfache','Siebenfache','Achtfache','Neunfache'][n]} von x`,1:`${n} mehr als x`,2:`${n} weniger als x`,3:`x geteilt durch ${n}`,4:`${n} minus x`};
   return C(`Welcher Text passt zum Term ${L[t][0]}?`,txt[t],[0,1,2,3,4].filter(i=>i!==t).map(i=>txt[i]),`${L[t][0]} heisst: <b>${txt[t]}</b>`)}
-function gVar2T(){const p=R(2,5),q=R(2,5),t=R(0,4);
+function gVar2T(){const p=R(2,5),t=R(0,4);let q=R(2,4);if(q>=p)q++; /* p und q verschieden, sonst wäre «p · b + q · a» auch richtig */
   const L=[
     [`Ein Apfel kostet a Fr., eine Birne b Fr. Lina kauft ${p} Äpfel und ${q} Birnen. Wie viel bezahlt sie?`,`${p} · a + ${q} · b`,[`${p} · b + ${q} · a`,`${p+q} · a · b`,`${p} + a + ${q} + b`]],
     ['Ein Rechteck ist a cm lang und b cm breit. Wie gross ist die Fläche?','a · b',['a + b','2 · a + 2 · b','a · a']],
