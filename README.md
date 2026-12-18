@@ -7,10 +7,16 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Stockwerk | Bereich | Freischaltung |
 |---|---|---|
 | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
-| 1. Stock | Grundlagen: Punkt vor Strich (mit Hunderterzahlen und Klammern) | nach der Prüfung im Erdgeschoss oder mit Code |
-| 2. Stock | Ganze Zahlen (Lernziele 6a und 6c: Zahlengerade, Temperaturen, Vorzeichen, Diagramme, Grundoperationen, Potenzen) | Code der Lehrperson |
-| 3. Stock | Überwachungsraum: Koordinaten (Lernziele 6b.2 und 6b.3: ablesen, antippen, spiegeln, verschieben) | Code der Lehrperson |
-| 4.–10. Stock | Brüche, Dezimalzahlen, Prozent, Variablen, Teiler & Primzahlen, Potenzen, Grössen umrechnen | Code der Lehrperson (Tresore folgen) |
+| 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a: Begriffe auswählen, anwenden und schreiben, Quadratzahlen bis 15², Potenzen, Umkehroperation, Punkt vor Strich, Klammern) | nach der Prüfung im Erdgeschoss |
+| 2. Stock | Variablen 1 (Lernziele 2b: einsetzen, Term zum Text, Text zum Term, zwei Variablen) | Code der Lehrperson |
+| 3. Stock | Teiler und Teilbarkeit (Lernziele 2c: Teiler/Vielfache, Teilbarkeitsregeln 2–10, Primzahlen) | Code der Lehrperson |
+| Zusatzraum | Freiwillig: ggT, kgV, Primfaktoren | wenn der 3. Stock fertig ist |
+| 4. Stock | Grössen umrechnen (Lernziele 3b: Längen, Gewichte, Hohlmasse, Zeit, Vorsilben, gemischte Schreibweise, Dreisatz) | Code der Lehrperson |
+| Zusatzraum | Freiwillig: Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | wenn der 4. Stock fertig ist |
+| 5. Stock | Flächen und Volumen (Lernziele 3c: umrechnen, Volumen und Liter, Rechteck, Quader) | Code der Lehrperson |
+| 6. Stock | Ganze Zahlen (Lernziele 6a und 6c) | Code der Lehrperson |
+| 7. Stock | Überwachungsraum: Koordinaten (Lernziele 6b.2 und 6b.3) | Code der Lehrperson |
+| 8.–9. Stock | Brüche, Dezimalzahlen | Code der Lehrperson (Tresore folgen) |
 
 Dazu: Einstufung beim ersten Start, Aufwärmen, Sterne, Ruf und Ränge, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 

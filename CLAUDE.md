@@ -81,6 +81,19 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Stand Koordinaten:** gebaut als 3. Stock (`koord`, Tresore `k-1` bis `k-7`, Prüfung `k-ex`, Code-Präfix `KOORD`). Antwort als Paar `q.pair` (Eingabe `x|y`, Tasten − | .) oder durch Antippen im Gitter `q.tap` (auch Pfeiltasten). Gitter `gridSvg(gp)`, Bereich −5 bis 5. Dadurch rücken die leeren Stockwerke eine Nummer nach oben (Brüche = 4. Stock).
 - **6b Koordinatensystem:** als eigenes Stockwerk **«Überwachungsraum: Koordinaten»** (Sensoren/Kameras auf einem Grundriss): Punkte ablesen, auf dem Gitter antippen, Spiegeln und Verschieben. **Weglassen:** Massstab, Koordinatensystem zeichnen, Koordinaten mit Variablen.
 
+## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)
+
+Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwerke folgen dieser Reihenfolge; Fortschritt hängt an festen `id`s, nicht an der Nummer (Stocknummer wird in `floorName` gezählt, Zusatzräume zählen nicht).
+
+- **2a → 1. Stock** (`pvs`): Begriffe zuerst **auswählen** (passiv), dann **anwenden** und **schreiben** (aktiv, Wortfeld), Quadratzahlen bis 15², einfache Potenzen, Potenz schreiben, Umkehroperation, dann Punkt vor Strich. **Weglassen:** schriftlich rechnen, Operator vertauschen, Worte zu Termen. Separates Stockwerk «Potenzen» entfällt.
+- **2b → 2. Stock** (`vari`, «Variablen 1»): Einsetzen, Term zum Text, Text zum Term, zwei Variablen. Spätere Variablen-Kapitel kommen als eigenes Stockwerk.
+- **2c → 3. Stock** (`teil`): Teiler/Vielfache, Teilbarkeitsregeln 2, 3, 4, 5, 6, 8, 9, 10, Primzahlen. **ggT, kgV, Primfaktoren nur freiwillig** im Zusatzraum `teilx`.
+- **3b → 4. Stock** (`groe`): Umrechnen, Vorsilben, gemischte Schreibweise, einfacher Dreisatz. **Einfache Prozente und Bruchteile freiwillig** im Zusatzraum `proz`. Kein eigenes Prozent-Stockwerk.
+- **3c → 5. Stock** (`flvo`): Flächen/Volumen umrechnen, Volumen ↔ Liter, Rechteck, Quader.
+- **Weglassen:** 3a Daten darstellen, Abschätzen, Beispiele nennen.
+- **Zusatzräume:** `extra:true` + `after:true`, kein Code, öffnen sich, wenn das Stockwerk davor ganz geöffnet ist.
+- **Antwortarten:** Zahl (Standard), `dec` (Punkt-Taste), `pair`/`tap` (Koordinaten), `ch` (Auswahl-Knöpfe, sofortige Prüfung, Tasten 1–4 bzw. J/N), `word` (Wortfeld, Gross/Klein egal, `alt` = weitere richtige Wörter). Wort-Tresore (`nb:true`) kommen nicht in die Blitzrunde.
+
 ## 4. Ursprünglich offene Fragen (beantwortet, siehe 4a)
 
 1. **Welche Bereiche genau?** Gesetzt sind die Grundlagen und die fünf Bereiche der Lehrperson. Die Frage nach zusätzlichen Bereichen aus dem Lehrmittel hat sie noch nicht beantwortet: «Teiler, Vielfache, Primzahlen» (2c, passt sehr gut zum 1×1), «Potenzen» (2a: Quadratzahlen, Zehnerpotenzen), «Grössen umrechnen» (3b).
