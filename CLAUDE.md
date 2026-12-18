@@ -107,6 +107,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
   - Frühling 20.3.–30.4.: **Blütenzeit** (`k-fruehling`), **Blume** (`w-blume`)
   - Sommer 15.6.–31.8.: **Sommerferien** (`k-sommer`), **Sonnenbrille** (`w-brille`)
   - Herbst 1.10.–5.11.: **Herbstnacht** (`k-herbst`), **Kürbis** (`w-kuerbis`)
+- **Design pro Tresor:** Jeder geöffnete Tresor behält auf der Karte das Tresor-Design und die Lichtfarbe vom Moment des Öffnens (`P.looks`, `stampLooks`). Ältere Spielstände bekommen beim ersten Laden einmalig das gerade ausgerüstete Design.
 - Testen mit anderem Datum: in der Testkopie `today` durch ein verstellbares Datum ersetzen.
 
 ## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)

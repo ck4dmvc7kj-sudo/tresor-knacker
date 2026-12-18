@@ -392,8 +392,10 @@ let DB={profiles:[],cur:null,sound:true};
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const prof=()=>DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');return n};
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',looks:{},badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
+/* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
+function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');stampLooks(n);return n};
 
 /* ---------- 1×1-Kernaufgaben (adaptiv) ---------- */
 const TEN=[1,2,3,4,5,6,7,8,9,10], CORE=[2,3,4,5,6,7,8,9];
@@ -1107,7 +1109,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk wird gerade eingerichtet. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?'Freiwilliger Zusatzraum. Öffnet sich, sobald du alle Tresore im Stockwerk darunter geöffnet hast.':A.after?'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.'+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p><button class="chip" data-act="code">Code eingeben</button>`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
-      return `<button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="--b:${des}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>`}).join('')}</div>`;
+      return `<button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>`}).join('')}</div>`;
     return `<section class="floor${open?'':' shut'}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h}
 
@@ -1247,7 +1249,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a
   const r1=rankOf(P.xp);if(r1.i>r0){info.rows.push(['Neuer Rang',r1.n]);info.cheer=true}
   const nv=availCount(P)-v0;if(nv>0){info.rows.push(['Neue Ausrüstung',nv===1?'1 Gegenstand':nv+' Gegenstände']);info.cheer=true}
   AREAS.forEach((A,a)=>{if(!a0[a]&&areaOpen(P,a)){info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
-  info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
+  stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
   show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;
   $('rsafe').innerHTML=safeSvg(P.eq.d,false,info.stars??(info.open||info.cheer?2:0));
   if(info.open||info.cheer)setTimeout(()=>$('rsafe').firstChild?.classList.add('open'),60);
