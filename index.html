@@ -1154,6 +1154,127 @@ function gD6(){const u='m',area=Math.random()<.6;
   if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H+dx*H/2,[],`Rechteck plus Dreieck: ${W} · ${H} + ${dx} · ${H} : 2 = ${W*H} + ${dx*H/2} = <b>${W*H+dx*H/2} ${u}²</b>`,img);
   return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,W+dx+s+W+H,[],`Alle Seiten zusammen: ${W+dx} + ${s} + ${W} + ${H} = <b>${W+dx+s+W+H} ${u}</b>`,img)}
 
+/* ---------- Kapitel 8a: Terme (Bank, Folgeauftrag) ---------- */
+/* Term-Eingabe: Leerzeichen egal, Reihenfolge der Summanden egal, Gross/Klein zählt (Variablen klein) */
+function canonSum(s){const parts=[];let d=0,cur='',sign='+';
+  for(const ch of s){if(ch==='(')d++;if(ch===')')d--;if(d===0&&(ch==='+'||ch==='−')){if(cur!=='')parts.push(sign+canonFac(cur));sign=ch;cur='';continue}cur+=ch}
+  if(cur!=='')parts.push(sign+canonFac(cur));return parts.sort().join('')}
+function canonFac(f){let out='',d=0,st=-1;for(let i=0;i<f.length;i++){const ch=f[i];
+  if(ch==='('){if(d===0)st=i;d++;continue}if(ch===')'){d--;if(d===0)out+='('+canonSum(f.slice(st+1,i))+')';continue}if(d===0)out+=ch}return out}
+const canonT=s=>canonSum(String(s).replace(/\s+/g,'').replace(/[-–—]/g,'−').replace(/\*/g,'·'));
+const TM=(q,a,h,alt=[])=>({q,a,k:[],h,s:true,word:true,term:true,alt});
+const mono=(c,v)=>c===1?v:c===-1?'−'+v:c+v; /* 1x → x */
+const sumT=ts=>ts.filter(([c])=>c!==0).map(([c,v],i)=>i===0?mono(c,v):(c<0?' − ':' + ')+mono(Math.abs(c),v)).join('');
+const srt=vs=>[...vs].sort().join('');
+const ABM='Abmachungen: Den Malpunkt vor Variablen und Klammern lässt man weg. Zuerst die Zahl, dann die Variablen nach dem Alphabet. Den Faktor 1 schreibt man nicht.';
+function gTm1(){const n=R(2,15),t=R(0,6),[v,w,u]=shuf(['a','b','c','d','e','x','y']);
+  if(t===0){const f=shuf([String(n),v]);return TM(`Schreibe kürzer: ${f.join(' · ')}`,`${n}${v}`,`${f.join(' · ')} = <b>${n}${v}</b>. Die Zahl steht vorne, der Malpunkt fällt weg.`)}
+  if(t===1){const f=shuf([String(n),v,w]);return TM(`Schreibe kürzer: ${f.join(' · ')}`,`${n}${srt([v,w])}`,`${f.join(' · ')} = <b>${n}${srt([v,w])}</b>. Zuerst die Zahl, dann die Variablen nach dem Alphabet.`)}
+  if(t===2){const f=shuf([String(n),v,w,u]);return TM(`Schreibe kürzer: ${f.join(' · ')}`,`${n}${srt([v,w,u])}`,`${f.join(' · ')} = <b>${n}${srt([v,w,u])}</b>. Zuerst die Zahl, dann die Variablen nach dem Alphabet.`)}
+  if(t===3){const m=R(2,9),inner=Math.random()<.5?`${v} + ${w}`:`${v} + ${m}`,o=Math.random()<.6?String(n):u;
+    return TM(`Schreibe kürzer: ${o} · (${inner})`,`${o}(${inner})`,`${o} · (${inner}) = <b>${o}(${inner})</b>. Auch vor der Klammer lässt man den Malpunkt weg.`)}
+  if(t===4){const k=R(0,2);
+    if(k===0)return TM(`Schreibe kürzer: 1 · ${v}`,v,`1 · ${v} = 1${v} = <b>${v}</b>. Den Faktor 1 schreibt man nicht.`);
+    if(k===1){const f=shuf(['1',v,w]);return TM(`Schreibe kürzer: ${f.join(' · ')}`,srt([v,w]),`${f.join(' · ')} = <b>${srt([v,w])}</b>. Den Faktor 1 schreibt man nicht, die Variablen nach dem Alphabet.`)}
+    const[p,q]=[v,w].sort();return TM(`Schreibe kürzer: ${n}${p} − 1${q}`,`${n}${p} − ${q}`,`${n}${p} − 1${q} = <b>${n}${p} − ${q}</b>. Den Faktor 1 schreibt man nicht.`)}
+  if(t===5){const k=R(2,9);return TM(`Schreibe kürzer: ${v} · ${k} · ${w} · ${n}`,`${k*n}${srt([v,w])}`,`Zahlen zusammen: ${k} · ${n} = ${k*n}. Dann die Variablen nach dem Alphabet: <b>${k*n}${srt([v,w])}</b>`)}
+  const f=shuf([String(n),v,w]),a=`${n}${srt([v,w])}`,[p,q]=[v,w].sort();
+  return C(`Welche Schreibweise ist richtig für ${f.join(' · ')}?`,a,[`${n}${q}${p}`,`${p}${q}${n}`,`${p}${n}${q}`],`Richtig ist <b>${a}</b>. ${ABM}`)}
+function gTm2(){const t=R(0,3),v=pick(['a','b','x','y','m']);
+  if(t===0){let a,b,c;do{a=R(1,9);b=R(1,9);c=R(1,9)}while(a+b-c<2);const r=a+b-c;
+    return TM(`Fasse zusammen: ${sumT([[a,v],[b,v],[-c,v]])}`,mono(r,v),`Gleiche Variable, also die Zahlen davor zusammenrechnen: ${a} + ${b} − ${c} = ${r}. Ergebnis: <b>${mono(r,v)}</b>${a===1||b===1||c===1?` (${v} heisst 1${v})`:''}`)}
+  if(t===1){const[p,q]=pick([['a','b'],['x','y'],['m','n']]);let a,b,c,d;do{a=R(1,9);b=R(1,9);c=R(1,9);d=R(0,6)}while(b-d<1);
+    const ts=shuf([[a,p],[b,q],[c,p]]).concat(d?[[-d,q]]:[]),r=sumT([[a+c,p],[b-d,q]]);
+    return TM(`Fasse zusammen: ${sumT(ts)}`,r,`Nur Gleiches zusammenfassen: ${p}: ${a} + ${c} = ${a+c}; ${q}: ${b}${d?` − ${d}`:''} = ${b-d}. Ergebnis: <b>${r}</b>`)}
+  if(t===2){let a,b,c,d;do{a=R(2,9);b=R(2,9);c=R(2,20);d=R(1,9)}while(c-d<1);const r=sumT([[a+b,v],[c-d,'']]);
+    return TM(`Fasse zusammen: ${sumT(shuf([[a,v],[c,'']]).concat([[b,v],[-d,'']]))}`,r,`Variablen und Zahlen getrennt: ${a}${v} + ${b}${v} = ${a+b}${v}; ${c} − ${d} = ${c-d}. Ergebnis: <b>${r}</b>`)}
+  const n=R(3,6);return TM(`Fasse zusammen: ${Array(n).fill(v).join(' + ')}`,`${n}${v}`,`${n} Mal ${v}: <b>${n}${v}</b>`)}
+function gTm3(){const t=R(0,4),[n,m]=fact(CORE,CORE),v=pick(['a','b','x','y']);
+  if(t===0)return TM(`Vereinfache: ${n} · ${m}${v}`,`${n*m}${v}`,`Zahlen multiplizieren: ${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`);
+  if(t===1){const[p,q]=pick([['a','b'],['x','y'],['c','d']]),f=Math.random()<.5;return TM(`Vereinfache: ${f?`${n}${q} · ${m}${p}`:`${n}${p} · ${m}${q}`}`,`${n*m}${p}${q}`,`Zahlen: ${n} · ${m} = ${n*m}. Variablen nach dem Alphabet: <b>${n*m}${p}${q}</b>`)}
+  if(t===2)return TM(`Vereinfache: ${n*m}${v} : ${n}`,`${m}${v}`,`${n*m} : ${n} = ${m}. Ergebnis: <b>${m}${v}</b>`);
+  if(t===3)return TM(`Vereinfache: ${n} · ${v} · ${m}`,`${n*m}${v}`,`${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`);
+  return TM(`Vereinfache: ${n}${v} · ${m}`,`${n*m}${v}`,`${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`)}
+function gTm4(){const t=R(0,5);
+  if(t===0){const n=R(2,9),m=R(1,8),x=R(1,10-m);return S(`Berechne ${n}(x + ${m}) für x = ${x}.`,n*(x+m),fk(n,x+m),`Zuerst die Klammer: ${x} + ${m} = ${x+m}. Dann ${n} · ${x+m} = <b>${n*(x+m)}</b>`)}
+  if(t===1){const n=R(2,9),m=R(1,8),x=R(m+1,m+9);return S(`Berechne ${n}(x − ${m}) für x = ${x}.`,n*(x-m),fk(n,x-m),`Zuerst die Klammer: ${x} − ${m} = ${x-m}. Dann ${n} · ${x-m} = <b>${n*(x-m)}</b>`)}
+  if(t===2){const a=R(2,9),b=R(2,9),x=R(2,9),y=R(2,9);return S(`Berechne ${a}x + ${b}y für x = ${x} und y = ${y}.`,a*x+b*y,[fk(a,x),fk(b,y)],`${a}x heisst ${a} · x: ${a} · ${x} + ${b} · ${y} = ${a*x} + ${b*y} = <b>${a*x+b*y}</b>`)}
+  if(t===3){const x=R(2,9),y=R(2,9),c=R(2,20);return S(`Berechne xy + ${c} für x = ${x} und y = ${y}.`,x*y+c,fk(x,y),`xy heisst x · y: ${x} · ${y} + ${c} = ${x*y} + ${c} = <b>${x*y+c}</b>`)}
+  if(t===4){const n=R(2,5),a=R(2,5),b=R(2,5);return S(`Berechne ${n}ab für a = ${a} und b = ${b}.`,n*a*b,[fk(n,a)],`${n}ab heisst ${n} · a · b: ${n} · ${a} · ${b} = <b>${n*a*b}</b>`)}
+  const n=R(2,6),m=R(1,5),k=R(2,5),x=R(2,8);return S(`Berechne ${n}(x + ${m}) − ${k}x für x = ${x}.`,n*(x+m)-k*x,[fk(n,x+m),fk(k,x)],`Klammer zuerst: ${n} · ${x+m} = ${n*(x+m)}. Dann ${k} · ${x} = ${k*x}. ${n*(x+m)} − ${k*x} = <b>${n*(x+m)-k*x}</b>`)}
+/* Sachsituationen: c Situation ohne Variable, v Bedeutung von x, vw falsche Bedeutungen, t Term, m was der Term beschreibt, mw falsche Bedeutungen, tw falsche Terme */
+const SIT=[
+  ()=>{const n=R(4,9),m=R(5,15);return{c:`Ein Velo kostet pro Stunde ${n} Fr. Miete und einmal ${m} Fr. Grundgebühr.`,v:'Anzahl Stunden',vw:['Preis pro Stunde in Fr.','Grundgebühr in Fr.','Mietpreis in Fr.'],t:`${n}x + ${m}`,m:'Mietpreis in Fr.',mw:['Anzahl Stunden','Preis pro Stunde in Fr.','Grundgebühr in Fr.'],tw:[`${m}x + ${n}`,`${n} + ${m} + x`,`${n}(x + ${m})`]}},
+  ()=>{const n=R(3,8),m=R(2,5);return{c:`Lea kauft ${n} Gipfeli und eine Schoggimilch für ${m} Fr.`,v:'Preis eines Gipfelis in Fr.',vw:['Anzahl Gipfeli','Preis aller Gipfeli in Fr.','Preis der Schoggimilch in Fr.'],t:`${n}x + ${m}`,m:'Betrag, den Lea bezahlt, in Fr.',mw:['Preis eines Gipfelis in Fr.','Anzahl Gipfeli','Preis der Schoggimilch in Fr.'],tw:[`${m}x + ${n}`,`x + ${n} + ${m}`,`${n}(x + ${m})`]}},
+  ()=>{const n=R(40,80),m=R(2,6)*5;return{c:`Ein Zug hat einige Wagen mit je ${n} Sitzplätzen. Dazu kommen ${m} Plätze im Speisewagen.`,v:'Anzahl Wagen',vw:['Anzahl Sitzplätze','Sitzplätze pro Wagen','Plätze im Speisewagen'],t:`${n}x + ${m}`,m:'Anzahl Sitzplätze im ganzen Zug',mw:['Anzahl Wagen','Sitzplätze in einem Wagen','Plätze im Speisewagen'],tw:[`${m}x + ${n}`,`x + ${n+m}`,`${n} + ${m}x`]}},
+  ()=>{const n=R(4,10),m=R(10,30);return{c:`Tim bekommt jede Woche gleich viel Taschengeld. Er spart ${n} Wochen lang und kauft dann ein Spiel für ${m} Fr.`,v:'Taschengeld pro Woche in Fr.',vw:['Anzahl Wochen','Preis des Spiels in Fr.','gespartes Geld in Fr.'],t:`${n}x − ${m}`,m:'Geld, das Tim am Schluss noch hat, in Fr.',mw:['Taschengeld pro Woche in Fr.','Preis des Spiels in Fr.','Anzahl Wochen'],tw:[`${m} − ${n}x`,`${n}x + ${m}`,`x − ${n} − ${m}`]}},
+  ()=>{const n=R(3,6);return{c:`${n} Freunde teilen sich 2 gleich teure Pizzas und bezahlen gleich viel.`,v:'Preis einer Pizza in Fr.',vw:['Anzahl Freunde','Preis pro Person in Fr.','Anzahl Pizzas'],t:`2x : ${n}`,m:'Betrag pro Person in Fr.',mw:['Preis einer Pizza in Fr.','Preis beider Pizzas in Fr.','Anzahl Freunde'],tw:[`${n}x : 2`,`2x · ${n}`,`x : ${n}`]}},
+  ()=>{const n=R(3,9);return{c:`Ein Garten ist ${n} m breit. Die Länge ist nicht bekannt.`,v:'Länge des Gartens in m',vw:['Breite des Gartens in m','Fläche des Gartens in m²','Umfang des Gartens in m'],t:`${n}x`,m:'Fläche des Gartens in m²',mw:['Umfang des Gartens in m','Länge des Gartens in m','Breite des Gartens in m'],tw:[`x + ${n}`,`2x + ${n}`,`${2*n}x`]}},
+  ()=>{const n=R(2,4),m=R(20,30);return{c:`Ein Vater ist ${m} Jahre älter als seine Tochter. Die Grossmutter ist ${n}-mal so alt wie die Tochter.`,v:'Alter der Tochter in Jahren',vw:['Alter des Vaters in Jahren','Alter der Grossmutter in Jahren','Altersunterschied in Jahren'],t:`x + ${m}`,m:'Alter des Vaters in Jahren',mw:['Alter der Tochter in Jahren','Alter der Grossmutter in Jahren','Altersunterschied in Jahren'],tw:[`${m}x`,`${n}x`,`x − ${m}`]}},
+  ()=>{const n=R(2,5),m=R(3,6);return{c:`Eine Wandergruppe geht ${m} Stunden lang immer gleich schnell. Danach fährt sie ${n} km mit der Seilbahn.`,v:'Strecke pro Stunde in km',vw:['Anzahl Stunden','ganze Strecke in km','Strecke mit der Seilbahn in km'],t:`${m}x + ${n}`,m:'ganze Strecke in km',mw:['Strecke pro Stunde in km','Anzahl Stunden','Strecke mit der Seilbahn in km'],tw:[`${n}x + ${m}`,`x + ${m} + ${n}`,`${m}(x + ${n})`]}},
+];
+const lc=s=>s[0].toLowerCase()+s.slice(1);
+function gTm5(){const s=pick(SIT)(),t=R(0,2);
+  if(t===0)return C(`${s.c} Der Term ${s.t} beschreibt: ${s.m}. Wofür steht x?`,`x = ${s.v}`,s.vw.map(w=>`x = ${w}`),`<b>x = ${s.v}</b>. Eine gute Beschreibung sagt genau, was x ist, mit Einheit.`);
+  if(t===1)return C(`${s.c} x = ${s.v}. Was beschreibt der Term ${s.t}?`,s.m,s.mw,`${s.t} beschreibt: <b>${lc(s.m)}</b>.`);
+  return C(`${s.c} x = ${s.v}. Welcher Term beschreibt: ${s.m}?`,s.t,s.tw,`Richtig ist <b>${s.t}</b>.`)}
+/* Zwei Wege: n(x + m) oder nx + n·m */
+const TWO=[
+  (n,m)=>[`${n} Freunde gehen ins Kino. Jede Person zahlt x Fr. Eintritt und ${m} Fr. für Popcorn. Wie viel bezahlen alle zusammen?`,'was eine Person bezahlt','alle Eintritte'],
+  (n,m)=>[`${n} Wanderer bestellen im Bergrestaurant je eine Suppe für x Fr. und ein Mineral für ${m} Fr. Wie viel kostet alles?`,'was eine Person bezahlt','alle Suppen'],
+  (n,m)=>[`In ${n} Kisten sind je x Äpfel und ${m} Birnen. Wie viele Früchte sind es zusammen?`,'die Früchte in einer Kiste','alle Äpfel'],
+  (n,m)=>[`Mia rennt ${n} Runden. Eine Runde ist x m auf der Bahn und ${m} m über den Platz. Wie weit rennt sie?`,'die Länge einer Runde','alle Meter auf der Bahn'],
+  (n,m)=>[`${n} Lernende kaufen je ein Heft für x Fr. und einen Stift für ${m} Fr. Wie viel bezahlen alle zusammen?`,'was eine Person bezahlt','alle Hefte'],
+];
+function gTm6(){const n=R(3,9),m=R(2,9),[txt,per,all]=pick(TWO)(n,m),A=`${n}(x + ${m})`,B=`${n}x + ${n*m}`,t=R(0,3),W=[`${n}x + ${m}`,`x + ${n*m}`,`${n}x + ${n+m}`,`${n} + x + ${m}`];
+  if(t===0)return C(`${txt} Ein Term ist ${A}. Welcher Term passt auch?`,B,W,`${A}: zuerst ${per}, dann mal ${n}. ${B}: zuerst ${all}, dann ${n} · ${m} = ${n*m} dazu. Beide Terme sind gleichwertig: <b>${B}</b>`);
+  if(t===1)return C(`${txt} Ein Term ist ${B}. Welcher Term passt auch?`,A,[`${n}(x + ${n*m})`,`${n}x + ${m}`,`x(${n} + ${m})`],`${B} = ${n} · x + ${n} · ${m}. Mit Klammer: <b>${A}</b>. Zuerst ${per}, dann mal ${n}.`);
+  if(t===2)return C(`${txt} Welcher Term rechnet zuerst aus: ${per}?`,A,[B,`${n}x + ${m}`,`x + ${n*m}`],`<b>${A}</b>: In der Klammer steht ${per}, das nimmt man ${n}-mal.`);
+  return C(`${txt} Welcher Term passt?`,pick([A,B]),W,`Passend sind ${A} und ${B}. Sie sind gleichwertig.`)}
+function gTm7(){const t=R(0,4),[n,m]=fact(CORE,[2,3,4,5,6,7,8,9]),v=pick(['a','x','y']);
+  if(t===0)return TM(`Multipliziere aus: ${n}(${v} + ${m})`,`${n}${v} + ${n*m}`,`Jeden Summanden in der Klammer mal ${n}: ${n} · ${v} + ${n} · ${m} = <b>${n}${v} + ${n*m}</b>`);
+  if(t===1)return TM(`Multipliziere aus: ${n}(${v} − ${m})`,`${n}${v} − ${n*m}`,`Jeden Summanden mal ${n}: ${n} · ${v} − ${n} · ${m} = <b>${n}${v} − ${n*m}</b>`);
+  if(t===2){const k=R(2,5);return TM(`Multipliziere aus: ${n}(${k}${v} + ${m})`,`${n*k}${v} + ${n*m}`,`${n} · ${k}${v} = ${n*k}${v} und ${n} · ${m} = ${n*m}. Ergebnis: <b>${n*k}${v} + ${n*m}</b>`)}
+  if(t===3){const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${n}(${p} + ${q})`,`${n}${p} + ${n}${q}`,`${n} · ${p} + ${n} · ${q} = <b>${n}${p} + ${n}${q}</b>`)}
+  const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${p}(${q} + ${m})`,`${p}${q} + ${m}${p}`,`${p} · ${q} + ${p} · ${m} = <b>${p}${q} + ${m}${p}</b> (Zahl vor die Variable)`)}
+function gTm8(){const t=R(0,4),v=pick(['a','x','y']);
+  if(t<=1){let n,k,m;do{n=R(2,9);k=R(1,5);m=R(1,9)}while(gcd(k,m)!==1);const neg=t===1,inn=`${mono(k,v)} ${neg?'−':'+'} ${m}`,T=`${n*k}${v} ${neg?'−':'+'} ${n*m}`;
+    return TM(`Klammere aus (grösste Zahl vor die Klammer): ${T}`,`${n}(${inn})`,`${n*k} und ${n*m} sind beide in der ${n}er-Reihe: ${n*k} = ${n} · ${k}, ${n*m} = ${n} · ${m}. Also <b>${n}(${inn})</b>`)}
+  if(t===2){const n=R(2,9),[p,q]=pick([['a','b'],['x','y']]);return TM(`Klammere aus: ${n}${p} + ${n}${q}`,`${n}(${p} + ${q})`,`Beide Summanden haben den Faktor ${n}: <b>${n}(${p} + ${q})</b>`)}
+  const n=R(2,9),m=R(2,9),A=`${n}(${v} + ${m})`;
+  if(t===3)return C(`Welcher Term ist gleichwertig wie ${A}?`,`${n}${v} + ${n*m}`,[`${n}${v} + ${m}`,`${v} + ${n*m}`,`${n*m}${v}`],`Ausmultiplizieren: ${n} · ${v} + ${n} · ${m} = <b>${n}${v} + ${n*m}</b>`);
+  const ok=Math.random()<.45,B=ok?`${n}${v} + ${n*m}`:pick([`${n}${v} + ${m}`,`${v} + ${n*m}`]);
+  return JN(`Sind ${A} und ${B} gleichwertig?`,ok,ok?`<b>Ja</b>: ${n} · ${v} + ${n} · ${m} = ${n}${v} + ${n*m}.`:`<b>Nein</b>: Man muss jeden Summanden mit ${n} multiplizieren: ${A} = ${n}${v} + ${n*m}.`)}
+
+/* ---------- Kapitel 8b: Gleichungen (Weiterbildungsmodul) ---------- */
+const sgn=n=>n<0?'−'+(-n):String(n),pm=n=>n<0?` − ${-n}`:` + ${n}`;
+function gGl1(){const a=R(2,9),x=R(2,10),b=R(1,20),c=a*x+b,ok=Math.random()<.5,x0=ok?x:x+pick([-2,-1,1,2]),v=a*x0+b;
+  return JN(`Ist x = ${x0} eine Lösung von ${a}x + ${b} = ${c}?`,ok,`Einsetzen: ${a} · ${x0} + ${b} = ${a*x0} + ${b} = ${v}. ${ok?`Das gibt ${c}: <b>Ja</b>.`:`${v} ist nicht ${c}: <b>Nein</b>.`}`,null)}
+function gGl2(){const t=R(0,4),a=R(2,9),x=R(2,10),b=R(2,20);
+  if(t===0)return C(`${a}x + ${b} = ${a*x+b} ⟶ ${a}x = ${a*x}. Was wurde auf beiden Seiten gemacht?`,`− ${b}`,[`+ ${b}`,`: ${a}`,`· ${a}`],`Das + ${b} verschwindet links, also wurde auf beiden Seiten <b>− ${b}</b> gerechnet: ${a*x+b} − ${b} = ${a*x}.`);
+  if(t===1)return C(`${a}x = ${a*x} ⟶ x = ${x}. Was wurde auf beiden Seiten gemacht?`,`: ${a}`,[`− ${a}`,`· ${a}`,`+ ${a}`],`Aus ${a}x wird x, also <b>: ${a}</b> auf beiden Seiten: ${a*x} : ${a} = ${x}.`);
+  if(t===2)return C(`x − ${b} = ${x} ⟶ x = ${x+b}. Was wurde auf beiden Seiten gemacht?`,`+ ${b}`,[`− ${b}`,`· ${b}`,`: ${b}`],`Das − ${b} verschwindet, also <b>+ ${b}</b> auf beiden Seiten.`);
+  if(t===3)return C(`x : ${a} = ${x} ⟶ x = ${a*x}. Was wurde auf beiden Seiten gemacht?`,`· ${a}`,[`: ${a}`,`+ ${a}`,`− ${a}`],`Aus x : ${a} wird x, also <b>· ${a}</b> auf beiden Seiten: ${x} · ${a} = ${a*x}.`);
+  const c=R(1,a-1);return C(`${a}x = ${mono(c,'x')} + ${(a-c)*x} ⟶ ${mono(a-c,'x')} = ${(a-c)*x}. Was wurde auf beiden Seiten gemacht?`,`− ${mono(c,'x')}`,[`− ${c}`,`: ${a}`,`+ ${mono(c,'x')}`],`Rechts verschwindet ${mono(c,'x')}, also <b>− ${mono(c,'x')}</b> auf beiden Seiten.`)}
+function gGl3(){const t=R(0,2),a=R(2,9),x=R(2,10),b=R(2,Math.min(20,a*x-1));
+  if(t===0)return S(`Löse: ${a}x + ${b} = ${a*x+b}`,x,fk(a,x),`− ${b}: ${a}x = ${a*x}. Dann : ${a}: x = <b>${x}</b>. Probe: ${a} · ${x} + ${b} = ${a*x+b}`);
+  if(t===1)return S(`Löse: ${a}x − ${b} = ${a*x-b}`,x,fk(a,x),`+ ${b}: ${a}x = ${a*x}. Dann : ${a}: x = <b>${x}</b>. Probe: ${a} · ${x} − ${b} = ${a*x-b}`);
+  return S(`Löse: x : ${a} + ${b} = ${x+b}`,a*x,fk(a,x),`− ${b}: x : ${a} = ${x}. Dann · ${a}: x = <b>${a*x}</b>`)}
+function gGl4(){const a=R(2,9),x=R(1,9),b=R(1,8),neg=Math.random()<.4&&x>b,y=neg?x-b:x+b,c=a*y,T=`${a}(x ${neg?'−':'+'} ${b})`;
+  return S(`Löse: ${T} = ${c}`,x,fk(a,y),`: ${a}: x ${neg?'−':'+'} ${b} = ${y}. Dann ${neg?'+':'−'} ${b}: x = <b>${x}</b>. Oder zuerst ausmultiplizieren: ${a}x ${neg?'−':'+'} ${a*b} = ${c}.`)}
+function gGl5(){const a=R(2,9),x=-R(1,9),t=R(0,2);
+  if(t===0){const b=R(a+1,40);let c=a*x+b;return S(`Löse: ${a}x + ${b} = ${sgn(c)}`,x,fk(a,-x),`− ${b}: ${a}x = ${sgn(c)} − ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
+  if(t===1){const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),`+ ${b}: ${a}x = ${sgn(c)} + ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
+  const p=R(2,9),b=R(1,20);return S(`Löse: ${b} − ${a}x = ${b+a*p}`,-p,fk(a,p),`− ${b}: −${a}x = ${a*p}. Dann : (−${a}): x = <b>${sgn(-p)}</b>`)}
+function gGl6(){const c=R(1,6),a=c+R(2,7),x=R(1,9),b=R(1,15),d=(a-c)*x+b;
+  return S(`Löse: ${a}x + ${b} = ${mono(c,'x')} + ${d}`,x,fk(a-c,x),`− ${mono(c,'x')}: ${mono(a-c,'x')} + ${b} = ${d}. − ${b}: ${mono(a-c,'x')} = ${d-b}.${a-c>1?` : ${a-c}:`:''} x = <b>${x}</b>`)}
+function gGl7(){const t=R(0,4);
+  if(t===0){const a=R(2,9),b=R(2,20),x=R(2,12);return S(`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${a*x+b}. Welche Zahl habe ich gedacht?`,x,fk(a,x),`Gleichung: ${a}x + ${b} = ${a*x+b}. − ${b}: ${a}x = ${a*x}. : ${a}: x = <b>${x}</b>`)}
+  if(t===1){const n=R(3,8),x=R(2,5),m=R(2,6);return S(`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${n*x+m} Fr. Wie viel kostet ein Heft (in Fr.)?`,x,fk(n,x),`x = Preis eines Hefts in Fr. Gleichung: ${n}x + ${m} = ${n*x+m}. − ${m}: ${n}x = ${n*x}. : ${n}: x = <b>${x}</b>`)}
+  if(t===2){const g=R(5,15),h=R(3,6),x=R(4,9);return S(`Ein Velo kostet pro Stunde gleich viel Miete und einmal ${g} Fr. Grundgebühr. Für ${h} Stunden bezahlt man ${h*x+g} Fr. Wie viel kostet eine Stunde (in Fr.)?`,x,fk(h,x),`x = Preis pro Stunde in Fr. Gleichung: ${h}x + ${g} = ${h*x+g}. − ${g}: ${h}x = ${h*x}. : ${h}: x = <b>${x}</b>`)}
+  if(t===3){const b=R(2,9);return S(`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${6*b} cm. Wie breit ist es (in cm)?`,b,fk(6,b),`x = Breite in cm, Länge = 2x. Umfang: x + 2x + x + 2x = 6x = ${6*b}. : 6: x = <b>${b}</b>`)}
+  const x=R(5,30);return S(`Drei aufeinanderfolgende Zahlen ergeben zusammen ${3*x+3}. Wie heisst die kleinste?`,x,[],`x + (x + 1) + (x + 2) = 3x + 3 = ${3*x+3}. − 3: 3x = ${3*x}. : 3: x = <b>${x}</b>`)}
+
 const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
 
 /* ---------- Stockwerke und Tresore ----------
@@ -1303,6 +1424,28 @@ const AREAS=[
     {id:'d-6', t:'Zusammengesetzte Figuren',     g:gD6},
     {id:'d-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('drei')},
   ]},
+  {id:'term',n:'Variablen 2: Terme',kap:'8a',after:true,fol:true,pre:'TERM',len:7, /* Folgeauftrag in der Bank */
+   ft:'Die Bank meldet sich nochmals: Ihre neuen Tresore rechnen mit Termen. Prüfe, ob du Terme richtig schreiben, zusammenfassen und umformen kannst.',levels:[
+    {id:'tm-1',t:'Abmachungen: b · 9 · a = 9ab', nb:true,g:gTm1},
+    {id:'tm-2',t:'Zusammenfassen: 3x + 5x',      nb:true,g:gTm2},
+    {id:'tm-3',t:'Multiplizieren: 3 · 4x',       nb:true,g:gTm3},
+    {id:'tm-4',t:'Einsetzen mit Klammern',       g:gTm4},
+    {id:'tm-5',t:'Variable beschreiben',         g:gTm5},
+    {id:'tm-6',t:'Zwei Wege, ein Term',          g:gTm6},
+    {id:'tm-7',t:'Ausmultiplizieren: 4(x + 3)',  nb:true,g:gTm7},
+    {id:'tm-8',t:'Ausklammern und gleichwertig', nb:true,g:gTm8},
+    {id:'tm-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('term')},
+  ]},
+  {id:'glei',n:'Gleichungen',kap:'8b',after:true,extra:true,with:'term',neg:true,len:6,levels:[
+    {id:'gl-1',t:'Ist das eine Lösung?',         g:gGl1},
+    {id:'gl-2',t:'Was wurde gemacht?',           g:gGl2},
+    {id:'gl-3',t:'Gleichungen: 3x + 5 = 26',     g:gGl3},
+    {id:'gl-4',t:'Mit Klammern',                 g:gGl4},
+    {id:'gl-5',t:'Mit negativen Zahlen',         g:gGl5},
+    {id:'gl-6',t:'x auf beiden Seiten',          g:gGl6},
+    {id:'gl-7',t:'Textgleichungen',              g:gGl7},
+    {id:'gl-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('glei')},
+  ]},
   {id:'bruch',n:'Brüche',              after:true,pre:'BRUCH',levels:[]},
   {id:'dezi', n:'Dezimalzahlen',       after:true,pre:'DEZI', levels:[]},
 ];
@@ -1312,9 +1455,9 @@ const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
 /* Gebäude = Aufträge der Firma. Jedes Gebäude fasst Stockwerke zusammen (feste ids in AREAS).
    Die Stockwerke werden pro Gebäude ab dem Erdgeschoss gezählt. */
 const BUILDS=[
-  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','teil','teilx','proz','flur','werk'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
+  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','teil','teilx','proz','flur','werk','glei'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
    t:'In der Zentrale der Firma lernst du das Handwerk: das 1×1, die Begriffe und die Rechenregeln. Später warten hier freiwillige Weiterbildungsmodule auf dich.'},
-  {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Teiler',areas:['vari'],
+  {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Terme',areas:['vari','term'],
    t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
   {id:'lager',n:'Lagerhaus',c:'#d08a52',d:'Grössen, Flächen, Volumen',areas:['groe','flvo'],
    t:'Im Lagerhaus wird gemessen, gewogen und umgerechnet. Wer die Einheiten im Griff hat, kommt an jeden Tresor.'},
@@ -1333,7 +1476,9 @@ const newMods=P=>AREAS.filter((A,a)=>A.extra&&A.levels.length&&areaOpen(P,a)&&!P
 const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.levels.length);const d=ms.filter(([A,a])=>areaDone(P,a)).length,o=ms.filter(([A,a])=>areaOpen(P,a)&&!areaDone(P,a)).length;return{n:ms.length,d,o,l:ms.length-d-o}};
 const modsTxt=n=>n===1?'1 Modul':`${n} Module`;
 const bOpen=(P,b)=>bAreas(b).some(a=>areaOpen(P,a));
-const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra).every(a=>areaDone(P,a));
+const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&!AREAS[a].fol).every(a=>areaDone(P,a)); /* Folgeaufträge zählen nicht: Titel und Abzeichen bleiben */
+const bAll=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra).every(a=>areaDone(P,a));
+const folNew=(P,b)=>bAreas(b).map(a=>AREAS[a]).filter((A,i)=>A.fol&&areaOpen(P,bAreas(b)[i])&&!P.seenB.includes(A.id));
 function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<rect x="38" y="10" width="44" height="72" rx="3" fill="${c}"/>${[0,1,2,3,4].map(r=>[0,1,2].map(k=>`<rect x="${44+k*12}" y="${17+r*12}" width="7" height="7" fill="${w}"/>`).join('')).join('')}<rect x="54" y="70" width="12" height="12" fill="${w}"/>`,
   `<path d="M22 34 60 12l38 22Z" fill="${c}"/><rect x="24" y="34" width="72" height="6" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${30+k*18}" y="42" width="7" height="30" fill="${c}"/>`).join('')}<rect x="20" y="72" width="80" height="5" fill="${c}"/><rect x="16" y="77" width="88" height="5" fill="${c}"/>`,
@@ -1396,6 +1541,9 @@ const BADGES=[
   {id:'b-h2',   s:'B',  n:'Bank geprüft',     d:'Den Auftrag Bank abgeschlossen',       c:P=>bDone(P,1)},
   {id:'b-h3',   s:'L',  n:'Lager geprüft',    d:'Den Auftrag Lagerhaus abgeschlossen',  c:P=>bDone(P,2)},
   {id:'b-h4',   s:'M',  n:'Museum geprüft',   d:'Den Auftrag Museum abgeschlossen',     c:P=>bDone(P,3)},
+  {id:'b-a10',  s:'ab', n:'Term-Profi',       d:'Alle Tresore bei den Termen geöffnet',c:P=>areaDone(P,'term')},
+  {id:'b-h2f',  s:'B+', n:'Folgeauftrag Bank',d:'Den Folgeauftrag der Bank (Terme) abgeschlossen',c:P=>areaDone(P,'term')},
+  {id:'b-z6',   s:'=',  n:'Zertifikat Gleichungen',d:'Weiterbildung «Gleichungen» abgeschlossen',c:P=>areaDone(P,'glei')},
   {id:'b-h5',   s:'A',  n:'Pläne geprüft',    d:'Den Auftrag Baubüro abgeschlossen',c:P=>bDone(P,4)},
   {id:'b-a7',   s:'□',  n:'Flächenprofi',     d:'Alle Tresore bei den Rechtecken geöffnet',c:P=>areaDone(P,'rech')},
   {id:'b-a8',   s:'◇',  n:'Viereck-Kenner',   d:'Alle Tresore bei den Vierecken geöffnet',c:P=>areaDone(P,'vier')},
@@ -1404,7 +1552,7 @@ const BADGES=[
   {id:'b-z3',   s:'%',  n:'Zertifikat Prozent',d:'Weiterbildung «Prozente» abgeschlossen',c:P=>areaDone(P,'proz')},
   {id:'b-z5',   s:'ha', n:'Zertifikat Grundstücke',d:'Weiterbildung «Grundstücke» abgeschlossen',c:P=>areaDone(P,'flur')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Weiterbildung «Werkstatt» abgeschlossen',c:P=>areaDone(P,'werk')},
-  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['teil','teilx','proz','flur','werk'].some(id=>areaDone(P,id))},
+  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
@@ -1526,8 +1674,9 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   if(!h.startsWith('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
-    return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':b===0&&newMods(P).length?'Neues Modul':bDone(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Wird eingerichtet'}</small></span>${op&&(!P.seenB.includes(X.id)||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
+    return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Wird eingerichtet'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
   if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
+  else if(folNew(P,BLD).length){const F=folNew(P,BLD)[0];h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Folgeauftrag</small><h2>${B.n}: ${F.n}</h2><p>${F.ft}</p><button class="btn" data-act="seenb" data-v="${F.id}">Auftrag annehmen</button></div></div>`}
   else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
   const nm=BLD===0?newMods(P).map(A=>A.id):[];let wb=false;
   h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
@@ -1601,7 +1750,7 @@ function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,le
 function renderLeds(){if(RD.mode==='blitz')return;const q=RD.qs[RD.i];
   $('leds').innerHTML=Array.from({length:RD.n},(_,i)=>`<i class="${RD.res[i]||''}${q&&!q.rep&&q.ix===i&&!RD.res[i]?' now':''}"></i>`).join('')}
 function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.s||/[=□]/.test(q.q)?q.q:q.q+' =';$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair;$('negb').hidden=!ng;$('sepb').hidden=$('dotb').hidden=!q.pair;const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
-  $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
+  $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.placeholder=q.term?'Term':'';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
   const cb=$('chs');cb.hidden=!q.ch;cb.classList.toggle('one',!!q.ch&&q.ch.some(o=>o.length>14));cb.innerHTML=q.ch?q.ch.map((o,i)=>`<button data-act="ch" data-v="${i}">${esc(o)}</button>`).join(''):'';
   $('card').className='lcd';$('fb').textContent=q.rep?'Nochmals, diesmal klappt’s.':'';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();renderLeds()}
 const showPart=t=>t===''?'?':t==='-'?'−':t.replace('-','−');
@@ -1633,14 +1782,14 @@ function key(v){if(!RD||busy)return;
 function choose(i){if(!RD||busy||RD.st!=='ask')return;const q=RD.qs[RD.i];if(!q.ch||q.ch[i]==null)return;RD.inp=q.ch[i];
   [...$('chs').children].forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.a)b.classList.add('right');else if(j===+i)b.classList.add('wrong')});check()}
 function touchDay(P){const t=today();if(P.days.last!==t){P.days.streak=P.days.last===yday()?P.days.streak+1:1;P.days.last=t}if(P.daily.date!==t)P.daily={date:t,n:0};P.daily.n++}
-function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
+function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
   if(!q.rep&&!bl)RD.res[q.ix]=ok?'ok':'bad';
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
     const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.gold+=1;if(!q.rep)RD.ok++;
     $('card').className='lcd good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Klick!','Genau!','Stark!','Offen!'])+` +${g} Ruf`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
     sGood();busy=true;renderLeds();setTimeout(()=>{busy=false;nextQ()},bl?350:700)}
   else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').textContent=`Nicht ganz. Richtig ist ${ansText(q.a)}.`;
-    $('hint').innerHTML=q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
+    $('hint').innerHTML=(q.term&&[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase()))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
     if(pl&&!RD.fails.includes(q.grp))RD.fails.push(q.grp);
     if(bl){busy=true;setTimeout(()=>{busy=false;nextQ()},1800)}
     else{RD.st='wrong';$('okb').textContent='Weiter';if(!pl&&RD.extra<5){RD.extra++;RD.qs.splice(Math.min(RD.i+4,RD.qs.length),0,{...q,rep:true})}}}
@@ -1680,6 +1829,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
   const nmod=AREAS.filter((A,a)=>A.extra&&!a0[a]&&areaOpen(P,a)&&A.levels.length);
   if(nmod.length){info.rows.push([nmod.length>1?'Neue Weiterbildung':'Neues Weiterbildungsmodul',nmod.length>1?nmod.length+' Module':nmod[0].n]);info.btns.push(['Zur Weiterbildung','bld',0,'alt']);info.cheer=true}
   AREAS.forEach((A,a)=>{if(A.extra)return;
+    if(!a0[a]&&areaOpen(P,a)&&A.fol){const b=bOf(a);info.rows.push(['Folgeauftrag',BUILDS[b].n]);info.btns.unshift([`Folgeauftrag: ${BUILDS[b].n}`,'bld',b]);info.cheer=true;return}
     if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
   BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
   stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();

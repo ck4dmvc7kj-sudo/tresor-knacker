@@ -17,6 +17,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Baubüro | Erdgeschoss | Rechtecke: Fläche und Umfang (7a) | nach dem Museum oder mit Code |
 | Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | nach der Prüfung darunter oder mit Code |
 | Baubüro | 2. Stock | Dreiecke (7b) | nach der Prüfung darunter oder mit Code |
+| Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a) | nach dem Baubüro oder mit Code |
 | Juwelier | Erdgeschoss, 1. Stock | Brüche, Dezimalzahlen | Tresore folgen |
 
 **Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**
@@ -28,6 +29,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
 | Grundstücke: Aren und Hektaren (3c: m², a, ha, km², Grundstücke) | Flächen und Volumen |
 | Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen |
+| Gleichungen (8b: Lösung prüfen, Umformungen, Gleichungen lösen, Textgleichungen) | Variablen 2: Terme |
 
 Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Titel pro Auftrag, Ruf-Stufen, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 

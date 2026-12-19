@@ -114,7 +114,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4g. Gebäude (19.12.2026)
 
-- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord, ganzc), **Baubüro** (rech, vier, drei), **Juwelier** (bruch, dezi).
+- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, term als Folgeauftrag; früher teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord, ganzc), **Baubüro** (rech, vier, drei), **Juwelier** (bruch, dezi).
 - Auf der Karte gibt es eine Gebäude-Leiste. Es wird immer nur ein Gebäude gezeigt. Die Stockwerke werden **pro Gebäude ab dem Erdgeschoss** gezählt (`floorName`). Mit Gebäude heisst es `fullFloor`, zum Beispiel «Bank, Erdgeschoss».
 - Ein Gebäude ist offen, sobald eines seiner Stockwerke offen ist. Am Freischalten der Stockwerke ändert sich nichts.
 - **Neuer Auftrag:** Nach dem Öffnen eines neuen Gebäudes zeigt das Ergebnis einen Knopf «Neuer Auftrag: …». Auf der Karte erscheint eine Auftragskarte mit Bild und «Auftrag annehmen» (`P.seenB`). Alte Spielstände setzen alle schon offenen Gebäude auf gesehen.
@@ -136,6 +136,17 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Die drei Stockwerke brauchen Codes in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 - **Tresor-`id`s müssen im ganzen Spiel eindeutig sein** (Sterne hängen daran).
 - Prozente-Modul (`proz`) seit 19.12.2026 mit `len:6`.
+
+## 4l. Kapitel 8: Terme und Gleichungen (19.12.2026)
+
+- **8a obligatorisch** als **Folgeauftrag in der Bank**: Stockwerk `term` «Variablen 2: Terme» (Bank, 1. Stock, `fol:true`, Text `ft`, Code-Präfix `TERM`, `len:7`, Prüfung 10). Öffnet nach dem Baubüro; der Juwelier öffnet danach.
+- **Folgeauftrag** (`fol:true`): zählt nicht für `bDone`, damit Titel und Abzeichen `b-h2` bleiben. Die Karte nutzt `bAll` für «Erledigt» und `folNew` für «Folgeauftrag» (Auftragskarte, gesehen über `P.seenB` mit der Stockwerk-`id`). Eigene Abzeichen `b-h2f` und `b-a10`.
+- Tresore: Abmachungen (b · 9 · a = 9ab, Faktor 1, Malpunkt vor Klammer), Zusammenfassen, Multiplizieren/Dividieren, Einsetzen mit Klammern, Variable beschreiben (`SIT`), Zwei Wege (`TWO`: n(x + m) und nx + nm), Ausmultiplizieren, Ausklammern und gleichwertige Terme.
+- **Term-Eingabe** `TM` (`term:true`, Wortfeld): Leerzeichen und Reihenfolge der Summanden egal (`canonT`), **Gross/Klein zählt** (Grossbuchstaben sind falsch, der Tipp sagt es), Faktoren müssen in der Reihenfolge der Abmachungen stehen. Term-Tresore haben `nb:true`.
+- **Weggelassen:** Rechteckmodell mit Kärtchen, Sachsituation selbst erzählen.
+- **8b freiwillig** als Weiterbildungsmodul `glei` «Gleichungen» (`with:'term'`, `neg:true`, `len:6`, Zertifikat `b-z6`): Lösung prüfen, Was wurde gemacht?, einfache Gleichungen, Klammern, negative Zahlen, x auf beiden Seiten, Textgleichungen.
+- `term` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
+- Koordinaten (6b) seit 19.12.2026 `len:6`, Prüfung 10.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
