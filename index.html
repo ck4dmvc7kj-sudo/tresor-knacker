@@ -225,12 +225,10 @@ button.chip:hover{color:var(--ink)}
 .err{color:#ff8a8a;font-weight:600;min-height:1.5em}
 .cfg{font-family:ui-monospace,Menlo,monospace;font-size:14px;min-height:110px;resize:vertical}
 .codes{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px;margin-top:16px}
-.qr{background:#fff;color:#111;border-radius:14px;padding:16px;text-align:center;break-inside:avoid}
-.qr h3{margin:0 0 2px;font-size:20px}
-.qr .qi{width:170px;height:170px;margin:8px auto;display:grid;place-items:center}
-.qr .qi svg{width:100%;height:100%}
-.qr .code{font-family:var(--hd);font-size:26px;font-weight:700;letter-spacing:.04em}
-.qr small{color:#555;display:block}
+.clist{width:100%;border-collapse:collapse;margin-top:16px;background:var(--pan);border-radius:12px;overflow:hidden}
+.clist th,.clist td{text-align:left;padding:10px 14px;border-bottom:1px solid var(--line)}
+.clist th{font-size:14px;color:var(--mut);font-weight:600}
+.clist .code{font-family:var(--hd);font-size:22px;font-weight:700;letter-spacing:.04em;white-space:nowrap}
 .note{background:var(--pan);border-left:6px solid var(--br);border-radius:12px;padding:14px 16px;margin:16px 0}
 
 .modal{position:fixed;inset:0;background:#05070acc;display:grid;place-items:center;padding:16px;z-index:40}
@@ -246,8 +244,7 @@ button.chip:hover{color:var(--ink)}
   body{background:#fff;color:#000}
   .noprint,.modal,.toast{display:none!important}
   #s-teach{max-width:none;padding:0}
-  .codes{grid-template-columns:repeat(2,1fr);gap:10mm}
-  .qr{border:1px solid #999}
+  .clist{background:#fff}.clist th,.clist td{border-bottom:1px solid #999;color:#000}
 }
 </style>
 </head>
@@ -355,7 +352,6 @@ button.chip:hover{color:var(--ink)}
 /* LEHRER-KONFIGURATION: wird im Lehrerbereich erzeugt.
    Enthält nur Prüfsummen, weder das Passwort noch die Codes selbst. */
 const CONFIG={"teacher":"9a69132571bdf8eef4ab9942030502349ae83cbfa9fe6667957fe47e1bb3c9fa","codes":{"vari":"83c7bc5e0c7d1b701c9e4864b2f2aca8b42f4569b0986857b06fe2a8cce8199e","teil":"dbac2c406a9d325259be15159a24e739031cc2ab9653dd25f75d37be13b5f857","groe":"acb4da9075bf1251e5f0ea73ada621fb1804fa2e1d066237535819f198afb7e3","flvo":"6a7ed818fff8a2618c00e80ad40b1844eb25e0c2162c7362bfce977d3664898c","ganz":"bf5cc644fa805830124c620d2f9228ef6fcaa03d87ec609a52d13aebd77940f8","koord":"dd2fd4ff0b602983a2fb1e9a0ba6da72383a1d85d32390d1bc6cfc68745cc9ff","bruch":"06a128561e3f380199fb2860c03226b81545062b16cc98b855a7c1cc2feee204","dezi":"1c2667b60d9c76ebee5c4a8834171c4d8cb0e8d84878ff4704f96d39a1c240a3"}};
-const GAME_URL='https://ck4dmvc7kj-sudo.github.io/tresor-knacker/';
 
 const KEY='tresorknacker.v1', GOAL=30;
 const $=i=>document.getElementById(i);
@@ -1301,25 +1297,23 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a
   if(info.stars>0||info.cheer){burst();setTimeout(sWin,600)}}
 
 /* ---------- Lehrerbereich ---------- */
-let TPW=null,TCFG=null,QRP=null;
+let TPW=null,TCFG=null;
 const codeAreas=()=>AREAS.filter(A=>A.pre);
-function qrLib(){return QRP||(QRP=new Promise((ok,no)=>{if(window.qrcode)return ok();const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/qrcode-generator/1.4.4/qrcode.min.js';s.onload=()=>ok();s.onerror=()=>{QRP=null;no()};document.head.appendChild(s)}))}
 function makeCfg(pw){return{teacher:teachHash(pw),codes:Object.fromEntries(codeAreas().map(A=>[A.id,codeHash(codeOf(pw,A))]))}}
 function renderTeach(){const T=$('teach');
   if(!TPW){
     if(!CONFIG.teacher){T.innerHTML=`<h2>Lehrerbereich einrichten</h2><p class="mut">Wähle ein Passwort. Aus ihm entstehen die Freischalt-Codes für die Stockwerke. Im Spiel steht später nur eine Prüfsumme, nie das Passwort und nie die Codes selbst.</p>
       <form class="tform" id="tf"><div><label for="tp1">Passwort (mindestens 8 Zeichen)</label><input id="tp1" type="password" autocomplete="new-password"></div><div><label for="tp2">Passwort wiederholen</label><input id="tp2" type="password" autocomplete="new-password"></div><div class="err" id="terr"></div><button class="btn" type="submit">Prüfsummen erzeugen</button></form>`}
-    else T.innerHTML=`<h2>Lehrerbereich</h2><p class="mut">Hier siehst du alle Freischalt-Codes als QR-Code und als Kurzcode zum Ausdrucken oder für den Beamer.</p>
+    else T.innerHTML=`<h2>Lehrerbereich</h2><p class="mut">Hier siehst du die Freischalt-Codes für die Stockwerke.</p>
       <form class="tform" id="tf"><div><label for="tp1">Passwort</label><input id="tp1" type="password" autocomplete="current-password"></div><div class="err" id="terr"></div><button class="btn" type="submit">Anmelden</button></form>`;
     $('tp1').focus();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
-  const cards=codeAreas().map(A=>{const a=AREAS.indexOf(A),c=codeOf(TPW,A);return `<div class="qr"><small>${floorName(a)}${A.kap?' · Kapitel '+A.kap:''}</small><h3>${esc(A.n)}</h3><div class="qi" data-url="${esc(GAME_URL+'#code-'+normCode(c))}"></div><div class="code">${c}</div><small>Mit der iPad-Kamera scannen oder im Spiel unter «Code eingeben» eintippen.${A.levels.length?'':' Stockwerk noch ohne Tresore.'}</small></div>`}).join('');
+  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${floorName(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
   T.innerHTML=`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
-    <div class="note noprint"><p><b>So funktioniert’s:</b> Ein Code öffnet ein ganzes Stockwerk für das Profil, mit dem er eingelöst wird. Darin gehen die Tresore der Reihe nach auf. Das Stockwerk «Punkt vor Strich» öffnet sich auch von selbst nach der Abschlussprüfung im Erdgeschoss.</p><p><b>Auf dem iPad:</b> Die Kamera öffnet den Link in Safari. Die Lernenden sollten das Spiel darum in Safari spielen, nicht über ein Symbol auf dem Home-Bildschirm. Sonst landet die Freischaltung in einem anderen Speicher; dann hilft der Kurzcode.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
-    <div class="row"><button class="btn" data-act="print">Alle Codes drucken</button><button class="btn alt" data-act="tlogout">Abmelden</button></div></div>
-    <div class="codes">${cards}</div>`;
-  qrLib().then(()=>{for(const e of T.querySelectorAll('.qi')){const q=qrcode(0,'M');q.addData(e.dataset.url);q.make();e.innerHTML=q.createSvgTag({cellSize:4,margin:2,scalable:true})}},()=>{for(const e of T.querySelectorAll('.qi'))e.innerHTML='<small>QR-Code konnte nicht geladen werden (keine Internetverbindung?).</small>'})}
+    <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
+    <div class="row"><button class="btn" data-act="print">Codes drucken</button><button class="btn alt" data-act="tlogout">Abmelden</button></div></div>
+    <table class="clist"><thead><tr><th>Stockwerk</th><th>Bereich</th><th>Kapitel</th><th>Code</th></tr></thead><tbody>${rows}</tbody></table>`}
 function teachSubmit(){const p1=$('tp1').value,err=t=>{$('terr').textContent=t};
   if(!CONFIG.teacher){const p2=$('tp2').value;if(p1.length<8)return err('Das Passwort braucht mindestens 8 Zeichen.');if(p1!==p2)return err('Die beiden Passwörter sind nicht gleich.');TPW=p1;TCFG=makeCfg(p1);renderTeach();return}
   err('Wird geprüft …');setTimeout(()=>{if(teachHash(p1)!==CONFIG.teacher){err('Das Passwort stimmt nicht.');$('tp1').select();return}TPW=p1;TCFG=makeCfg(p1);renderTeach()},20)}

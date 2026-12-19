@@ -26,7 +26,7 @@ Auf der Karte steht bei jedem Stockwerk das Kapitel im Lehrmittel (z.B. «Kapite
 
 Jedes Stockwerk öffnet sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist (Zusatzräume muss man dafür nicht machen). Mit einem Code kann die Lehrperson ein Stockwerk früher öffnen, zum Beispiel wenn jemand unten noch nicht fertig ist, die Klasse aber schon weiter ist.
 
-Im Lehrerbereich (Link auf der Startseite) legt die Lehrperson einmal ein Passwort fest. Das Spiel zeigt dann eine Zeile `const CONFIG=…` mit Prüfsummen. Diese Zeile ersetzt die gleichnamige Zeile in `index.html`. Danach zeigt der Lehrerbereich alle Codes als QR-Code und Kurzcode zum Drucken.
+Im Lehrerbereich (Link auf der Startseite) legt die Lehrperson einmal ein Passwort fest. Das Spiel zeigt dann eine Zeile `const CONFIG=…` mit Prüfsummen. Diese Zeile ersetzt die gleichnamige Zeile in `index.html`. Danach zeigt der Lehrerbereich alle Codes als Liste (Stockwerk, Kapitel, Code) zum Drucken. QR-Codes gibt es seit 19.12.2026 nicht mehr; früher verteilte QR-Links funktionieren weiterhin.
 
 ## Spielstand
 

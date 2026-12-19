@@ -96,6 +96,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Alle Stockwerke öffnen sich automatisch** der Reihe nach: sobald das Stockwerk darunter ganz geöffnet ist (Prüfung bestanden). Zusatzräume zählen dabei nicht (`prevFloor` in `index.html`).
 - **Der Code ist nur eine Abkürzung:** Die Lehrperson öffnet damit ein Stockwerk früher, wenn ein Lernender unten noch nicht fertig ist. Neue Stockwerke bekommen deshalb `after:true` und `pre`.
 - Das ersetzt den früheren Entscheid «Stockwerke nur per QR-Code» (Abschnitte 2 und 3).
+- **Keine QR-Codes mehr (19.12.2026):** Der Lehrerbereich zeigt nur noch eine Liste mit Stockwerk, Bereich, Kapitel und Kurzcode. Die QR-Bibliothek und `GAME_URL` sind entfernt. Links mit `#code-…` werden weiterhin gelesen. Alles zu QR in den Abschnitten 2, 3 und 4b ist überholt.
 
 ## 4f. Shop-Specials (18.12.2026)
 
