@@ -9,15 +9,20 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Zentrale | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
 | Zentrale | 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a) | nach der Prüfung im Erdgeschoss |
 | Bank | Erdgeschoss | Variablen 1 (Lernziele 2b) | nach der Zentrale oder mit Code |
-| Bank | Zusatzraum | Freiwillig: Teiler und Teilbarkeit (2c) | zusammen mit Variablen 1 |
-| Bank | Zusatzraum | Freiwillig: ggT, kgV, Primfaktoren (2c) | zusammen mit Variablen 1 |
 | Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
-| Lagerhaus | Zusatzraum | Freiwillig: Prozente | zusammen mit den Grössen |
 | Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |
-| Lagerhaus | Zusatzraum | Freiwillig: Werkstatt – Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | zusammen mit Flächen und Volumen |
 | Museum | Erdgeschoss | Ganze Zahlen (6a und 6c) | nach dem Lagerhaus oder mit Code |
 | Museum | 1. Stock | Überwachungsraum: Koordinaten (6b) | nach der Prüfung darunter oder mit Code |
 | Juwelier | Erdgeschoss, 1. Stock | Brüche, Dezimalzahlen | Tresore folgen |
+
+**Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**
+
+| Modul | öffnet sich zusammen mit |
+|---|---|
+| Teiler und Teilbarkeit (2c) | Variablen 1 |
+| ggT, kgV, Primfaktoren (2c) | Variablen 1 |
+| Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
+| Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen |
 
 Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Titel pro Auftrag, Ruf-Stufen, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 

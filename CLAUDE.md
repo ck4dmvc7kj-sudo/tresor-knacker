@@ -120,6 +120,14 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Abzeichen `b-h1` bis `b-h4` für abgeschlossene Aufträge (alle Pflicht-Stockwerke fertig).
 - **Neues Stockwerk:** Die `id` zusätzlich in `areas` des passenden Gebäudes eintragen. Ein neues Gebäude braucht einen Eintrag in `BUILDS` und eine Zeichnung in `bldSvg`.
 
+## 4i. Weiterbildung in der Zentrale (19.12.2026)
+
+- Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
+- Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code.
+- Neu geöffnete Module: Ergebnis zeigt «Neues Weiterbildungsmodul» und den Knopf «Zur Weiterbildung», die Zentrale hat in der Leiste «Neu», das Modul ein «Neu»-Schild, bis die Zentrale angezeigt wurde (`P.seenM`).
+- Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z4`.
+- Neues freiwilliges Thema = neues Modul: `extra:true`, `after:true`, `with:'<Stockwerk-id>'`, `kap`, id in `BUILDS[0].areas`, ein Zertifikat-Abzeichen.
+
 ## 4h. Titel und Ruf-Stufen (19.12.2026)
 
 - **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Juwelen-Expert/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
@@ -141,7 +149,7 @@ Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwer
 - **Fertig heisst Prüfung bestanden:** `areaDone` gilt auch, wenn später ein neuer Tresor ins Stockwerk eingefügt wird (sonst würden höhere Stockwerke wieder zugehen).
 - **Weglassen:** 3a Daten darstellen, Abschätzen, Beispiele nennen.
 - **Kapitel 4 (Körper) → Zusatzraum `werk`** «Werkstatt» im Lagerhaus (19.12.2026), freiwillig, `len:6`, alle `nb:true`: Würfelnetz ja/nein (`foldNet` rollt einen Würfel über das Netz; «Nein» meist ohne 2 × 2-Block), Körper erkennen (Schrägbild oder Netz → Würfel/Quader/Prisma/Pyramide), Ecken/Kanten/Flächen zählen und Begriffe (Ecke, Kante, Grund-, Deck-, Seitenfläche) markiert, Ansichten oben/vorne/rechts (Höhenkarte 3 × 3, hinten nie tiefer als vorne, 4 Bilder A–D). **Weggelassen:** Netze skizzieren, Laschen, Würfelkörper bauen, Ansichten zeichnen, Lageveränderung.
-- **Zusatzräume:** `extra:true` + `after:true`, kein Code, öffnen sich **gleichzeitig mit dem Stockwerk davor** (auch wenn dieses per Code geöffnet wurde; geändert am 18.12.2026).
+- **Zusatzräume** heissen seit 19.12.2026 Weiterbildungsmodule (siehe 4i).
 - **Antwortarten:** Zahl (Standard), `dec` (Punkt-Taste), `pair`/`tap` (Koordinaten), `ch` (Auswahl-Knöpfe, sofortige Prüfung, Tasten 1–4 bzw. J/N), `word` (Wortfeld, Gross/Klein egal, `alt` = weitere richtige Wörter). Wort-Tresore (`nb:true`) kommen nicht in die Blitzrunde.
 
 ## 4. Ursprünglich offene Fragen (beantwortet, siehe 4a)
