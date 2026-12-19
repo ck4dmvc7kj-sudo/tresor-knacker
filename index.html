@@ -826,13 +826,13 @@ function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.l
   return C(`Welcher Code passt zur Umrechnung ${u1} → ${u2}?`,codeTxt(n,left),opts,codeWhy(u1,u2,n,left))}
 const gCode=()=>codeQ([CU.len,CU.len,CU.gew,CU.hohl]), gCode2=()=>codeQ([CU.fl,CU.vol]);
 
-function gZeit(){const t=R(0,5);
+function gZeit(){const t=pick([0,0,1,1,2,2,4,4,5,5,3]); /* Dezimalstunden (t 3) nur selten: im Kopf sehr schwierig */
   if(t===0){const h=R(2,9);return Q(`${h} h = □ min`,h*60,fk(h,6),`1 h = 60 min. ${h} · 60 = <b>${h*60} min</b>`)}
   if(t===1){const h=R(2,9);return Q(`${h*60} min = □ h`,h,fk(h,6),`60 min = 1 h. ${h*60} : 60 = <b>${h} h</b>`)}
   if(t===2){const h=R(1,4),m=pick([10,15,20,30,40,45]);return Q(`${h} h ${m} min = □ min`,h*60+m,[],`${h} h = ${h*60} min, dazu ${m} min: <b>${h*60+m} min</b>`)}
   if(t===3){const lead='h → min: Die Einheit wird kleiner, also wird die Zahl grösser: mal 60. ';
-    if(Math.random()<.5){const[x,m]=pick([[0.5,30],[1.5,90],[2.5,150],[0.25,15],[0.75,45],[1.25,75]]);return Q(`${x} h = □ min`,m,[],`${lead}${x} · 60 = <b>${m} min</b>`)}
-    const g=R(1,6),z=R(1,9),x=+(g+z/10).toFixed(1),m=g*60+z*6;
+    if(Math.random()<.75){const[x,m]=pick([[0.5,30],[1.5,90],[2.5,150],[0.25,15],[0.75,45],[1.25,75]]);return Q(`${x} h = □ min`,m,[],`${lead}${x} · 60 = <b>${m} min</b>`)}
+    const g=R(1,2),z=pick([1,2]),x=+(g+z/10).toFixed(1),m=g*60+z*6;
     return Q(`${x} h = □ min`,m,[],`${lead}${g} · 60 = ${g*60}, 0.${z} · 60 = ${z*6}. Zusammen <b>${m} min</b>`)}
   if(t===4){const m=R(2,9);return Q(`${m} min = □ s`,m*60,fk(m,6),`1 min = 60 s. ${m} · 60 = <b>${m*60} s</b>`)}
   const d=R(2,7);return Q(`${d} d = □ h`,d*24,[],`1 d = 24 h. ${d} · 24 = <b>${d*24} h</b>`)}
