@@ -114,7 +114,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4g. Gebäude (19.12.2026)
 
-- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord), **Juwelier** (bruch, dezi).
+- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord, ganzc), **Baubüro** (rech, vier, drei), **Juwelier** (bruch, dezi).
 - Auf der Karte gibt es eine Gebäude-Leiste. Es wird immer nur ein Gebäude gezeigt. Die Stockwerke werden **pro Gebäude ab dem Erdgeschoss** gezählt (`floorName`). Mit Gebäude heisst es `fullFloor`, zum Beispiel «Bank, Erdgeschoss».
 - Ein Gebäude ist offen, sobald eines seiner Stockwerke offen ist. Am Freischalten der Stockwerke ändert sich nichts.
 - **Neuer Auftrag:** Nach dem Öffnen eines neuen Gebäudes zeigt das Ergebnis einen Knopf «Neuer Auftrag: …». Auf der Karte erscheint eine Auftragskarte mit Bild und «Auftrag annehmen» (`P.seenB`). Alte Spielstände setzen alle schon offenen Gebäude auf gesehen.
@@ -127,6 +127,16 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - `ganzc` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 - Diagramme: 0 °C nur im Liniendiagramm (ein Balken der Höhe 0 wäre unsichtbar).
 
+## 4k. Baubüro: Kapitel 7 Ebene Figuren (19.12.2026)
+
+- Neues Gebäude **Baubüro** (`arch`, zwischen Museum und Juwelier), Titel «Plan-Prüfer/in», Abzeichen `b-h5`, Stockwerk-Abzeichen `b-a7` bis `b-a9`.
+- Erdgeschoss `rech` (7a, Code-Präfix `RECHTECK`): Fläche/Umfang, fehlende Seite, Quadratseite aus der Fläche (bis 15²), zusammengesetzte Figuren. 1. Stock `vier` (7b, `VIERECK`, Tresore `q-1` bis `q-ex`, weil `v-…` schon bei den Variablen vergeben ist): Beschriften, Vierecke erkennen und Ja/Nein-Aussagen, Winkel (360°, Parallelogramm, Drachen), Fläche g · h und fehlende Grösse. 2. Stock `drei` (7b, `DREIECK`): Beschriften und Höhen, Dreiecke benennen, Winkel (180°), Fläche g · h : 2, fehlende Grösse, zusammengesetzte Figuren. `len:7`, Prüfungen 10.
+- **Weggelassen:** 7c Konstruktionen, Schaufigur.
+- Figuren zeichnet `figSvg` massstabgetreu (Winkel im Bild stimmen genau, allgemeines Viereck über `quadFromAng`).
+- Die drei Stockwerke brauchen Codes in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
+- **Tresor-`id`s müssen im ganzen Spiel eindeutig sein** (Sterne hängen daran).
+- Prozente-Modul (`proz`) seit 19.12.2026 mit `len:6`.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
@@ -138,7 +148,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4h. Titel und Ruf-Stufen (19.12.2026)
 
-- **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Juwelen-Expert/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
+- **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Plan-Prüfer/in, Juwelen-Expert/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
 - **Ruf bleibt** für Fleiss (auch Blitzrunde, Aufwärmen, Wartung) und heisst jetzt **Ruf-Stufe 1–8** (`RANKS`, gleiche Grenzen wie früher die Ränge). Shop-Gegenstände mit `r` hängen weiter daran.
 - Neues Gebäude in `BUILDS` → auch einen Titel in `TITLES` ergänzen.
 
