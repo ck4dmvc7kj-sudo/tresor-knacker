@@ -11,8 +11,9 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Bank | Erdgeschoss | Variablen 1 (Lernziele 2b) | nach der Zentrale oder mit Code |
 | Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
 | Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |
-| Museum | Erdgeschoss | Ganze Zahlen (6a und 6c) | nach dem Lagerhaus oder mit Code |
+| Museum | Erdgeschoss | Negative Zahlen (6a) | nach dem Lagerhaus oder mit Code |
 | Museum | 1. Stock | Überwachungsraum: Koordinaten (6b) | nach der Prüfung darunter oder mit Code |
+| Museum | 2. Stock | Ganze Zahlen: Grundoperationen (6c) | nach der Prüfung darunter oder mit Code |
 | Juwelier | Erdgeschoss, 1. Stock | Brüche, Dezimalzahlen | Tresore folgen |
 
 **Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**

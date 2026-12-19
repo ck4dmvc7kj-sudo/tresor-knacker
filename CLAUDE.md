@@ -121,6 +121,12 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Abzeichen `b-h1` bis `b-h4` für abgeschlossene Aufträge (alle Pflicht-Stockwerke fertig).
 - **Neues Stockwerk:** Die `id` zusätzlich in `areas` des passenden Gebäudes eintragen. Ein neues Gebäude braucht einen Eintrag in `BUILDS` und eine Zeichnung in `bldSvg`.
 
+## 4j. Museum nach dem Unterricht: 6a, 6b, 6c (19.12.2026)
+
+- Ganze Zahlen getrennt: Erdgeschoss `ganz` «Negative Zahlen» (6a: z-1 bis z-5, z-7 Diagramme, Prüfung `z-ex` mit 10 Aufgaben), 1. Stock `koord` (6b), 2. Stock `ganzc` «Ganze Zahlen: Grundoperationen» (6c: z-6, z-8, z-9, z-10, Prüfung `z-exc`, Code-Präfix `PLUSMINUS`, Abzeichen `b-a6`).
+- `ganzc` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
+- Diagramme: 0 °C nur im Liniendiagramm (ein Balken der Höhe 0 wäre unsichtbar).
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».

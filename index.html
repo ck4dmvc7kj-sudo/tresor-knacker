@@ -570,7 +570,7 @@ const WINTER=[['Mittlere Temperatur in Davos',[4,0,-4,-6,-4,-2]],['Mittlere Temp
 function gDia(){let vals,ort;
   do{const[o,b]=pick(WINTER),sh=2*R(-1,1);ort=o;vals=b.map(v=>v+sh+(Math.random()<.25?2*sg():0))}
   while(!vals.some(v=>v<0)||!vals.some(v=>v>0)||vals.some(v=>v<-8||v>8)||!(vals[0]>vals[1]&&vals[1]>=vals[2]&&vals[5]>=vals[4]&&vals[5]>vals[3])||vals.some((v,i)=>i&&Math.abs(v-vals[i-1])>6)||![2,3,4].includes(vals.indexOf(Math.min(...vals))));
-  const line=Math.random()<.5,img=chart(vals,line),t=R(0,2),i=R(0,5),pre=`${ort}. `;
+  const line=vals.includes(0)||Math.random()<.5,img=chart(vals,line),t=R(0,2),i=R(0,5),pre=`${ort}. `;
   if(t===0)return S(`${pre}Wie viel Grad war es im ${MON[i]}?`,vals[i],[],`Suche den ${MON[i]} und lies auf der Höhe ${line?'des Punktes':'des Säulenendes'} links ab: <b>${fmt(vals[i])} °C</b>.`,img);
   if(t===1){const mx=Math.max(...vals),mn=Math.min(...vals);return S(`${pre}Wie viele Grad liegen zwischen dem wärmsten und dem kältesten Monat?`,mx-mn,[],ganzHint(mn,mx,'Grad'),img)}
   let j=R(0,5);while(vals[j]===vals[i])j=(j+1)%6;const[w,k]=vals[i]>vals[j]?[i,j]:[j,i];
@@ -1091,18 +1091,14 @@ const AREAS=[
     {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,g:gEKF},
     {id:'w-4',t:'Ansichten: oben, vorne, rechts',nb:true,g:gAns},
   ]},
-  {id:'ganz',n:'Ganze Zahlen',kap:'6a und 6c',after:true,pre:'MINUS',neg:true,levels:[
+  {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* seit 19.12.2026 getrennt: 6a hier, 6c im Stockwerk «ganzc» nach den Koordinaten */
     {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
     {id:'z-2', t:'Temperaturen',                 g:gTemp},
     {id:'z-3', t:'Gegenzahl und Vergleichen',    len:6,g:gGeg},
     {id:'z-4', t:'Zahlen mit Eigenschaften',     len:6,g:gEig},
     {id:'z-5', t:'Zahlenfolgen über die Null',    len:6,g:gFolge},
-    {id:'z-6', t:'Vorzeichen: −17 − (−27)',      g:gVZ},
     {id:'z-7', t:'Diagramme',                    g:gDia},
-    {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
-    {id:'z-9', t:'Potenzen: (−3)², −3²',         g:gPot},
-    {id:'z-10',t:'Gemischt: −3 · 40 + 250',      g:gGM},
-    {id:'z-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('ganz')},
+    {id:'z-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('ganz')},
   ]},
   {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',levels:[
     {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  g:gKA},
@@ -1113,6 +1109,13 @@ const AREAS=[
     {id:'k-6', t:'Verschieben',                  g:gKV},
     {id:'k-7', t:'Figuren abbilden',             g:gKF},
     {id:'k-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('koord')},
+  ]},
+  {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',after:true,pre:'PLUSMINUS',neg:true,levels:[
+    {id:'z-6', t:'Vorzeichen: −17 − (−27)',      g:gVZ},
+    {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
+    {id:'z-9', t:'Potenzen: (−3)², −3²',         g:gPot},
+    {id:'z-10',t:'Gemischt: −3 · 40 + 250',      g:gGM},
+    {id:'z-exc',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('ganzc')},
   ]},
   {id:'bruch',n:'Brüche',              after:true,pre:'BRUCH',levels:[]},
   {id:'dezi', n:'Dezimalzahlen',       after:true,pre:'DEZI', levels:[]},
@@ -1129,7 +1132,7 @@ const BUILDS=[
    t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
   {id:'lager',n:'Lagerhaus',c:'#d08a52',d:'Grössen, Flächen, Volumen',areas:['groe','flvo'],
    t:'Im Lagerhaus wird gemessen, gewogen und umgerechnet. Wer die Einheiten im Griff hat, kommt an jeden Tresor.'},
-  {id:'mus',n:'Museum',     c:'#a98bd9',d:'Ganze Zahlen, Koordinaten',areas:['ganz','koord'],
+  {id:'mus',n:'Museum',     c:'#a98bd9',d:'Negative Zahlen, Koordinaten, Rechnen mit ganzen Zahlen',areas:['ganz','koord','ganzc'],
    t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
   {id:'juwel',n:'Juwelier', c:'#5fc9b0',d:'Brüche, Dezimalzahlen',areas:['bruch','dezi'],
    t:'Beim Juwelier zählt jedes kleine Teilchen: Brüche und Dezimalzahlen.'}];
@@ -1193,7 +1196,8 @@ const BADGES=[
   {id:'b-r689', s:'8',  n:'Knacknüsse',       d:'6er-, 8er- und 9er-Reihe gemeistert',  c:P=>[6,8,9].every(r=>rowDone(P,r))},
   {id:'b-a0',   s:'EG', n:'Erdgeschoss geprüft',d:'Alle Tresore im Erdgeschoss der Zentrale geöffnet',c:P=>areaDone(P,0)},
   {id:'b-a3',   s:'XY', n:'Alles im Blick',   d:'Alle Tresore im Überwachungsraum geöffnet',c:P=>areaDone(P,'koord')},
-  {id:'b-a2',   s:'−',  n:'Unter Null',       d:'Alle Tresore bei den ganzen Zahlen geöffnet',c:P=>areaDone(P,'ganz')},
+  {id:'b-a2',   s:'−',  n:'Unter Null',       d:'Alle Tresore bei den negativen Zahlen geöffnet',c:P=>areaDone(P,'ganz')},
+  {id:'b-a6',   s:'±',  n:'Vorzeichen-Profi', d:'Alle Tresore beim Rechnen mit ganzen Zahlen geöffnet',c:P=>areaDone(P,'ganzc')},
   {id:'b-a1',   s:'PS', n:'Rechenregeln',     d:'Alle Tresore im 1. Stock der Zentrale geöffnet',    c:P=>areaDone(P,'pvs')},
   {id:'b-var',  s:'x',  n:'Platzhalter',      d:'Alle Tresore bei den Variablen geöffnet',c:P=>areaDone(P,'vari')},
   {id:'b-teil', s:'÷',  n:'Zertifikat Teiler', d:'Weiterbildung «Teiler und Teilbarkeit» abgeschlossen',c:P=>areaDone(P,'teil')},
