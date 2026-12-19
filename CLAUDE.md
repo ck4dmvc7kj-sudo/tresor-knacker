@@ -125,6 +125,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
 - Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code.
 - Neu geöffnete Module: Ergebnis zeigt «Neues Weiterbildungsmodul» und den Knopf «Zur Weiterbildung», die Zentrale hat in der Leiste «Neu», das Modul ein «Neu»-Schild, bis die Zentrale angezeigt wurde (`P.seenM`).
+- Übersicht (`modStat`): In der Gebäude-Leiste steht bei der Zentrale «Erledigt · N Module offen», solange geöffnete Module nicht fertig sind; unter «Weiterbildung» stehen abgeschlossen / offen / noch gesperrt.
 - Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z5` (Grundstücke), `b-z4`.
 - Neues freiwilliges Thema = neues Modul: `extra:true`, `after:true`, `with:'<Stockwerk-id>'`, `kap`, id in `BUILDS[0].areas`, ein Zertifikat-Abzeichen.
 

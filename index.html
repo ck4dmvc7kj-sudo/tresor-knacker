@@ -89,6 +89,7 @@ button.chip:hover{color:var(--ink)}
 .blds small{color:var(--mut);font-size:13px}
 .blds .bsvg{width:36px;flex:none}
 .newb{position:absolute;top:-6px;right:8px;background:var(--bc);color:#111;font-style:normal;font-weight:700;font-size:12px;border-radius:99px;padding:1px 8px}
+.wbs{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0 4px}.wbs .chip{min-height:34px;font-size:14px}.wbs .chip.on{border-color:var(--br);color:var(--br)}
 .wbh{margin:26px 0 12px;padding-top:14px;border-top:2px dashed var(--line)}.wbh h2{margin:0;color:var(--br)}.wbh p{margin:4px 0 0}
 .newm{font-style:normal;font-weight:700;font-size:12px;background:var(--br);color:#111;border-radius:99px;padding:1px 8px;align-self:center}
 .bhead,.auftrag{display:flex;gap:18px;align-items:center;background:var(--pan);border-left:6px solid var(--bc);border-radius:14px;padding:12px 18px;margin-bottom:16px}
@@ -1126,6 +1127,9 @@ const bAreas=b=>BUILDS[b].areas.map(ai);
 const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Modul';const n=bAreas(bOf(a)).filter(i=>i<a&&!AREAS[i].extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
 const fullFloor=x=>`${BUILDS[bOf(x)].n}, ${floorName(x)}`;
 const newMods=P=>AREAS.filter((A,a)=>A.extra&&A.levels.length&&areaOpen(P,a)&&!P.seenM.includes(A.id));
+/* Stand der Weiterbildungsmodule: fertig, offen (noch nicht fertig), gesperrt */
+const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.levels.length);const d=ms.filter(([A,a])=>areaDone(P,a)).length,o=ms.filter(([A,a])=>areaOpen(P,a)&&!areaDone(P,a)).length;return{n:ms.length,d,o,l:ms.length-d-o}};
+const modsTxt=n=>n===1?'1 Modul':`${n} Module`;
 const bOpen=(P,b)=>bAreas(b).some(a=>areaOpen(P,a));
 const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra).every(a=>areaDone(P,a));
 function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
@@ -1314,12 +1318,12 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   if(!h.startsWith('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
-    return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':b===0&&newMods(P).length?'Neues Modul':bDone(P,b)?'Erledigt':ls.length?`${k} von ${ls.length} Tresoren`:'Wird eingerichtet'}</small></span>${op&&(!P.seenB.includes(X.id)||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
+    return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':b===0&&newMods(P).length?'Neues Modul':bDone(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Wird eingerichtet'}</small></span>${op&&(!P.seenB.includes(X.id)||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
   if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
   else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
   const nm=BLD===0?newMods(P).map(A=>A.id):[];let wb=false;
   h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
-    const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2><p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
+    const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk wird gerade eingerichtet. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`:A.after?(bOf(prevFloor(a))!==bOf(a)?`Öffnet sich, sobald du den Auftrag «${BUILDS[bOf(prevFloor(a))].n}» abgeschlossen hast.`:'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.')+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
