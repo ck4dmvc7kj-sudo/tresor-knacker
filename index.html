@@ -540,9 +540,15 @@ function gEig(){const t=R(0,2);
   const a=nz(-20,6);
   if(t===1)return S(`Welches ist die grösste ganze Zahl, die kleiner als ${fmt(a)} ist?`,a-1,[],`Gleich links von ${fmt(a)} liegt <b>${fmt(a-1)}</b>.`+nline(null,null,[a-1]))
   return S(`Welches ist die kleinste ganze Zahl, die grösser als ${fmt(a)} ist?`,a+1,[],`Gleich rechts von ${fmt(a)} liegt <b>${fmt(a+1)}</b>.`+nline(null,null,[a+1]))}
-/* 5 Zahlenfolgen: −36, −29, −22, … */
-function gFolge(){const d=R(2,9)*sg(),s0=d>0?R(-50,-10):R(-5,25),f=[0,1,2,3].map(i=>s0+i*d);
-  return Q(`${f.slice(0,3).map(fmt).join(',  ')},  □`,f[3],[],`Muster: immer ${d>0?'+':'−'}${Math.abs(d)}. Also ${fmt(f[2])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[3])}</b>.`)}
+/* 5 Zahlenfolgen, immer über den Nullpunkt: −11, −4, 3, … ; ab und zu abwechselnd: 5, 7, 4, 6, 3, … (+2, −3) */
+const stp=d=>`${d>0?'+':'−'}${Math.abs(d)}`;
+function gFolge(){let f,h;
+  if(Math.random()<.75){const d=R(2,9)*sg();do{const s0=R(-40,40);f=[0,1,2,3,4].map(i=>s0+i*d)}while(!(Math.min(...f.slice(0,4))<0&&Math.max(...f.slice(0,4))>0));
+    h=`Muster: immer ${stp(d)}. Also ${fmt(f[3])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[4])}</b>.`}
+  else{let a,b;do{a=R(2,9)*sg();b=R(2,9)*-Math.sign(a)}while(Math.abs(a)===Math.abs(b));
+    do{const s0=R(-15,15);f=[s0];for(let i=0;i<6;i++)f.push(f[i]+(i%2?b:a))}while(!(Math.min(...f.slice(0,6))<0&&Math.max(...f.slice(0,6))>0));
+    h=`Muster: abwechselnd ${stp(a)} und ${stp(b)}. Der nächste Schritt ist ${stp(b)}: ${fmt(f[5])} ${b>0?'+':'−'} ${Math.abs(b)} = <b>${fmt(f[6])}</b>.`}
+  const n=f.length-1;return Q(`${f.slice(0,n).map(fmt).join(',  ')},  □`,f[n],[],h)}
 /* 6 Vorzeichen und Rechenzeichen: −17 − (−27), −39 + (−11) */
 function gVZ(){const t=pick([0,0,1,1,2,3]),b=R(2,50);let a=nz(-50,50),q,r,h;if(t>1)a=-Math.abs(a);
   if(t===0){q=`${fmt(a)} − (−${b})`;r=a+b;h=`Minus eine negative Zahl heisst plus: <b>${fmt(a)} − (−${b}) = ${fmt(a)} + ${b} = ${fmt(r)}</b>`}
@@ -1085,7 +1091,7 @@ const AREAS=[
     {id:'z-2', t:'Temperaturen',                 g:gTemp},
     {id:'z-3', t:'Gegenzahl und Vergleichen',    len:6,g:gGeg},
     {id:'z-4', t:'Zahlen mit Eigenschaften',     len:6,g:gEig},
-    {id:'z-5', t:'Zahlenfolgen: −36, −29, −22',  g:gFolge},
+    {id:'z-5', t:'Zahlenfolgen über die Null',    len:6,g:gFolge},
     {id:'z-6', t:'Vorzeichen: −17 − (−27)',      g:gVZ},
     {id:'z-7', t:'Diagramme',                    g:gDia},
     {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
