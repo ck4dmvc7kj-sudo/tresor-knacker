@@ -787,12 +787,16 @@ const UN={
   vol:[['mm³',1],['cm³',1e3],['dm³',1e6],['m³',1e9]]};
 function conv(list,maxF=1000){let i,j;do{i=R(0,list.length-1);j=R(0,list.length-1)}while(i===j||Math.max(list[i][1],list[j][1])/Math.min(list[i][1],list[j][1])>maxF);
   const big=list[i][1]>list[j][1]?list[i]:list[j],sm=big===list[i]?list[j]:list[i],f=big[1]/sm[1];
-  let x=pick([R(2,20),R(2,20),R(11,99)/10,f>=100?R(101,999)/100:R(11,99)/10,f>=1000?R(1,9)/10:R(2,9)/2]);x=+x.toFixed(4);
-  const y=+(x*f).toFixed(4);if(y>=100000||x<0.01)return conv(list,maxF);
+  let x,y;
+  if(f<=1000){x=pick([R(2,20),R(2,20),R(11,99)/10,f>=100?R(101,999)/100:R(11,99)/10,f>=1000?R(1,9)/10:R(2,9)/2]);x=+x.toFixed(4);y=+(x*f).toFixed(4);if(y>=100000||x<0.01)return conv(list,maxF)}
+  else{ /* grosse Sprünge (z.B. mm ↔ km): es geht ums Komma, nicht ums Kopfrechnen */
+    if(Math.random()<.5){y=pick([R(2,99),R(101,999),R(11,99)*10,R(1,9)*1000,R(11,99)*100]);x=+(y/f).toFixed(9)}
+    else{x=pick([R(1,9)/10,R(11,99)/100,R(2,9),R(1,9)/100,R(11,99)/10]);y=+(x*f).toFixed(4)}
+    if(y>=1e7||x<1e-6)return conv(list,maxF)}
   const down=Math.random()<.5,[v,u1,r,u2]=down?[x,big[0],y,sm[0]]:[y,sm[0],x,big[0]];
   const n=Math.round(Math.log10(f));
   return D(`${nf(v)} ${u1} = □ ${u2}`,r,[],`${codeWhy(u1,u2,n,!down)} ${shiftWhy(v,n,!down)} Also ${nf(v)} ${u1} = <b>${nf(r)} ${u2}</b>`)}
-const gLen=()=>conv(UN.len), gGew=()=>conv(UN.kg), gHohl=()=>conv(UN.hohl);
+const gLen=()=>conv(UN.len,1e6), gGew=()=>conv(UN.kg,1e6), gHohl=()=>conv(UN.hohl,1e6); /* bis mm ↔ km, mg ↔ kg, ml ↔ hl */
 /* Komma-Code der Lehrperson: Pfeil = Richtung des Kommas, Zahl = Anzahl Stellen.
    Einheit wird grösser → Zahl wird kleiner → ← ; Einheit wird kleiner → Zahl wird grösser → → */
 const codeTxt=(n,left)=>left?`← ${n}`:`${n} →`;
