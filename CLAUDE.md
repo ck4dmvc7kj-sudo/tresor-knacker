@@ -111,6 +111,15 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Design pro Tresor:** Jeder geöffnete Tresor behält auf der Karte das Tresor-Design und die Lichtfarbe vom Moment des Öffnens (`P.looks`, `stampLooks`). Ältere Spielstände bekommen beim ersten Laden einmalig das gerade ausgerüstete Design.
 - Testen mit anderem Datum: in der Testkopie `today` durch ein verstellbares Datum ersetzen.
 
+## 4g. Gebäude (19.12.2026)
+
+- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord), **Juwelier** (bruch, dezi).
+- Auf der Karte gibt es eine Gebäude-Leiste. Es wird immer nur ein Gebäude gezeigt. Die Stockwerke werden **pro Gebäude ab dem Erdgeschoss** gezählt (`floorName`). Mit Gebäude heisst es `fullFloor`, zum Beispiel «Bank, Erdgeschoss».
+- Ein Gebäude ist offen, sobald eines seiner Stockwerke offen ist. Am Freischalten der Stockwerke ändert sich nichts.
+- **Neuer Auftrag:** Nach dem Öffnen eines neuen Gebäudes zeigt das Ergebnis einen Knopf «Neuer Auftrag: …». Auf der Karte erscheint eine Auftragskarte mit Bild und «Auftrag annehmen» (`P.seenB`). Alte Spielstände setzen alle schon offenen Gebäude auf gesehen.
+- Abzeichen `b-h1` bis `b-h4` für abgeschlossene Aufträge (alle Pflicht-Stockwerke fertig).
+- **Neues Stockwerk:** Die `id` zusätzlich in `areas` des passenden Gebäudes eintragen. Ein neues Gebäude braucht einen Eintrag in `BUILDS` und eine Zeichnung in `bldSvg`.
+
 ## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)
 
 Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwerke folgen dieser Reihenfolge; Fortschritt hängt an festen `id`s, nicht an der Nummer (Stocknummer wird in `floorName` gezählt, Zusatzräume zählen nicht).

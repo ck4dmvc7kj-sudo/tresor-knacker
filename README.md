@@ -22,6 +22,8 @@ Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbo
 
 ## Lehrerbereich und Codes
 
+Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag der Firma: Zentrale, Bank, Lagerhaus, Museum und Juwelier. Auf der Karte wählt man das Gebäude oben aus, und die Stockwerke werden in jedem Gebäude ab dem Erdgeschoss gezählt. Öffnet sich ein neues Gebäude, erscheint «Neuer Auftrag».
+
 Auf der Karte steht bei jedem Stockwerk das Kapitel im Lehrmittel (z.B. «Kapitel 2c»).
 
 Jedes Stockwerk öffnet sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist (Zusatzräume muss man dafür nicht machen). Mit einem Code kann die Lehrperson ein Stockwerk früher öffnen, zum Beispiel wenn jemand unten noch nicht fertig ist, die Klasse aber schon weiter ist.

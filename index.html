@@ -80,8 +80,22 @@ button.chip:hover{color:var(--ink)}
 .mission.warm{border-color:var(--line)}
 .mission p{margin:4px 0 0}
 .bar{height:12px;border-radius:7px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
+.blds{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px;scrollbar-width:thin}
+.blds button{position:relative;flex:1 0 150px;display:flex;gap:10px;align-items:center;text-align:left;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:8px 12px;min-height:64px;color:var(--ink)}
+.blds button[aria-selected=true]{border-color:var(--bc);background:color-mix(in srgb,var(--bc) 14%,var(--pan))}
+.blds button:disabled{opacity:.5}
+.blds b{display:flex;gap:4px;align-items:center;font-family:var(--hd);font-size:17px}
+.blds small{color:var(--mut);font-size:13px}
+.blds .bsvg{width:36px;flex:none}
+.newb{position:absolute;top:-6px;right:8px;background:var(--bc);color:#111;font-style:normal;font-weight:700;font-size:12px;border-radius:99px;padding:1px 8px}
+.bhead,.auftrag{display:flex;gap:18px;align-items:center;background:var(--pan);border-left:6px solid var(--bc);border-radius:14px;padding:12px 18px;margin-bottom:16px}
+.bhead .bsvg{width:76px;flex:none}.bhead h2,.auftrag h2{margin:0;color:var(--bc)}.bhead p{margin:2px 0 0}
+.bhead small,.auftrag small{text-transform:uppercase;letter-spacing:.08em;font-size:12px;color:var(--mut)}
+.auftrag{padding:20px 24px;background:color-mix(in srgb,var(--bc) 12%,var(--pan))}.auftrag .bsvg{width:min(36vw,180px);flex:none}.auftrag p{font-size:18px}
+@media(prefers-reduced-motion:no-preference){.auftrag .bsvg{animation:rise .7s ease-out}}
+@keyframes rise{from{transform:translateY(16px);opacity:0}}
 .floor{background:linear-gradient(#1b222c,#151b23);border:2px solid var(--line);border-radius:18px;margin-bottom:16px;overflow:hidden}
-.fhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;background:#0c1015;border-bottom:2px solid var(--line)}
+.fhead{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:baseline;padding:14px 18px;background:#0c1015;border-bottom:2px solid var(--line);box-shadow:inset 5px 0 0 var(--bc,transparent)}
 .fhead h3{margin:0;font-size:22px}
 .fl{font-family:var(--hd);color:var(--br);font-size:15px;min-width:7.5em}
 .fhead small{margin-left:auto}
@@ -390,10 +404,11 @@ let DB={profiles:[],cur:null,sound:true};
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 const prof=()=>DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',looks:{},badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',looks:{},seenB:['zent'],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');stampLooks(n);return n};
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
+  return n};
 
 /* ---------- 1×1-Kernaufgaben (adaptiv) ---------- */
 const TEN=[1,2,3,4,5,6,7,8,9,10], CORE=[2,3,4,5,6,7,8,9];
@@ -975,7 +990,32 @@ const AREAS=[
 const LV={};AREAS.forEach((A,a)=>A.levels.forEach((L,i)=>{L.a=a;L.i=i;LV[L.id]=L}));
 const ALL=AREAS.flatMap(A=>A.levels);
 const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
-const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Zusatzraum';const n=AREAS.slice(0,a).filter(A=>!A.extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
+/* Gebäude = Aufträge der Firma. Jedes Gebäude fasst Stockwerke zusammen (feste ids in AREAS).
+   Die Stockwerke werden pro Gebäude ab dem Erdgeschoss gezählt. */
+const BUILDS=[
+  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs'],
+   t:'In der Zentrale der Firma lernst du das Handwerk: das 1×1, die Begriffe und die Rechenregeln.'},
+  {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Teiler',areas:['vari','teil','teilx'],
+   t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
+  {id:'lager',n:'Lagerhaus',c:'#d08a52',d:'Grössen, Flächen, Volumen',areas:['groe','proz','flvo'],
+   t:'Im Lagerhaus wird gemessen, gewogen und umgerechnet. Wer die Einheiten im Griff hat, kommt an jeden Tresor.'},
+  {id:'mus',n:'Museum',     c:'#a98bd9',d:'Ganze Zahlen, Koordinaten',areas:['ganz','koord'],
+   t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
+  {id:'juwel',n:'Juwelier', c:'#5fc9b0',d:'Brüche, Dezimalzahlen',areas:['bruch','dezi'],
+   t:'Beim Juwelier zählt jedes kleine Teilchen: Brüche und Dezimalzahlen.'}];
+const bOf=x=>{const id=AREAS[ai(x)].id;return BUILDS.findIndex(B=>B.areas.includes(id))};
+const bAreas=b=>BUILDS[b].areas.map(ai);
+const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Zusatzraum';const n=bAreas(bOf(a)).filter(i=>i<a&&!AREAS[i].extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
+const fullFloor=x=>`${BUILDS[bOf(x)].n}, ${floorName(x)}`;
+const bOpen=(P,b)=>bAreas(b).some(a=>areaOpen(P,a));
+const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra).every(a=>areaDone(P,a));
+function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
+  `<rect x="38" y="10" width="44" height="72" rx="3" fill="${c}"/>${[0,1,2,3,4].map(r=>[0,1,2].map(k=>`<rect x="${44+k*12}" y="${17+r*12}" width="7" height="7" fill="${w}"/>`).join('')).join('')}<rect x="54" y="70" width="12" height="12" fill="${w}"/>`,
+  `<path d="M22 34 60 12l38 22Z" fill="${c}"/><rect x="24" y="34" width="72" height="6" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${30+k*18}" y="42" width="7" height="30" fill="${c}"/>`).join('')}<rect x="20" y="72" width="80" height="5" fill="${c}"/><rect x="16" y="77" width="88" height="5" fill="${c}"/>`,
+  `<path d="M14 40 34 26v14l20-14v14l20-14v14l20-14v56H14Z" fill="${c}"/><rect x="40" y="52" width="40" height="30" fill="${w}"/>${[0,1,2,3].map(k=>`<rect x="40" y="${56+k*7}" width="40" height="2" fill="${c}"/>`).join('')}`,
+  `<path d="M40 30a20 20 0 0 1 40 0Z" fill="${c}"/><rect x="58" y="4" width="4" height="8" fill="${c}"/><rect x="28" y="30" width="64" height="6" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${32+k*13}" y="38" width="5" height="34" fill="${c}"/>`).join('')}<rect x="24" y="72" width="72" height="10" fill="${c}"/>`,
+  `<rect x="24" y="30" width="72" height="52" fill="${c}"/><path d="M20 22h80l-6 12H26Z" fill="${c}" opacity=".7"/><path d="M60 40l10 9-10 13-10-13Z" fill="${w}"/><rect x="34" y="64" width="16" height="18" fill="${w}"/><rect x="70" y="64" width="16" height="18" fill="${w}"/>`][b]||'';
+  return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.find(L=>L.ex);return ls.length>0&&(ex&&(P.stars[ex.id]||0)>=1||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht, auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Zusatzraum öffnet sich, wenn das Stockwerk direkt davor ganz geöffnet ist. Der Code öffnet ein Stockwerk früher. */
@@ -1013,14 +1053,18 @@ const BADGES=[
   {id:'b-d7',   s:'7T', n:'Ganze Woche',      d:'7 Tage hintereinander geübt',          c:P=>P.days.streak>=7},
   {id:'b-r7',   s:'7',  n:'7er-Profi',        d:'Die ganze 7er-Reihe gemeistert',       c:P=>rowDone(P,7)},
   {id:'b-r689', s:'8',  n:'Knacknüsse',       d:'6er-, 8er- und 9er-Reihe gemeistert',  c:P=>[6,8,9].every(r=>rowDone(P,r))},
-  {id:'b-a0',   s:'EG', n:'Erdgeschoss geprüft',d:'Alle Tresore im Erdgeschoss geöffnet',c:P=>areaDone(P,0)},
+  {id:'b-a0',   s:'EG', n:'Erdgeschoss geprüft',d:'Alle Tresore im Erdgeschoss der Zentrale geöffnet',c:P=>areaDone(P,0)},
   {id:'b-a3',   s:'XY', n:'Alles im Blick',   d:'Alle Tresore im Überwachungsraum geöffnet',c:P=>areaDone(P,'koord')},
   {id:'b-a2',   s:'−',  n:'Unter Null',       d:'Alle Tresore bei den ganzen Zahlen geöffnet',c:P=>areaDone(P,'ganz')},
-  {id:'b-a1',   s:'PS', n:'Rechenregeln',     d:'Alle Tresore im 1. Stock geöffnet',    c:P=>areaDone(P,'pvs')},
+  {id:'b-a1',   s:'PS', n:'Rechenregeln',     d:'Alle Tresore im 1. Stock der Zentrale geöffnet',    c:P=>areaDone(P,'pvs')},
   {id:'b-var',  s:'x',  n:'Platzhalter',      d:'Alle Tresore bei den Variablen geöffnet',c:P=>areaDone(P,'vari')},
   {id:'b-teil', s:'÷',  n:'Teilbar',          d:'Alle Tresore bei Teiler und Teilbarkeit geöffnet',c:P=>areaDone(P,'teil')},
   {id:'b-mass', s:'kg', n:'Umrechner',        d:'Alle Tresore bei den Grössen geöffnet',c:P=>areaDone(P,'groe')},
   {id:'b-raum', s:'m³', n:'Raumwunder',       d:'Alle Tresore bei Flächen und Volumen geöffnet',c:P=>areaDone(P,'flvo')},
+  {id:'b-h1',   s:'Z',  n:'Ausgebildet',      d:'Den Auftrag Zentrale abgeschlossen',   c:P=>bDone(P,0)},
+  {id:'b-h2',   s:'B',  n:'Bank geprüft',     d:'Den Auftrag Bank abgeschlossen',       c:P=>bDone(P,1)},
+  {id:'b-h3',   s:'L',  n:'Lager geprüft',    d:'Den Auftrag Lagerhaus abgeschlossen',  c:P=>bDone(P,2)},
+  {id:'b-h4',   s:'M',  n:'Museum geprüft',   d:'Den Auftrag Museum abgeschlossen',     c:P=>bDone(P,3)},
   {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Einen Zusatzraum ganz geöffnet',      c:P=>areaDone(P,'teil')||areaDone(P,'teilx')||areaDone(P,'proz')},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
@@ -1079,7 +1123,7 @@ function applyPanel(eq){const k=panelOf(eq),u=document.querySelector('.unit');
 /* Freischaltung: r = ab Rang (Index in RANKS), a = wenn dieses Stockwerk fertig ist */
 const inSeason=it=>{if(!it.when)return true;const d=today().slice(5),[f,t]=it.when;return f<=t?d>=f&&d<=t:d>=f||d<=t};
 const avail=(P,it)=>(it.r==null||rankOf(P.xp).i>=it.r)&&(it.a==null||areaDone(P,it.a))&&inSeason(it);
-const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab Rang ${RANKS[it.r][1]}`:`${floorName(it.a)} fertig`;
+const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab Rang ${RANKS[it.r][1]}`:`${fullFloor(it.a)} fertig`;
 const availCount=P=>Object.values(SHOP).flat().filter(it=>avail(P,it)).length;
 const item=(k,id)=>SHOP[k].find(x=>x.id===id)||SHOP[k][0];
 const lightOf=eq=>item('l',eq.l).c;
@@ -1116,7 +1160,7 @@ const applyLight=eq=>document.documentElement.style.setProperty('--lc',lightOf(e
 
 /* ---------- Bildschirme ---------- */
 function show(id){for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;scrollTo(0,0)}
-let TAB='map';
+let TAB='map',BLD=null;
 function home(tab){if(tab)TAB=tab;show('s-home');applyLight(prof().eq);renderTop();
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===TAB);
   for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!=='p-'+TAB;
@@ -1141,13 +1185,18 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: Tresor ${cur.i+1}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
   const bon=P.warm!==today();
   if(!h.startsWith('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
-  h+=AREAS.map((A,a)=>{const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
+  if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
+  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
+    return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':bDone(P,b)?'Erledigt':ls.length?`${k} von ${ls.length} Tresoren`:'Wird eingerichtet'}</small></span>${op&&!P.seenB.includes(X.id)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
+  if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
+  else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
+  h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk wird gerade eingerichtet. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
-    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?'Freiwilliger Zusatzraum. Öffnet sich zusammen mit dem Stockwerk darunter.':A.after?'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.'+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p><button class="chip" data-act="code">Code eingeben</button>`;
+    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?'Freiwilliger Zusatzraum. Öffnet sich zusammen mit dem Stockwerk darunter.':A.after?(bOf(prevFloor(a))!==bOf(a)?`Öffnet sich, sobald du den Auftrag «${BUILDS[bOf(prevFloor(a))].n}» abgeschlossen hast.`:'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.')+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p><button class="chip" data-act="code">Code eingeben</button>`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>`}).join('')}</div>`;
-    return `<section class="floor${open?'':' shut'}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
+    return `<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h}
 
 function renderBlitz(){const P=prof();
@@ -1183,7 +1232,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   const A=AREAS[a];
   if(areaOpen(P,a)){dlg({t:`Das Stockwerk «${A.n}» ist für dich schon offen.`});return}
   P.areas.push(A.id);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
-  dlg({t:`Freigeschaltet: ${floorName(a)}, «${A.n}».`+(A.levels.length?' Die Tresore gehen dort wieder der Reihe nach auf.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
+  dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}».`+(A.levels.length?' Die Tresore gehen dort wieder der Reihe nach auf.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
 /* ---------- Spielrunde ---------- */
 let RD=null,LAST=null,timerI=null,busy=false;
@@ -1196,7 +1245,7 @@ function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q
 function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex&&!L.nb)).g()}
 function startRound(mode,id){clearInterval(timerI);busy=false;
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
-  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${floorName(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
+  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
   else if(mode==='warm'){RD.qs=warmQs();RD.title='Aufwärmen: 5 Aufgaben'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
@@ -1258,7 +1307,7 @@ function nextQ(){RD.i++;RD.inp='';RD.st='ask';
   if(RD.mode==='blitz'){if(Date.now()>=RD.end)return;if(RD.i>=RD.qs.length)RD.qs.push(blitzQ())}
   else if(RD.i>=RD.qs.length||(RD.mode==='place'&&RD.fails.length>=2&&RD.qs[RD.i].grp!==RD.qs[RD.i-1].grp)){finish();return}
   renderQ()}
-function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a0=AREAS.map((A,a)=>areaOpen(P,a)),v0=availCount(P);RD=null;
+function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a0=AREAS.map((A,a)=>areaOpen(P,a)),b0=BUILDS.map((B,b)=>bOpen(P,b)),v0=availCount(P);RD=null;
   const info={stars:null,rows:[],btns:[],badges:[],open:false};
   if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0;
     if(s>prev)P.stars[L.id]=s;if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
@@ -1285,7 +1334,8 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,a
   info.rows=[['Ruf','+'+rd.xp],['Goldbarren','+'+rd.gold],['Beste Serie',rd.maxs]];
   const r1=rankOf(P.xp);if(r1.i>r0){info.rows.push(['Neuer Rang',r1.n]);info.cheer=true}
   const nv=availCount(P)-v0;if(nv>0){info.rows.push(['Neue Ausrüstung',nv===1?'1 Gegenstand':nv+' Gegenstände']);info.cheer=true}
-  AREAS.forEach((A,a)=>{if(!a0[a]&&areaOpen(P,a)){info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
+  AREAS.forEach((A,a)=>{if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
+  BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
   stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
   show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;
   $('rsafe').innerHTML=safeSvg(P.eq.d,false,info.stars??(info.open||info.cheer?2:0));
@@ -1308,7 +1358,7 @@ function renderTeach(){const T=$('teach');
       <form class="tform" id="tf"><div><label for="tp1">Passwort</label><input id="tp1" type="password" autocomplete="current-password"></div><div class="err" id="terr"></div><button class="btn" type="submit">Anmelden</button></form>`;
     $('tp1').focus();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
-  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${floorName(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
+  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
   T.innerHTML=`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
     <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
@@ -1339,7 +1389,7 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
   if(ex.length)dlg({t:`${ex.map(p=>'«'+p.name.slice(0,16)+'»').join(', ')} gibt es auf diesem Gerät schon. Mit dem Stand aus der Datei ersetzen?`,yes:'Ersetzen',fn:go,danger:true});else go()});
 
 /* ---------- Ereignisse ---------- */
-function enter(){const P=prof();if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
+function enter(){const P=prof();BLD=null;if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
   home('map')}
 const ACT={
   ch:v=>choose(+v),
@@ -1351,6 +1401,8 @@ const ACT={
   switch:()=>{show('s-prof');renderProfiles()},
   tab:v=>home(v),
   map:()=>home('map'),
+  bld:v=>{BLD=+v;home('map')},
+  seenb:v=>{const P=prof();if(!P.seenB.includes(v))P.seenB.push(v);save();renderMap()},
   level:v=>LV[v]&&startRound('lvl',v),
   place:()=>startRound('place'),
   noplace:()=>{prof().placed=true;save();home('map')},
