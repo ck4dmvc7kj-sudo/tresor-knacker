@@ -741,7 +741,11 @@ function why(n,d){const s=String(n);
 function teilQ(ds){const d=pick(ds),yes=Math.random()<(d===3||d===9?.35:.5);let n; /* bei 3 und 9 weniger «Ja» */
   do n=R(102,9998);while((n%d===0)!==yes);
   return JN(`Ist ${fmt(n)} durch ${d} teilbar?`,yes,`Regel für ${d}: ${RULE[d]} ${why(n,d)} Also <b>${yes?'Ja':'Nein'}</b>.`)}
-const gT2510=()=>teilQ([2,5,10]), gT39=()=>teilQ([3,9]), gT48=()=>teilQ([4,8]), gT6=()=>teilQ([6,3,2]);
+const gT2510=()=>teilQ([2,5,10]), gT39=()=>teilQ([3,9]), gT6=()=>teilQ([6,3,2]);
+/* 4 und 8 einfach: die Endzahl liegt in der 4er- bzw. 8er-Reihe bis 10 · 4 / 10 · 8 (oder knapp daneben) */
+function gT48(){const d=Math.random()<.6?4:8,yes=Math.random()<.5,k=R(1,10);let e=d*k;if(!yes)e+=pick(d===4?[1,2,3]:[2,4,6]);
+  const n=d===4?R(1,9)*100+e:R(1,9)*1000+e,tail=String(n).slice(d===4?-2:-3);
+  return JN(`Ist ${fmt(n)} durch ${d} teilbar?`,n%d===0,`Regel für ${d}: ${RULE[d]} Hier: ${+tail}. ${n%d?`${+tail} ist nicht in der ${d}er-Reihe`:`${+tail} = ${(+tail)/d} · ${d}`}. Also <b>${n%d?'Nein':'Ja'}</b>.`)}
 function gTmix(){if(Math.random()<.5)return teilQ([2,3,4,5,6,8,9,10]);
   const d=pick([3,4,6,9]);let ok;do ok=R(102,999);while(ok%d);const no=[];while(no.length<3){const v=R(102,999);if(v%d&&!no.includes(v))no.push(v)}
   return C(`Welche Zahl ist durch ${d} teilbar?`,String(ok),no.map(String),`Regel für ${d}: ${RULE[d]} ${why(ok,d)} Also <b>${ok}</b>.`)}
