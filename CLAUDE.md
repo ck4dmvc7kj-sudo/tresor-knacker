@@ -100,7 +100,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4f. Shop-Specials (18.12.2026)
 
-- Bedienfeld **Regenbogen** (`k-regen`, ab Rang Prüfteam, 350): jede Taste eine Farbe (Klasse `rb`).
+- Bedienfeld **Regenbogen** (`k-regen`, ab Ruf-Stufe 4, 350): jede Taste eine Farbe (Klasse `rb`).
 - **Zeitlich begrenzte Specials:** Gegenstand mit `when:['MM-TT','MM-TT']` und `till` (Text). Nur in dieser Zeit im Shop sichtbar und kaufbar; gekauft bleibt er für immer. Das Spiel ändert nie selbst das Aussehen, nur was man kauft und auswählt.
 - Specials (je ein Bedienfeld und ein Werkzeug, je 150 bzw. 120 Goldbarren):
   - Weihnachten 1.12.–6.1.: **Winterzauber** (`k-winter`), **Tannenbaum** (`w-tanne`)
@@ -119,6 +119,12 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Neuer Auftrag:** Nach dem Öffnen eines neuen Gebäudes zeigt das Ergebnis einen Knopf «Neuer Auftrag: …». Auf der Karte erscheint eine Auftragskarte mit Bild und «Auftrag annehmen» (`P.seenB`). Alte Spielstände setzen alle schon offenen Gebäude auf gesehen.
 - Abzeichen `b-h1` bis `b-h4` für abgeschlossene Aufträge (alle Pflicht-Stockwerke fertig).
 - **Neues Stockwerk:** Die `id` zusätzlich in `areas` des passenden Gebäudes eintragen. Ein neues Gebäude braucht einen Eintrag in `BUILDS` und eine Zeichnung in `bldSvg`.
+
+## 4h. Titel und Ruf-Stufen (19.12.2026)
+
+- **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Juwelen-Expert/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
+- **Ruf bleibt** für Fleiss (auch Blitzrunde, Aufwärmen, Wartung) und heisst jetzt **Ruf-Stufe 1–8** (`RANKS`, gleiche Grenzen wie früher die Ränge). Shop-Gegenstände mit `r` hängen weiter daran.
+- Neues Gebäude in `BUILDS` → auch einen Titel in `TITLES` ergänzen.
 
 ## 4d. Neue Reihenfolge nach dem Unterricht (18.12.2026)
 
