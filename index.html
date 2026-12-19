@@ -911,15 +911,17 @@ function gNetz(){const yes=Math.random()<.5,easy=Math.random()<.3,blk=c=>{const 
 
 /* Körper als Schrägbild: V = Ecken (x, y nach oben, z nach hinten), hid = verdeckte Ecken (ihre Kanten gestrichelt) */
 const BODY={
-  wuerfel:{n:'Würfel',ar:['dieser','diesem'],V:[[0,0,0],[2.4,0,0],[2.4,2.4,0],[0,2.4,0],[0,0,2.4],[2.4,0,2.4],[2.4,2.4,2.4],[0,2.4,2.4]],hid:[4],box:true,
+  wuerfel:{n:'Würfel',ar:['dieser Würfel','diesem Würfel'],dis:['Quader','Dreiecksprisma','quadratische Pyramide'],V:[[0,0,0],[2.4,0,0],[2.4,2.4,0],[0,2.4,0],[0,0,2.4],[2.4,0,2.4],[2.4,2.4,2.4],[0,2.4,2.4]],hid:[4],box:true,
     c:[8,12,6],why:['4 oben + 4 unten = 8 Ecken','4 oben + 4 unten + 4 senkrechte = 12 Kanten','oben, unten, vorne, hinten, links, rechts = 6 Flächen']},
-  quader:{n:'Quader',ar:['dieser','diesem'],V:[[0,0,0],[3.6,0,0],[3.6,1.6,0],[0,1.6,0],[0,0,1.8],[3.6,0,1.8],[3.6,1.6,1.8],[0,1.6,1.8]],hid:[4],box:true,
+  quader:{n:'Quader',ar:['dieser Quader','diesem Quader'],dis:['Würfel','Sechseckprisma','quadratische Pyramide'],V:[[0,0,0],[3.6,0,0],[3.6,1.6,0],[0,1.6,0],[0,0,1.8],[3.6,0,1.8],[3.6,1.6,1.8],[0,1.6,1.8]],hid:[4],box:true,
     c:[8,12,6],why:['4 oben + 4 unten = 8 Ecken','4 oben + 4 unten + 4 senkrechte = 12 Kanten','oben, unten, vorne, hinten, links, rechts = 6 Flächen']},
-  prisma:{n:'Prisma',ar:['dieses','diesem'],V:[[0,0,0],[3,0,0],[1.2,0,2.2],[0,2.6,0],[3,2.6,0],[1.2,2.6,2.2]],E:[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]],hid:[2],
+  prisma:{n:'Dreiecksprisma',ar:['dieses Dreiecksprisma','diesem Dreiecksprisma'],dis:['Dreieckspyramide','Sechseckprisma','Quader'],V:[[0,0,0],[3,0,0],[1.2,0,2.2],[0,2.6,0],[3,2.6,0],[1.2,2.6,2.2]],E:[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]],hid:[2],
     F:{g:[0,1,2],d:[3,4,5],s:[0,1,4,3]},c:[6,9,5],why:['3 unten + 3 oben = 6 Ecken','3 unten + 3 oben + 3 senkrechte = 9 Kanten','2 Dreiecke + 3 Rechtecke = 5 Flächen']},
-  pyr4:{n:'Pyramide',ar:['diese','dieser'],V:[[0,0,0],[2.8,0,0],[2.8,0,2.6],[0,0,2.6],[1.4,2.8,1.3]],E:[[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]],hid:[3],
+  hex:{n:'Sechseckprisma',ar:['dieses Sechseckprisma','diesem Sechseckprisma'],dis:['Dreiecksprisma','Quader','Sechseckpyramide'],V:[[2.8,0,1.2],[2.1,0,2.24],[0.7,0,2.24],[0.0,0,1.2],[0.7,0,0.16],[2.1,0,0.16],[2.8,2.4,1.2],[2.1,2.4,2.24],[0.7,2.4,2.24],[0.0,2.4,1.2],[0.7,2.4,0.16],[2.1,2.4,0.16]],E:[[4,5],[5,0],[0,1],[1,2],[2,3],[3,4],[6,7],[7,8],[8,9],[9,10],[10,11],[11,6],[0,6],[1,7],[2,8],[3,9],[4,10],[5,11]],hid:[1,2],vm:0,
+    F:{g:[0,1,2,3,4,5],d:[6,7,8,9,10,11],s:[4,5,11,10]},c:[12,18,8],why:['6 unten + 6 oben = 12 Ecken','6 unten + 6 oben + 6 senkrechte = 18 Kanten','2 Sechsecke + 6 Rechtecke = 8 Flächen']},
+  pyr4:{n:'quadratische Pyramide',ar:['diese quadratische Pyramide','dieser quadratischen Pyramide'],dis:['Dreieckspyramide','Quader','Dreiecksprisma'],V:[[0,0,0],[2.8,0,0],[2.8,0,2.6],[0,0,2.6],[1.4,2.8,1.3]],E:[[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]],hid:[3],
     F:{g:[0,1,2,3],s:[0,1,4]},c:[5,8,5],why:['4 unten + 1 Spitze = 5 Ecken','4 unten + 4 zur Spitze = 8 Kanten','1 Quadrat + 4 Dreiecke = 5 Flächen']},
-  pyr3:{n:'Pyramide',ar:['diese','dieser'],V:[[0,0,0],[3,0,0],[1,0,2.2],[1.3,2.7,0.8]],E:[[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]],hid:[2],
+  pyr3:{n:'Dreieckspyramide',ar:['diese Dreieckspyramide','dieser Dreieckspyramide'],dis:['quadratische Pyramide','Dreiecksprisma','Sechseckpyramide'],V:[[0,0,0],[3,0,0],[1,0,2.2],[1.3,2.7,0.8]],E:[[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]],hid:[2],
     F:{g:[0,1,2],s:[0,1,3]},c:[4,6,4],why:['3 unten + 1 Spitze = 4 Ecken','3 unten + 3 zur Spitze = 6 Kanten','4 Dreiecke = 4 Flächen']}};
 for(const b of Object.values(BODY))if(b.box){b.E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];b.F={g:[0,1,5,4],d:[3,2,6,7],s:[0,1,2,3]}}
 function bodySvg(b,mark){const k=.45,s=46,P=([x,y,z])=>[20+s*(x+k*z),200-s*(y+k*z)],V=b.V.map(P),pt=i=>V[i].map(v=>v.toFixed(1)).join(',');
@@ -934,21 +936,28 @@ function bodyNet(t){const u=26,R=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];le
   if(t==='wuerfel')P=[R(1,0,1,1),R(0,1,1,1),R(1,1,1,1),R(2,1,1,1),R(3,1,1,1),R(1,2,1,1)];
   if(t==='quader')P=[R(1,0,2,1),R(0,1,1,1.5),R(1,1,2,1.5),R(3,1,1,1.5),R(4,1,2,1.5),R(1,2.5,2,1)];
   if(t==='prisma')P=[R(0,1,1.6,2),R(1.6,1,1.6,2),R(3.2,1,1.6,2),[[1.6,1],[3.2,1],[2.4,-.4]],[[1.6,3],[3.2,3],[2.4,4.4]]];
+  if(t==='hex'){const h=.866;P=[0,1,2,3,4,5].map(i=>R(i,1,1,2));P.push([[2,1],[3,1],[3.5,1-h],[3,1-2*h],[2,1-2*h],[1.5,1-h]],[[2,3],[3,3],[3.5,3+h],[3,3+2*h],[2,3+2*h],[1.5,3+h]])}
   if(t==='pyr4')P=[R(1.4,1.4,2,2),[[1.4,1.4],[3.4,1.4],[2.4,0]],[[1.4,3.4],[3.4,3.4],[2.4,4.8]],[[1.4,1.4],[1.4,3.4],[0,2.4]],[[3.4,1.4],[3.4,3.4],[4.8,2.4]]];
   if(t==='pyr3')P=[[[1.5,0],[3,2.6],[0,2.6]],[[0,2.6],[3,2.6],[1.5,5.2]].map(([x,y])=>[x,y]),[[1.5,0],[0,2.6],[-1.5,0]],[[1.5,0],[3,2.6],[4.5,0]]];
   const all=P.flat(),x0=Math.min(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),x1=Math.max(...all.map(p=>p[0])),y1=Math.max(...all.map(p=>p[1]));
   return `<svg viewBox="${x0*u-4} ${y0*u-4} ${(x1-x0)*u+8} ${(y1-y0)*u+8}" style="max-width:260px" aria-hidden="true">${P.map(p=>`<polygon points="${p.map(([x,y])=>`${x*u},${y*u}`).join(' ')}" fill="${WG}" fill-opacity=".35" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`).join('')}</svg>`}
-const NAMES=['Würfel','Quader','Prisma','Pyramide'];
-function gKoerper(){const t=pick(Object.keys(BODY)),b=BODY[t];
-  const tip={Würfel:'Ein Würfel hat 6 gleich grosse Quadrate als Flächen.',Quader:'Ein Quader hat 6 Rechtecke; gegenüberliegende sind gleich.',Prisma:'Ein Prisma hat unten und oben die gleiche Fläche (hier ein Dreieck), dazwischen Rechtecke.',Pyramide:'Eine Pyramide hat eine Grundfläche und Dreiecke, die sich in der Spitze treffen.'}[b.n];
-  if(Math.random()<.5)return C('Wie heisst dieser Körper?',b.n,NAMES,`Das ist ein <b>${b.n}</b>. ${tip}`,false,bodySvg(b));
-  return C('Welcher Körper entsteht aus diesem Netz?',b.n,NAMES,`Aus diesem Netz entsteht ein <b>${b.n}</b>. ${tip}`,false,bodyNet(t))}
+/* genaue Namen mit Grundfläche (Wunsch der Lehrperson): Dreiecksprisma, Sechseckprisma, quadratische Pyramide, Dreieckspyramide */
+const capF=w=>w[0].toUpperCase()+w.slice(1);
+function gKoerper(){const t=pick(Object.keys(BODY)),b=BODY[t],nm=capF(b.n),ein=/Pyramide$/.test(b.n)?'eine':'ein';
+  const tip={wuerfel:'Ein Würfel hat 6 gleich grosse Quadrate als Flächen.',quader:'Ein Quader hat 6 Rechtecke; gegenüberliegende sind gleich.',
+    prisma:'Ein Prisma hat unten und oben die gleiche Fläche, dazwischen Rechtecke. Hier sind Grund- und Deckfläche Dreiecke, also ein Dreiecksprisma.',
+    hex:'Ein Prisma hat unten und oben die gleiche Fläche, dazwischen Rechtecke. Hier sind Grund- und Deckfläche Sechsecke, also ein Sechseckprisma.',
+    pyr4:'Eine Pyramide hat eine Grundfläche und Dreiecke, die sich in der Spitze treffen. Hier ist die Grundfläche ein Quadrat.',
+    pyr3:'Eine Pyramide hat eine Grundfläche und Dreiecke, die sich in der Spitze treffen. Hier ist auch die Grundfläche ein Dreieck.'}[t];
+  const opts=[nm,...b.dis.map(capF)];
+  if(Math.random()<.5)return C('Wie heisst dieser Körper genau?',nm,opts,`Das ist ${ein} <b>${b.n}</b>. ${tip}`,false,bodySvg(b));
+  return C('Welcher Körper entsteht aus diesem Netz?',nm,opts,`Aus diesem Netz entsteht ${ein} <b>${b.n}</b>. ${tip}`,false,bodyNet(t))}
 function gEKF(){const t=pick(Object.keys(BODY)),b=BODY[t];
   if(Math.random()<.55){const w=R(0,2),wd=['Ecken','Kanten','Flächen'][w];
-    return S(`Wie viele ${wd} hat ${b.ar[0]} ${b.n}?`,b.c[w],[],`${b.why[w].replace(/= (\d+)/,'= <b>$1')}</b>. Verdeckte Kanten sind gestrichelt.`,bodySvg(b))}
-  const opts=[['Ecke',{v:1}],['Kante',{e:b.E[0]}],['Grundfläche',{f:b.F.g}],['Seitenfläche',{f:b.F.s}]];if(b.F.d)opts.push(['Deckfläche',{f:b.F.d}]);
+    return S(`Wie viele ${wd} hat ${b.ar[0]}?`,b.c[w],[],`${b.why[w].replace(/= (\d+)/,'= <b>$1')}</b>. Verdeckte Kanten sind gestrichelt.`,bodySvg(b))}
+  const opts=[['Ecke',{v:b.vm??1}],['Kante',{e:b.E[0]}],['Grundfläche',{f:b.F.g}],['Seitenfläche',{f:b.F.s}]];if(b.F.d)opts.push(['Deckfläche',{f:b.F.d}]);
   const[a,m]=pick(opts),def={Ecke:'Eine Ecke ist ein Punkt, an dem Kanten zusammenkommen.',Kante:'Eine Kante ist eine Linie, an der zwei Flächen zusammenstossen.',Grundfläche:'Die Grundfläche ist die Fläche, auf der der Körper steht.',Deckfläche:'Die Deckfläche liegt oben, gegenüber der Grundfläche.',Seitenfläche:'Seitenflächen sind die Flächen rundherum zwischen Grund- und Deckfläche.'}[a];
-  return C(`Was ist an ${b.ar[1]} ${b.n} gelb markiert?`,a,['Ecke','Kante','Grundfläche','Deckfläche','Seitenfläche'].filter(x=>x!==a&&(b.F.d||x!=='Deckfläche')),`Markiert ist eine <b>${a}</b>. ${def}`,false,bodySvg(b,m))}
+  return C(`Was ist an ${b.ar[1]} gelb markiert?`,a,['Ecke','Kante','Grundfläche','Deckfläche','Seitenfläche'].filter(x=>x!==a&&(b.F.d||x!=='Deckfläche')),`Markiert ist eine <b>${a}</b>. ${def}`,false,bodySvg(b,m))}
 
 /* Ansichten: Würfelkörper als Höhenkarte H[x][z] (x nach rechts, z nach hinten). Hinten nie tiefer als vorne, damit nichts verdeckt ist. */
 function cubesSvg(H){const s=44,k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)];let g='';
