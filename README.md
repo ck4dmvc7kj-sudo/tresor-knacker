@@ -22,6 +22,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Teiler und Teilbarkeit (2c) | Variablen 1 |
 | ggT, kgV, Primfaktoren (2c) | Variablen 1 |
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
+| Grundstücke: Aren und Hektaren (3c: m², a, ha, km², Grundstücke) | Flächen und Volumen |
 | Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen |
 
 Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Titel pro Auftrag, Ruf-Stufen, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.

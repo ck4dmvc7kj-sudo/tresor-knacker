@@ -781,9 +781,9 @@ const UN={
   len:[['mm',1],['cm',10],['dm',100],['m',1000],['km',1e6]],
   kg:[['mg',1],['g',1000],['kg',1e6],['t',1e9]],
   hohl:[['ml',1],['cl',10],['dl',100],['l',1000],['hl',1e5]],
-  fl:[['mm²',1],['cm²',100],['dm²',1e4],['m²',1e6]],
+  fl:[['mm²',1],['cm²',100],['dm²',1e4],['m²',1e6],['km²',1e12]],
   fla:[['m²',1],['a',100],['ha',1e4],['km²',1e6]],
-  vol:[['mm³',1],['cm³',1e3],['dm³',1e6],['m³',1e9]]};
+  vol:[['mm³',1],['cm³',1e3],['dm³',1e6],['m³',1e9],['km³',1e18]]};
 /* Abwechslung: Richtung (grösser/kleiner) wechselt meistens, und der Sprung (Anzahl Stellen) ist nie gleich wie bei den letzten zwei Aufgaben */
 const CV={dir:[],n:[]};
 function conv(list,maxF=1000,t=0){
@@ -798,7 +798,7 @@ function conv(list,maxF=1000,t=0){
     y=pick(f<=10?[R(2,99),R(11,99)/10,R(101,999)/10]:[R(2,99),R(101,999),R(11,99)*10,R(1,9)*1000,R(1,9)*100+R(1,9),R(11,99)/10]);x=+(y/f).toFixed(9)}
   else{ /* Zahl in der grösseren Einheit */
     x=pick([R(2,20),R(11,99)/10,R(101,999)/100,R(1,9)/10,R(11,99)/100,R(2,9)/2,f>1000?R(1,9)/100:R(21,99)]);y=+(x*f).toFixed(6)}
-  if((y>=(f>1000?1e7:1e5)||x<(f>1000?1e-6:1e-3)||y<.01||+x.toFixed(6)!==x)&&t<40)return conv(list,maxF,t+1);
+  if((y>=(f>=1e9?1e10:f>1000?1e7:1e5)||x<(f>1000?1e-6:1e-3)||y<.01||+x.toFixed(6)!==x)&&t<40)return conv(list,maxF,t+1);
   CV.dir=CV.dir.concat(down).slice(-4);CV.n=CV.n.concat(n).slice(-4);
   const[v,u1,r,u2]=down?[x,big[0],y,sm[0]]:[y,sm[0],x,big[0]];
   return D(`${nf(v)} ${u1} = □ ${u2}`,r,[],`${codeWhy(u1,u2,n,!down)} ${shiftWhy(v,n,!down)} Also ${nf(v)} ${u1} = <b>${nf(r)} ${u2}</b>`)}
@@ -818,8 +818,8 @@ function shiftWhy(x,n,left){let[i,f='']=String(x).split('.');const pre=f?'':`Bei
   if(!left&&f.length<n){f=f+'0'.repeat(n-f.length);pad=` Mit Nullen auffüllen: ${i}.${f}`}
   return `${pre}Komma ${st(n)} nach ${left?'links':'rechts'}.${pad}`}
 const CU={len:[['mm',-3],['cm',-2],['dm',-1],['m',0],['km',3]],gew:[['mg',-3],['g',0],['kg',3],['t',6]],hohl:[['ml',-3],['cl',-2],['dl',-1],['l',0],['hl',2]],
-  fl:[['mm²',-3],['cm²',-2],['dm²',-1],['m²',0],['km²',3]],vol:[['mm³',-3],['cm³',-2],['dm³',-1],['m³',0]]};
-function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.length-1)}while(i===j);
+  fl:[['mm²',-3],['cm²',-2],['dm²',-1],['m²',0],['km²',3]],vol:[['mm³',-3],['cm³',-2],['dm³',-1],['m³',0],['km³',3]]};
+function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.length-1)}while(i===j||Math.abs(L[i][1]-L[j][1])*dimOf(L[i][0])>9); /* höchstens Code 9 */
   const[u1,e1]=L[i],[u2,e2]=L[j],d=dimOf(u1),n=Math.abs(e1-e2)*d,left=e2>e1;
   const alt=d>1?n/d:n>=3?n-1:n+1,alt2=d>1?n+d:n+2,opts=[codeTxt(n,!left),codeTxt(alt,left),codeTxt(alt,!left),codeTxt(alt2,left)];
   return C(`Welcher Code passt zur Umrechnung ${u1} → ${u2}?`,codeTxt(n,left),opts,codeWhy(u1,u2,n,left))}
@@ -858,7 +858,7 @@ function gBT(){const[z,n]=pick([[1,2],[1,3],[1,4],[3,4],[2,3],[1,5],[2,5],[3,5]]
   return S(`Wie viel sind ${z}/${n} von ${g}?`,e*z,fk(n,e),`${g} : ${n} = ${e} (ein ${n===2?'Halb':n===3?'Drittel':n===4?'Viertel':'Fünftel'}), dann mal ${z}: <b>${e*z}</b>`)}
 
 /* ---------- Flächen und Volumen (Lernziele 3c) ---------- */
-const gFl=()=>conv(UN.fl,1e4), gFla=()=>conv(UN.fla,1e4), gVol=()=>conv(UN.vol,1e6);
+const gFl=()=>conv(UN.fl,1e6), gFla=()=>conv(UN.fla,1e4), gFla1=()=>conv(UN.fla.slice(0,3),1e4), gVol=()=>conv(UN.vol,1e9); /* bis mm³ ↔ m³ und m³ ↔ km³ (Code 9) */
 function gVL(){const t=R(0,4);
   if(t===0){const x=R(2,20);return Math.random()<.5?Q(`${x} dm³ = □ l`,x,[],`1 dm³ = 1 l. Also <b>${x} l</b>`):Q(`${x} l = □ dm³`,x,[],`1 l = 1 dm³. Also <b>${x} dm³</b>`)}
   if(t===1){const x=R(2,9)*50;return Q(`${x} cm³ = □ ml`,x,[],`1 cm³ = 1 ml. Also <b>${x} ml</b>`)}
@@ -879,6 +879,10 @@ function gQuader(){const u=pick(['cm','m','dm']);
   if(Math.random()<.3){const s=R(2,6);return S(`Ein Würfel hat die Kante ${s} ${u}. Wie gross ist das Volumen in ${u}³?`,s**3,fk(s,s),`Volumen = ${s} · ${s} · ${s} = ${s*s} · ${s} = <b>${s**3} ${u}³</b>`,boxSvg(s,s,s,`${s} ${u}`,`${s} ${u}`,`${s} ${u}`))}
   const a=R(2,10),b=R(2,6),c=R(2,5);
   return S(`Wie gross ist das Volumen des Quaders in ${u}³?`,a*b*c,fk(a,b),`Volumen = Länge · Breite · Höhe = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`))}
+/* Grundstück: Seiten in Zehnern (→ Aren) oder Hundertern (→ Hektaren), Kern im 1×1 */
+function gPlot(){const ha=Math.random()<.4,z=ha?100:10,[a,b]=[R(2,9),R(2,9)].sort((x,y)=>y-x),A=a*z,B=b*z,m2=A*B,r=a*b,u=ha?'ha':'a';
+  return S(`Ein Grundstück ist ${A} m lang und ${B} m breit. Wie gross ist es in ${u}?`,r,fk(a,b),
+    `Fläche = ${A} m · ${B} m = ${fmt(m2)} m². ${ha?'1 ha = 10 000 m², Code ← 4':'1 a = 100 m², Code ← 2'}: <b>${r} ${u}</b>`,rectSvg(a,b,`${A} m`,`${B} m`))}
 const WARM_BONUS=10;
 const WARM_PVS=[gP1(false),gP1(true),gP2,gPH,gPH];
 /* ---------- Werkstatt: Körper und Ansichten (Lernziele 4, freiwillig) ---------- */
@@ -1045,13 +1049,18 @@ const AREAS=[
   ]},
   {id:'flvo',n:'Flächen und Volumen',kap:'3c',after:true,pre:'RAUM',len:6,levels:[
     {id:'f-c', t:'Code bilden mit ² und ³',     g:gCode2},
-    {id:'f-1', t:'Flächen: mm², cm², dm², m²',  g:gFl},
-    {id:'f-2', t:'Grosse Flächen: a, ha, km²',  g:gFla},
-    {id:'f-3', t:'Volumen: cm³, dm³, m³',       g:gVol},
+    {id:'f-1', t:'Flächen: mm², cm², dm², m², km²',g:gFl},
+    {id:'f-3', t:'Volumen: mm³, cm³, dm³, m³, km³',g:gVol},
     {id:'f-4', t:'Volumen und Liter',           g:gVL},
     {id:'f-5', t:'Rechteck und Quadrat',        g:gRect},
     {id:'f-6', t:'Quader und Würfel',           g:gQuader},
     {id:'f-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flvo')},
+  ]},
+  {id:'flur',n:'Grundstücke: Aren und Hektaren',kap:'3c',after:true,extra:true,with:'flvo',len:6,levels:[ /* freiwillig, auf Wunsch der Lehrperson aus «Flächen und Volumen» ausgelagert */
+    {id:'f-2', t:'m², a und ha',                g:gFla1},
+    {id:'gr-2',t:'Hektaren und km²',            g:gFla},
+    {id:'gr-3',t:'Grundstück: Fläche in a und ha',g:gPlot},
+    {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
   {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',len:6,levels:[
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
@@ -1091,7 +1100,7 @@ const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
 /* Gebäude = Aufträge der Firma. Jedes Gebäude fasst Stockwerke zusammen (feste ids in AREAS).
    Die Stockwerke werden pro Gebäude ab dem Erdgeschoss gezählt. */
 const BUILDS=[
-  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','teil','teilx','proz','werk'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
+  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','teil','teilx','proz','flur','werk'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
    t:'In der Zentrale der Firma lernst du das Handwerk: das 1×1, die Begriffe und die Rechenregeln. Später warten hier freiwillige Weiterbildungsmodule auf dich.'},
   {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Teiler',areas:['vari'],
    t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
@@ -1170,8 +1179,9 @@ const BADGES=[
   {id:'b-h4',   s:'M',  n:'Museum geprüft',   d:'Den Auftrag Museum abgeschlossen',     c:P=>bDone(P,3)},
   {id:'b-z2',   s:'ggT',n:'Zertifikat ggT/kgV',d:'Weiterbildung «ggT, kgV, Primfaktoren» abgeschlossen',c:P=>areaDone(P,'teilx')},
   {id:'b-z3',   s:'%',  n:'Zertifikat Prozent',d:'Weiterbildung «Prozente» abgeschlossen',c:P=>areaDone(P,'proz')},
+  {id:'b-z5',   s:'ha', n:'Zertifikat Grundstücke',d:'Weiterbildung «Grundstücke» abgeschlossen',c:P=>areaDone(P,'flur')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Weiterbildung «Werkstatt» abgeschlossen',c:P=>areaDone(P,'werk')},
-  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['teil','teilx','proz','werk'].some(id=>areaDone(P,id))},
+  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['teil','teilx','proz','flur','werk'].some(id=>areaDone(P,id))},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
