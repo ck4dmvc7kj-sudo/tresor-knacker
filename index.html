@@ -84,6 +84,7 @@ button.chip:hover{color:var(--ink)}
 .learn{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px;line-height:1.5}
 .learn h2{margin:0 0 8px}.learn h3{margin:16px 0 4px;font-size:17px}.learn ol{margin:4px 0;padding-left:22px}
 .lbod{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-items:end;margin:12px 0;text-align:center;font-size:14px}.lbod svg{max-width:120px!important;width:100%;height:auto;display:block;margin:0 auto 4px}
+.lfig{margin:10px 0;text-align:center}.lfig svg{max-width:360px!important;width:100%;height:auto}
 .lex{background:color-mix(in srgb,var(--lc) 10%,transparent);border-left:4px solid var(--lc);border-radius:8px;padding:10px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
 .tnav{margin-bottom:14px}
 .ovt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ovt .chip{font-size:13px;text-align:left}
@@ -123,6 +124,8 @@ button.chip:hover{color:var(--ink)}
 .tile small{font-family:var(--hd);font-size:13px}
 .tile.cur{border-color:var(--br);box-shadow:0 0 0 3px #d9a44133,0 0 24px #d9a44144}
 .tile:disabled{cursor:default;opacity:.5}
+.tw{position:relative;display:flex}.tw>.tile{flex:1}
+.lkt{position:absolute;top:6px;right:6px;width:36px;height:36px;display:grid;place-items:center;border-radius:10px;border:1px solid var(--line);background:var(--pan2);color:var(--br);cursor:pointer}.lkt:hover{border-color:var(--br)}.lkt .ic{width:19px;height:19px}
 .mini{position:relative;width:58px;height:58px;border-radius:9px;background:var(--b,#5b6878);box-shadow:inset 0 0 0 4px #0003,0 3px 0 #0006;display:grid;place-items:center;margin-bottom:4px}
 .mini::before{content:"";width:26px;height:26px;border-radius:50%;background:#1b1f25;box-shadow:0 0 0 4px #0004}
 .mini::after{content:"";position:absolute;right:7px;top:18px;width:5px;height:22px;border-radius:3px;background:#0005}
@@ -282,6 +285,7 @@ button.chip:hover{color:var(--ink)}
 <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 1.8l3 6.5 7.1.8-5.3 4.8 1.5 7L12 17.3l-6.3 3.6 1.5-7L1.9 9.1 9 8.3Z"/></symbol>
 <symbol id="i-fl" viewBox="0 0 24 24"><path d="M12 1.5c1 4.2 6.5 6.4 6.5 12.6a6.5 6.5 0 0 1-13 0c0-3.2 2-5.4 3.2-6.4 0 2.2 1 3.4 2.3 3.4 0-3.3-1-6.4 1-9.6Z"/></symbol>
 <symbol id="i-bar" viewBox="0 0 24 24"><path d="M6 7h12l4 11H2Z"/><path d="M8 9h8" stroke="#fff6" stroke-width="1.5"/></symbol>
+<symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5Zm4 1.5v2h8V6Z"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0h6V7a3 3 0 0 0-6 0Z"/></symbol>
 <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 1 4 14h6l-2 9 10-13h-6Z"/></symbol>
 </svg>
@@ -321,7 +325,7 @@ button.chip:hover{color:var(--ink)}
 </section>
 
 <section id="s-play" class="screen" hidden>
-  <div class="pbar"><button class="ghost" data-act="quit">Abbrechen</button><b id="ptitle"></b><button class="ghost" data-act="learn" id="lkb" hidden>Lernkarte</button><span id="pstreak" class="streak"></span></div>
+  <div class="pbar"><button class="ghost" data-act="quit">Abbrechen</button><b id="ptitle"></b><button class="ghost" data-act="learn" id="lkb" hidden><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Lernkarte</button><span id="pstreak" class="streak"></span></div>
   <div class="unit">
     <div id="timer" hidden><div id="tbar"></div></div>
     <div id="card" class="lcd" aria-live="polite">
@@ -1390,6 +1394,80 @@ const LK={
     <h3>So gehst du vor</h3><ol><li>Lege fest, was x ist.</li><li>Schreibe die Gleichung auf.</li><li>Löse die Gleichung.</li><li>Prüfe die Lösung am Text.</li></ol>
     <div class="lex"><b>Beispiel</b><br>Lea kauft 4 gleiche Hefte und einen Stift für 3 Fr. Sie bezahlt 23 Fr.<br>x = Preis eines Hefts in Fr.<br>4x + 3 = 23 &nbsp;&nbsp;| − 3<br>4x = 20 &nbsp;&nbsp;| : 4<br>x = 5. Ein Heft kostet <b>5 Fr.</b><br>Probe: 4 · 5 Fr. + 3 Fr. = 23 Fr. ✓</div>
     <p class="mut"><b>Tipp:</b> «doppelt so viel» heisst 2x, «3 mehr» heisst + 3.</p>`,
+  r1:`<h2>Rechteck: Fläche und Umfang</h2>
+    <p>Die <b>Fläche A</b> sagt, wie viel Platz die Figur bedeckt (in cm², m²). Der <b>Umfang u</b> ist der Weg einmal rundherum (in cm, m).</p>
+    <div class="lex"><b>Rechteck:</b> A = a · b &nbsp;·&nbsp; u = 2 · a + 2 · b<br><b>Quadrat:</b> A = s · s &nbsp;·&nbsp; u = 4 · s</div>
+    <div class="lex"><b>Beispiel: Rechteck 7 cm lang, 4 cm breit</b><br>A = 7 · 4 = <b>28 cm²</b><br>u = 2 · 7 + 2 · 4 = 14 + 8 = <b>22 cm</b></div>
+    <p class="mut"><b>Tipp:</b> Fläche hat immer ein ² bei der Einheit, Umfang nicht.</p>`,
+  r2:`<h2>Fehlende Seite im Rechteck</h2>
+    <h3>Fläche ist gegeben</h3><p>A = a · b, also <b>b = A : a</b>. Das ist das 1×1 rückwärts.</p>
+    <div class="lex"><b>Beispiel: A = 24 cm², a = 6 cm</b><br>b = 24 : 6 = <b>4 cm</b> (denn 6 · 4 = 24)</div>
+    <h3>Umfang ist gegeben</h3><ol><li>Halbiere den Umfang: Das ist a + b.</li><li>Zieh die bekannte Seite ab.</li></ol>
+    <div class="lex"><b>Beispiel: u = 20 cm, a = 6 cm</b><br>a + b = 20 : 2 = 10 cm<br>b = 10 − 6 = <b>4 cm</b></div>`,
+  r3:`<h2>Quadrat: Seite finden</h2>
+    <p>Beim Quadrat sind alle 4 Seiten gleich lang.</p>
+    <h3>So gehst du vor</h3><ol><li><b>Fläche gegeben:</b> Welche Zahl mal sich selbst ergibt die Fläche?</li><li><b>Umfang gegeben:</b> Umfang : 4.</li></ol>
+    <div class="lex"><b>Beispiel: A = 49 cm²</b><br>7 · 7 = 49, also s = <b>7 cm</b></div>
+    <div class="lex"><b>Beispiel: u = 36 cm, gesucht A</b><br>s = 36 : 4 = 9 cm<br>A = 9 · 9 = <b>81 cm²</b></div>
+    <p class="mut"><b>Tipp:</b> Die Quadratzahlen bis 15 · 15 = 225 helfen hier sehr.</p>`,
+  r4:`<h2>Zusammengesetzte Figuren</h2>
+    <h3>Fläche</h3><p>Zerlege die Figur in Rechtecke und zähle sie zusammen. Oder rechne das <b>ganze Rechteck minus das fehlende Stück</b>.</p>
+    <div class="lex"><b>Beispiel:</b> Rechteck 10 m · 6 m, eine Ecke 3 m · 2 m fehlt<br>A = 10 · 6 − 3 · 2 = 60 − 6 = <b>54 m²</b></div>
+    <h3>Umfang</h3><p>Fahre einmal aussen herum und zähle alle Seiten zusammen.</p>
+    <p class="mut"><b>Tipp:</b> Fehlt eine Ecke (Stufe), ist der Umfang gleich wie beim ganzen Rechteck. Ist ein Stück in der Mitte ausgeschnitten, kommen die zwei Seiten des Ausschnitts dazu.</p>`,
+  q1:`<h2>Viereck beschriften</h2>
+    <div class="lfig">${figSvg({P:[[0,0],[5,0],[4.2,2.9],[0.7,2.4]],vl:['A','B','C','D'],side:[{i:0,t:'a'},{i:1,t:'b'},{i:2,t:'c'},{i:3,t:'d'}],ang:[{i:0,t:'α'},{i:1,t:'β'},{i:2,t:'γ'},{i:3,t:'δ'}],dg:[[0,2,'e'],[1,3,'f']]})}</div>
+    <ol><li><b>Ecken:</b> A, B, C, D, gegen den Uhrzeigersinn.</li><li><b>Seiten:</b> a = AB, b = BC, c = CD, d = DA.</li><li><b>Winkel:</b> α bei A, β bei B, γ bei C, δ bei D.</li><li><b>Diagonalen:</b> e = AC, f = BD.</li></ol>
+    <p class="mut"><b>Tipp:</b> Die Seite a beginnt bei A, die Seite b bei B usw.</p>`,
+  q2:`<h2>Die Vierecke</h2>
+    <div class="lbod">${VNAMES.map(n=>`<div>${figSvg({P:quadShape(n)})}${capV(n)}</div>`).join('')}</div>
+    <ol><li><b>Quadrat:</b> 4 gleich lange Seiten, 4 rechte Winkel.</li><li><b>Rechteck:</b> 4 rechte Winkel, gegenüberliegende Seiten gleich lang.</li><li><b>Rhombus:</b> 4 gleich lange Seiten, keine rechten Winkel.</li><li><b>Parallelogramm:</b> 2 Paare parallele Seiten.</li><li><b>Trapez:</b> mindestens 1 Paar parallele Seiten.</li><li><b>Drachen:</b> 2 Paare gleich lange Nachbarseiten.</li></ol>
+    <p class="mut"><b>Wichtig:</b> Ein Quadrat ist auch ein Rechteck, ein Rhombus und ein Parallelogramm. Es erfüllt alle ihre Bedingungen.</p>`,
+  q3:`<h2>Winkel im Viereck</h2>
+    <p>In jedem Viereck geben die 4 Winkel zusammen <b>360°</b>.</p>
+    <div class="lex"><b>Beispiel:</b> α = 80°, β = 110°, γ = 95°<br>δ = 360° − 80° − 110° − 95° = <b>75°</b></div>
+    <h3>Besondere Vierecke</h3><ol><li><b>Parallelogramm:</b> Gegenüberliegende Winkel sind gleich gross (α = γ). Zwei Nachbarwinkel geben zusammen 180°.</li><li><b>Drachen:</b> Die zwei Winkel neben der Symmetrieachse sind gleich gross (β = δ).</li></ol>
+    <p class="mut"><b>Tipp:</b> Zerlege das Viereck mit einer Diagonale in zwei Dreiecke: 2 · 180° = 360°.</p>`,
+  q4:`<h2>Fläche des Parallelogramms</h2>
+    <div class="lfig">${parFig(6,2,3,3.6,{g:'g',s:'',h:'h'})}</div>
+    <p><b>A = g · h</b>. Die Höhe h steht <b>senkrecht</b> auf der Grundlinie g.</p>
+    <p>Warum? Schneide links das Dreieck ab und setze es rechts an. Es entsteht ein Rechteck mit den Seiten g und h.</p>
+    <div class="lex"><b>Beispiel: g = 8 cm, h = 5 cm</b><br>A = 8 · 5 = <b>40 cm²</b></div>
+    <p class="mut"><b>Achtung:</b> Die schräge Seite brauchst du für die Fläche nicht, nur für den Umfang.</p>`,
+  q5:`<h2>Fehlende Grösse im Parallelogramm</h2>
+    <p>Aus A = g · h folgt:</p>
+    <div class="lex"><b>h = A : g</b> &nbsp;·&nbsp; <b>g = A : h</b></div>
+    <div class="lex"><b>Beispiel: A = 42 cm², g = 7 cm</b><br>h = 42 : 7 = <b>6 cm</b> (denn 7 · 6 = 42)</div>
+    <p class="mut"><b>Tipp:</b> Frag dich: 7 mal wie viel gibt 42? Das ist das 1×1 rückwärts.</p>`,
+  d1:`<h2>Dreieck beschriften</h2>
+    <div class="lfig">${(()=>{const P=triP(62,58);return figSvg({P,vl:['A','B','C'],side:[{i:0,t:'c'},{i:1,t:'a'},{i:2,t:'b'}],ang:[{i:0,t:'α'},{i:1,t:'β'},{i:2,t:'γ'}],h:[P[2],footOn(P,2),'hc']})})()}</div>
+    <ol><li><b>Ecken:</b> A, B, C, gegen den Uhrzeigersinn.</li><li><b>Seiten:</b> Jede Seite heisst wie die Ecke <b>gegenüber</b>, aber klein: a liegt gegenüber von A.</li><li><b>Winkel:</b> α bei A, β bei B, γ bei C.</li><li><b>Höhe:</b> h<sub>c</sub> geht von C <b>senkrecht</b> auf die Seite c. Jedes Dreieck hat drei Höhen: h<sub>a</sub>, h<sub>b</sub>, h<sub>c</sub>.</li></ol>`,
+  d2:`<h2>Dreiecksarten</h2>
+    <h3>Nach den Winkeln</h3><p>Schau den <b>grössten Winkel</b> an:</p>
+    <div class="lex">kleiner als 90° → <b>spitzwinklig</b><br>genau 90° → <b>rechtwinklig</b><br>grösser als 90° → <b>stumpfwinklig</b></div>
+    <h3>Nach den Seiten</h3>
+    <div class="lex">alle 3 Seiten gleich lang → <b>gleichseitig</b><br>genau 2 Seiten gleich lang → <b>gleichschenklig</b><br>alle Seiten verschieden → <b>ungleichseitig</b></div>
+    <p class="mut"><b>Tipp:</b> Ein Dreieck hat beide Namen, z.B. rechtwinklig und gleichschenklig.</p>`,
+  d3:`<h2>Winkel im Dreieck</h2>
+    <p>In jedem Dreieck geben die 3 Winkel zusammen <b>180°</b>.</p>
+    <div class="lex"><b>Beispiel:</b> α = 50°, β = 70°<br>γ = 180° − 50° − 70° = <b>60°</b></div>
+    <h3>Besondere Dreiecke</h3><ol><li><b>Gleichschenklig:</b> Die zwei Basiswinkel sind gleich gross.</li><li><b>Rechtwinklig:</b> Ein Winkel ist 90°, die anderen zwei geben zusammen 90°.</li><li><b>Gleichseitig:</b> Alle Winkel sind 60°.</li></ol>`,
+  d4:`<h2>Fläche des Dreiecks</h2>
+    <div class="lfig">${triFig(6,3.4,2.2,{g:'g',h:'h'})}</div>
+    <p><b>A = g · h : 2</b>. Die Höhe h steht senkrecht auf der Grundlinie g.</p>
+    <p>Warum? Zwei gleiche Dreiecke ergeben zusammen ein Parallelogramm. Ein Dreieck ist also ein <b>halbes Parallelogramm</b>.</p>
+    <div class="lex"><b>Beispiel: g = 8 cm, h = 5 cm</b><br>A = 8 · 5 : 2 = 40 : 2 = <b>20 cm²</b></div>
+    <p class="mut"><b>Tipp:</b> Im rechtwinkligen Dreieck ist eine Seite gleich die Höhe.</p>`,
+  d5:`<h2>Fehlende Grösse im Dreieck</h2>
+    <p>Rechne zuerst <b>A · 2</b>. Das ist die Fläche des ganzen Parallelogramms. Dann wie beim Parallelogramm:</p>
+    <div class="lex"><b>h = A · 2 : g</b> &nbsp;·&nbsp; <b>g = A · 2 : h</b></div>
+    <div class="lex"><b>Beispiel: A = 15 cm², g = 6 cm</b><br>A · 2 = 30 cm²<br>h = 30 : 6 = <b>5 cm</b></div>
+    <p class="mut"><b>Achtung:</b> Das · 2 nicht vergessen!</p>`,
+  d6:`<h2>Figuren mit Dreiecken</h2>
+    <h3>Fläche</h3><p>Zerlege die Figur in Rechteck und Dreieck. Rechne beide Flächen und zähle sie zusammen.</p>
+    <div class="lex"><b>Beispiel:</b> Rechteck 8 m · 5 m mit einem Dach: Dreieck mit g = 8 m, h = 3 m<br>A = 8 · 5 + 8 · 3 : 2 = 40 + 12 = <b>52 m²</b></div>
+    <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
+    <p class="mut"><b>Achtung:</b> Die Höhe und die Trennlinie innen gehören nicht zum Umfang.</p>`,
 };
 function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
@@ -1520,27 +1598,27 @@ const AREAS=[
     {id:'z-exc',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('ganzc')},
   ]},
   {id:'rech',n:'Rechtecke: Fläche und Umfang',kap:'7a',after:true,pre:'RECHTECK',len:7,levels:[
-    {id:'r-1', t:'Fläche und Umfang',            g:gR1},
-    {id:'r-2', t:'Fehlende Seite',               g:gR2},
-    {id:'r-3', t:'Quadrat: Seite aus der Fläche', g:gR3},
-    {id:'r-4', t:'Zusammengesetzte Figuren',     g:gR4},
+    {id:'r-1', t:'Fläche und Umfang',            lk:LK.r1,g:gR1},
+    {id:'r-2', t:'Fehlende Seite',               lk:LK.r2,g:gR2},
+    {id:'r-3', t:'Quadrat: Seite aus der Fläche', lk:LK.r3,g:gR3},
+    {id:'r-4', t:'Zusammengesetzte Figuren',     lk:LK.r4,g:gR4},
     {id:'r-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('rech')},
   ]},
   {id:'vier',n:'Vierecke und Parallelogramme',kap:'7b',after:true,pre:'VIERECK',len:7,levels:[
-    {id:'q-1', t:'Beschriften: a, b, c, d, α, β …',g:gV1},
-    {id:'q-2', t:'Vierecke erkennen',            g:gV2},
-    {id:'q-3', t:'Winkel im Viereck',            g:gV3},
-    {id:'q-4', t:'Fläche Parallelogramm: g · h', g:gV4},
-    {id:'q-5', t:'Fehlende Grösse',              g:gV5},
+    {id:'q-1', t:'Beschriften: a, b, c, d, α, β …',lk:LK.q1,g:gV1},
+    {id:'q-2', t:'Vierecke erkennen',            lk:LK.q2,g:gV2},
+    {id:'q-3', t:'Winkel im Viereck',            lk:LK.q3,g:gV3},
+    {id:'q-4', t:'Fläche Parallelogramm: g · h', lk:LK.q4,g:gV4},
+    {id:'q-5', t:'Fehlende Grösse',              lk:LK.q5,g:gV5},
     {id:'q-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vier')},
   ]},
   {id:'drei',n:'Dreiecke',kap:'7b',after:true,pre:'DREIECK',len:7,levels:[
-    {id:'d-1', t:'Beschriften: a, b, c, Höhen',  g:gD1},
-    {id:'d-2', t:'Dreiecke benennen',            g:gD2},
-    {id:'d-3', t:'Winkel im Dreieck',            g:gD3},
-    {id:'d-4', t:'Fläche: g · h : 2',            g:gD4},
-    {id:'d-5', t:'Fehlende Grösse',              g:gD5},
-    {id:'d-6', t:'Zusammengesetzte Figuren',     g:gD6},
+    {id:'d-1', t:'Beschriften: a, b, c, Höhen',  lk:LK.d1,g:gD1},
+    {id:'d-2', t:'Dreiecke benennen',            lk:LK.d2,g:gD2},
+    {id:'d-3', t:'Winkel im Dreieck',            lk:LK.d3,g:gD3},
+    {id:'d-4', t:'Fläche: g · h : 2',            lk:LK.d4,g:gD4},
+    {id:'d-5', t:'Fehlende Grösse',              lk:LK.d5,g:gD5},
+    {id:'d-6', t:'Zusammengesetzte Figuren',     lk:LK.d6,g:gD6},
     {id:'d-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('drei')},
   ]},
   {id:'term',n:'Variablen 2: Terme',kap:'8a',after:true,fol:true,pre:'TERM',len:7, /* Folgeauftrag in der Bank */
@@ -1807,7 +1885,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk ist im Bau. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}`:A.after?(bOf(prevFloor(a))!==bOf(a)?`Öffnet sich, sobald du den Auftrag «${BUILDS[bOf(prevFloor(a))].n}» abgeschlossen hast.`:'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.')+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
-      return `<button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>`}).join('')}</div>`;
+      return `<div class="tw"><button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`;
     return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
@@ -2090,6 +2168,7 @@ const ACT={
   bld:v=>{BLD=+v;home('map')},
   seenb:v=>{const P=prof();if(!P.seenB.includes(v))P.seenB.push(v);save();renderMap()},
   level:v=>LV[v]&&startRound('lvl',v),
+  lkcard:v=>LV[v]?.lk&&showLearn(v,false),
   place:()=>startRound('place'),
   noplace:()=>{prof().placed=true;save();home('map')},
   blitz:()=>startRound('blitz'),
