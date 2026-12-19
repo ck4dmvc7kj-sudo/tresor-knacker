@@ -1092,21 +1092,22 @@ function quadShape(nm){const par=(g,s,a)=>{const r=a*Math.PI/180;return[[0,0],[g
   return randQuad()}
 const VPROP=[['Alle vier Seiten sind gleich lang, und alle Winkel sind 90°.','Quadrat'],['Alle Winkel sind 90°, aber nicht alle Seiten sind gleich lang.','Rechteck'],
   ['Alle vier Seiten sind gleich lang, aber die Winkel sind nicht 90°.','Rhombus'],['Gegenüberliegende Seiten sind parallel. Es gibt keine rechten Winkel, und nicht alle Seiten sind gleich lang.','Parallelogramm'],
-  ['Es hat genau ein Paar parallele Seiten.','Trapez'],['Es hat zwei Paare gleich langer Nachbarseiten. Eine Diagonale ist Symmetrieachse.','Drachen'],['Keine Seiten sind parallel, und keine sind gleich lang.','allgemeines Viereck']];
+  ['Es hat zwei Paare gleich langer Nachbarseiten. Eine Diagonale ist Symmetrieachse.','Drachen'],['Keine Seiten sind parallel, und keine sind gleich lang.','allgemeines Viereck']];
 const VJN=[['Jedes Quadrat ist ein Rhombus.',1,'Ein Quadrat hat vier gleich lange Seiten, also ist es auch ein Rhombus.'],['Jeder Rhombus ist ein Quadrat.',0,'Ein Rhombus muss keine rechten Winkel haben.'],
   ['Jedes Rechteck ist ein Parallelogramm.',1,'Beim Rechteck sind gegenüberliegende Seiten parallel.'],['Jedes Parallelogramm ist ein Rechteck.',0,'Ein Parallelogramm muss keine rechten Winkel haben.'],
-  ['Jedes Quadrat ist ein Rechteck.',1,'Ein Quadrat hat vier rechte Winkel.'],['Jedes Trapez ist ein Parallelogramm.',0,'Ein Trapez braucht nur ein Paar parallele Seiten.'],
-  ['Jedes Parallelogramm ist ein Trapez.',1,'Ein Parallelogramm hat sogar zwei Paare parallele Seiten, also mindestens eines.'],['Ein Drachen hat immer zwei Paare parallele Seiten.',0,'Beim Drachen sind Nachbarseiten gleich lang, parallel müssen sie nicht sein.'],
+  ['Jedes Quadrat ist ein Rechteck.',1,'Ein Quadrat hat vier rechte Winkel.'],
+  
   ['Im Rechteck sind die Diagonalen gleich lang.',1,'Die Diagonalen im Rechteck sind gleich lang und halbieren sich.'],['Im Rhombus stehen die Diagonalen senkrecht aufeinander.',1,'Beim Rhombus (und beim Drachen) kreuzen sich die Diagonalen rechtwinklig.'],
   ['Im Parallelogramm sind gegenüberliegende Winkel gleich gross.',1,'α = γ und β = δ.'],['Im Parallelogramm sind alle Diagonalen gleich lang.',0,'Gleich lange Diagonalen hat nur das Rechteck (und das Quadrat).'],
-  ['Jedes Quadrat ist ein Drachen.',1,'Beim Quadrat sind alle Nachbarseiten gleich lang, also auch beim Drachen erfüllt.'],['Jeder Drachen ist ein Rhombus.',0,'Beim Drachen sind nur Nachbarseiten paarweise gleich lang, nicht alle vier.']];
+  ['Jeder Drachen ist ein Rhombus.',0,'Beim Drachen sind nur Nachbarseiten paarweise gleich lang, nicht alle vier.']];
 const capV=w=>w[0].toUpperCase()+w.slice(1);
+const RAND_V=['Trapez','Drachen'],rareV=(list,f=x=>x)=>{const r=list.filter(x=>RAND_V.includes(f(x))),c=list.filter(x=>!RAND_V.includes(f(x)));return r.length&&Math.random()<.1?pick(r):pick(c)}; /* Trapez und Drachen nur in etwa jeder 10. Aufgabe */
 function gV2(){const t=Math.random();
-  if(t<.4){const nm=pick(VNAMES),P=rotP(quadShape(nm),pick([0,0,0,12,-15,25])),opts=[nm,...shuf(VNAMES.filter(x=>x!==nm)).slice(0,3)].map(capV);
-    return C('Wie heisst dieses Viereck genau?',capV(nm),opts,`Das ist ein <b>${nm}</b>. ${VPROP.find(v=>v[1]===nm)[0]}`,false,figSvg({P}))}
-  if(t<.7){const[d,nm]=pick(VPROP),opts=[nm,...shuf(VNAMES.filter(x=>x!==nm)).slice(0,3)].map(capV);return C(`Welches Viereck ist gemeint? ${d}`,capV(nm),opts,`Gemeint ist das <b>${capV(nm)}</b>.`)}
-  const[q,y,h]=pick(VJN);return JN(`Stimmt das? ${q}`,!!y,`<b>${y?'Ja':'Nein'}</b>. ${h}`)}
-function gV3(){const t=R(0,2),vl=['A','B','C','D'],G=['α','β','γ','δ'];
+  if(t<.4){const nm=rareV(VNAMES),P=rotP(quadShape(nm),pick([0,0,0,12,-15,25])),opts=[nm,...shuf(VNAMES.filter(x=>x!==nm)).slice(0,3)].map(capV);
+    return C('Wie heisst dieses Viereck genau?',capV(nm),opts,`Das ist ein <b>${nm}</b>. ${(VPROP.find(v=>v[1]===nm)||['Zwei Seiten sind parallel.'])[0]}`,false,figSvg({P}))}
+  if(t<.7){const[d,nm]=rareV(VPROP,v=>v[1]),opts=[nm,...shuf(VNAMES.filter(x=>x!==nm)).slice(0,3)].map(capV);return C(`Welches Viereck ist gemeint? ${d}`,capV(nm),opts,`Gemeint ist das <b>${capV(nm)}</b>.`)}
+  const[q,y,h]=rareV(VJN,v=>/Drachen|Trapez/.test(v[0])?'Drachen':'');return JN(`Stimmt das? ${q}`,!!y,`<b>${y?'Ja':'Nein'}</b>. ${h}`)}
+function gV3(){const r=Math.random(),t=r<.1?2:r<.55?0:1,vl=['A','B','C','D'],G=['α','β','γ','δ'];
   if(t===0){let P,w;do{w=[R(12,26)*5,R(12,26)*5,R(12,26)*5];w.push(360-w[0]-w[1]-w[2]);P=w[3]>=60&&w[3]<=130?quadFromAng(w):null}while(!P);
     const i=R(0,3),giv=w.filter((x,j)=>j!==i);
     return S(`Wie gross ist der Winkel ${G[i]} (in °)?`,w[i],[],`Im Viereck geben alle Winkel zusammen 360°. ${G[i]} = 360° − ${giv.map(dg).join(' − ')} = <b>${dg(w[i])}</b>`,figSvg({P,vl,ang:w.map((x,j)=>({i:j,t:j===i?'?':dg(x),hl:j===i}))}))}
@@ -1421,7 +1422,8 @@ const LK={
     <p class="mut"><b>Tipp:</b> Die Seite a beginnt bei A, die Seite b bei B usw.</p>`,
   q2:`<h2>Die Vierecke</h2>
     <div class="lbod">${VNAMES.map(n=>`<div>${figSvg({P:quadShape(n)})}${capV(n)}</div>`).join('')}</div>
-    <ol><li><b>Quadrat:</b> 4 gleich lange Seiten, 4 rechte Winkel.</li><li><b>Rechteck:</b> 4 rechte Winkel, gegenüberliegende Seiten gleich lang.</li><li><b>Rhombus:</b> 4 gleich lange Seiten, keine rechten Winkel.</li><li><b>Parallelogramm:</b> 2 Paare parallele Seiten.</li><li><b>Trapez:</b> mindestens 1 Paar parallele Seiten.</li><li><b>Drachen:</b> 2 Paare gleich lange Nachbarseiten.</li></ol>
+    <ol><li><b>Quadrat:</b> 4 gleich lange Seiten, 4 rechte Winkel.</li><li><b>Rechteck:</b> 4 rechte Winkel, gegenüberliegende Seiten gleich lang.</li><li><b>Rhombus:</b> 4 gleich lange Seiten, keine rechten Winkel.</li><li><b>Parallelogramm:</b> 2 Paare parallele Seiten.</li></ol>
+    <p class="mut">Seltener: <b>Trapez:</b> zwei Seiten sind parallel. <b>Drachen:</b> 2 Paare gleich lange Nachbarseiten.</p>
     <p class="mut"><b>Wichtig:</b> Ein Quadrat ist auch ein Rechteck, ein Rhombus und ein Parallelogramm. Es erfüllt alle ihre Bedingungen.</p>`,
   q3:`<h2>Winkel im Viereck</h2>
     <p>In jedem Viereck geben die 4 Winkel zusammen <b>360°</b>.</p>
