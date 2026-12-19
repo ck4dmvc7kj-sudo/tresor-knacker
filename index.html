@@ -906,7 +906,7 @@ const AREAS=[
     {id:'v-5', t:'Terme mit zwei Variablen',    g:gVar2T},
     {id:'v-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vari')},
   ]},
-  {id:'teil',n:'Teiler und Teilbarkeit',kap:'2c',after:true,pre:'TEIL',len:5,levels:[
+  {id:'teil',n:'Freiwillig: Teiler und Teilbarkeit',kap:'2c',after:true,extra:true,len:5,levels:[ /* seit 19.12.2026 freiwillig (Zusatzraum) */
     {id:'t-1', t:'Teiler und Vielfache',        g:gTV},
     {id:'t-2', t:'Welche Zahl ist kein Teiler?',g:gTnot},
     {id:'t-3', t:'Teilbar durch 2, 5, 10',      g:gT2510},
@@ -1025,7 +1025,7 @@ const BADGES=[
   {id:'b-teil', s:'÷',  n:'Teilbar',          d:'Alle Tresore bei Teiler und Teilbarkeit geöffnet',c:P=>areaDone(P,'teil')},
   {id:'b-mass', s:'kg', n:'Umrechner',        d:'Alle Tresore bei den Grössen geöffnet',c:P=>areaDone(P,'groe')},
   {id:'b-raum', s:'m³', n:'Raumwunder',       d:'Alle Tresore bei Flächen und Volumen geöffnet',c:P=>areaDone(P,'flvo')},
-  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Einen Zusatzraum ganz geöffnet',      c:P=>areaDone(P,'teilx')||areaDone(P,'proz')},
+  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Einen Zusatzraum ganz geöffnet',      c:P=>areaDone(P,'teil')||areaDone(P,'teilx')||areaDone(P,'proz')},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
