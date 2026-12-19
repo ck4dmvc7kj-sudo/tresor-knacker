@@ -150,6 +150,14 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - `term` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 - Koordinaten (6b) seit 19.12.2026 `len:6`, Prüfung 10.
 
+## 4m. Monatsrätsel und Wochen-Challenge (19.12.2026)
+
+- **Monatsrätsel** (automatisch, `monState`): in der letzten Woche jedes Monats eine Karte «Ein vergessener Tresor». 8 Aufgaben (`MON_N`) aus einem fertigen Pflicht-Stockwerk, pro Profil und Monat fest gewählt (`monFloor`). Ab 70 % geknackt; Bonus einmal pro Monat 30 Goldbarren und 100 Ruf (`MON_BONUS`). Kein Rangvergleich.
+- **Wochen-Challenge** «Zahlenschloss» (`wkState`): Die Lehrperson sieht im Lehrerbereich den Code dieser und der nächsten Woche (`weekCode`, `RAETSEL-XXXX`, wechselt jeden Montag, ISO-Woche). Der Code wird aus `CONFIG.teacher` und der Woche berechnet, braucht also **keine neue CONFIG-Zeile**. Eingelöst unter «Code eingeben»; 8 gemischte Aufgaben aus schon geknackten Tresoren, Bonus wie oben, einmal pro Woche.
+- Bewusst ein **Zeitfenster** (Woche), nicht ein einzelner Tag, damit niemand wegen Abwesenheit leer ausgeht. Bonus etwa wie zwei Tresore, damit das normale Üben wichtiger bleibt.
+- Speicher: `P.chal={m:{'2026-12':'done'},w:{'2026-W53':'open'|'done'}}`. Abzeichen `b-mon`, `b-wk`, `b-chal5`.
+- Testen mit anderem Datum: in der Testkopie `nowD` ersetzen.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
