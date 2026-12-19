@@ -746,23 +746,22 @@ function gTnot(){const n=pick([12,18,20,24,28,30,32,36,40,42,45,48,54,56,60,63,6
   return C(`Welche Zahl ist kein Teiler von ${n}?`,String(w),shuf(d).slice(0,3).map(String),`Die Teiler von ${n} sind ${divs(n).join(', ')}. <b>${w}</b> ist nicht dabei.`)}
 const RULE={2:'Die letzte Ziffer ist gerade (0, 2, 4, 6, 8).',5:'Die letzte Ziffer ist 0 oder 5.',10:'Die letzte Ziffer ist 0.',
   3:'Die Quersumme ist durch 3 teilbar.',9:'Die Quersumme ist durch 9 teilbar.',4:'Die Zahl aus den letzten zwei Ziffern ist durch 4 teilbar.',
-  8:'Die Zahl aus den letzten drei Ziffern ist durch 8 teilbar.',6:'Die Zahl ist durch 2 und durch 3 teilbar.'};
+  8:'Die Zahl aus den letzten drei Ziffern ist durch 8 teilbar.'};
 function why(n,d){const s=String(n);
   if(d===3||d===9)return `Quersumme: ${s.split('').join(' + ')} = ${qs(n)}. ${qs(n)%d?'Nicht':'Ja,'} durch ${d} teilbar.`;
   if(d===4)return `Letzte zwei Ziffern: ${+s.slice(-2)}. ${+s.slice(-2)%4?'Nicht':'Ja,'} durch 4 teilbar.`;
   if(d===8)return `Letzte drei Ziffern: ${+s.slice(-3)}. ${+s.slice(-3)%8?'Nicht':'Ja,'} durch 8 teilbar.`;
-  if(d===6)return `Durch 2: ${n%2?'nein':'ja'}. Quersumme ${qs(n)}, durch 3: ${n%3?'nein':'ja'}.`;
   return `Die letzte Ziffer ist ${s.slice(-1)}.`}
 function teilQ(ds){const d=pick(ds),yes=Math.random()<(d===3||d===9?.35:.5);let n; /* bei 3 und 9 weniger «Ja» */
   do n=R(102,9998);while((n%d===0)!==yes);
   return JN(`Ist ${fmt(n)} durch ${d} teilbar?`,yes,`Regel für ${d}: ${RULE[d]} ${why(n,d)} Also <b>${yes?'Ja':'Nein'}</b>.`)}
-const gT2510=()=>teilQ([2,5,10]), gT39=()=>teilQ([3,9]), gT6=()=>teilQ([6,3,2]);
+const gT2510=()=>teilQ([2,5,10]), gT39=()=>teilQ([3,9]);
 /* 4 und 8 einfach: die Endzahl liegt in der 4er- bzw. 8er-Reihe bis 10 · 4 / 10 · 8 (oder knapp daneben) */
 function gT48(){const d=Math.random()<.6?4:8,yes=Math.random()<.5,k=R(1,10);let e=d*k;if(!yes)e+=pick(d===4?[1,2,3]:[2,4,6]);
   const n=d===4?R(1,9)*100+e:R(1,9)*1000+e,tail=String(n).slice(d===4?-2:-3);
   return JN(`Ist ${fmt(n)} durch ${d} teilbar?`,n%d===0,`Regel für ${d}: ${RULE[d]} Hier: ${+tail}. ${n%d?`${+tail} ist nicht in der ${d}er-Reihe`:`${+tail} = ${(+tail)/d} · ${d}`}. Also <b>${n%d?'Nein':'Ja'}</b>.`)}
-function gTmix(){if(Math.random()<.5)return teilQ([2,3,4,5,6,8,9,10]);
-  const d=pick([3,4,6,9]);let ok;do ok=R(102,999);while(ok%d);const no=[];while(no.length<3){const v=R(102,999);if(v%d&&!no.includes(v))no.push(v)}
+function gTmix(){if(Math.random()<.5)return teilQ([2,3,4,5,8,9,10]);
+  const d=pick([3,4,9]);let ok;do ok=R(102,999);while(ok%d);const no=[];while(no.length<3){const v=R(102,999);if(v%d&&!no.includes(v))no.push(v)}
   return C(`Welche Zahl ist durch ${d} teilbar?`,String(ok),no.map(String),`Regel für ${d}: ${RULE[d]} ${why(ok,d)} Also <b>${ok}</b>.`)}
 function gPrim(){if(Math.random()<.5){const p=Math.random()<.45,n=p?pick(PRIM.filter(x=>x>10)):pick([9,15,21,27,33,39,49,51,57,63,69,77,81,87,91,93]);
     const d=divs(n);return JN(`Ist ${n} eine Primzahl?`,p,p?`${n} hat nur die Teiler 1 und ${n}. Also <b>Ja</b>.`:`${n} hat die Teiler ${d.join(', ')}. Zum Beispiel ${n} = ${d[1]} · ${n/d[1]}. Also <b>Nein</b>.`)}
@@ -1018,7 +1017,6 @@ const AREAS=[
     {id:'t-3', t:'Teilbar durch 2, 5, 10',      g:gT2510},
     {id:'t-4', t:'Quersumme: teilbar durch 3, 9',g:gT39},
     {id:'t-5', t:'Teilbar durch 4 und 8',       g:gT48},
-    {id:'t-6', t:'Teilbar durch 6',             g:gT6},
     {id:'t-7', t:'Alle Regeln gemischt',        g:gTmix},
     {id:'t-8', t:'Primzahlen',                  g:gPrim},
     {id:'t-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('teil')},
