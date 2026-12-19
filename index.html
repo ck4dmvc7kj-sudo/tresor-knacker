@@ -78,7 +78,6 @@ button.chip:hover{color:var(--ink)}
 .mission{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--pan);border-left:6px solid var(--br);border-radius:14px;padding:16px 20px;margin-bottom:18px}
 .mission>div{flex:1 1 260px}
 .mission.place{border-color:var(--lc)}
-.mission.warm{border-color:var(--line)}
 .mission.chal{border-color:#b98cf0}
 .mission.prev{border-color:#e88c7d}
 #s-learn{max-width:720px}
@@ -913,8 +912,6 @@ function gQuader(){const u=pick(['cm','m','dm']);
 function gPlot(){const ha=Math.random()<.4,z=ha?100:10,[a,b]=[R(2,9),R(2,9)].sort((x,y)=>y-x),A=a*z,B=b*z,m2=A*B,r=a*b,u=ha?'ha':'a';
   return S(`Ein Grundstück ist ${A} m lang und ${B} m breit. Wie gross ist es in ${u}?`,r,fk(a,b),
     `Fläche = ${A} m · ${B} m = ${fmt(m2)} m². ${ha?'1 ha = 10 000 m², Code ← 4':'1 a = 100 m², Code ← 2'}: <b>${r} ${u}</b>`,rectSvg(a,b,`${A} m`,`${B} m`))}
-const WARM_BONUS=10;
-const WARM_PVS=[gP1(false),gP1(true),gP2,gPH,gPH];
 /* ---------- Werkstatt: Körper und Ansichten (Lernziele 4, freiwillig) ---------- */
 const WG='#d9a441',WR='#e5534b',WPAIR=['#d9a441','#5aa9e6','#7bd389'];
 /* Würfelnetz prüfen: Würfel über die Quadrate rollen. Ein Netz ist gut, wenn jedes Quadrat eine andere Würfelfläche trifft. */
@@ -1713,10 +1710,8 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   let h=!P.placed&&!AREAS[0].levels.some(L=>P.stars[L.id])
     ?`<div class="mission place"><div><h3>Einstufung: Wo steigst du ein?</h3><p class="mut">20 kurze Aufgaben zum 1×1. Was du schon sicher kannst, wird gleich geöffnet, und du startest beim passenden Tresor.</p></div><div class="row"><button class="btn" data-act="place">Einstufung starten</button><button class="btn alt" data-act="noplace">Bei Tresor 1 beginnen</button></div></div>`
     :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: Tresor ${cur.i+1}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
-  const bon=P.warm!==today();
   if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Monatsrätsel und Wochen-Challenge stehen unten bereit. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(!h.includes('<div class="mission place"'))h+=chalCards(P);
-  if(!h.includes('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
@@ -1802,8 +1797,6 @@ let RD=null,LAST=null,timerI=null,busy=false;
 function makeQs(g,n){const out=[],seen=new Set();let t=0;while(out.length<n&&t<300){t++;const q=g();if(seen.has(q.q)&&t<250)continue;seen.add(q.q);out.push(q)}return out}
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
-function warmQs(){const k=R(1,2),seen=new Set(),pv=[];while(pv.length<k){const q=pick(WARM_PVS)();if(!seen.has(q.q)){seen.add(q.q);pv.push(q)}}
-  const qs=fixQs().slice(0,5-k).concat(pv).sort(()=>Math.random()-.5);if(/[+−]/.test(qs[0].q))qs.push(qs.shift());return qs}
 function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q.grp=gi;qs.push(q)}));return qs}
 function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex&&!L.nb)).g()}
 function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
@@ -1811,7 +1804,6 @@ function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
   if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
-  else if(mode==='warm'){RD.qs=warmQs();RD.title='Aufwärmen: 5 Aufgaben'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
   else if(mode==='mon'){const m=monState(prof());if(!m)return;RD.a=m.a;RD.key=m.key;RD.neg=!!AREAS[m.a].neg;RD.qs=monQs(m.a);RD.title=`Monatsrätsel: vergessener Tresor, ${fullFloor(m.a)}`}
   else if(mode==='wk'){const w=wkState(prof());if(!w)return;RD.key=w.key;RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=wkQs(prof());RD.title='Wochen-Challenge: Zahlenschloss'}
@@ -1898,8 +1890,6 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
     info.btns.push(['Nochmal','again']);info.btns.push(['Zum Gebäude','map',null,'alt'])}
-  else if(rd.mode==='warm'){P.rounds++;const c=curLevel(),bon=P.warm!==today();if(bon){P.warm=today();rd.gold+=WARM_BONUS}info.title='Aufgewärmt!';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig.${bon?` Dafür gibt es heute ${WARM_BONUS} Goldbarren Bonus.`:''} Jetzt bist du bereit für die nächsten Tresore.`;info.cheer=rd.ok>=4;
-    info.btns.push([`Weiter: Tresor ${c.i+1}`,'level',c.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
   else{P.repairs++;P.rounds++;info.title='Wartung abgeschlossen';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Schau auf deiner 1×1-Tafel, welche Felder schon golden sind.`;info.cheer=rd.ok>=7;
     info.btns.push(['Nochmals warten','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
   P.xp+=rd.xp;P.gold+=rd.gold;
@@ -1937,7 +1927,6 @@ function overviewHtml(){const lv=A=>`<div class="ovt">${A.levels.map(L=>`<button
     <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>
     <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. 1 Stern öffnet den nächsten Tresor. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
-    <li><b>Aufwärmen:</b> freiwillig, 5 Aufgaben aus den schwächsten 1×1-Aufgaben und Punkt vor Strich. Einmal pro Tag ${WARM_BONUS} Goldbarren.</li>
     <li><b>Blitzrunde:</b> 60 Sekunden mit Aufgaben aus allen offenen Tresoren (ohne Wort- und Term-Tresore), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
     <li><b>Monatsrätsel:</b> von selbst in der letzten Woche jedes Monats. Ein vergessener Tresor aus einem fertigen Stockwerk, ${MON_N} Aufgaben, Bonus ${MON_BONUS.gold} Goldbarren und ${MON_BONUS.xp} Ruf.</li>
@@ -2023,7 +2012,6 @@ const ACT={
   noplace:()=>{prof().placed=true;save();home('map')},
   blitz:()=>startRound('blitz'),
   fix:()=>startRound('fix'),
-  warm:()=>startRound('warm'),
   mon:()=>startRound('mon'),
   wk:()=>startRound('wk'),
   again:()=>LAST&&startRound(LAST.mode,LAST.id),
