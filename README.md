@@ -4,21 +4,22 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 
 ## Stockwerke
 
-| Stockwerk | Bereich | Freischaltung |
-|---|---|---|
-| Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
-| 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a: Begriffe auswählen, anwenden und schreiben, Quadratzahlen bis 15², Potenzen, Umkehroperation, Punkt vor Strich, Klammern) | nach der Prüfung im Erdgeschoss |
-| 2. Stock | Variablen 1 (Lernziele 2b: einsetzen, Term zum Text, Text zum Term, zwei Variablen) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| Zusatzraum | Freiwillig: Teiler und Teilbarkeit (Lernziele 2c: Teiler/Vielfache, Teilbarkeitsregeln 2–10, Primzahlen) | zusammen mit dem 2. Stock |
-| Zusatzraum | Freiwillig: ggT, kgV, Primfaktoren | zusammen mit dem 2. Stock |
-| 3. Stock | Grössen umrechnen (Lernziele 3b: Komma-Code bilden und Komma verschieben, Längen, Gewichte, Hohlmasse, Zeit, Vorsilben, gemischte Schreibweise, Dreisatz) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| Zusatzraum | Freiwillig: Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | zusammen mit dem 3. Stock |
-| 4. Stock | Flächen und Volumen (Lernziele 3c: Komma-Code mit ² und ³, umrechnen, Volumen und Liter, Rechteck, Quader) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| 5. Stock | Ganze Zahlen (Lernziele 6a und 6c) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| 6. Stock | Überwachungsraum: Koordinaten (Lernziele 6b.2 und 6b.3) | nach der Prüfung im Stockwerk darunter oder mit Code |
-| 7.–8. Stock | Brüche, Dezimalzahlen | nach der Prüfung im Stockwerk darunter oder mit Code (Tresore folgen) |
+| Gebäude | Stockwerk | Bereich | Freischaltung |
+|---|---|---|---|
+| Zentrale | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
+| Zentrale | 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a) | nach der Prüfung im Erdgeschoss |
+| Bank | Erdgeschoss | Variablen 1 (Lernziele 2b) | nach der Zentrale oder mit Code |
+| Bank | Zusatzraum | Freiwillig: Teiler und Teilbarkeit (2c) | zusammen mit Variablen 1 |
+| Bank | Zusatzraum | Freiwillig: ggT, kgV, Primfaktoren (2c) | zusammen mit Variablen 1 |
+| Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
+| Lagerhaus | Zusatzraum | Freiwillig: Prozente | zusammen mit den Grössen |
+| Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |
+| Lagerhaus | Zusatzraum | Freiwillig: Werkstatt – Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | zusammen mit Flächen und Volumen |
+| Museum | Erdgeschoss | Ganze Zahlen (6a und 6c) | nach dem Lagerhaus oder mit Code |
+| Museum | 1. Stock | Überwachungsraum: Koordinaten (6b) | nach der Prüfung darunter oder mit Code |
+| Juwelier | Erdgeschoss, 1. Stock | Brüche, Dezimalzahlen | Tresore folgen |
 
-Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Ruf und Ränge, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
+Dazu: Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Titel pro Auftrag, Ruf-Stufen, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 
 ## Lehrerbereich und Codes
 

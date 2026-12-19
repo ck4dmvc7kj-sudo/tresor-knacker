@@ -872,6 +872,90 @@ function gQuader(){const u=pick(['cm','m','dm']);
   return S(`Wie gross ist das Volumen des Quaders in ${u}³?`,a*b*c,fk(a,b),`Volumen = Länge · Breite · Höhe = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`))}
 const WARM_BONUS=10;
 const WARM_PVS=[gP1(false),gP1(true),gP2,gPH,gPH];
+/* ---------- Werkstatt: Körper und Ansichten (Lernziele 4, freiwillig) ---------- */
+const WG='#d9a441',WR='#e5534b',WPAIR=['#d9a441','#5aa9e6','#7bd389'];
+/* Würfelnetz prüfen: Würfel über die Quadrate rollen. Ein Netz ist gut, wenn jedes Quadrat eine andere Würfelfläche trifft. */
+function foldNet(cells){const key=c=>c[0]+','+c[1],has=new Set(cells.map(key)),st={[key(cells[0])]:{b:'B',t:'T',n:'N',s:'S',e:'E',w:'W'}},q=[cells[0]];
+  const roll={'1,0':o=>({b:o.e,e:o.t,t:o.w,w:o.b,n:o.n,s:o.s}),'-1,0':o=>({b:o.w,w:o.t,t:o.e,e:o.b,n:o.n,s:o.s}),'0,-1':o=>({b:o.n,n:o.t,t:o.s,s:o.b,e:o.e,w:o.w}),'0,1':o=>({b:o.s,s:o.t,t:o.n,n:o.b,e:o.e,w:o.w})};
+  while(q.length){const c=q.shift();for(const d in roll){const[dx,dy]=d.split(',').map(Number),n=[c[0]+dx,c[1]+dy],k=key(n);if(has.has(k)&&!st[k]){st[k]=roll[d](st[key(c)]);q.push(n)}}}
+  const bot=cells.map(c=>st[key(c)].b),ok=new Set(bot).size===6;let clash=[];
+  if(!ok)for(let i=0;i<6&&!clash.length;i++)for(let j=i+1;j<6;j++)if(bot[i]===bot[j]){clash=[i,j];break}
+  return{ok,bot,clash}}
+function hexomino(){const cs=[[0,0]],has=new Set(['0,0']);while(cs.length<6){const[x,y]=pick(cs),[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]),k=(x+dx)+','+(y+dy);if(!has.has(k)){has.add(k);cs.push([x+dx,y+dy])}}
+  const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(([x,y])=>[x-mx,y-my])}
+function netSvg(cells,fill){const u=40,w=Math.max(...cells.map(c=>c[0]))+1,h=Math.max(...cells.map(c=>c[1]))+1;
+  return `<svg viewBox="-4 -4 ${w*u+8} ${h*u+8}" style="max-width:${Math.min(320,w*u*1.3)}px" aria-hidden="true">${cells.map(([x,y],i)=>`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="${fill?fill(i):WG}" fill-opacity="${fill?.75:.35}" stroke="currentColor" stroke-width="2.5"/>`).join('')}</svg>`}
+function gNetz(){const yes=Math.random()<.5,easy=Math.random()<.3,blk=c=>{const k=new Set(c.map(([x,y])=>x+','+y));return c.some(([x,y])=>k.has((x+1)+','+y)&&k.has(x+','+(y+1))&&k.has((x+1)+','+(y+1)))};
+  let c,f,t=0;do{c=hexomino();f=foldNet(c);t++}while((f.ok!==yes||!yes&&!easy&&blk(c))&&t<2000); /* «Nein» meist ohne 2 × 2-Block, sonst zu leicht */
+  const k=new Set(c.map(([x,y])=>x+','+y)),sq=c.some(([x,y])=>k.has((x+1)+','+y)&&k.has(x+','+(y+1))&&k.has((x+1)+','+(y+1)));
+  const row=[...Array(6).keys()].some(y=>c.filter(p=>p[1]===y).length>=5)||[...Array(6).keys()].some(x=>c.filter(p=>p[0]===x).length>=5);
+  const opp={B:0,T:0,N:1,S:1,E:2,W:2};
+  const h=f.ok?`Ja. Beim Falten wird jedes Quadrat eine andere Würfelfläche. Gleiche Farbe = Flächen, die sich gegenüberliegen; jede Farbe kommt genau zweimal vor.${netSvg(c,i=>WPAIR[opp[f.bot[i]]])}`
+    :`Nein. ${sq?'Vier Quadrate bilden ein grosses Quadrat: Beim Falten liegen sie übereinander.':row?'Fünf Quadrate in einer Reihe: Die fünfte Fläche landet wieder auf der ersten.':'Beim Falten landen die zwei roten Quadrate auf derselben Würfelseite, und eine Seite bleibt offen.'}${netSvg(c,i=>f.clash.includes(i)?WR:'#56627a')}`;
+  return JN('Ist das ein Würfelnetz?',f.ok,h,netSvg(c))}
+
+/* Körper als Schrägbild: V = Ecken (x, y nach oben, z nach hinten), hid = verdeckte Ecken (ihre Kanten gestrichelt) */
+const BODY={
+  wuerfel:{n:'Würfel',ar:['dieser','diesem'],V:[[0,0,0],[2.4,0,0],[2.4,2.4,0],[0,2.4,0],[0,0,2.4],[2.4,0,2.4],[2.4,2.4,2.4],[0,2.4,2.4]],hid:[4],box:true,
+    c:[8,12,6],why:['4 oben + 4 unten = 8 Ecken','4 oben + 4 unten + 4 senkrechte = 12 Kanten','oben, unten, vorne, hinten, links, rechts = 6 Flächen']},
+  quader:{n:'Quader',ar:['dieser','diesem'],V:[[0,0,0],[3.6,0,0],[3.6,1.6,0],[0,1.6,0],[0,0,1.8],[3.6,0,1.8],[3.6,1.6,1.8],[0,1.6,1.8]],hid:[4],box:true,
+    c:[8,12,6],why:['4 oben + 4 unten = 8 Ecken','4 oben + 4 unten + 4 senkrechte = 12 Kanten','oben, unten, vorne, hinten, links, rechts = 6 Flächen']},
+  prisma:{n:'Prisma',ar:['dieses','diesem'],V:[[0,0,0],[3,0,0],[1.2,0,2.2],[0,2.6,0],[3,2.6,0],[1.2,2.6,2.2]],E:[[0,1],[1,2],[2,0],[3,4],[4,5],[5,3],[0,3],[1,4],[2,5]],hid:[2],
+    F:{g:[0,1,2],d:[3,4,5],s:[0,1,4,3]},c:[6,9,5],why:['3 unten + 3 oben = 6 Ecken','3 unten + 3 oben + 3 senkrechte = 9 Kanten','2 Dreiecke + 3 Rechtecke = 5 Flächen']},
+  pyr4:{n:'Pyramide',ar:['diese','dieser'],V:[[0,0,0],[2.8,0,0],[2.8,0,2.6],[0,0,2.6],[1.4,2.8,1.3]],E:[[0,1],[1,2],[2,3],[3,0],[0,4],[1,4],[2,4],[3,4]],hid:[3],
+    F:{g:[0,1,2,3],s:[0,1,4]},c:[5,8,5],why:['4 unten + 1 Spitze = 5 Ecken','4 unten + 4 zur Spitze = 8 Kanten','1 Quadrat + 4 Dreiecke = 5 Flächen']},
+  pyr3:{n:'Pyramide',ar:['diese','dieser'],V:[[0,0,0],[3,0,0],[1,0,2.2],[1.3,2.7,0.8]],E:[[0,1],[1,2],[2,0],[0,3],[1,3],[2,3]],hid:[2],
+    F:{g:[0,1,2],s:[0,1,3]},c:[4,6,4],why:['3 unten + 1 Spitze = 4 Ecken','3 unten + 3 zur Spitze = 6 Kanten','4 Dreiecke = 4 Flächen']}};
+for(const b of Object.values(BODY))if(b.box){b.E=[[0,1],[1,2],[2,3],[3,0],[4,5],[5,6],[6,7],[7,4],[0,4],[1,5],[2,6],[3,7]];b.F={g:[0,1,5,4],d:[3,2,6,7],s:[0,1,2,3]}}
+function bodySvg(b,mark){const k=.45,s=46,P=([x,y,z])=>[20+s*(x+k*z),200-s*(y+k*z)],V=b.V.map(P),pt=i=>V[i].map(v=>v.toFixed(1)).join(',');
+  let g='';if(mark&&mark.f)g+=`<polygon points="${mark.f.map(pt).join(' ')}" fill="${WG}" fill-opacity=".55"/>`;
+  g+=b.E.map(([i,j])=>{const hd=b.hid.includes(i)||b.hid.includes(j),hi=mark&&mark.e&&mark.e[0]===i&&mark.e[1]===j;
+    return `<line x1="${V[i][0]}" y1="${V[i][1]}" x2="${V[j][0]}" y2="${V[j][1]}" stroke="${hi?WG:'currentColor'}" stroke-width="${hi?7:3}" ${hd?'stroke-dasharray="7 6" opacity=".6"':''} stroke-linecap="round"/>`}).join('');
+  if(mark&&mark.v!=null)g+=`<circle cx="${V[mark.v][0]}" cy="${V[mark.v][1]}" r="9" fill="${WG}"/>`;
+  const xs=V.map(v=>v[0]),ys=V.map(v=>v[1]),x0=Math.min(...xs)-14,y0=Math.min(...ys)-14;
+  return `<svg viewBox="${x0} ${y0} ${Math.max(...xs)-x0+14} ${Math.max(...ys)-y0+14}" style="max-width:250px" aria-hidden="true">${g}</svg>`}
+/* Netze der Körper (Polygone in Einheiten) */
+function bodyNet(t){const u=26,R=(x,y,w,h)=>[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];let P=[];
+  if(t==='wuerfel')P=[R(1,0,1,1),R(0,1,1,1),R(1,1,1,1),R(2,1,1,1),R(3,1,1,1),R(1,2,1,1)];
+  if(t==='quader')P=[R(1,0,2,1),R(0,1,1,1.5),R(1,1,2,1.5),R(3,1,1,1.5),R(4,1,2,1.5),R(1,2.5,2,1)];
+  if(t==='prisma')P=[R(0,1,1.6,2),R(1.6,1,1.6,2),R(3.2,1,1.6,2),[[1.6,1],[3.2,1],[2.4,-.4]],[[1.6,3],[3.2,3],[2.4,4.4]]];
+  if(t==='pyr4')P=[R(1.4,1.4,2,2),[[1.4,1.4],[3.4,1.4],[2.4,0]],[[1.4,3.4],[3.4,3.4],[2.4,4.8]],[[1.4,1.4],[1.4,3.4],[0,2.4]],[[3.4,1.4],[3.4,3.4],[4.8,2.4]]];
+  if(t==='pyr3')P=[[[1.5,0],[3,2.6],[0,2.6]],[[0,2.6],[3,2.6],[1.5,5.2]].map(([x,y])=>[x,y]),[[1.5,0],[0,2.6],[-1.5,0]],[[1.5,0],[3,2.6],[4.5,0]]];
+  const all=P.flat(),x0=Math.min(...all.map(p=>p[0])),y0=Math.min(...all.map(p=>p[1])),x1=Math.max(...all.map(p=>p[0])),y1=Math.max(...all.map(p=>p[1]));
+  return `<svg viewBox="${x0*u-4} ${y0*u-4} ${(x1-x0)*u+8} ${(y1-y0)*u+8}" style="max-width:260px" aria-hidden="true">${P.map(p=>`<polygon points="${p.map(([x,y])=>`${x*u},${y*u}`).join(' ')}" fill="${WG}" fill-opacity=".35" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>`).join('')}</svg>`}
+const NAMES=['Würfel','Quader','Prisma','Pyramide'];
+function gKoerper(){const t=pick(Object.keys(BODY)),b=BODY[t];
+  const tip={Würfel:'Ein Würfel hat 6 gleich grosse Quadrate als Flächen.',Quader:'Ein Quader hat 6 Rechtecke; gegenüberliegende sind gleich.',Prisma:'Ein Prisma hat unten und oben die gleiche Fläche (hier ein Dreieck), dazwischen Rechtecke.',Pyramide:'Eine Pyramide hat eine Grundfläche und Dreiecke, die sich in der Spitze treffen.'}[b.n];
+  if(Math.random()<.5)return C('Wie heisst dieser Körper?',b.n,NAMES,`Das ist ein <b>${b.n}</b>. ${tip}`,false,bodySvg(b));
+  return C('Welcher Körper entsteht aus diesem Netz?',b.n,NAMES,`Aus diesem Netz entsteht ein <b>${b.n}</b>. ${tip}`,false,bodyNet(t))}
+function gEKF(){const t=pick(Object.keys(BODY)),b=BODY[t];
+  if(Math.random()<.55){const w=R(0,2),wd=['Ecken','Kanten','Flächen'][w];
+    return S(`Wie viele ${wd} hat ${b.ar[0]} ${b.n}?`,b.c[w],[],`${b.why[w].replace(/= (\d+)/,'= <b>$1')}</b>. Verdeckte Kanten sind gestrichelt.`,bodySvg(b))}
+  const opts=[['Ecke',{v:1}],['Kante',{e:b.E[0]}],['Grundfläche',{f:b.F.g}],['Seitenfläche',{f:b.F.s}]];if(b.F.d)opts.push(['Deckfläche',{f:b.F.d}]);
+  const[a,m]=pick(opts),def={Ecke:'Eine Ecke ist ein Punkt, an dem Kanten zusammenkommen.',Kante:'Eine Kante ist eine Linie, an der zwei Flächen zusammenstossen.',Grundfläche:'Die Grundfläche ist die Fläche, auf der der Körper steht.',Deckfläche:'Die Deckfläche liegt oben, gegenüber der Grundfläche.',Seitenfläche:'Seitenflächen sind die Flächen rundherum zwischen Grund- und Deckfläche.'}[a];
+  return C(`Was ist an ${b.ar[1]} ${b.n} gelb markiert?`,a,['Ecke','Kante','Grundfläche','Deckfläche','Seitenfläche'].filter(x=>x!==a&&(b.F.d||x!=='Deckfläche')),`Markiert ist eine <b>${a}</b>. ${def}`,false,bodySvg(b,m))}
+
+/* Ansichten: Würfelkörper als Höhenkarte H[x][z] (x nach rechts, z nach hinten). Hinten nie tiefer als vorne, damit nichts verdeckt ist. */
+function cubesSvg(H){const s=44,k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)];let g='';
+  const poly=(pts,c)=>`<polygon points="${pts.map(p=>P(...p).map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${c}" stroke="#0c1015" stroke-width="2" stroke-linejoin="round"/>`;
+  for(let z=0;z<3;z++)for(let x=0;x<3;x++)g+=`<polygon points="${[[x,0,z],[x+1,0,z],[x+1,0,z+1],[x,0,z+1]].map(p=>P(...p).join(',')).join(' ')}" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/>`; /* Bodenplatte 3 × 3 */
+  for(let z=2;z>=0;z--)for(let y=0;y<3;y++)for(let x=0;x<3;x++)if(H[x][z]>y)
+    g+=poly([[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]],'#d9a441')+poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#f2cf7a')+poly([[x+1,y,z],[x+1,y,z+1],[x+1,y+1,z+1],[x+1,y+1,z]],'#a87a22');
+  return `<g>${g}<text x="${s*1.5}" y="22" text-anchor="middle" font-size="15" fill="currentColor" ${SVGF}>vorne</text><text x="${s*4.3}" y="${-s*1.2}" font-size="15" fill="currentColor" ${SVGF}>rechts</text></g>`}
+const VIEW={oben:H=>[2,1,0].map(z=>[0,1,2].map(x=>H[x][z]>0)),vorne:H=>[2,1,0].map(y=>[0,1,2].map(x=>Math.max(...H[x])>y)),
+  rechts:H=>[2,1,0].map(y=>[2,1,0].map(z=>Math.max(H[0][z],H[1][z],H[2][z])>y))};
+const vSig=v=>v.flat().map(b=>b?1:0).join('');
+function viewSvg(v,x,y,l){const u=22;return `<g transform="translate(${x},${y})"><text x="${u*1.5}" y="-8" text-anchor="middle" font-size="17" fill="currentColor" ${SVGF}>${l}</text>${v.map((r,i)=>r.map((b,j)=>`<rect x="${j*u}" y="${i*u}" width="${u}" height="${u}" fill="${b?'#d9a441':'none'}" stroke="currentColor" stroke-opacity="${b?1:.25}" stroke-width="1.5"/>`).join('')).join('')}</g>`}
+function gAns(){let H,n;do{H=[0,1,2].map(()=>{const c=[R(0,3),R(0,3),R(0,3)].sort((a,b)=>a-b);return c});n=H.flat().reduce((a,b)=>a+b,0)}
+    while(n<4||n>11||H.filter(c=>c[2]>0).length<2||new Set(['oben','vorne','rechts'].map(w=>vSig(VIEW[w](H)))).size<3);
+  const w=pick(['oben','vorne','rechts']),ok=VIEW[w](H),cand=[VIEW.oben(H),VIEW.vorne(H),VIEW.rechts(H),ok.map(r=>[...r].reverse()),[...ok].reverse()];
+  const opts=[ok];for(const c of shuf(cand))if(opts.length<4&&!opts.some(o=>vSig(o)===vSig(c))&&c.flat().some(Boolean))opts.push(c);
+  while(opts.length<4){const c=ok.map(r=>[...r]),i=R(0,2),j=R(0,2);c[i][j]=!c[i][j];if(c.flat().some(Boolean)&&!opts.some(o=>vSig(o)===vSig(c)))opts.push(c)}
+  const order=shuf([0,1,2,3]),L=['A','B','C','D'],a=L[order.indexOf(0)];
+  const img=`<svg viewBox="-10 -215 380 362" style="max-width:380px" aria-hidden="true"><g transform="translate(80,0)">${cubesSvg(H)}</g>${order.map((o,i)=>viewSvg(opts[o],i*95+6,74,L[i])).join('')}</svg>`;
+  const tip={oben:'Von oben siehst du jede Säule als ein Quadrat. Vorne ist unten im Bild.',vorne:'Von vorne zählt in jeder Spalte der höchste Turm, egal wie weit hinten er steht.',rechts:'Von rechts siehst du die Reihen von hinten (links) nach vorne (rechts). In jeder Reihe zählt der höchste Turm.'}[w];
+  return C(`Welches Bild zeigt die Ansicht von ${w}?`,a,L,`${tip} Richtig ist <b>${a}</b>.`,true,img)}
+
 const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
 
 /* ---------- Stockwerke und Tresore ----------
@@ -962,6 +1046,12 @@ const AREAS=[
     {id:'f-6', t:'Quader und Würfel',           g:gQuader},
     {id:'f-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('flvo')},
   ]},
+  {id:'werk',n:'Freiwillig: Werkstatt – Körper und Ansichten',kap:'4',after:true,extra:true,len:6,levels:[
+    {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
+    {id:'w-2',t:'Körper erkennen',              nb:true,g:gKoerper},
+    {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,g:gEKF},
+    {id:'w-4',t:'Ansichten: oben, vorne, rechts',nb:true,g:gAns},
+  ]},
   {id:'ganz',n:'Ganze Zahlen',kap:'6a und 6c',after:true,pre:'MINUS',neg:true,levels:[
     {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
     {id:'z-2', t:'Temperaturen',                 g:gTemp},
@@ -998,7 +1088,7 @@ const BUILDS=[
    t:'In der Zentrale der Firma lernst du das Handwerk: das 1×1, die Begriffe und die Rechenregeln.'},
   {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Teiler',areas:['vari','teil','teilx'],
    t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
-  {id:'lager',n:'Lagerhaus',c:'#d08a52',d:'Grössen, Flächen, Volumen',areas:['groe','proz','flvo'],
+  {id:'lager',n:'Lagerhaus',c:'#d08a52',d:'Grössen, Flächen, Volumen',areas:['groe','proz','flvo','werk'],
    t:'Im Lagerhaus wird gemessen, gewogen und umgerechnet. Wer die Einheiten im Griff hat, kommt an jeden Tresor.'},
   {id:'mus',n:'Museum',     c:'#a98bd9',d:'Ganze Zahlen, Koordinaten',areas:['ganz','koord'],
    t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
@@ -1070,7 +1160,7 @@ const BADGES=[
   {id:'b-h2',   s:'B',  n:'Bank geprüft',     d:'Den Auftrag Bank abgeschlossen',       c:P=>bDone(P,1)},
   {id:'b-h3',   s:'L',  n:'Lager geprüft',    d:'Den Auftrag Lagerhaus abgeschlossen',  c:P=>bDone(P,2)},
   {id:'b-h4',   s:'M',  n:'Museum geprüft',   d:'Den Auftrag Museum abgeschlossen',     c:P=>bDone(P,3)},
-  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Einen Zusatzraum ganz geöffnet',      c:P=>areaDone(P,'teil')||areaDone(P,'teilx')||areaDone(P,'proz')},
+  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Einen Zusatzraum ganz geöffnet',      c:P=>['teil','teilx','proz','werk'].some(id=>areaDone(P,id))},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
