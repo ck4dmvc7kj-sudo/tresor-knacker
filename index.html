@@ -1477,7 +1477,7 @@ const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.leve
 const modsTxt=n=>n===1?'1 Modul':`${n} Module`;
 const bOpen=(P,b)=>bAreas(b).some(a=>areaOpen(P,a));
 const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&!AREAS[a].fol).every(a=>areaDone(P,a)); /* Folgeaufträge zählen nicht: Titel und Abzeichen bleiben */
-const bAll=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra).every(a=>areaDone(P,a));
+const bAll=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&(!AREAS[a].fol||areaOpen(P,a))).every(a=>areaDone(P,a)); /* ein Folgeauftrag zählt erst, wenn er offen ist */
 const folNew=(P,b)=>bAreas(b).map(a=>AREAS[a]).filter((A,i)=>A.fol&&areaOpen(P,bAreas(b)[i])&&!P.seenB.includes(A.id));
 function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<rect x="38" y="10" width="44" height="72" rx="3" fill="${c}"/>${[0,1,2,3,4].map(r=>[0,1,2].map(k=>`<rect x="${44+k*12}" y="${17+r*12}" width="7" height="7" fill="${w}"/>`).join('')).join('')}<rect x="54" y="70" width="12" height="12" fill="${w}"/>`,
@@ -1673,13 +1673,13 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   const bon=P.warm!==today();
   if(!h.startsWith('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
-  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
+  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Wird eingerichtet'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
   if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
   else if(folNew(P,BLD).length){const F=folNew(P,BLD)[0];h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Folgeauftrag</small><h2>${B.n}: ${F.n}</h2><p>${F.ft}</p><button class="btn" data-act="seenb" data-v="${F.id}">Auftrag annehmen</button></div></div>`}
   else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
   const nm=BLD===0?newMods(P).map(A=>A.id):[];let wb=false;
-  h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a),n=A.levels.filter(L=>P.stars[L.id]).length;
+  h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a);if(A.fol&&!open)return''; /* Folgeauftrag erst zeigen, wenn er offen ist */const n=A.levels.filter(L=>P.stars[L.id]).length;
     const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk wird gerade eingerichtet. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;

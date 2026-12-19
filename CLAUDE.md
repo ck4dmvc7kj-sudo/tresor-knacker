@@ -142,7 +142,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4l. Kapitel 8: Terme und Gleichungen (19.12.2026)
 
 - **8a obligatorisch** als **Folgeauftrag in der Bank**: Stockwerk `term` «Variablen 2: Terme» (Bank, 1. Stock, `fol:true`, Text `ft`, Code-Präfix `TERM`, `len:7`, Prüfung 10). Öffnet nach dem Baubüro; der Juwelier öffnet danach.
-- **Folgeauftrag** (`fol:true`): zählt nicht für `bDone`, damit Titel und Abzeichen `b-h2` bleiben. Die Karte nutzt `bAll` für «Erledigt» und `folNew` für «Folgeauftrag» (Auftragskarte, gesehen über `P.seenB` mit der Stockwerk-`id`). Eigene Abzeichen `b-h2f` und `b-a10`.
+- **Folgeauftrag** (`fol:true`): zählt nicht für `bDone`, damit Titel und Abzeichen `b-h2` bleiben. Solange der Folgeauftrag zu ist, zeigt die Karte ihn nicht und zählt seine Tresore nicht mit. Die Karte nutzt `bAll` für «Erledigt» und `folNew` für «Folgeauftrag» (Auftragskarte, gesehen über `P.seenB` mit der Stockwerk-`id`). Eigene Abzeichen `b-h2f` und `b-a10`.
 - Tresore: Abmachungen (b · 9 · a = 9ab, Faktor 1, Malpunkt vor Klammer), Zusammenfassen, Multiplizieren/Dividieren, Einsetzen mit Klammern, Variable beschreiben (`SIT`), Zwei Wege (`TWO`: n(x + m) und nx + nm), Ausmultiplizieren, Ausklammern und gleichwertige Terme.
 - **Term-Eingabe** `TM` (`term:true`, Wortfeld): Leerzeichen und Reihenfolge der Summanden egal (`canonT`), **Gross/Klein zählt** (Grossbuchstaben sind falsch, der Tipp sagt es), Faktoren müssen in der Reihenfolge der Abmachungen stehen. Term-Tresore haben `nb:true`.
 - **Weggelassen:** Rechteckmodell mit Kärtchen, Sachsituation selbst erzählen.
