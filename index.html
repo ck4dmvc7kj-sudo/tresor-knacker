@@ -967,7 +967,7 @@ function cubesSvg(H){const s=44,k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)];let g='';
     g+=poly([[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]],'#d9a441')+poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#f2cf7a')+poly([[x+1,y,z],[x+1,y,z+1],[x+1,y+1,z+1],[x+1,y+1,z]],'#a87a22');
   return `<g>${g}<text x="${s*1.5}" y="22" text-anchor="middle" font-size="15" fill="currentColor" ${SVGF}>vorne</text><text x="${s*4.3}" y="${-s*1.2}" font-size="15" fill="currentColor" ${SVGF}>rechts</text></g>`}
 const VIEW={oben:H=>[2,1,0].map(z=>[0,1,2].map(x=>H[x][z]>0)),vorne:H=>[2,1,0].map(y=>[0,1,2].map(x=>Math.max(...H[x])>y)),
-  rechts:H=>[2,1,0].map(y=>[2,1,0].map(z=>Math.max(H[0][z],H[1][z],H[2][z])>y))};
+  rechts:H=>[2,1,0].map(y=>[0,1,2].map(z=>Math.max(H[0][z],H[1][z],H[2][z])>y))};
 const vSig=v=>v.flat().map(b=>b?1:0).join('');
 function viewSvg(v,x,y,l){const u=22;return `<g transform="translate(${x},${y})"><text x="${u*1.5}" y="-8" text-anchor="middle" font-size="17" fill="currentColor" ${SVGF}>${l}</text>${v.map((r,i)=>r.map((b,j)=>`<rect x="${j*u}" y="${i*u}" width="${u}" height="${u}" fill="${b?'#d9a441':'none'}" stroke="currentColor" stroke-opacity="${b?1:.25}" stroke-width="1.5"/>`).join('')).join('')}</g>`}
 function gAns(){let H,n;do{H=[0,1,2].map(()=>{const c=[R(0,3),R(0,3),R(0,3)].sort((a,b)=>a-b);return c});n=H.flat().reduce((a,b)=>a+b,0)}
@@ -977,7 +977,7 @@ function gAns(){let H,n;do{H=[0,1,2].map(()=>{const c=[R(0,3),R(0,3),R(0,3)].sor
   while(opts.length<4){const c=ok.map(r=>[...r]),i=R(0,2),j=R(0,2);c[i][j]=!c[i][j];if(c.flat().some(Boolean)&&!opts.some(o=>vSig(o)===vSig(c)))opts.push(c)}
   const order=shuf([0,1,2,3]),L=['A','B','C','D'],a=L[order.indexOf(0)];
   const img=`<svg viewBox="-10 -215 380 362" style="max-width:380px" aria-hidden="true"><g transform="translate(80,0)">${cubesSvg(H)}</g>${order.map((o,i)=>viewSvg(opts[o],i*95+6,74,L[i])).join('')}</svg>`;
-  const tip={oben:'Von oben siehst du jede Säule als ein Quadrat. Vorne ist unten im Bild.',vorne:'Von vorne zählt in jeder Spalte der höchste Turm, egal wie weit hinten er steht.',rechts:'Von rechts siehst du die Reihen von hinten (links) nach vorne (rechts). In jeder Reihe zählt der höchste Turm.'}[w];
+  const tip={oben:'Von oben siehst du jede Säule als ein Quadrat. Vorne ist unten im Bild.',vorne:'Von vorne zählt in jeder Spalte der höchste Turm, egal wie weit hinten er steht.',rechts:'Stell dich rechts neben den Körper: Dann ist vorne links und hinten rechts. In jeder Reihe zählt der höchste Turm.'}[w];
   return C(`Welches Bild zeigt die Ansicht von ${w}?`,a,L,`${tip} Richtig ist <b>${a}</b>.`,true,img)}
 
 const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
