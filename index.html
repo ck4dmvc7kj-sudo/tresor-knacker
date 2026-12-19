@@ -616,7 +616,7 @@ const TP=(q,a,gp,h)=>({q,a,k:[],h,s:true,gp,tap:true});
 const howTo=(x,y)=>`Zuerst die x-Koordinate: ${x?`${Math.abs(x)} nach ${x>0?'rechts':'links'}`:'auf der y-Achse bleiben'}. Dann die y-Koordinate: ${y?`${Math.abs(y)} nach ${y>0?'oben':'unten'}`:'auf der x-Achse bleiben'}.`;
 /* 1 Ablesen */
 function gKA(){const[x,y]=rpt(),gp={pts:[{x,y,l:'A'}]};
-  return P2('Welche Koordinaten hat der Sensor A? Tippe x, dann |, dann y.',[x,y],gp,`${howTo(x,y)} Also A<b>${cp(x,y)}</b>.`)}
+  return P2('Welche Koordinaten hat der Sensor A? Tippe x, dann | (oder Leertaste), dann y.',[x,y],gp,`${howTo(x,y)} Also A<b>${cp(x,y)}</b>.`)}
 /* 2 Einzeichnen */
 function gKE(){const[x,y]=rpt(),gp={pts:[]};
   return TP(`Setze den Sensor auf ${cp(x,y)}.`,[x,y],gp,`${howTo(x,y)}`+solGrid(gp,x,y,'S'))}
