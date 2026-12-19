@@ -771,13 +771,43 @@ function conv(list,maxF=1000){let i,j;do{i=R(0,list.length-1);j=R(0,list.length-
   let x=pick([R(2,20),R(2,20),R(11,99)/10,f>=100?R(101,999)/100:R(11,99)/10,f>=1000?R(1,9)/10:R(2,9)/2]);x=+x.toFixed(4);
   const y=+(x*f).toFixed(4);if(y>=100000||x<0.01)return conv(list,maxF);
   const down=Math.random()<.5,[v,u1,r,u2]=down?[x,big[0],y,sm[0]]:[y,sm[0],x,big[0]];
-  return D(`${nf(v)} ${u1} = □ ${u2}`,r,[],`1 ${big[0]} = ${fmt(f)} ${sm[0]}. ${down?`Mal ${fmt(f)}`:`Geteilt durch ${fmt(f)}`}: ${nf(v)} ${u1} = <b>${nf(r)} ${u2}</b>`)}
+  const n=Math.round(Math.log10(f));
+  return D(`${nf(v)} ${u1} = □ ${u2}`,r,[],`${codeWhy(u1,u2,n,!down)} ${shiftWhy(v,n,!down)} Also ${nf(v)} ${u1} = <b>${nf(r)} ${u2}</b>`)}
 const gLen=()=>conv(UN.len), gGew=()=>conv(UN.kg), gHohl=()=>conv(UN.hohl);
+/* Komma-Code der Lehrperson: Pfeil = Richtung des Kommas, Zahl = Anzahl Stellen.
+   Einheit wird grösser → Zahl wird kleiner → ← ; Einheit wird kleiner → Zahl wird grösser → → */
+const codeTxt=(n,left)=>left?`← ${n}`:`${n} →`;
+const dimOf=u=>u.endsWith('²')?2:u.endsWith('³')?3:1;
+const st=n=>n===1?'1 Stelle':`${n} Stellen`;
+function codeWhy(u1,u2,n,left){const d=dimOf(u1),stp=d>1&&dimOf(u2)===d&&n%d===0?n/d:0;
+  return `${u1} → ${u2}: Die Einheit wird ${left?'grösser':'kleiner'}, die Zahl wird ${left?'kleiner':'grösser'}. `+
+    (stp?`Von ${u1.slice(0,-1)} bis ${u2.slice(0,-1)}: ${st(stp)}, bei ${d===2?'Flächen mal 2':'Volumen mal 3'} = ${st(n)}. `:`${st(n)}. `)+`Code <b>${codeTxt(n,left)}</b>.`}
+/* Komma verschieben als Text, mit aufgefüllten Nullen: 34 (← 3) → 0034. → 0.034 */
+function shiftWhy(x,n,left){let[i,f='']=String(x).split('.');const pre=f?'':`Bei ${i} steht das Komma unsichtbar hinten: ${i}. `;let pad='';
+  if(left&&i.length<n){i='0'.repeat(n-i.length+1)+i;pad=` Mit Nullen auffüllen: ${i}${f?'.'+f:'.'}`}
+  else if(left&&i.length===n)pad=' Vor das Komma kommt eine 0.';
+  if(!left&&f.length<n){f=f+'0'.repeat(n-f.length);pad=` Mit Nullen auffüllen: ${i}.${f}`}
+  return `${pre}Komma ${st(n)} nach ${left?'links':'rechts'}.${pad}`}
+const CU={len:[['mm',-3],['cm',-2],['dm',-1],['m',0],['km',3]],gew:[['mg',-3],['g',0],['kg',3],['t',6]],hohl:[['ml',-3],['cl',-2],['dl',-1],['l',0]],
+  fl:[['mm²',-3],['cm²',-2],['dm²',-1],['m²',0],['km²',3]],vol:[['mm³',-3],['cm³',-2],['dm³',-1],['m³',0]]};
+function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.length-1)}while(i===j);
+  const[u1,e1]=L[i],[u2,e2]=L[j],d=dimOf(u1),n=Math.abs(e1-e2)*d,left=e2>e1;
+  const alt=d>1?n/d:n>=3?n-1:n+1,alt2=d>1?n+d:n+2,opts=[codeTxt(n,!left),codeTxt(alt,left),codeTxt(alt,!left),codeTxt(alt2,left)];
+  return C(`Welcher Code passt zur Umrechnung ${u1} → ${u2}?`,codeTxt(n,left),opts,codeWhy(u1,u2,n,left))}
+const gCode=()=>codeQ([CU.len,CU.len,CU.gew,CU.hohl]), gCode2=()=>codeQ([CU.fl,CU.vol]);
+function gKomma(){const n=R(1,4),left=Math.random()<.5;let x;
+  do x=pick([R(2,99),R(2,99),R(100,999),R(11,99)/10,R(101,999)/100,R(11,999)/10]);while(left&&x/10**n<1e-6||!left&&x*10**n>=1e5);
+  const r=+(left?x/10**n:x*10**n).toFixed(8);
+  return D(`Code ${codeTxt(n,left)}: ${nf(x)} = □`,r,[],`${shiftWhy(x,n,left)} Ergebnis: <b>${nf(r)}</b>`)}
+
 function gZeit(){const t=R(0,5);
   if(t===0){const h=R(2,9);return Q(`${h} h = □ min`,h*60,fk(h,6),`1 h = 60 min. ${h} · 60 = <b>${h*60} min</b>`)}
   if(t===1){const h=R(2,9);return Q(`${h*60} min = □ h`,h,fk(h,6),`60 min = 1 h. ${h*60} : 60 = <b>${h} h</b>`)}
   if(t===2){const h=R(1,4),m=pick([10,15,20,30,40,45]);return Q(`${h} h ${m} min = □ min`,h*60+m,[],`${h} h = ${h*60} min, dazu ${m} min: <b>${h*60+m} min</b>`)}
-  if(t===3){const[x,m]=pick([[0.5,30],[1.5,90],[2.5,150],[0.25,15],[0.75,45],[1.25,75]]);return Q(`${x} h = □ min`,m,[],`1 h = 60 min. ${x} · 60 = <b>${m} min</b>`)}
+  if(t===3){const lead='h → min: Die Einheit wird kleiner, also wird die Zahl grösser: mal 60. ';
+    if(Math.random()<.5){const[x,m]=pick([[0.5,30],[1.5,90],[2.5,150],[0.25,15],[0.75,45],[1.25,75]]);return Q(`${x} h = □ min`,m,[],`${lead}${x} · 60 = <b>${m} min</b>`)}
+    const g=R(1,6),z=R(1,9),x=+(g+z/10).toFixed(1),m=g*60+z*6;
+    return Q(`${x} h = □ min`,m,[],`${lead}${g} · 60 = ${g*60}, 0.${z} · 60 = ${z*6}. Zusammen <b>${m} min</b>`)}
   if(t===4){const m=R(2,9);return Q(`${m} min = □ s`,m*60,fk(m,6),`1 min = 60 s. ${m} · 60 = <b>${m*60} s</b>`)}
   const d=R(2,7);return Q(`${d} Tage = □ h`,d*24,[],`1 Tag = 24 h. ${d} · 24 = <b>${d*24} h</b>`)}
 const VS=[['kilo','1000-mal'],['dezi','Zehntel'],['zenti','Hundertstel'],['milli','Tausendstel']];
@@ -889,6 +919,8 @@ const AREAS=[
     {id:'tx-3',t:'Primfaktoren: 60 = 2 · 2 · 3 · □',g:gPF},
   ]},
   {id:'groe',n:'Grössen umrechnen',kap:'3b',after:true,pre:'MASS',levels:[
+    {id:'m-c1',t:'Code bilden',                 g:gCode},
+    {id:'m-c2',t:'Komma verschieben',           g:gKomma},
     {id:'m-1', t:'Längen: mm, cm, dm, m, km',   g:gLen},
     {id:'m-2', t:'Gewichte: g, kg, t',          g:gGew},
     {id:'m-3', t:'Hohlmasse: ml, cl, dl, l',    g:gHohl},
@@ -905,6 +937,7 @@ const AREAS=[
     {id:'pz-4',t:'Bruchteile: ¾ von 48',        g:gBT},
   ]},
   {id:'flvo',n:'Flächen und Volumen',kap:'3c',after:true,pre:'RAUM',levels:[
+    {id:'f-c', t:'Code bilden mit ² und ³',     g:gCode2},
     {id:'f-1', t:'Flächen: mm², cm², dm², m²',  g:gFl},
     {id:'f-2', t:'Grosse Flächen: a, ha, km²',  g:gFla},
     {id:'f-3', t:'Volumen: cm³, dm³, m³',       g:gVol},
@@ -943,7 +976,7 @@ const LV={};AREAS.forEach((A,a)=>A.levels.forEach((L,i)=>{L.a=a;L.i=i;LV[L.id]=L
 const ALL=AREAS.flatMap(A=>A.levels);
 const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
 const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Zusatzraum';const n=AREAS.slice(0,a).filter(A=>!A.extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
-const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels;return ls.length>0&&ls.every(L=>(P.stars[L.id]||0)>=1)};
+const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.find(L=>L.ex);return ls.length>0&&(ex&&(P.stars[ex.id]||0)>=1||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht, auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Zusatzraum öffnet sich, wenn das Stockwerk direkt davor ganz geöffnet ist. Der Code öffnet ein Stockwerk früher. */
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
