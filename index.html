@@ -1101,9 +1101,9 @@ const AREAS=[
     {id:'z-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('ganz')},
   ]},
   {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',levels:[
-    {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  g:gKA},
-    {id:'k-2', t:'Sensoren setzen',              g:gKE},
-    {id:'k-3', t:'Zwischen den Linien: (2.5 | −1)',g:gKH},
+    {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  len:6,g:gKA},
+    {id:'k-2', t:'Sensoren setzen',              len:6,g:gKE},
+    {id:'k-3', t:'Zwischen den Linien: (2.5 | −1)',len:6,g:gKH},
     {id:'k-4', t:'Spiegeln an den Achsen',       g:gKS},
     {id:'k-5', t:'Spiegeln am Ursprung',         g:gKO},
     {id:'k-6', t:'Verschieben',                  g:gKV},
@@ -1408,7 +1408,7 @@ function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,le
 function renderLeds(){if(RD.mode==='blitz')return;const q=RD.qs[RD.i];
   $('leds').innerHTML=Array.from({length:RD.n},(_,i)=>`<i class="${RD.res[i]||''}${q&&!q.rep&&q.ix===i&&!RD.res[i]?' now':''}"></i>`).join('')}
 function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.s||/[=□]/.test(q.q)?q.q:q.q+' =';$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair;$('negb').hidden=!ng;$('sepb').hidden=$('dotb').hidden=!q.pair;const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
-  $('ans').hidden=!!(q.ch||q.word);const w=$('winp');w.hidden=!q.word;w.value='';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
+  $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
   const cb=$('chs');cb.hidden=!q.ch;cb.classList.toggle('one',!!q.ch&&q.ch.some(o=>o.length>14));cb.innerHTML=q.ch?q.ch.map((o,i)=>`<button data-act="ch" data-v="${i}">${esc(o)}</button>`).join(''):'';
   $('card').className='lcd';$('fb').textContent=q.rep?'Nochmals, diesmal klappt’s.':'';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();renderLeds()}
 const showPart=t=>t===''?'?':t==='-'?'−':t.replace('-','−');
