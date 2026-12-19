@@ -31,6 +31,8 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen |
 | Gleichungen (8b: Lösung prüfen, Umformungen, Gleichungen lösen, Textgleichungen) | Variablen 2: Terme |
 
+Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und eine Übersicht aller Gebäude, Tresore und Extras. Lernkarten mit Theorie im Modul ggT/kgV/Primfaktoren.
+
 Dazu: Monatsrätsel (letzte Woche jedes Monats ein vergessener Tresor) und Wochen-Challenge (Code im Lehrerbereich), Einstufung beim ersten Start, freiwilliges Aufwärmen (5 Aufgaben, Tagesbonus), Sterne, Titel pro Auftrag, Ruf-Stufen, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 
 ## Lehrerbereich und Codes

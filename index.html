@@ -80,6 +80,14 @@ button.chip:hover{color:var(--ink)}
 .mission.place{border-color:var(--lc)}
 .mission.warm{border-color:var(--line)}
 .mission.chal{border-color:#b98cf0}
+.mission.prev{border-color:#e88c7d}
+#s-learn{max-width:720px}
+.learn{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px;line-height:1.5}
+.learn h2{margin:0 0 8px}.learn h3{margin:16px 0 4px;font-size:17px}.learn ol{margin:4px 0;padding-left:22px}
+.lex{background:color-mix(in srgb,var(--lc) 10%,transparent);border-left:4px solid var(--lc);border-radius:8px;padding:10px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
+.tnav{margin-bottom:14px}
+.ovt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ovt .chip{font-size:13px;text-align:left}
+.ovb h4{margin:14px 0 6px}.ovx li{margin:4px 0}
 .mission p{margin:4px 0 0}
 .bar{height:12px;border-radius:7px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
 .blds{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px;scrollbar-width:thin}
@@ -313,7 +321,7 @@ button.chip:hover{color:var(--ink)}
 </section>
 
 <section id="s-play" class="screen" hidden>
-  <div class="pbar"><button class="ghost" data-act="quit">Abbrechen</button><b id="ptitle"></b><span id="pstreak" class="streak"></span></div>
+  <div class="pbar"><button class="ghost" data-act="quit">Abbrechen</button><b id="ptitle"></b><button class="ghost" data-act="learn" id="lkb" hidden>Lernkarte</button><span id="pstreak" class="streak"></span></div>
   <div class="unit">
     <div id="timer" hidden><div id="tbar"></div></div>
     <div id="card" class="lcd" aria-live="polite">
@@ -344,6 +352,12 @@ button.chip:hover{color:var(--ink)}
     <div id="rbadges"></div>
     <div class="row" id="rbtns"></div>
   </div>
+</section>
+
+<section id="s-learn" class="screen" hidden>
+  <div class="pbar"><button class="ghost" data-act="learnback">Zurück</button><b id="ltitle"></b></div>
+  <div class="learn" id="lbody"></div>
+  <div class="row"><button class="btn" data-act="learngo" id="lgo">Los geht’s</button></div>
 </section>
 
 <section id="s-teach" class="screen" hidden>
@@ -410,8 +424,9 @@ const codeHash=c=>sha256('tk-check|'+normCode(c));
 let DB={profiles:[],cur:null,sound:true};
 const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}catch(e){}return null};
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
-const prof=()=>DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',chal:{m:{},w:{}},looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
+let PREV=null; /* Lehrer-Vorschau: eigenes Profil nur im Speicher, alles offen, nichts wird gespeichert */
+const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',chal:{m:{},w:{}},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.chal={m:Object.assign({},p.chal?.m),w:Object.assign({},p.chal?.w)};n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
@@ -1276,6 +1291,30 @@ function gGl7(){const t=R(0,4);
   if(t===3){const b=R(2,9);return S(`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${6*b} cm. Wie breit ist es (in cm)?`,b,fk(6,b),`x = Breite in cm, Länge = 2x. Umfang: x + 2x + x + 2x = 6x = ${6*b}. : 6: x = <b>${b}</b>`)}
   const x=R(5,30);return S(`Drei aufeinanderfolgende Zahlen ergeben zusammen ${3*x+3}. Wie heisst die kleinste?`,x,[],`x + (x + 1) + (x + 2) = 3x + 3 = ${3*x+3}. − 3: 3x = ${3*x}. : 3: x = <b>${x}</b>`)}
 
+/* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
+const LK={
+  ggt:`<h2>Grösster gemeinsamer Teiler (ggT)</h2>
+    <p>Der <b>ggT</b> von zwei Zahlen ist die grösste Zahl, durch die <b>beide</b> Zahlen teilbar sind.</p>
+    <h3>So gehst du vor</h3><ol><li>Schreibe alle Teiler der ersten Zahl auf.</li><li>Schreibe alle Teiler der zweiten Zahl auf.</li><li>Suche die Teiler, die in beiden Listen stehen. Der grösste davon ist der ggT.</li></ol>
+    <div class="lex"><b>Beispiel: ggT von 12 und 18</b><br>Teiler von 12: 1, 2, 3, 4, <u>6</u>, 12<br>Teiler von 18: 1, 2, 3, <u>6</u>, 9, 18<br>Gemeinsam: 1, 2, 3, 6. Also <b>ggT = 6</b>.</div>
+    <p class="mut"><b>Tipp:</b> Teiler kommen in Paaren: 12 = 1 · 12 = 2 · 6 = 3 · 4. So vergisst du keinen.</p>
+    <p class="mut"><b>Wozu?</b> Zum Kürzen von Brüchen: 12/18 = 2/3, weil man oben und unten durch 6 teilt.</p>`,
+  kgv:`<h2>Kleinstes gemeinsames Vielfaches (kgV)</h2>
+    <p>Das <b>kgV</b> von zwei Zahlen ist die kleinste Zahl (nicht 0), die in <b>beiden</b> Reihen vorkommt.</p>
+    <h3>So gehst du vor</h3><ol><li>Schreibe die Reihe der ersten Zahl auf (ihre Vielfachen).</li><li>Schreibe die Reihe der zweiten Zahl auf.</li><li>Die erste Zahl, die in beiden Reihen steht, ist das kgV.</li></ol>
+    <div class="lex"><b>Beispiel: kgV von 4 und 6</b><br>Reihe von 4: 4, 8, <u>12</u>, 16, 20, 24<br>Reihe von 6: 6, <u>12</u>, 18, 24<br>Die erste gemeinsame Zahl ist 12. Also <b>kgV = 12</b>.</div>
+    <p class="mut"><b>Tipp:</b> Geh die Reihe der grösseren Zahl durch und prüfe jedes Mal, ob die kleinere Zahl hineinpasst: 6 (nein), 12 (ja, 12 : 4 = 3).</p>
+    <p class="mut"><b>Wozu?</b> Ein Bus fährt alle 4 Minuten, ein anderer alle 6 Minuten. Fahren sie jetzt gleichzeitig ab, dann wieder nach 12 Minuten. Auch beim Gleichnamig-Machen von Brüchen braucht man das kgV.</p>`,
+  pf:`<h2>Primzahlen und Primfaktoren</h2>
+    <p>Eine <b>Primzahl</b> hat genau zwei Teiler: 1 und sich selbst. Die ersten sind 2, 3, 5, 7, 11, 13, 17, 19.</p>
+    <p>Jede Zahl kann man als Produkt von Primzahlen schreiben. Das heisst <b>Primfaktorzerlegung</b>.</p>
+    <h3>So gehst du vor</h3><ol><li>Teile durch die kleinste Primzahl, die aufgeht (zuerst 2, dann 3, 5, 7 …).</li><li>Mach mit dem Ergebnis weiter, bis 1 übrig bleibt.</li><li>Alle Zahlen, durch die du geteilt hast, sind die Primfaktoren.</li></ol>
+    <div class="lex"><b>Beispiel: 60</b><br>60 : 2 = 30<br>30 : 2 = 15<br>15 : 3 = 5<br>5 : 5 = 1<br>Also <b>60 = 2 · 2 · 3 · 5</b>. Probe: 2 · 2 · 3 · 5 = 60.</div>
+    <p class="mut"><b>Tipp:</b> Teilbarkeitsregeln helfen: gerade Zahl → durch 2; Quersumme durch 3 teilbar → durch 3; Endziffer 0 oder 5 → durch 5.</p>`,
+};
+function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
+let LEARN={};
+
 const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
 
 /* ---------- Stockwerke und Tresore ----------
@@ -1333,9 +1372,9 @@ const AREAS=[
     {id:'t-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('teil')},
   ]},
   {id:'teilx',n:'ggT, kgV, Primfaktoren',kap:'2c',after:true,extra:true,with:'vari',levels:[
-    {id:'tx-1',t:'Grösster gemeinsamer Teiler', g:gGgT},
-    {id:'tx-2',t:'Kleinstes gemeinsames Vielfaches',g:gKgV},
-    {id:'tx-3',t:'Primfaktoren: 60 = 2 · 2 · 3 · □',g:gPF},
+    {id:'tx-1',t:'Grösster gemeinsamer Teiler', lk:LK.ggt,g:gGgT},
+    {id:'tx-2',t:'Kleinstes gemeinsames Vielfaches',lk:LK.kgv,g:gKgV},
+    {id:'tx-3',t:'Primfaktoren: 60 = 2 · 2 · 3 · □',lk:LK.pf,g:gPF},
   ]},
   {id:'groe',n:'Grössen umrechnen',kap:'3b',after:true,pre:'MASS',len:8,levels:[
     {id:'m-c1',t:'Code bilden',                 g:gCode},
@@ -1495,7 +1534,7 @@ const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
 const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||areaOpen(P,ai(A.with)); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with) */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
-const unlocked=(P,L)=>areaOpen(P,L.a)&&(L.i===0||(P.stars[L.id]||0)>=1||(P.stars[AREAS[L.a].levels[L.i-1].id]||0)>=1);
+const unlocked=(P,L)=>!!P.preview||areaOpen(P,L.a)&&(L.i===0||(P.stars[L.id]||0)>=1||(P.stars[AREAS[L.a].levels[L.i-1].id]||0)>=1);
 const starCount=P=>ALL.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 const openLevels=P=>ALL.filter(L=>unlocked(P,L));
 function curLevel(){const P=prof(),o=openLevels(P);return o.find(L=>!P.stars[L.id])||o[o.length-1]}
@@ -1675,8 +1714,9 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     ?`<div class="mission place"><div><h3>Einstufung: Wo steigst du ein?</h3><p class="mut">20 kurze Aufgaben zum 1×1. Was du schon sicher kannst, wird gleich geöffnet, und du startest beim passenden Tresor.</p></div><div class="row"><button class="btn" data-act="place">Einstufung starten</button><button class="btn alt" data-act="noplace">Bei Tresor 1 beginnen</button></div></div>`
     :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: Tresor ${cur.i+1}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
   const bon=P.warm!==today();
-  if(!h.startsWith('<div class="mission place"'))h+=chalCards(P);
-  if(!h.startsWith('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
+  if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Monatsrätsel und Wochen-Challenge stehen unten bereit. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
+  if(!h.includes('<div class="mission place"'))h+=chalCards(P);
+  if(!h.includes('<div class="mission place"'))h+=`<div class="mission warm"><div><b>Aufwärmen</b><p class="mut">5 kurze Aufgaben zum 1×1 und zu Punkt vor Strich, vor allem solche, die dir noch Mühe machen.${bon?` Heute gibt es ${WARM_BONUS} Goldbarren Bonus.`:''}</p></div><button class="btn${bon?'':' alt'}" data-act="warm">Aufwärmen</button></div>`;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
@@ -1748,8 +1788,8 @@ const monLast=d=>new Date(d.getFullYear(),d.getMonth()+1,0);
 const monWin=d=>d.getDate()>monLast(d).getDate()-7; /* letzte Woche des Monats */
 /* Welches Stockwerk ist «vergessen»? Ein fertiges Stockwerk, pro Profil und Monat fest */
 function monFloor(P,key){const done=AREAS.map((A,a)=>a).filter(a=>!AREAS[a].extra&&AREAS[a].levels.length&&areaDone(P,a));if(!done.length)return null;return done[parseInt(sha256('tk-monat|'+P.id+'|'+key).slice(0,8),16)%done.length]}
-function monState(P){const d=nowD();if(!monWin(d))return null;const key=monKey(d),a=monFloor(P,key);if(a==null)return null;return{key,a,done:P.chal.m[key]==='done',till:monLast(d)}}
-function wkState(P){const d=nowD(),key=isoWeek(d),s=P.chal.w[key];if(!s)return null;return{key,done:s==='done',till:weekEnd(d)}}
+function monState(P){const d=nowD();if(P.preview)return{key:'vorschau',a:P.monA,done:false,till:monLast(d)};if(!monWin(d))return null;const key=monKey(d),a=monFloor(P,key);if(a==null)return null;return{key,a,done:P.chal.m[key]==='done',till:monLast(d)}}
+function wkState(P){const d=nowD(),key=isoWeek(d),s=P.preview?'open':P.chal.w[key];if(!s)return null;return{key,done:s==='done',till:weekEnd(d)}}
 function monQs(a){const ls=AREAS[a].levels.filter(L=>!L.ex);return makeQs(()=>pick(ls).g(),MON_N)}
 function wkQs(P){let ls=openLevels(P).filter(L=>!L.ex&&P.stars[L.id]);if(ls.length<3)ls=openLevels(P).filter(L=>!L.ex);return makeQs(()=>pick(ls).g(),WK_N)}
 function chalCards(P){let h='';const m=monState(P),w=wkState(P);
@@ -1766,7 +1806,8 @@ function warmQs(){const k=R(1,2),seen=new Set(),pv=[];while(pv.length<k){const q
   const qs=fixQs().slice(0,5-k).concat(pv).sort(()=>Math.random()-.5);if(/[+−]/.test(qs[0].q))qs.push(qs.shift());return qs}
 function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q.grp=gi;qs.push(q)}));return qs}
 function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex&&!L.nb)).g()}
-function startRound(mode,id){clearInterval(timerI);busy=false;
+function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
+  if(mode==='lvl'&&LV[id]?.lk&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
   if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
@@ -1777,7 +1818,7 @@ function startRound(mode,id){clearInterval(timerI);busy=false;
   else{RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
   RD.qs.forEach((q,i)=>q.ix=i);RD.n=RD.qs.length;
   LAST={mode,id};startPlay()}
-function startPlay(){show('s-play');applyLight(prof().eq);applyPanel(prof().eq);$('ptitle').textContent=RD.title;
+function startPlay(){show('s-play');$('lkb').hidden=!(RD.mode==='lvl'&&LV[RD.id].lk);applyLight(prof().eq);applyPanel(prof().eq);$('ptitle').textContent=RD.title;
   const bl=RD.mode==='blitz';$('timer').hidden=!bl;$('leds').hidden=bl;
   if(bl)timerI=setInterval(tick,100);renderQ()}
 function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(timerI);finish()}}
@@ -1882,8 +1923,33 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
   $('rbtns').innerHTML=info.btns.map(([t,a,v,c])=>`<button class="btn ${c||''}" data-act="${a}"${v!=null?` data-v="${esc(v)}"`:''}>${esc(t)}</button>`).join('');
   if(info.stars>0||info.cheer){burst();setTimeout(sWin,600)}}
 
+/* ---------- Übersicht für die Lehrperson (aus AREAS und BUILDS erzeugt, darum immer aktuell) ---------- */
+function opensTxt(a){const A=AREAS[a];if(A.open||a===0)return'von Anfang an';if(A.extra)return `zusammen mit «${esc(AREAS[ai(A.with)].n)}»`;
+  return `nach der Prüfung «${esc(AREAS[prevFloor(a)].n)}»`+(A.pre?`, oder früher mit Code`:'')}
+function overviewHtml(){const lv=A=>`<div class="ovt">${A.levels.map(L=>`<button class="chip" data-act="prevlvl" data-v="${L.id}" title="In der Vorschau öffnen">${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${esc(L.t)} <span class="mut">(${L.len||A.len||10})</span>${L.lk?' · Lernkarte':''}</button>`).join('')||'<span class="mut">im Bau</span>'}</div>`;
+  const row=a=>{const A=AREAS[a];return `<tr><td>${A.extra?'Modul':floorName(a)}${A.fol?'<br><span class="mut">Folgeauftrag</span>':''}</td><td><b>${esc(A.n)}</b>${lv(A)}</td><td>${A.kap||''}</td><td>${opensTxt(a)}</td></tr>`};
+  const head='<thead><tr><th>Stockwerk</th><th>Bereich und Tresore (Anzahl Aufgaben)</th><th>Kapitel</th><th>Öffnet</th></tr></thead>';
+  let h=`<h2>Übersicht</h2><p class="mut">Ein Klick auf einen Tresor öffnet ihn in der Vorschau. Die Übersicht entsteht direkt aus dem Spiel und ist darum immer aktuell.</p>`;
+  BUILDS.forEach((B,b)=>{const fl=bAreas(b).filter(a=>!AREAS[a].extra),md=bAreas(b).filter(a=>AREAS[a].extra);
+    h+=`<div class="note ovb" style="--br:${B.c}"><h3>${b+1}. ${esc(B.n)}</h3><p class="mut">${esc(B.d)}. Titel nach Abschluss: ${esc(TITLES[b+1]||TITLES[TITLES.length-1])}.</p>
+      <table class="clist">${head}<tbody>${fl.map(row).join('')}</tbody></table>${md.length?`<h4>Weiterbildung (freiwillig, mit Zertifikat)</h4><table class="clist">${head}<tbody>${md.map(row).join('')}</tbody></table>`:''}</div>`});
+  h+=`<div class="note"><h3>Extras</h3><ul class="ovx">
+    <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>
+    <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. 1 Stern öffnet den nächsten Tresor. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
+    <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
+    <li><b>Aufwärmen:</b> freiwillig, 5 Aufgaben aus den schwächsten 1×1-Aufgaben und Punkt vor Strich. Einmal pro Tag ${WARM_BONUS} Goldbarren.</li>
+    <li><b>Blitzrunde:</b> 60 Sekunden mit Aufgaben aus allen offenen Tresoren (ohne Wort- und Term-Tresore), eigener Rekord.</li>
+    <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
+    <li><b>Monatsrätsel:</b> von selbst in der letzten Woche jedes Monats. Ein vergessener Tresor aus einem fertigen Stockwerk, ${MON_N} Aufgaben, Bonus ${MON_BONUS.gold} Goldbarren und ${MON_BONUS.xp} Ruf.</li>
+    <li><b>Wochen-Challenge:</b> mit dem Wochen-Code (Ansicht «Codes»). ${WK_N} gemischte Aufgaben aus geknackten Tresoren, gleicher Bonus.</li>
+    <li><b>Ruf und Ruf-Stufen:</b> Ruf gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
+    <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
+    <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}.</li>
+    <li><b>Abzeichen:</b> ${BADGES.length} Stück, zum Beispiel für fertige Stockwerke, Aufträge, Module und Rätsel.</li>
+  </ul></div>`;return h}
+
 /* ---------- Lehrerbereich ---------- */
-let TPW=null,TCFG=null;
+let TPW=null,TCFG=null,TVIEW='codes';
 const codeAreas=()=>AREAS.filter(A=>A.pre);
 function makeCfg(pw){return{teacher:teachHash(pw),codes:Object.fromEntries(codeAreas().map(A=>[A.id,codeHash(codeOf(pw,A))]))}}
 function renderTeach(){const T=$('teach');
@@ -1893,9 +1959,11 @@ function renderTeach(){const T=$('teach');
     else T.innerHTML=`<h2>Lehrerbereich</h2><p class="mut">Hier siehst du die Freischalt-Codes für die Stockwerke.</p>
       <form class="tform" id="tf"><div><label for="tp1">Passwort</label><input id="tp1" type="password" autocomplete="current-password"></div><div class="err" id="terr"></div><button class="btn" type="submit">Anmelden</button></form>`;
     $('tp1').focus();return}
+  const nav=`<div class="row noprint tnav"><button class="btn" data-act="prevon">Vorschau öffnen</button><button class="btn ${TVIEW==='codes'?'':'alt'}" data-act="tview" data-v="codes">Codes</button><button class="btn ${TVIEW==='over'?'':'alt'}" data-act="tview" data-v="over">Übersicht</button></div>`;
+  if(TVIEW==='over'){T.innerHTML=nav+overviewHtml();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
   const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
-  T.innerHTML=`<h2>Freischalt-Codes</h2>
+  T.innerHTML=nav+`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
     <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
     <div class="row"><button class="btn" data-act="print">Codes drucken</button><button class="btn alt" data-act="tlogout">Abmelden</button></div></div>
@@ -1926,6 +1994,9 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
   if(ex.length)dlg({t:`${ex.map(p=>'«'+p.name.slice(0,16)+'»').join(', ')} gibt es auf diesem Gerät schon. Mit dem Stand aus der Datei ersetzen?`,yes:'Ersetzen',fn:go,danger:true});else go()});
 
 /* ---------- Ereignisse ---------- */
+function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id)});
+  const fl=AREAS.map((A,a)=>a).filter(a=>!AREAS[a].extra&&AREAS[a].levels.length);P.monA=pick(fl);PREV=P;BLD=null;home('map')}
+function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach()}
 function enter(){const P=prof();BLD=null;if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
   home('map')}
 const ACT={
@@ -1935,7 +2006,14 @@ const ACT={
   exportall:()=>exportData(true),
   import:()=>$('imp').click(),
   del:v=>{const p=DB.profiles.find(x=>x.id===v);if(!p)return;dlg({t:`Profil «${p.name}» mit allem Fortschritt löschen? Das kann nicht rückgängig gemacht werden.`,yes:'Löschen',danger:true,fn:()=>{DB.profiles=DB.profiles.filter(x=>x.id!==v);if(DB.cur===v)DB.cur=null;save();renderProfiles()}})},
-  switch:()=>{show('s-prof');renderProfiles()},
+  switch:()=>{if(PREV){endPreview();return}show('s-prof');renderProfiles()},
+  prevon:()=>startPreview(),
+  prevlvl:v=>{startPreview();if(LV[v])startRound('lvl',v,true)},
+  prevoff:()=>endPreview(),
+  tview:v=>{TVIEW=v;renderTeach()},
+  learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
+  learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
+  learnback:()=>{if(LEARN.play){show('s-play');return}home('map')},
   tab:v=>home(v),
   map:()=>home('map'),
   bld:v=>{BLD=+v;home('map')},

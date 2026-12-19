@@ -158,6 +158,16 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Speicher: `P.chal={m:{'2026-12':'done'},w:{'2026-W53':'open'|'done'}}`. Abzeichen `b-mon`, `b-wk`, `b-chal5`.
 - Testen mit anderem Datum: in der Testkopie `nowD` ersetzen.
 
+## 4n. Lehrerbereich: Vorschau, Übersicht; Lernkarten (19.12.2026)
+
+- **Vorschau** (`startPreview`, `PREV`): Nach der Anmeldung «Vorschau öffnen». Ein Profil nur im Speicher (`preview:true`): alle Gebäude, Stockwerke und Tresore offen, Monatsrätsel und Wochen-Challenge immer da. Es wird nichts gespeichert. «Vorschau beenden» oder «Profil wechseln» führt zurück in den Lehrerbereich.
+- **Übersicht** (`overviewHtml`): wird aus `AREAS`/`BUILDS` erzeugt, also immer aktuell. Pro Gebäude Stockwerke, Kapitel, «Öffnet», alle Tresore mit Anzahl Aufgaben (Klick öffnet den Tresor in der Vorschau), Module, dazu alle Extras.
+- **Lernkarten** (`lk` am Tresor, Texte in `LK`, Bildschirm `s-learn`): Beim ersten Start eines Tresors erscheint zuerst die Theorie (kurz erklärt, Schritte, durchgerechnetes Beispiel, Tipp). Während des Übens jederzeit über «Lernkarte» wieder aufrufbar. Gesehen in `P.seenL`.
+- Bisher nur im Modul ggT/kgV/Primfaktoren (`teilx`), weil die Lehrperson das nicht unterrichtet (Selbststudium). **Die Lehrperson prüft die Lernkarten**, weil sie zu ihren Begriffen passen müssen.
+- **Geplant, wenn die Lernkarten gefallen:** Lernkarten fürs Baubüro (Kapitel 7, Vorbereitung Umstufung G → M) und in der Zentrale ein Teil «Selbststudium», der auf diese Kapitel verweist (nicht doppelt bauen).
+- **Abschluss 1. Jahr:** zuletzt kommt noch Kapitel 9 (letztes Kapitel im Buch Mathematik 1). **2. Jahr:** vermutlich eine neue Rahmengeschichte (anderes Land, Mond o. ä.), Entscheid später.
+- Klassenübersicht (Stand aller Lernenden) bewusst nicht gebaut: ohne Server nicht möglich, mit Server heikel beim Datenschutz. Möglich wäre nur: Lernende speichern den Spielstand als Datei, die Lehrperson lädt die Dateien in eine Übersicht auf ihrem eigenen Gerät.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
