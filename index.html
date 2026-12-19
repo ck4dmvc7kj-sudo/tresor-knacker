@@ -166,6 +166,15 @@ button.chip:hover{color:var(--ink)}
 .item .kp{display:grid;grid-template-columns:repeat(2,1fr);gap:3px;padding:6px}
 .item .kp i{border-radius:3px}
 .item .av{width:42px;height:42px}
+.item .av.fig{width:58px;height:58px}
+.av.fig{overflow:hidden;background:radial-gradient(circle at 50% 30%,color-mix(in srgb,var(--c) 28%,var(--pan2)),var(--pan2) 72%)}
+.av.fig svg{width:100%;height:100%;fill:none}
+.bay:has(.fig){display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap}.bay .av.fig{position:static;width:116px;height:116px}.bay:has(.fig) .safe{width:min(200px,55%)}
+.look{margin-top:18px}.look>b{display:block;font-size:14px;margin:12px 0 6px}
+.arow{display:flex;flex-wrap:wrap;gap:6px}
+.aopt{background:var(--pan);border:2px solid var(--line);border-radius:12px;padding:4px;display:grid;place-items:center;min-width:44px;min-height:44px}
+.aopt.on{border-color:var(--br)}.aopt i{display:block;width:30px;height:30px;border-radius:50%;box-shadow:inset 0 0 0 2px #0003}
+.aopt .av{width:46px;height:46px;border-width:0}
 .item small{display:flex;gap:4px;align-items:center}
 .toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--br);color:#2b1c03;font-weight:700;padding:12px 20px;border-radius:12px;z-index:50;box-shadow:0 8px 30px #000a;max-width:calc(100% - 32px);text-align:center}
 
@@ -430,10 +439,10 @@ const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 let PREV=null; /* Lehrer-Vorschau: eigenes Profil nur im Speicher, alles offen, nichts wird gespeichert */
 const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',chal:{m:{},w:{}},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl'}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',chal:{m:{},w:{}},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.chal={m:Object.assign({},p.chal?.m),w:Object.assign({},p.chal?.w)};n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});if(!n.own.includes('k-stahl'))n.own.push('k-stahl');stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.chal={m:Object.assign({},p.chal?.m),w:Object.assign({},p.chal?.w)};n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
   return n};
 
@@ -1763,7 +1772,7 @@ const BADGES=[
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
   {id:'b-bl25', s:'25', n:'Blitzschnell',     d:'25 richtige in einer Blitzrunde',      c:P=>P.blitz>=25},
   {id:'b-fix',  s:'R',  n:'Wartung',          d:'Eine Reparatur der 1×1-Tafel gemacht', c:P=>P.repairs>=1},
-  {id:'b-shop', s:'A',  n:'Neue Ausrüstung',  d:'Etwas mit Goldbarren gekauft',         c:P=>P.own.length>3},
+  {id:'b-shop', s:'A',  n:'Neue Ausrüstung',  d:'Etwas mit Goldbarren gekauft',         c:P=>P.own.some(id=>(SHOP[id[0]]?.find(x=>x.id===id)?.p||0)>0)},
 ];
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
 const SHOP={
@@ -1819,7 +1828,58 @@ const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab Ruf-$
 const availCount=P=>Object.values(SHOP).flat().filter(it=>avail(P,it)).length;
 const item=(k,id)=>SHOP[k].find(x=>x.id===id)||SHOP[k][0];
 const lightOf=eq=>item('l',eq.l).c;
-const avatar=eq=>`<span class="av" style="--c:${lightOf(eq)}"><svg viewBox="0 0 24 24" aria-hidden="true">${item('w',eq.w).s}</svg></span>`;
+/* Avatar: Kleidung (j) und Kopf (h) kauft man, das Aussehen (P.ava) ist gratis und jederzeit änderbar */
+const BODY_P='M5 66C6 51 17 45 32 45S58 51 59 66Z';
+const shade=(c,f)=>{const n=parseInt(c.slice(1),16),m=x=>Math.max(0,Math.min(255,Math.round(x*f)));return'#'+[n>>16,n>>8&255,n&255].map(m).map(x=>x.toString(16).padStart(2,'0')).join('')};
+const collar=`<path d="M26 45.5Q32 50 38 45.5" fill="none" stroke="#0005" stroke-width="1.6"/>`;
+SHOP.j=[
+  {id:'j-pulli',  n:'Pullover',     p:0,  c:'#5b6b7d',f:c=>collar},
+  {id:'j-hoodie', n:'Kapuzenpulli', p:60, c:'#3b4a5e',f:c=>`<path d="M20 47C22 41 27 41 32 47C37 41 42 41 44 47" fill="none" stroke="${shade(c,.7)}" stroke-width="4" stroke-linecap="round"/><path d="M29 48v8M35 48v8" stroke="#e6ebf1" stroke-width="1.2" stroke-linecap="round"/><path d="M23 60h18v6H23Z" fill="#0003"/>`},
+  {id:'j-overall',n:'Arbeitsoverall',p:100,c:'#2f5f8a',f:c=>`${collar}<path d="M22 47l3 19M42 47l-3 19" stroke="${shade(c,.7)}" stroke-width="2.4"/><rect x="27" y="54" width="10" height="7" rx="1.5" fill="${shade(c,.8)}" stroke="${shade(c,.6)}"/><circle cx="25" cy="52" r="1.3" fill="#d9dee5"/><circle cx="39" cy="52" r="1.3" fill="#d9dee5"/>`},
+  {id:'j-weste',  n:'Warnweste',    p:140,c:'#4a5563',a:'groe',f:c=>`${collar}<path d="M13 52C15 48 21 46 26 46L30 66H11Z" fill="#f07c1e"/><path d="M51 52C49 48 43 46 38 46L34 66H53Z" fill="#f07c1e"/><path d="M12.5 58h16.5M35 58h16.5" stroke="#e8eef2" stroke-width="2.6"/>`},
+  {id:'j-kittel', n:'Laborkittel',  p:160,c:'#e9edf1',a:'vari',f:c=>`<path d="M27 45l5 9 5-9" fill="#8fa3b8"/><path d="M24 46l8 12 8-12" fill="none" stroke="#b9c3cd" stroke-width="1.6"/><path d="M32 58v8" stroke="#b9c3cd" stroke-width="1.2"/><rect x="40" y="56" width="7" height="5" rx="1" fill="none" stroke="#b9c3cd"/><path d="M42 53v4" stroke="#3f74b0" stroke-width="1.6" stroke-linecap="round"/>`},
+  {id:'j-leder',  n:'Lederjacke',   p:220,c:'#2a2422',f:c=>`<path d="M27 45l5 7 5-7" fill="#c9ced6"/><path d="M24 46l6 10-3 10M40 46l-6 10 3 10" fill="none" stroke="#4a403c" stroke-width="2"/><path d="M32 52v14" stroke="#9aa0a6" stroke-width="1.2" stroke-dasharray="1.2 1"/>`},
+  {id:'j-anzug',  n:'Anzug',        p:260,c:'#262b34',r:3,f:c=>`<path d="M26 45l6 15 6-15Z" fill="#f2f4f7"/><path d="M31 49h2l1 9-2 3-2-3Z" fill="#b33a3a"/><path d="M24 46l8 16M40 46l-8 16" stroke="#3a414d" stroke-width="2.2"/>`},
+  {id:'j-mantel', n:'Trenchcoat',   p:340,c:'#b0925f',r:4,f:c=>`<path d="M26 45l6 8 6-8" fill="#3a3f47"/><path d="M22 46l8 10-2 10M42 46l-8 10 2 10" fill="none" stroke="${shade(c,.75)}" stroke-width="2.4"/><circle cx="26" cy="60" r="1.2" fill="${shade(c,.55)}"/><circle cx="38" cy="60" r="1.2" fill="${shade(c,.55)}"/>`},
+  {id:'j-agent',  n:'Agentenanzug', p:700,c:'#111317',r:6,f:c=>`<path d="M26 45l6 15 6-15Z" fill="#f2f4f7"/><path d="M31 49h2l1 9-2 3-2-3Z" fill="#111317"/><path d="M24 46l8 16M40 46l-8 16" stroke="#2a2e35" stroke-width="2.2"/><path d="M44 30q2 6-2 10" fill="none" stroke="#2a2e35" stroke-width="1"/>`}];
+/* Kopf: cov = deckt den Kopf oben ab (Dutt wird dann nicht gezeichnet), ng = ohne Brille */
+SHOP.h=[
+  {id:'h-ohne',   n:'Nichts',       p:0,  f:()=>``},
+  {id:'h-cap',    n:'Cap',          p:50, cov:true,f:()=>`<path d="M20.5 23C20.5 11 43.5 11 43.5 23Z" fill="#2b4f8a"/><path d="M17 23.5Q32 27 47 23.5Q32 20.5 17 23.5Z" fill="#1d3866"/><circle cx="32" cy="12.6" r="1.2" fill="#1d3866"/>`},
+  {id:'h-muetze', n:'Mütze',        p:80, cov:true,f:()=>`<path d="M20 25C20 8 44 8 44 25Z" fill="#7a2e2e"/><rect x="19.5" y="20" width="25" height="6" rx="3" fill="#5c2020"/><path d="M24 12v8M28 10v10M32 9.5v10.5M36 10v10M40 12v8" stroke="#0002" stroke-width="1"/>`},
+  {id:'h-kopfh',  n:'Kopfhörer',    p:120,f:()=>`<path d="M20 28C19 12 45 12 44 28" fill="none" stroke="#2a2e35" stroke-width="2.6"/><rect x="17" y="24" width="6" height="10" rx="2.5" fill="#2a2e35"/><rect x="41" y="24" width="6" height="10" rx="2.5" fill="#2a2e35"/><rect x="18.5" y="26" width="3" height="6" rx="1.2" style="fill:var(--c)"/><rect x="42.5" y="26" width="3" height="6" rx="1.2" style="fill:var(--c)"/>`},
+  {id:'h-stirn',  n:'Stirnlampe',   p:160,f:()=>`<path d="M29.5 18L22 0H42L34.5 18Z" style="fill:var(--c)" opacity=".22"/><rect x="20.5" y="18.5" width="23" height="3.4" rx="1.5" fill="#22262c"/><rect x="28" y="16" width="8" height="6.5" rx="1.6" fill="#454c56"/><circle cx="32" cy="19.2" r="2.2" style="fill:var(--c)"/>`},
+  {id:'h-helm',   n:'Schutzhelm',   p:180,cov:true,a:'rech',f:()=>`<path d="M19 25C19 8 45 8 45 25Z" fill="#f2c230"/><path d="M29 10h6v15h-6Z" fill="#d9a91c"/><rect x="16.5" y="23" width="31" height="3.2" rx="1.6" fill="#d9a91c"/>`},
+  {id:'h-hut',    n:'Detektivhut',  p:240,cov:true,r:3,f:()=>`<path d="M22 19C22 7 42 7 42 19Z" fill="#4a3d30"/><path d="M27 9q5 3 10 0" fill="none" stroke="#3a2f25" stroke-width="1.4"/><rect x="22" y="15" width="20" height="3.6" fill="#22201d"/><ellipse cx="32" cy="19.5" rx="16.5" ry="3" fill="#3a2f25"/>`},
+  {id:'h-nacht',  n:'Nachtsichtgerät',p:380,r:4,ng:true,f:()=>`<rect x="20.5" y="19" width="23" height="3.2" rx="1.5" fill="#22262c"/><rect x="23" y="23.5" width="18" height="8" rx="3" fill="#2c3a2e"/><circle cx="28" cy="27.5" r="2.8" fill="#7dff9a"/><circle cx="36" cy="27.5" r="2.8" fill="#7dff9a"/><circle cx="28" cy="27.5" r="1.1" fill="#d8ffe2"/><circle cx="36" cy="27.5" r="1.1" fill="#d8ffe2"/>`},
+  {id:'h-krone',  n:'Goldene Krone',p:900,r:6,f:()=>`<path d="M22 20l2-9 4.5 5L32 8l3.5 8 4.5-5 2 9Z" fill="#e3b53c" stroke="#9c7417" stroke-width="1"/><circle cx="32" cy="16" r="1.4" fill="#c0392b"/>`}];
+const AVA={
+  s:['#f5d7c0','#eac0a0','#d6a27c','#b07a55','#8a5a3c','#5e3c28'],
+  c:['#1f1a17','#4a2f1f','#7a4a2a','#d9b46a','#a8442a','#9aa0a6','#3f74b0','#c25a9a'],
+  h:['Kurz','Scheitel','Sehr kurz','Locken','Lang','Pferdeschwanz','Dutt','Glatze'],
+  g:['Keine','Rund','Eckig']};
+const AVA0={s:1,c:1,h:0,g:0};
+function hairSvg(h,c,cov){const back={4:`<path d="M19 27C18 11 46 11 45 27L46.5 47C42 49.5 22 49.5 17.5 47Z" fill="${c}"/>`,
+  5:`<path d="M41 21C52 22 53 39 45 47C47 37 45 29 40 26Z" fill="${c}"/>`}[h]||'';
+  const fr={0:`<path d="M21 27C20 14 27 11 33 11S44 16 43 27C41 21 37 18 32 18S23 21 21 27Z"/>`,
+    1:`<path d="M21 28C19 13 28 10 34 11S45 18 43 28C42 22 40 19 36 18C33 21 26 22 21 28Z"/>`,
+    2:`<path d="M21.5 25C22 15 27 13.5 32 13.5S42 15 42.5 25C40 20 36 18.5 32 18.5S24 20 21.5 25Z" opacity=".9"/>`,
+    3:`<circle cx="23" cy="22" r="4"/><circle cx="26" cy="16.5" r="4.2"/><circle cx="32" cy="14" r="4.4"/><circle cx="38" cy="16.5" r="4.2"/><circle cx="41" cy="22" r="4"/><circle cx="21.5" cy="27" r="2.8"/><circle cx="42.5" cy="27" r="2.8"/>`,
+    4:`<path d="M21 30C19 13 28 10 34 11S45 18 43 30C42 22 40 19 36 18C33 21 26 22 21 30Z"/>`,
+    5:`<path d="M21 27C20 14 27 11 33 11S44 16 43 27C41 21 37 18 32 18S23 21 21 27Z"/>`,
+    6:`<path d="M21 27C20 14 27 11 33 11S44 16 43 27C41 21 37 18 32 18S23 21 21 27Z"/>${cov?'':'<circle cx="32" cy="9.5" r="5"/>'}`,
+    7:''}[h];
+  return{back,front:`<g fill="${c}">${fr}</g>`}}
+function figSvgA(eq,ava){const a={...AVA0,...ava},sk=AVA.s[a.s]||AVA.s[1],hc=AVA.c[a.c]||AVA.c[1],j=item('j',eq.j),hd=item('h',eq.h),hr=hairSvg(a.h,hc,!!hd.cov),ds=shade(sk,.85);
+  const gl=hd.ng?'':a.g==1?`<g fill="none" stroke="#1d232b" stroke-width="1.2"><circle cx="27.8" cy="28" r="3.2"/><circle cx="36.2" cy="28" r="3.2"/><path d="M31 28h2"/></g>`:a.g==2?`<g fill="none" stroke="#1d232b" stroke-width="1.2"><rect x="24.3" y="25.5" width="7" height="5" rx="1"/><rect x="32.7" y="25.5" width="7" height="5" rx="1"/><path d="M31.3 27.5h1.4"/></g>`:'';
+  const face=hd.ng?'':`<circle cx="27.8" cy="28.2" r="1.3" fill="#1d232b"/><circle cx="36.2" cy="28.2" r="1.3" fill="#1d232b"/><path d="M25.5 24.6q2.3-1 4.6 0M33.9 24.6q2.3-1 4.6 0" stroke="${a.h==7?ds:hc}" stroke-width="1.1" fill="none" stroke-linecap="round"/>`;
+  return `${hr.back}<path d="${BODY_P}" fill="${j.c}"/>${j.f(j.c)}<rect x="27.5" y="36" width="9" height="10" rx="3" fill="${ds}"/>
+<ellipse cx="21.5" cy="28.5" rx="2.2" ry="3" fill="${ds}"/><ellipse cx="42.5" cy="28.5" rx="2.2" ry="3" fill="${ds}"/><ellipse cx="32" cy="27" rx="10.5" ry="12.5" fill="${sk}"/>
+${face}<path d="M29.5 34.2q2.5 1.4 5 0" stroke="${shade(sk,.6)}" stroke-width="1.1" fill="none" stroke-linecap="round"/>${hr.front}${gl}${hd.f()}`}
+const toolIcon=eq=>`<span class="av" style="--c:${lightOf(eq)}"><svg viewBox="0 0 24 24" aria-hidden="true">${item('w',eq.w).s}</svg></span>`;
+/* avatar(Profil, Überschreibungen für eq, fürs Aussehen) */
+const avatar=(p,o={},oa={},bare=false)=>{const eq={...(p?.eq||newProfile('').eq),...o},c=lightOf(eq);
+  return `<span class="av fig" style="--c:${c}"><svg viewBox="0 0 64 64" aria-hidden="true">${figSvgA(eq,{...p?.ava,...oa})}${bare?'':`<circle cx="49" cy="49" r="9.5" style="fill:var(--pan);stroke:var(--br)" stroke-width="1.5"/><g transform="translate(42.2 42.2) scale(.57)" fill="${c}" color="${c}">${item('w',eq.w).s}</g>`}</svg></span>`};
 function safeSvg(id,open=false,bars=0){const d=item('d',id);let ticks='';
   for(let i=0;i<40;i++){const a=i*9*Math.PI/180,r1=i%5?30:26;ticks+=`<line x1="${(100+Math.cos(a)*r1).toFixed(1)}" y1="${(102+Math.sin(a)*r1).toFixed(1)}" x2="${(100+Math.cos(a)*34).toFixed(1)}" y2="${(102+Math.sin(a)*34).toFixed(1)}"/>`}
   const gold=Array.from({length:bars},(_,i)=>`<path d="M${44+i*38} 176h32l-6-16h-20Z" fill="#f2c94c" stroke="#9c7417" stroke-width="2"/>`).join('');
@@ -1859,14 +1919,14 @@ function home(tab){if(tab)TAB=tab;show('s-home');applyLight(prof().eq);renderTop
   ({map:renderMap,blitz:renderBlitz,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
 
 function renderProfiles(){
-  $('plist').innerHTML=DB.profiles.map(p=>`<div class="pcard"><button class="pick" data-act="pick" data-v="${esc(p.id)}">${avatar(p.eq)}<span><b>${esc(p.name)}</b><small>${titleOf(p)} · ${starCount(p)} Sterne</small></span></button><button class="x" data-act="del" data-v="${esc(p.id)}" aria-label="Profil ${esc(p.name)} löschen">×</button></div>`).join('')||'<p class="mut">Noch keine Profile. Leg unten dein eigenes an.</p>';
+  $('plist').innerHTML=DB.profiles.map(p=>`<div class="pcard"><button class="pick" data-act="pick" data-v="${esc(p.id)}">${avatar(p)}<span><b>${esc(p.name)}</b><small>${titleOf(p)} · ${starCount(p)} Sterne</small></span></button><button class="x" data-act="del" data-v="${esc(p.id)}" aria-label="Profil ${esc(p.name)} löschen">×</button></div>`).join('')||'<p class="mut">Noch keine Profile. Leg unten dein eigenes an.</p>';
   const last=DB.profiles.find(p=>p.id===DB.cur)||DB.profiles[0];applyLight(last?.eq);
   $('art').innerHTML=safeSvg(last?last.eq.d:'d-stahl');
   $('pend').hidden=!PEND;if(PEND)$('pend').textContent=`Freischalt-Code erkannt. Wähle dein Profil oder leg eines an, dann wird das Stockwerk geöffnet.`;
 }
 function dayStreak(P){return P.days.last===today()||P.days.last===yday()?P.days.streak:0}
 function renderTop(){const P=prof(),r=rankOf(P.xp),d=dayStreak(P);
-  $('me').innerHTML=`${avatar(P.eq)}<div style="flex:1"><b>${esc(P.name)}</b><small class="ttl">${titleOf(P)}</small><div class="xpb"><i style="width:${r.pct}%"></i></div><small>Ruf-${r.n}: ${P.xp} Ruf${r.next?' · nächste Stufe bei '+r.next:''}</small></div>`;
+  $('me').innerHTML=`${avatar(P)}<div style="flex:1"><b>${esc(P.name)}</b><small class="ttl">${titleOf(P)}</small><div class="xpb"><i style="width:${r.pct}%"></i></div><small>Ruf-${r.n}: ${P.xp} Ruf${r.next?' · nächste Stufe bei '+r.next:''}</small></div>`;
   $('stats').innerHTML=`<span class="chip" title="Goldbarren für die Ausrüstung"><span class="gold">${ic('bar')}</span>${P.gold} Goldbarren</span><span class="chip"><span class="gold">${ic('fl')}</span>${d} ${d===1?'Tag':'Tage'} in Folge</span><span class="chip"><span class="gold">${ic('star')}</span>${starCount(P)} / ${ALL.length*3}</span><button class="chip" data-act="code">Code eingeben</button><button class="chip" data-act="export">Spielstand speichern</button><button class="chip" data-act="sound">${DB.sound?'Ton an':'Ton aus'}</button><button class="chip" data-act="switch">Profil wechseln</button>`;
 }
 const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3].map(i=>ic('star',i<=s?'on':'')).join('')}</span>`;
@@ -1910,10 +1970,17 @@ function renderBadges(){const P=prof();
 function renderShop(){const P=prof();
   const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].filter(it=>inSeason(it)||P.own.includes(it.id)).map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
     const kp=k==='k'?panelOf({...P.eq,k:it.id}):null;
-    const pv=k==='k'?`<span class="sw kp" style="background:${kp.u}">${kp.rb?RBK.map(c=>`<i style="background:${c}"></i>`).join(''):`<i style="background:${kp.kb}"></i>`.repeat(4)}</span>`:k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:avatar({...P.eq,w:it.id});
+    const pv=k==='k'?`<span class="sw kp" style="background:${kp.u}">${kp.rb?RBK.map(c=>`<i style="background:${c}"></i>`).join(''):`<i style="background:${kp.kb}"></i>`.repeat(4)}</span>`:k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:k==='w'?toolIcon({...P.eq,w:it.id}):avatar(P,{[k]:it.id});
     const ok=own||avail(P,it);
     return `<button class="item${eq?' eq':''}${ok?'':' lock'}" data-act="buy" data-v="${it.id}">${pv}<b>${it.n}</b>${it.when&&!own?`<span class="tag">Special ${it.till}</span>`:''}<small>${eq?'Ausgerüstet':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+needText(it)}</small></button>`}).join('')}</div>`;
-  $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Tresor-Designs, Lichtfarben und Bedienfelder für deinen Rechner und Werkzeuge für deinen Ausweis. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jeder neuen Ruf-Stufe und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P.eq)}${safeSvg(P.eq.d)}</div></div><div>${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('k','Bedienfeld')}${grp('w','Werkzeug')}</div></div>`}
+  const a={...AVA0,...P.ava},opt=(k,i,inner,lab)=>`<button class="aopt${a[k]===i?' on':''}" data-act="ava" data-v="${k}:${i}" aria-label="${lab}" title="${lab}" aria-pressed="${a[k]===i}">${inner}</button>`;
+  const look=`<div class="look"><h3>Dein Aussehen</h3><p class="mut">Gratis und jederzeit änderbar.</p>
+<b>Hautfarbe</b><div class="arow">${AVA.s.map((c,i)=>opt('s',i,`<i style="background:${c}"></i>`,'Hautfarbe '+(i+1))).join('')}</div>
+<b>Frisur</b><div class="arow">${AVA.h.map((n,i)=>opt('h',i,avatar(P,{h:'h-ohne',j:'j-pulli'},{h:i,g:0},true),n)).join('')}</div>
+<b>Haarfarbe</b><div class="arow">${AVA.c.map((c,i)=>opt('c',i,`<i style="background:${c}"></i>`,'Haarfarbe '+(i+1))).join('')}</div>
+<b>Brille</b><div class="arow">${AVA.g.map((n,i)=>opt('g',i,avatar(P,{h:'h-ohne',j:'j-pulli'},{g:i},true),n)).join('')}</div></div>`;
+  $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Kleidung und Ausrüstung für deine Figur und Tresor-Designs, Lichtfarben und Bedienfelder für deinen Rechner. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jeder neuen Ruf-Stufe und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P)}${safeSvg(P.eq.d)}</div>${look}</div><div>${grp('j','Kleidung')}${grp('h','Kopf')}${grp('w','Werkzeug')}${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('k','Bedienfeld')}</div></div>`}
+function setAva(v){const P=prof(),[k,i]=v.split(':');if(!(k in AVA))return;P.ava={...AVA0,...P.ava,[k]:+i};save();renderTop();renderShop()}
 function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)return;
   if(!P.own.includes(id)){if(!avail(P,it)){toast(`Noch gesperrt: ${needText(it)}`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin();burst()}
   P.eq[k]=id;applyLight(P.eq);const nb=checkBadges(P);save();renderTop();renderShop();if(nb.length)toast('Neues Abzeichen: '+nb.map(b=>b.n).join(', '))}
@@ -2184,6 +2251,7 @@ const ACT={
   key:v=>key(v),
   quit:()=>dlg({t:'Runde abbrechen? Sie zählt dann nicht.',yes:'Abbrechen',no:'Weiterspielen',danger:true,fn:()=>{clearInterval(timerI);RD=null;home()}}),
   buy:v=>buy(v),
+  ava:v=>setAva(v),
   code:()=>dlg({t:'Code eingeben, den du von deiner Lehrperson bekommen hast:',input:'z.B. BRUCH-7K2X',yes:'Freischalten',fn:v=>redeem(v)}),
   sound:()=>{DB.sound=!DB.sound;save();renderTop()},
   teach:()=>{show('s-teach');renderTeach()},

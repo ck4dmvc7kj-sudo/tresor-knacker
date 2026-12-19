@@ -116,6 +116,13 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Design pro Tresor:** Jeder geöffnete Tresor behält auf der Karte das Tresor-Design und die Lichtfarbe vom Moment des Öffnens (`P.looks`, `stampLooks`). Ältere Spielstände bekommen beim ersten Laden einmalig das gerade ausgerüstete Design.
 - Testen mit anderem Datum: in der Testkopie `today` durch ein verstellbares Datum ersetzen.
 
+## 4o. Avatar (19.12.2026)
+
+- Jedes Profil hat eine **Figur als Brustbild** (`avatar(p, eqÜberschreibung, avaÜberschreibung, ohneWerkzeug)`, gezeichnet von `figSvgA`), überall wo früher nur das Werkzeug-Abzeichen war (Profil oben, Profilliste, Shop). Das Werkzeug steht als kleines Abzeichen unten rechts.
+- **Aussehen gratis** und jederzeit änderbar im Shop unter «Dein Aussehen» (`P.ava={s,c,h,g}`: Hautfarbe, Haarfarbe, Frisur, Brille; Listen in `AVA`). Keine Wahl Junge/Mädchen, alles frei kombinierbar.
+- **Kaufen kann man nur Ausrüstung:** Shop-Gruppen `j` Kleidung (`j-…`) und `h` Kopf (`h-…`; `cov` = deckt den Kopf ab, `ng` = ohne Brille/Augen). Gratis-Start `j-pulli`, `h-ohne`. Freischaltung wie bisher über `r`, `a`, `when`.
+- Stil bewusst schlicht (kein Comic), damit es für 13–15-Jährige nicht kindlich wirkt. Abzeichen `b-shop` zählt nur gekaufte Gegenstände (`p>0`).
+
 ## 4g. Gebäude (19.12.2026)
 
 - Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, term als Folgeauftrag; früher teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord, ganzc), **Baubüro** (rech, vier, drei), **Juwelier** (bruch, dezi).

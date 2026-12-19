@@ -33,7 +33,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 
 Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und eine Übersicht aller Gebäude, Tresore und Extras. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.
 
-Dazu: Monatsrätsel (letzte Woche jedes Monats ein vergessener Tresor) und Wochen-Challenge (Code im Lehrerbereich), Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Ruf-Stufen, Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
+Dazu: Monatsrätsel (letzte Woche jedes Monats ein vergessener Tresor) und Wochen-Challenge (Code im Lehrerbereich), Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Ruf-Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 
 ## Lehrerbereich und Codes
 
