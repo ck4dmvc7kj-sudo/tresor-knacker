@@ -523,9 +523,9 @@ function gZG(){const a=R(-12,12),b=R(2,12),m=Math.random()<.6,r=m?a-b:a+b;if(a>=
 /* 2 Temperaturen */
 function gTemp(){const t=R(0,3);
   if(t===0){const v=nz(-9,9);return S('Wie viel Grad zeigt das Thermometer?',v,[],`Jeder kleine Strich ist 1 Grad, die langen Striche sind 5er-Schritte. Das Thermometer zeigt <b>${fmt(v)} °C</b>.`,thermo(v))}
-  if(t===1){const a=R(-12,-1),b=R(1,15);return S(`Am Morgen zeigt das Thermometer ${fmt(a)} °C, am Mittag ${b} °C. Um wie viel Grad ist es wärmer geworden?`,b-a,[],ganzHint(a,b,'Grad'))}
-  if(t===2){const a=R(-5,9),d=R(4,15),r=a-d;return S(`Es ist ${fmt(a)} °C. In der Nacht wird es ${d} Grad kälter. Wie viel Grad zeigt das Thermometer dann?`,r,[],`Von ${fmt(a)} aus ${d} Grad nach unten: <b>${fmt(a)} − ${d} = ${fmt(r)}</b>.`+nline(a,r))}
-  let a=R(-15,-2),b=R(-10,8);if(b<=a)b=a+R(3,12);
+  if(t===1){const a=R(-12,-1),b=a+R(6,15);if(b<=0)return gTemp();return S(`Am Morgen zeigt das Thermometer ${fmt(a)} °C, am Mittag ${b} °C. Um wie viel Grad ist es wärmer geworden?`,b-a,[],ganzHint(a,b,'Grad'))}
+  if(t===2){const a=R(-5,9),d=R(4,11),r=a-d;return S(`Es ist ${fmt(a)} °C. In der Nacht wird es ${d} Grad kälter. Wie viel Grad zeigt das Thermometer dann?`,r,[],`Von ${fmt(a)} aus ${d} Grad nach unten: <b>${fmt(a)} − ${d} = ${fmt(r)}</b>.`+nline(a,r))}
+  let a=R(-15,-2),b=a+R(8,13); /* Herisau liegt rund 1700 m tiefer: meist etwa 8 bis 13 Grad wärmer */
   return S(`Auf dem Säntis ist es ${fmt(a)} °C, in Herisau ${fmt(b)} °C. Wie gross ist der Unterschied?`,b-a,[],ganzHint(a,b,'Grad'))}
 /* 3 Gegenzahl und Vergleichen */
 function gGeg(){const t=R(0,2);
@@ -564,12 +564,17 @@ function chart(vals,line){const y=v=>14+(8-v)*11,X=i=>58+i*48;let g='';
   else g+=vals.map((v,i)=>`<rect x="${X(i)-14}" y="${Math.min(y(v),y(0))}" width="28" height="${Math.abs(y(v)-y(0))}" fill="#d9a441"/>`).join('');
   g+=MON.map((m,i)=>`<text x="${X(i)}" y="212" text-anchor="middle" font-size="13" fill="currentColor">${m.slice(0,3)}</text>`).join('');
   return `<svg viewBox="0 0 345 218" ${SVGF} aria-hidden="true">${g}</svg>`}
-function gDia(){let vals;do vals=MON.map(()=>2*R(-4,4));while(!vals.some(v=>v<0)||!vals.some(v=>v>0));
-  const line=Math.random()<.5,img=chart(vals,line),t=R(0,2),i=R(0,5);
-  if(t===0)return S(`Wie viel Grad war es im ${MON[i]}?`,vals[i],[],`Suche den ${MON[i]} und lies auf der Höhe ${line?'des Punktes':'des Säulenendes'} links ab: <b>${fmt(vals[i])} °C</b>.`,img);
-  if(t===1){const mx=Math.max(...vals),mn=Math.min(...vals);return S('Wie viele Grad liegen zwischen dem wärmsten und dem kältesten Monat?',mx-mn,[],ganzHint(mn,mx,'Grad'),img)}
+/* Realistische Winterverläufe (Monatsmittel, gerundet auf 2er-Schritte), damit es zu Schweizer Ortschaften passt:
+   von Oktober bis Januar/Februar kälter, im März wieder wärmer. */
+const WINTER=[['Mittlere Temperatur in Davos',[4,0,-4,-6,-4,-2]],['Mittlere Temperatur in Arosa',[4,-2,-4,-6,-6,-2]],['Mittlere Temperatur in St. Moritz',[2,-4,-8,-8,-6,-2]],['Mittlere Temperatur auf der Ebenalp',[4,0,-2,-4,-4,-2]],['Mittlere Temperatur in Andermatt',[4,0,-4,-6,-6,-2]],['Temperatur am frühen Morgen in Herisau',[6,2,-2,-2,-2,0]]];
+function gDia(){let vals,ort;
+  do{const[o,b]=pick(WINTER),sh=2*R(-1,1);ort=o;vals=b.map(v=>v+sh+(Math.random()<.25?2*sg():0))}
+  while(!vals.some(v=>v<0)||!vals.some(v=>v>0)||vals.some(v=>v<-8||v>8)||!(vals[0]>vals[1]&&vals[1]>=vals[2]&&vals[5]>=vals[4]&&vals[5]>vals[3])||vals.some((v,i)=>i&&Math.abs(v-vals[i-1])>6)||![2,3,4].includes(vals.indexOf(Math.min(...vals))));
+  const line=Math.random()<.5,img=chart(vals,line),t=R(0,2),i=R(0,5),pre=`${ort}. `;
+  if(t===0)return S(`${pre}Wie viel Grad war es im ${MON[i]}?`,vals[i],[],`Suche den ${MON[i]} und lies auf der Höhe ${line?'des Punktes':'des Säulenendes'} links ab: <b>${fmt(vals[i])} °C</b>.`,img);
+  if(t===1){const mx=Math.max(...vals),mn=Math.min(...vals);return S(`${pre}Wie viele Grad liegen zwischen dem wärmsten und dem kältesten Monat?`,mx-mn,[],ganzHint(mn,mx,'Grad'),img)}
   let j=R(0,5);while(vals[j]===vals[i])j=(j+1)%6;const[w,k]=vals[i]>vals[j]?[i,j]:[j,i];
-  return S(`Um wie viel Grad war es im ${MON[w]} wärmer als im ${MON[k]}?`,vals[w]-vals[k],[],ganzHint(vals[k],vals[w],'Grad'),img)}
+  return S(`${pre}Um wie viel Grad war es im ${MON[w]} wärmer als im ${MON[k]}?`,vals[w]-vals[k],[],ganzHint(vals[k],vals[w],'Grad'),img)}
 /* 8 Mal und geteilt mit Vorzeichen */
 const sgRule=(x,y)=>x<0===y<0?'Gleiche Vorzeichen geben plus':'Verschiedene Vorzeichen geben minus';
 function gMD(){const[a,b]=fact(CORE,CORE),z=Math.random()<.3?10:1;let x=a*sg(),y=b*z*sg();if(x>0&&y>0)x=-x;const p=x*y,k=fk(a,b);

@@ -21,6 +21,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 - **Für wen:** Lernende der 1. Sekundarschule, Niveau G (13–15 Jahre), die mit den Rechengrundlagen Mühe haben.
 - **Was:** Ein Spiel mit Levels, das immer auf dem 1×1 beruht. Später kommen schwierigere Kopfrechnungen dazu, aber jede Aufgabe hat eine 1×1-Kernaufgabe im Hintergrund.
 - **Ton:** Darf nicht kindlich wirken. Die Lernenden sollen Lust bekommen zu üben, ohne blossgestellt zu werden.
+- **Sachaufgaben passen zur Schweiz** (Wunsch der Lehrperson, 19.12.2026): realistische Werte und Orte, z.B. Wintertemperaturen von Schweizer Orten (`WINTER` im Diagramm-Tresor: Oktober bis Januar/Februar kälter, März wieder wärmer), Säntis rund 8–13 Grad kälter als Herisau. Keine Zufallswerte, die der Erfahrung widersprechen.
 - **Sprache:** Schweizer Hochdeutsch (ss statt ß), Rechenzeichen `·` und `:`, Minus als `−`. Grosse Zahlen ab 10 000 mit schmalem Abstand (24 000).
 
 ## 2. Schon entschieden
