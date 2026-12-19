@@ -12,6 +12,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Codes:** Seit 18.12.2026 ist die Zeile `const CONFIG=…` in `index.html` gesetzt (Passwort der Lehrperson, nur Prüfsummen). Bei einem neuen Stockwerk mit Code meldet sich die Lehrperson im Lehrerbereich an und schickt die neue CONFIG-Zeile; diese 1:1 ersetzen. Nie nach dem Passwort selbst fragen.
 
+**Erinnerung Kapitel 8 (Wunsch der Lehrperson, 19.12.2026):** Sobald die Lehrperson im Unterricht bei Kapitel 8 ist (sie meldet sich oder erwähnt Terme/Variablen 2), **von selbst daran erinnern**, dass sie die Aufgaben anschauen und bei Bedarf Beispiele schicken kann: Tresor 5 «Variable beschreiben» (passt die Art der Beschreibung?), Tresor 6 «Zwei Wege, ein Term» (typische Sachsituationen), Tresor 8 «Ausklammern» (immer grösste Zahl? auch Variablen ausklammern?), Modul Gleichungen (Textgleichungen in ihrem Stil). Sagt sie nichts dazu, gefallen ihr die Aufgaben: nichts ändern.
+
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
