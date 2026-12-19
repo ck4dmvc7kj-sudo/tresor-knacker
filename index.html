@@ -814,10 +814,6 @@ function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.l
   const alt=d>1?n/d:n>=3?n-1:n+1,alt2=d>1?n+d:n+2,opts=[codeTxt(n,!left),codeTxt(alt,left),codeTxt(alt,!left),codeTxt(alt2,left)];
   return C(`Welcher Code passt zur Umrechnung ${u1} → ${u2}?`,codeTxt(n,left),opts,codeWhy(u1,u2,n,left))}
 const gCode=()=>codeQ([CU.len,CU.len,CU.gew,CU.hohl]), gCode2=()=>codeQ([CU.fl,CU.vol]);
-function gKomma(){const n=R(1,4),left=Math.random()<.5;let x;
-  do x=pick([R(2,99),R(2,99),R(100,999),R(11,99)/10,R(101,999)/100,R(11,999)/10]);while(left&&x/10**n<1e-6||!left&&x*10**n>=1e5);
-  const r=+(left?x/10**n:x*10**n).toFixed(8);
-  return{...D(`Verschiebe das Komma mit dem Code (${codeTxt(n,left)}): ${nf(x)} = □`,r,[],`${shiftWhy(x,n,left)} Ergebnis: <b>${nf(r)}</b>`),s:true}}
 
 function gZeit(){const t=R(0,5);
   if(t===0){const h=R(2,9);return Q(`${h} h = □ min`,h*60,fk(h,6),`1 h = 60 min. ${h} · 60 = <b>${h*60} min</b>`)}
@@ -1023,7 +1019,6 @@ const AREAS=[
   ]},
   {id:'groe',n:'Grössen umrechnen',kap:'3b',after:true,pre:'MASS',levels:[
     {id:'m-c1',t:'Code bilden',                 g:gCode},
-    {id:'m-c2',t:'Komma verschieben',           g:gKomma},
     {id:'m-1', t:'Längen: mm, cm, dm, m, km',   g:gLen},
     {id:'m-2', t:'Gewichte: g, kg, t',          g:gGew},
     {id:'m-3', t:'Hohlmasse: ml, cl, dl, l',    g:gHohl},
