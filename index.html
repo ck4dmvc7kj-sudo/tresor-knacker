@@ -780,8 +780,8 @@ function gPF(){const f=[];let n=1;const c=R(3,4);for(let i=0;i<c;i++){const p=pi
 /* ---------- Grössen umrechnen (Lernziele 3b) ---------- */
 const UN={
   len:[['mm',1],['cm',10],['dm',100],['m',1000],['km',1e6]],
-  kg:[['g',1],['kg',1000],['t',1e6]],
-  hohl:[['ml',1],['cl',10],['dl',100],['l',1000]],
+  kg:[['mg',1],['g',1000],['kg',1e6],['t',1e9]],
+  hohl:[['ml',1],['cl',10],['dl',100],['l',1000],['hl',1e5]],
   fl:[['mm²',1],['cm²',100],['dm²',1e4],['m²',1e6]],
   fla:[['m²',1],['a',100],['ha',1e4],['km²',1e6]],
   vol:[['mm³',1],['cm³',1e3],['dm³',1e6],['m³',1e9]]};
@@ -807,7 +807,7 @@ function shiftWhy(x,n,left){let[i,f='']=String(x).split('.');const pre=f?'':`Bei
   else if(left&&i.length===n)pad=' Vor das Komma kommt eine 0.';
   if(!left&&f.length<n){f=f+'0'.repeat(n-f.length);pad=` Mit Nullen auffüllen: ${i}.${f}`}
   return `${pre}Komma ${st(n)} nach ${left?'links':'rechts'}.${pad}`}
-const CU={len:[['mm',-3],['cm',-2],['dm',-1],['m',0],['km',3]],gew:[['mg',-3],['g',0],['kg',3],['t',6]],hohl:[['ml',-3],['cl',-2],['dl',-1],['l',0]],
+const CU={len:[['mm',-3],['cm',-2],['dm',-1],['m',0],['km',3]],gew:[['mg',-3],['g',0],['kg',3],['t',6]],hohl:[['ml',-3],['cl',-2],['dl',-1],['l',0],['hl',2]],
   fl:[['mm²',-3],['cm²',-2],['dm²',-1],['m²',0],['km²',3]],vol:[['mm³',-3],['cm³',-2],['dm³',-1],['m³',0]]};
 function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.length-1)}while(i===j);
   const[u1,e1]=L[i],[u2,e2]=L[j],d=dimOf(u1),n=Math.abs(e1-e2)*d,left=e2>e1;
@@ -1020,8 +1020,8 @@ const AREAS=[
   {id:'groe',n:'Grössen umrechnen',kap:'3b',after:true,pre:'MASS',levels:[
     {id:'m-c1',t:'Code bilden',                 g:gCode},
     {id:'m-1', t:'Längen: mm, cm, dm, m, km',   g:gLen},
-    {id:'m-2', t:'Gewichte: g, kg, t',          g:gGew},
-    {id:'m-3', t:'Hohlmasse: ml, cl, dl, l',    g:gHohl},
+    {id:'m-2', t:'Gewichte: mg, g, kg, t',      g:gGew},
+    {id:'m-3', t:'Hohlmasse: ml, cl, dl, l, hl',g:gHohl},
     {id:'m-4', t:'Zeit: s, min, h, Tage',       g:gZeit},
     {id:'m-5', t:'Vorsilben: kilo, milli …',    g:gVors},
     {id:'m-6', t:'Gemischt: 3 m 45 cm',         g:gMix},
