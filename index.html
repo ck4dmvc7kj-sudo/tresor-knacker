@@ -1067,7 +1067,8 @@ function gR4(){const u=pick(['cm','m']),W=R(7,12),H=R(5,10),area=Math.random()<.
   return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*H+2*d,[],`Wie beim ganzen Rechteck: 2 · ${W} + 2 · ${H} = ${2*W+2*H}. Dazu kommen die zwei Seiten des Ausschnitts: 2 · ${d} = ${2*d}. u = <b>${2*W+2*H+2*d} ${u}</b>`,img)}
 
 /* 7b Vierecke */
-const VNAMES=['Quadrat','Rechteck','Rhombus','Parallelogramm','Trapez','Drachen','allgemeines Viereck'];
+const VNAMES=['Quadrat','Rechteck','Rhombus','Rhomboid', /* Parallelogramm ist der Oberbegriff (Quadrat, Rechteck, Rhombus, Rhomboid), Wunsch der Lehrperson 19.12.2026 */
+  'Trapez','Drachen','allgemeines Viereck'];
 function randQuad(){let P;do{P=[225,315,45,135].map((a,i)=>{const t=(a+R(-18,18))*Math.PI/180,r=2.4+Math.random()*1.3;return[r*1.35*Math.cos(t),r*Math.sin(t)]})}while(quadAng(P).some(x=>x<55||x>140));return P}
 /* Viereck exakt aus den Winkeln α, β, γ, δ: Seiten a und b wählen, c und d so, dass sich die Figur schliesst */
 function quadFromAng(w){const a=4,b=2.6+Math.random(),ex=w.map(x=>(180-x)*Math.PI/180);let dir=0;const u=[];for(let i=0;i<4;i++){u.push([Math.cos(dir),Math.sin(dir)]);dir+=ex[(i+1)%4]}
@@ -1086,18 +1087,19 @@ function quadShape(nm){const par=(g,s,a)=>{const r=a*Math.PI/180;return[[0,0],[g
   if(nm==='Quadrat')return[[0,0],[3,0],[3,3],[0,3]];
   if(nm==='Rechteck')return[[0,0],[4.6,0],[4.6,2.6],[0,2.6]];
   if(nm==='Rhombus')return Math.random()<.5?par(3,3,R(55,68)):[[0,-1.9],[2.8,0],[0,1.9],[-2.8,0]];
-  if(nm==='Parallelogramm')return par(4.6,2.7,R(55,68));
+  if(nm==='Rhomboid')return par(4.6,2.7,R(55,68));
   if(nm==='Trapez')return Math.random()<.5?[[0,0],[5.2,0],[3.9,2.4],[1.3,2.4]]:[[0,0],[5.2,0],[4.4,2.4],[0.6,2.4]];
   if(nm==='Drachen')return[[0,-3],[1.8,0],[0,1.3],[-1.8,0]];
   return randQuad()}
 const VPROP=[['Alle vier Seiten sind gleich lang, und alle Winkel sind 90°.','Quadrat'],['Alle Winkel sind 90°, aber nicht alle Seiten sind gleich lang.','Rechteck'],
-  ['Alle vier Seiten sind gleich lang, aber die Winkel sind nicht 90°.','Rhombus'],['Gegenüberliegende Seiten sind parallel. Es gibt keine rechten Winkel, und nicht alle Seiten sind gleich lang.','Parallelogramm'],
+  ['Alle vier Seiten sind gleich lang, aber die Winkel sind nicht 90°.','Rhombus'],['Gegenüberliegende Seiten sind parallel. Es gibt keine rechten Winkel, und nicht alle Seiten sind gleich lang.','Rhomboid'],
   ['Es hat zwei Paare gleich langer Nachbarseiten. Eine Diagonale ist Symmetrieachse.','Drachen'],['Keine Seiten sind parallel, und keine sind gleich lang.','allgemeines Viereck']];
 const VJN=[['Jedes Quadrat ist ein Rhombus.',1,'Ein Quadrat hat vier gleich lange Seiten, also ist es auch ein Rhombus.'],['Jeder Rhombus ist ein Quadrat.',0,'Ein Rhombus muss keine rechten Winkel haben.'],
   ['Jedes Rechteck ist ein Parallelogramm.',1,'Beim Rechteck sind gegenüberliegende Seiten parallel.'],['Jedes Parallelogramm ist ein Rechteck.',0,'Ein Parallelogramm muss keine rechten Winkel haben.'],
   ['Jedes Quadrat ist ein Rechteck.',1,'Ein Quadrat hat vier rechte Winkel.'],
   
   ['Im Rechteck sind die Diagonalen gleich lang.',1,'Die Diagonalen im Rechteck sind gleich lang und halbieren sich.'],['Im Rhombus stehen die Diagonalen senkrecht aufeinander.',1,'Beim Rhombus (und beim Drachen) kreuzen sich die Diagonalen rechtwinklig.'],
+  ['Jeder Rhomboid ist ein Parallelogramm.',1,'Beim Rhomboid sind gegenüberliegende Seiten parallel.'],['Jeder Rhombus ist ein Parallelogramm.',1,'Beim Rhombus sind gegenüberliegende Seiten parallel.'],
   ['Im Parallelogramm sind gegenüberliegende Winkel gleich gross.',1,'α = γ und β = δ.'],['Im Parallelogramm sind alle Diagonalen gleich lang.',0,'Gleich lange Diagonalen hat nur das Rechteck (und das Quadrat).'],
   ['Jeder Drachen ist ein Rhombus.',0,'Beim Drachen sind nur Nachbarseiten paarweise gleich lang, nicht alle vier.']];
 const capV=w=>w[0].toUpperCase()+w.slice(1);
@@ -1422,9 +1424,10 @@ const LK={
     <p class="mut"><b>Tipp:</b> Die Seite a beginnt bei A, die Seite b bei B usw.</p>`,
   q2:`<h2>Die Vierecke</h2>
     <div class="lbod">${VNAMES.map(n=>`<div>${figSvg({P:quadShape(n)})}${capV(n)}</div>`).join('')}</div>
-    <ol><li><b>Quadrat:</b> 4 gleich lange Seiten, 4 rechte Winkel.</li><li><b>Rechteck:</b> 4 rechte Winkel, gegenüberliegende Seiten gleich lang.</li><li><b>Rhombus:</b> 4 gleich lange Seiten, keine rechten Winkel.</li><li><b>Parallelogramm:</b> 2 Paare parallele Seiten.</li></ol>
+    <p><b>Parallelogramme</b> sind Vierecke, bei denen gegenüberliegende Seiten parallel sind. Es gibt vier:</p>
+    <ol><li><b>Quadrat:</b> 4 gleich lange Seiten, 4 rechte Winkel.</li><li><b>Rechteck:</b> 4 rechte Winkel, gegenüberliegende Seiten gleich lang.</li><li><b>Rhombus:</b> 4 gleich lange Seiten, keine rechten Winkel.</li><li><b>Rhomboid:</b> gegenüberliegende Seiten gleich lang, keine rechten Winkel.</li></ol>
     <p class="mut">Seltener: <b>Trapez:</b> zwei Seiten sind parallel. <b>Drachen:</b> 2 Paare gleich lange Nachbarseiten.</p>
-    <p class="mut"><b>Wichtig:</b> Ein Quadrat ist auch ein Rechteck, ein Rhombus und ein Parallelogramm. Es erfüllt alle ihre Bedingungen.</p>`,
+    <p class="mut"><b>Wichtig:</b> Ein Quadrat ist auch ein Rechteck und ein Rhombus. Alle vier sind Parallelogramme.</p>`,
   q3:`<h2>Winkel im Viereck</h2>
     <p>In jedem Viereck geben die 4 Winkel zusammen <b>360°</b>.</p>
     <div class="lex"><b>Beispiel:</b> α = 80°, β = 110°, γ = 95°<br>δ = 360° − 80° − 110° − 95° = <b>75°</b></div>

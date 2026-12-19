@@ -14,6 +14,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Erinnerung Kapitel 8 (Wunsch der Lehrperson, 19.12.2026):** Sobald die Lehrperson im Unterricht bei Kapitel 8 ist (sie meldet sich oder erwähnt Terme/Variablen 2), **von selbst daran erinnern**, dass sie die Aufgaben anschauen und bei Bedarf Beispiele schicken kann: Tresor 5 «Variable beschreiben» (passt die Art der Beschreibung?), Tresor 6 «Zwei Wege, ein Term» (typische Sachsituationen), Tresor 8 «Ausklammern» (immer grösste Zahl? auch Variablen ausklammern?), Modul Gleichungen (Textgleichungen in ihrem Stil). Sagt sie nichts dazu, gefallen ihr die Aufgaben: nichts ändern.
 
+**Erinnerung Kapitel 7, Teil 2 (Wunsch der Lehrperson, 19.12.2026):** Die Lehrperson hat Teil 1 ihrer Broschüre zum selbstorganisierten Lernen in Kapitel 7 (7b: Parallelogramme, Dreiecke) geschickt. **Teil 2 fehlt noch.** Zu Beginn einer neuen Unterhaltung **von selbst daran erinnern**, dass sie ihn schicken kann, bis er da ist. Dann wie bei Teil 1 prüfen: Menge, Fehler in den Lösungen, Abgleich mit dem Baubüro. Die Lernkarten ersetzen ihre Tutorials, mehr Übungen braucht es nicht.
+
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
@@ -169,6 +171,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Baubüro-Lernkarten** (19.12.2026, ersetzen die Tutorials der Lehrperson): je eine Karte für `r-1` bis `r-4`, `q-1` bis `q-5`, `d-1` bis `d-6`, mit Figuren aus `figSvg`/`parFig`/`triFig`. Begriffe bleiben allgemein (Parallelogramm, A = g · h), nicht die der Broschüre: Die Lernenden kommen evtl. zu einer anderen Lehrperson, es zählt Konzeptwissen. Mehr Übungen braucht es nicht.
 - **Buch-Symbol auf der Karte** (`lkt`, Aktion `lkcard`): Bei offenen Tresoren mit Lernkarte öffnet es die Karte direkt, ohne den Tresor zu starten. Während des Übens weiterhin Knopf «Lernkarte».
 - **Trapez und Drachen nur Randerscheinungen** (Wunsch der Lehrperson, 19.12.2026): kommen in «Vierecke erkennen» und «Winkel im Viereck» nur in etwa jeder 10. Aufgabe vor (`rareV`). Keine Aussagen, die von der Trapez-Definition abhängen («genau» oder «mindestens» ein Paar paralleler Seiten): die Ja/Nein-Fragen Trapez ↔ Parallelogramm und die Trapez-Beschreibung sind gestrichen.
+- **Parallelogramm ist der Oberbegriff** (Quadrat, Rechteck, Rhombus, Rhomboid), so spricht die Lehrperson (19.12.2026). Die schiefe Form heisst im Spiel **Rhomboid** (`VNAMES`, `VPROP`, `quadShape`). Flächen- und Winkelaufgaben sagen weiter «Parallelogramm», weil sie für alle vier gelten.
 - **Gleichungen ohne −x** (Wunsch der Lehrperson, 19.12.2026): keine Aufgaben wie 7 − 3x = 1; negative Lösungen bleiben in `gl-5`.
 - **Noch geplant:** in der Zentrale ein Teil «Selbststudium», der auf diese Kapitel verweist (nicht doppelt bauen).
 - **Abschluss 1. Jahr:** zuletzt kommt noch Kapitel 9 (letztes Kapitel im Buch Mathematik 1). **2. Jahr:** vermutlich eine neue Rahmengeschichte (anderes Land, Mond o. ä.), Entscheid später.
