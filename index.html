@@ -83,6 +83,7 @@ button.chip:hover{color:var(--ink)}
 #s-learn{max-width:720px}
 .learn{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px;line-height:1.5}
 .learn h2{margin:0 0 8px}.learn h3{margin:16px 0 4px;font-size:17px}.learn ol{margin:4px 0;padding-left:22px}
+.lbod{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-items:end;margin:12px 0;text-align:center;font-size:14px}.lbod svg{max-width:120px!important;width:100%;height:auto;display:block;margin:0 auto 4px}
 .lex{background:color-mix(in srgb,var(--lc) 10%,transparent);border-left:4px solid var(--lc);border-radius:8px;padding:10px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
 .tnav{margin-bottom:14px}
 .ovt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ovt .chip{font-size:13px;text-align:left}
@@ -1275,10 +1276,9 @@ function gGl3(){const t=R(0,2),a=R(2,9),x=R(2,10),b=R(2,Math.min(20,a*x-1));
   return S(`Löse: x : ${a} + ${b} = ${x+b}`,a*x,fk(a,x),`− ${b}: x : ${a} = ${x}. Dann · ${a}: x = <b>${a*x}</b>`)}
 function gGl4(){const a=R(2,9),x=R(1,9),b=R(1,8),neg=Math.random()<.4&&x>b,y=neg?x-b:x+b,c=a*y,T=`${a}(x ${neg?'−':'+'} ${b})`;
   return S(`Löse: ${T} = ${c}`,x,fk(a,y),`: ${a}: x ${neg?'−':'+'} ${b} = ${y}. Dann ${neg?'+':'−'} ${b}: x = <b>${x}</b>. Oder zuerst ausmultiplizieren: ${a}x ${neg?'−':'+'} ${a*b} = ${c}.`)}
-function gGl5(){const a=R(2,9),x=-R(1,9),t=R(0,2);
+function gGl5(){const a=R(2,9),x=-R(1,9),t=R(0,1); /* ohne −ax (Wunsch der Lehrperson, 19.12.2026) */
   if(t===0){const b=R(a+1,40);let c=a*x+b;return S(`Löse: ${a}x + ${b} = ${sgn(c)}`,x,fk(a,-x),`− ${b}: ${a}x = ${sgn(c)} − ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
-  if(t===1){const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),`+ ${b}: ${a}x = ${sgn(c)} + ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
-  const p=R(2,9),b=R(1,20);return S(`Löse: ${b} − ${a}x = ${b+a*p}`,-p,fk(a,p),`− ${b}: −${a}x = ${a*p}. Dann : (−${a}): x = <b>${sgn(-p)}</b>`)}
+  const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),`+ ${b}: ${a}x = ${sgn(c)} + ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
 function gGl6(){const c=R(1,6),a=c+R(2,7),x=R(1,9),b=R(1,15),d=(a-c)*x+b;
   return S(`Löse: ${a}x + ${b} = ${mono(c,'x')} + ${d}`,x,fk(a-c,x),`− ${mono(c,'x')}: ${mono(a-c,'x')} + ${b} = ${d}. − ${b}: ${mono(a-c,'x')} = ${d-b}.${a-c>1?` : ${a-c}:`:''} x = <b>${x}</b>`)}
 function gGl7(){const t=R(0,4);
@@ -1316,6 +1316,80 @@ const LK={
     <h3>So gehst du vor</h3><ol><li>Teile durch die kleinste Primzahl, die aufgeht (zuerst 2, dann 3, 5, 7 …).</li><li>Mach mit dem Ergebnis weiter, bis 1 übrig bleibt.</li><li>Alle Zahlen, durch die du geteilt hast, sind die Primfaktoren.</li></ol>
     <div class="lex"><b>Beispiel: 60</b><br>60 : 2 = 30<br>30 : 2 = 15<br>15 : 3 = 5<br>5 : 5 = 1<br>Also <b>60 = 2 · 2 · 3 · 5</b>. Probe: 2 · 2 · 3 · 5 = 60.</div>
     <p class="mut"><b>Tipp:</b> Teilbarkeitsregeln helfen: gerade Zahl → durch 2; Quersumme durch 3 teilbar → durch 3; Endziffer 0 oder 5 → durch 5.</p>`,
+  pz1:`<h2>Was heisst Prozent?</h2>
+    <p><b>Prozent</b> heisst «von Hundert». 30 % heisst: 30 von 100. <b>100 % ist das Ganze.</b></p>
+    <h3>Drei Prozente, die du kennen musst</h3><ol><li><b>50 %</b> ist die Hälfte: <b>: 2</b></li><li><b>25 %</b> ist ein Viertel: <b>: 4</b></li><li><b>10 %</b> ist ein Zehntel: <b>: 10</b></li></ol>
+    <div class="lex"><b>Beispiel: 25 % von 80 Fr.</b><br>25 % ist ein Viertel, also durch 4 teilen.<br>80 : 4 = <b>20 Fr.</b></div>
+    <p class="mut"><b>Tipp:</b> 10 % findest du am schnellsten: Komma eine Stelle nach links. 10 % von 70 Fr. = 7 Fr.</p>`,
+  pz2:`<h2>Prozente aus Bekanntem bauen</h2>
+    <p>Viele Prozente kannst du aus 50 %, 25 % und 10 % zusammensetzen.</p>
+    <h3>So gehst du vor</h3><ol><li><b>20 %</b> ist ein Fünftel: <b>: 5</b></li><li><b>1 %</b> ist ein Hundertstel: <b>: 100</b></li><li><b>5 %</b> ist die Hälfte von 10 %.</li><li><b>75 %</b> ist 3-mal 25 %.</li></ol>
+    <div class="lex"><b>Beispiel: 5 % von 60 Fr.</b><br>10 % von 60 Fr. = 6 Fr.<br>5 % ist die Hälfte davon: <b>3 Fr.</b></div>
+    <div class="lex"><b>Beispiel: 75 % von 40 Fr.</b><br>25 % von 40 Fr. = 40 : 4 = 10 Fr.<br>75 % = 3 · 10 Fr. = <b>30 Fr.</b></div>`,
+  pz3:`<h2>Prozent und Brüche</h2>
+    <p>Ein Bruch und eine Prozentzahl können den gleichen Anteil zeigen. Diese musst du kennen:</p>
+    <div class="lex">½ = <b>50 %</b> &nbsp;·&nbsp; ¼ = <b>25 %</b> &nbsp;·&nbsp; ¾ = <b>75 %</b><br>⅕ = <b>20 %</b> &nbsp;·&nbsp; ⅖ = <b>40 %</b> &nbsp;·&nbsp; ⅒ = <b>10 %</b></div>
+    <h3>So findest du es heraus</h3><ol><li>Erweitere den Bruch, bis unten 100 steht.</li><li>Die Zahl oben ist die Prozentzahl.</li></ol>
+    <div class="lex"><b>Beispiel: ⅕</b><br>1/5 = 20/100 (oben und unten mal 20)<br>20 von 100 = <b>20 %</b></div>
+    <p class="mut"><b>Tipp:</b> ⅖ ist doppelt so viel wie ⅕, also 2 · 20 % = 40 %.</p>`,
+  bt:`<h2>Bruchteile: ¾ von 48</h2>
+    <p>Die <b>untere Zahl</b> sagt, in wie viele gleiche Teile du teilst. Die <b>obere Zahl</b> sagt, wie viele Teile du nimmst.</p>
+    <h3>So gehst du vor</h3><ol><li>Teile durch die untere Zahl. So erhältst du einen Teil.</li><li>Rechne mal die obere Zahl.</li></ol>
+    <div class="lex"><b>Beispiel: ¾ von 48</b><br>48 : 4 = 12 (ein Viertel)<br>12 · 3 = <b>36</b></div>
+    <p class="mut"><b>Tipp:</b> Steht oben eine 1, bist du nach dem ersten Schritt fertig: ⅓ von 27 = 27 : 3 = 9.</p>`,
+  ar:`<h2>Aren und Hektaren</h2>
+    <p>Für Grundstücke, Felder und Wälder braucht man grössere Flächenmasse:</p>
+    <div class="lex"><b>1 a</b> (Are) = 10 m · 10 m = <b>100 m²</b><br><b>1 ha</b> (Hektare) = 100 m · 100 m = <b>10 000 m²</b><br><b>1 km²</b> = <b>100 ha</b></div>
+    <p>Die Treppe: m² → a → ha → km². Jede Stufe ist <b>mal 100</b>, also Code 2.</p>
+    <h3>So gehst du vor</h3><ol><li>Zähle die Stufen und bilde den Code: m² → ha sind 2 Stufen, also Code 4.</li><li>Einheit wird grösser → Zahl wird kleiner: Komma nach links <b>←</b>. Sonst nach rechts <b>→</b>.</li></ol>
+    <div class="lex"><b>Beispiel: 35 000 m² = □ ha</b><br>m² → ha: Code 4, Einheit wird grösser: <b>← 4</b><br>35 000 m² = <b>3.5 ha</b></div>
+    <p class="mut"><b>Tipp:</b> Ein Fussballfeld ist ungefähr 0.7 ha gross.</p>`,
+  gr:`<h2>Grundstück: Fläche in a und ha</h2>
+    <p>Ein rechteckiges Grundstück hat die Fläche <b>Länge · Breite</b>. Die Masse sind in m, die Fläche also zuerst in m².</p>
+    <h3>So gehst du vor</h3><ol><li>Rechne Länge · Breite in m². Kernaufgabe aus dem 1×1, dann die Nullen anhängen.</li><li>Rechne in a (Code ← 2) oder ha (Code ← 4) um.</li></ol>
+    <div class="lex"><b>Beispiel: 300 m lang, 200 m breit</b><br>300 m · 200 m = 60 000 m² (Kernaufgabe 3 · 2 = 6)<br>m² → ha: <b>← 4</b>, also <b>6 ha</b></div>
+    <div class="lex"><b>Beispiel: 60 m lang, 40 m breit</b><br>60 m · 40 m = 2400 m²<br>m² → a: <b>← 2</b>, also <b>24 a</b></div>`,
+  kr:`<h2>Körper erkennen</h2>
+    <div class="lbod">${['wuerfel','quader','prisma','hex','pyr4','pyr3'].map(t=>`<div>${bodySvg(BODY[t])}${capF(BODY[t].n)}</div>`).join('')}</div>
+    <p><b>Prisma:</b> Unten und oben ist die gleiche Fläche, dazwischen sind Rechtecke.</p>
+    <p><b>Pyramide:</b> Unten ist eine Grundfläche, darauf Dreiecke, die sich oben in der Spitze treffen.</p>
+    <h3>So gehst du vor</h3><ol><li>Hat der Körper eine Spitze? Dann ist er eine <b>Pyramide</b>, sonst ein <b>Prisma</b>.</li><li>Schau die Grundfläche an. Sie gibt den Namen: Dreieck → Dreiecksprisma, Sechseck → Sechseckprisma, Quadrat → quadratische Pyramide.</li></ol>
+    <p class="mut"><b>Würfel:</b> 6 gleich grosse Quadrate. <b>Quader:</b> 6 Rechtecke, die gegenüberliegenden sind gleich.</p>`,
+  ekf:`<h2>Ecken, Kanten, Flächen</h2>
+    <div class="lbod">${[['Ecke',{v:1}],['Kante',{e:[0,1]}],['Grundfläche',{f:BODY.quader.F.g}],['Seitenfläche',{f:BODY.quader.F.s}]].map(([n,m])=>`<div>${bodySvg(BODY.quader,m)}${n}</div>`).join('')}</div>
+    <ol><li>Eine <b>Ecke</b> ist ein Punkt, an dem Kanten zusammenkommen.</li><li>Eine <b>Kante</b> ist eine Linie, an der zwei Flächen zusammenstossen.</li><li>Die <b>Grundfläche</b> ist die Fläche, auf der der Körper steht. Die <b>Deckfläche</b> liegt oben, gegenüber.</li><li>Die <b>Seitenflächen</b> sind rundherum dazwischen.</li></ol>
+    <div class="lex"><b>Beispiel: Quader zählen</b><br>Ecken: 4 oben + 4 unten = <b>8</b><br>Kanten: 4 oben + 4 unten + 4 senkrechte = <b>12</b><br>Flächen: oben, unten, vorne, hinten, links, rechts = <b>6</b></div>
+    <p class="mut"><b>Tipp:</b> Verdeckte Kanten sind gestrichelt. Zähle sie mit!</p>`,
+  gl1:`<h2>Gleichungen und Lösungen</h2>
+    <p>Eine <b>Gleichung</b> ist wie eine <b>Waage im Gleichgewicht</b>: Links und rechts ist gleich viel.</p>
+    <p>Die <b>Lösung</b> ist die Zahl für x, bei der beide Seiten gleich sind.</p>
+    <h3>So prüfst du eine Lösung</h3><ol><li>Setze die Zahl für x ein.</li><li>Rechne die linke Seite aus.</li><li>Ist das Ergebnis gleich wie rechts? Dann ist es eine Lösung.</li></ol>
+    <div class="lex"><b>Beispiel: 3x + 2 = 14</b><br>x = 4: 3 · 4 + 2 = 12 + 2 = 14 ✓ <b>Lösung</b><br>x = 5: 3 · 5 + 2 = 15 + 2 = 17 ✗ keine Lösung</div>`,
+  gl2:`<h2>Auf beiden Seiten das Gleiche</h2>
+    <p>Bei einer Waage darfst du auf beiden Seiten das Gleiche wegnehmen oder dazutun. Sie bleibt im Gleichgewicht. Genauso bei einer Gleichung.</p>
+    <p>Mit der <b>Umkehroperation</b> machst du eine Zahl weg:</p>
+    <div class="lex">steht + 5 → rechne <b>− 5</b> &nbsp;·&nbsp; steht − 5 → rechne <b>+ 5</b><br>steht 3x (3 · x) → rechne <b>: 3</b> &nbsp;·&nbsp; steht x : 3 → rechne <b>· 3</b></div>
+    <p>Was du rechnest, schreibst du rechts hinter einen Strich:</p>
+    <div class="lex"><b>Beispiel</b><br>4x + 7 = 27 &nbsp;&nbsp;| − 7<br>4x = 20</div>`,
+  gl3:`<h2>Gleichungen lösen</h2>
+    <p>Ziel: x steht am Schluss allein auf einer Seite.</p>
+    <h3>So gehst du vor</h3><ol><li>Mach Plus und Minus weg (Umkehroperation).</li><li>Mach Mal und Geteilt weg.</li><li>Mach die Probe: Lösung in die Gleichung einsetzen.</li></ol>
+    <div class="lex"><b>Beispiel</b><br>3x + 5 = 26 &nbsp;&nbsp;| − 5<br>3x = 21 &nbsp;&nbsp;| : 3<br>x = <b>7</b><br>Probe: 3 · 7 + 5 = 21 + 5 = 26 ✓</div>
+    <p class="mut"><b>Tipp:</b> Bei 3x = 21 hilft das 1×1: 3 mal wie viel gibt 21?</p>`,
+  gl4:`<h2>Gleichungen mit Klammern</h2>
+    <p>Für Klammern gibt es zwei Wege. Beide führen zur gleichen Lösung.</p>
+    <div class="lex"><b>Weg 1: zuerst teilen</b><br>4(x + 3) = 28 &nbsp;&nbsp;| : 4<br>x + 3 = 7 &nbsp;&nbsp;| − 3<br>x = <b>4</b></div>
+    <div class="lex"><b>Weg 2: zuerst ausmultiplizieren</b><br>4(x + 3) = 28<br>4x + 12 = 28 &nbsp;&nbsp;| − 12<br>4x = 16 &nbsp;&nbsp;| : 4<br>x = <b>4</b></div>
+    <p class="mut"><b>Tipp:</b> Geht die Zahl rechts glatt durch die Zahl vor der Klammer, ist Weg 1 kürzer.</p>`,
+  gl6:`<h2>x auf beiden Seiten</h2>
+    <p>Steht x links und rechts, bringst du zuerst alle x auf eine Seite. Nimm dazu auf beiden Seiten die <b>kleinere Anzahl x</b> weg.</p>
+    <h3>So gehst du vor</h3><ol><li>Nimm die x auf der Seite mit weniger x weg.</li><li>Löse weiter wie gewohnt: zuerst Plus/Minus, dann Mal/Geteilt.</li><li>Probe: auf beiden Seiten einsetzen.</li></ol>
+    <div class="lex"><b>Beispiel</b><br>5x + 3 = 2x + 18 &nbsp;&nbsp;| − 2x<br>3x + 3 = 18 &nbsp;&nbsp;| − 3<br>3x = 15 &nbsp;&nbsp;| : 3<br>x = <b>5</b><br>Probe: 5 · 5 + 3 = 28 und 2 · 5 + 18 = 28 ✓</div>`,
+  gl7:`<h2>Textgleichungen</h2>
+    <p>Mit einer Gleichung kannst du eine unbekannte Zahl aus einem Text finden.</p>
+    <h3>So gehst du vor</h3><ol><li>Lege fest, was x ist.</li><li>Schreibe die Gleichung auf.</li><li>Löse die Gleichung.</li><li>Prüfe die Lösung am Text.</li></ol>
+    <div class="lex"><b>Beispiel</b><br>Lea kauft 4 gleiche Hefte und einen Stift für 3 Fr. Sie bezahlt 23 Fr.<br>x = Preis eines Hefts in Fr.<br>4x + 3 = 23 &nbsp;&nbsp;| − 3<br>4x = 20 &nbsp;&nbsp;| : 4<br>x = 5. Ein Heft kostet <b>5 Fr.</b><br>Probe: 4 · 5 Fr. + 3 Fr. = 23 Fr. ✓</div>
+    <p class="mut"><b>Tipp:</b> «doppelt so viel» heisst 2x, «3 mehr» heisst + 3.</p>`,
 };
 function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
@@ -1393,10 +1467,10 @@ const AREAS=[
     {id:'m-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('groe')},
   ]},
   {id:'proz',n:'Prozente',kap:'3b',after:true,extra:true,with:'groe',len:6,levels:[
-    {id:'pz-1',t:'50 %, 25 %, 10 % von …',      g:gPz1},
-    {id:'pz-2',t:'20 %, 5 %, 1 %, 75 % von …',  g:gPz2},
-    {id:'pz-3',t:'Prozent und Brüche',          g:gPzB},
-    {id:'pz-4',t:'Bruchteile: ¾ von 48',        g:gBT},
+    {id:'pz-1',t:'50 %, 25 %, 10 % von …',      lk:LK.pz1,g:gPz1},
+    {id:'pz-2',t:'20 %, 5 %, 1 %, 75 % von …',  lk:LK.pz2,g:gPz2},
+    {id:'pz-3',t:'Prozent und Brüche',          lk:LK.pz3,g:gPzB},
+    {id:'pz-4',t:'Bruchteile: ¾ von 48',        lk:LK.bt,g:gBT},
   ]},
   {id:'flvo',n:'Flächen und Volumen',kap:'3c',after:true,pre:'RAUM',len:6,levels:[
     {id:'f-c', t:'Code bilden mit ² und ³',     g:gCode2},
@@ -1408,15 +1482,15 @@ const AREAS=[
     {id:'f-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flvo')},
   ]},
   {id:'flur',n:'Grundstücke: Aren und Hektaren',kap:'3c',after:true,extra:true,with:'flvo',len:8,levels:[ /* freiwillig, auf Wunsch der Lehrperson aus «Flächen und Volumen» ausgelagert */
-    {id:'f-2', t:'m², a und ha',                g:gFla1},
+    {id:'f-2', t:'m², a und ha',                lk:LK.ar,g:gFla1},
     {id:'gr-2',t:'Hektaren und km²',            g:gFla},
-    {id:'gr-3',t:'Grundstück: Fläche in a und ha',g:gPlot},
+    {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
     {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
   {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',len:6,levels:[
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
-    {id:'w-2',t:'Körper erkennen',              nb:true,g:gKoerper},
-    {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,g:gEKF},
+    {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
+    {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
     {id:'w-4',t:'Ansichten: oben, vorne, rechts',nb:true,g:gAns},
   ]},
   {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* seit 19.12.2026 getrennt: 6a hier, 6c im Stockwerk «ganzc» nach den Koordinaten */
@@ -1482,13 +1556,13 @@ const AREAS=[
     {id:'tm-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('term')},
   ]},
   {id:'glei',n:'Gleichungen',kap:'8b',after:true,extra:true,with:'term',neg:true,len:6,levels:[
-    {id:'gl-1',t:'Ist das eine Lösung?',         g:gGl1},
-    {id:'gl-2',t:'Was wurde gemacht?',           g:gGl2},
-    {id:'gl-3',t:'Gleichungen: 3x + 5 = 26',     g:gGl3},
-    {id:'gl-4',t:'Mit Klammern',                 g:gGl4},
+    {id:'gl-1',t:'Ist das eine Lösung?',         lk:LK.gl1,g:gGl1},
+    {id:'gl-2',t:'Was wurde gemacht?',           lk:LK.gl2,g:gGl2},
+    {id:'gl-3',t:'Gleichungen: 3x + 5 = 26',     lk:LK.gl3,g:gGl3},
+    {id:'gl-4',t:'Mit Klammern',                 lk:LK.gl4,g:gGl4},
     {id:'gl-5',t:'Mit negativen Zahlen',         g:gGl5},
-    {id:'gl-6',t:'x auf beiden Seiten',          g:gGl6},
-    {id:'gl-7',t:'Textgleichungen',              g:gGl7},
+    {id:'gl-6',t:'x auf beiden Seiten',          lk:LK.gl6,g:gGl6},
+    {id:'gl-7',t:'Textgleichungen',              lk:LK.gl7,g:gGl7},
     {id:'gl-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('glei')},
   ]},
   {id:'bruch',n:'Brüche',              after:true,pre:'BRUCH',levels:[]},
