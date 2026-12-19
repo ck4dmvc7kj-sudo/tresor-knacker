@@ -817,7 +817,7 @@ const gCode=()=>codeQ([CU.len,CU.len,CU.gew,CU.hohl]), gCode2=()=>codeQ([CU.fl,C
 function gKomma(){const n=R(1,4),left=Math.random()<.5;let x;
   do x=pick([R(2,99),R(2,99),R(100,999),R(11,99)/10,R(101,999)/100,R(11,999)/10]);while(left&&x/10**n<1e-6||!left&&x*10**n>=1e5);
   const r=+(left?x/10**n:x*10**n).toFixed(8);
-  return D(`Code ${codeTxt(n,left)}: ${nf(x)} = □`,r,[],`${shiftWhy(x,n,left)} Ergebnis: <b>${nf(r)}</b>`)}
+  return{...D(`Verschiebe das Komma mit dem Code (${codeTxt(n,left)}): ${nf(x)} = □`,r,[],`${shiftWhy(x,n,left)} Ergebnis: <b>${nf(r)}</b>`),s:true}}
 
 function gZeit(){const t=R(0,5);
   if(t===0){const h=R(2,9);return Q(`${h} h = □ min`,h*60,fk(h,6),`1 h = 60 min. ${h} · 60 = <b>${h*60} min</b>`)}
