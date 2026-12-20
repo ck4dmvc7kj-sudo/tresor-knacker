@@ -553,7 +553,15 @@ function gPH(){const[a,b]=fact(CORE,CORE),p=a*b*10,T=`${a} · ${b*10}`,t=R(0,2);
   else if(t===1){const n=R(1,6)*50;q=`${T} + ${n}`;v=p+n;h=`${p} + ${n} = ${v}`}
   else{const n=Math.ceil((p+10)/100)*100+R(0,3)*100;q=`${n} − ${T}`;v=n-p;h=`${n} − ${p} = ${v}`}
   return Q(q,v,fk(a,b),`Punkt vor Strich: zuerst <b>${T} = ${p}</b> (${a} · ${b} = ${a*b}, eine Null anhängen). Dann ${h}`)}
-function gKl(){const t=R(0,2);
+/* Mehrere oder verschachtelte Klammern, wie in der Prüfung 2a, aber im Kopf lösbar */
+function gKlM(){const t=R(0,2);
+  if(t===0){const s1=R(2,9),s2=R(2,9),a=R(1,s1-1),b=s1-a,d=R(1,9),c=s2+d;
+    return Q(`(${a} + ${b}) · (${c} − ${d})`,s1*s2,fk(s1,s2),`Zuerst beide Klammern: ${a} + ${b} = ${s1} und ${c} − ${d} = ${s2}. Dann <b>${s1} · ${s2} = ${s1*s2}</b>`)}
+  if(t===1){const c=R(2,9),q=R(3,9),p=c*q,b=R(1,9),a=c+b,g=R(2,q-1),e=R(1,g-1),f=g-e;
+    return Q(`${p} : (${a} − ${b}) − (${e} + ${f})`,q-g,fk(c,q),`Zuerst die Klammern: ${a} − ${b} = ${c} und ${e} + ${f} = ${g}. Dann Punkt vor Strich: ${p} : ${c} = ${q}, also <b>${q} − ${g} = ${q-g}</b>`)}
+  const c=R(2,4),a=R(2,5),b=R(2,5),d=R(1,9),v=a*b+d;
+  return Q(`${c} · (${a} · ${b} + ${d})`,c*v,fk(a,b),`In der Klammer gilt auch Punkt vor Strich: ${a} · ${b} = ${a*b}, dann + ${d} = ${v}. Zum Schluss <b>${c} · ${v} = ${c*v}</b>`)}
+function gKl(){if(Math.random()<.25)return gKlM();const t=R(0,2);
   if(t<2){const[s,c]=fact(CORE,CORE,false);let a,b,inner,op;
     if(t===0){a=R(1,s-1);b=s-a;op='+'}else{b=R(1,9);a=s+b;op='−'}
     inner=`(${a} ${op} ${b})`;
@@ -778,8 +786,47 @@ function gQuad(){const n=R(2,15),k=n<=10?fk(n,n):[];
 /* Einfache Potenzen */
 const POTS=[[2,3],[2,4],[2,5],[2,6],[3,3],[3,4],[4,3],[5,3],[10,2],[10,3],[10,4],[10,5],[10,6],[1,5],[1,8],[7,1],[9,1]];
 const expand=(b,e)=>Array(e).fill(b).join(' · ');
-function gPotE(){const[b,e]=pick(POTS),v=b**e;
+/* Grösser, kleiner oder gleich? Typischer Fehler: 9² wie 9 · 2 rechnen */
+function gPotV(){const t=R(0,3);let L,Rt,vL,vR,why='';
+  if(t===0){const b=R(3,9),e=R(2,3);[L,Rt,vL,vR]=[`${b}${sup(e)}`,`${b} · ${e}`,b**e,b*e];why=` Achtung: ${b}${sup(e)} heisst ${expand(b,e)}, nicht ${b} · ${e}.`}
+  else if(t===1){const[b,e]=pick([[2,3],[2,4],[2,5],[2,6],[3,4],[3,5],[2,7]]);[L,Rt,vL,vR]=[`${b}${sup(e)}`,`${e}${sup(b)}`,b**e,e**b]}
+  else if(t===2){const b=R(2,5),e=R(2,4);[L,Rt,vL,vR]=[Array(e).fill(b).join(' + '),`${b}${sup(e)}`,b*e,b**e];why=` Plus heisst ${e}-mal die ${b} dazuzählen, die Potenz heisst ${e}-mal die ${b} malrechnen.`}
+  else{const b=R(2,9);[L,Rt,vL,vR]=Math.random()<.5?[`${b}²`,`${b} · ${b}`,b*b,b*b]:[`${b}²`,`${b} + ${b}`,b*b,2*b]}
+  if(Math.random()<.5)[L,Rt,vL,vR]=[Rt,L,vR,vL];
+  const z=vL>vR?'>':vL<vR?'<':'=';
+  return C(`Grösser, kleiner oder gleich? ${L} □ ${Rt}`,z,['>','<','='],`${L} = ${fmt(vL)} und ${Rt} = ${fmt(vR)}. Also <b>${L} ${z} ${Rt}</b>.${why}`,true)}
+function gPotE(){if(Math.random()<.3)return gPotV();const[b,e]=pick(POTS),v=b**e;
   return Q(`${b}${sup(e)}`,v,[],`${b}${sup(e)} = ${expand(b,e)} = <b>${fmt(v)}</b>`+(b===10?`. Bei Zehnerpotenzen sagt der Exponent, wie viele Nullen es hat.`:b===1?'. 1 mal 1 bleibt immer 1.':e===1?'. Mit Exponent 1 bleibt die Zahl gleich.':''))}
+/* ---------- Worte zu Termen (Lernziel 2a.8): Satz lesen, Term wählen oder ausrechnen ---------- */
+const cap=x=>x[0].toUpperCase()+x.slice(1);
+const WT={sum:['Summe','f','+'],diff:['Differenz','f','−'],prod:['Produkt','n','·'],quot:['Quotient','m',':']};
+function wtPart(k){let a,b;
+  if(k==='sum'){a=R(2,30);b=R(2,30)}else if(k==='diff'){b=R(2,20);a=b+R(2,30)}else if(k==='prod'){a=R(2,9);do b=R(2,9);while(b===a)}else{b=R(2,9);a=b*R(2,9)}
+  const[n,g,z]=WT[k],v={sum:a+b,diff:a-b,prod:a*b,quot:a/b}[k],nn=g==='m'?n+'en':n;
+  return{k,v,t:`${a} ${z} ${b}`,nom:`${{f:'die',n:'das',m:'der'}[g]} ${n} von ${a} und ${b}`,acc:`${{f:'die',n:'das',m:'den'}[g]} ${nn} von ${a} und ${b}`,
+    zu:`${g==='f'?'zur':'zum'} ${nn} von ${a} und ${b}`,von:`${g==='f'?'von der':'vom'} ${nn} von ${a} und ${b}`}}
+function gWort(){let X,Y,op,t,v,q,xt,yt,oz;
+  for(;;){X=wtPart(pick(['sum','diff','prod','quot']));op=pick(['div','mul','add','sub']);
+    if(Math.random()<.3){const n=R(2,9);Y={k:'num',v:n,t:String(n),nom:String(n),acc:String(n),zu:'zu '+n,von:'von '+n}}else Y=wtPart(pick(['sum','diff','prod','quot']));
+    const lo=X.k==='sum'||X.k==='diff',ro=Y.k==='sum'||Y.k==='diff';
+    xt=(op==='mul'||op==='div')&&lo?`(${X.t})`:X.t;yt=op==='div'&&Y.k!=='num'||(op==='mul'||op==='sub')&&ro||op==='mul'&&Y.k==='quot'?`(${Y.t})`:Y.t;
+    oz={div:':',mul:'·',add:'+',sub:'−'}[op];t=`${xt} ${oz} ${yt}`;v=termVal(t,{});
+    if(!(Number.isInteger(v)&&v>0&&v<=200&&Y.v>=1&&!(op==='div'&&Y.v<2)))continue;
+    q=op==='div'?`${cap(X.nom)} wird durch ${Y.acc} geteilt.`:op==='mul'?`${cap(X.nom)} wird mit ${Y.k==='num'?Y.acc:Y.zu.replace(/^zu[rm]? /,m=>({'zur ':'der ','zum ':'dem '})[m])} multipliziert.`:op==='add'?`Addiere ${Y.acc} ${X.zu}.`:`Subtrahiere ${Y.acc} ${X.von}.`;
+    break}
+  const kk=[X,Y].filter(P=>P.k==='prod').map(P=>{const[a,b]=P.t.split(' · ').map(Number);return fk(a,b)}).flat();
+  const parts=[X,Y].filter(P=>P.k!=='num').map(P=>`${cap(P.nom)}: ${P.t}`).join('<br>');
+  const h=`${parts}<br>Term: <b>${t} = ${fmt(v)}</b>`+(t.includes('(')?'<br>Was zuerst gerechnet werden muss, kommt in Klammern.':'');
+  if(Math.random()<.5)return S(`${q} Wie heisst das Resultat?`,v,kk,h);
+  /* Ablenker: ohne Klammern, vertauscht, falsche Rechenart; nur wenn der Wert wirklich anders ist */
+  const sw={'+':'−','−':'+','·':':',':':'·'},ds=new Set();
+  const nob=t.replace(/[()]/g,'');ds.add(nob);
+  if(oz===':'||oz==='−')ds.add(`${yt} ${oz} ${xt}`);ds.add(`${xt} ${sw[oz]} ${yt}`);
+  if(X.k!=='num')ds.add(`${xt.replace(/[+−·:]/,c=>sw[c])} ${oz} ${yt}`);if(Y.k!=='num')ds.add(`${xt} ${oz} ${yt.replace(/[+−·:]/,c=>sw[c])}`);
+  const wr=[...ds].filter(d=>d!==t&&Math.abs(termVal(d,{})-v)>1e-9);
+  if(wr.length<3)return S(`${q} Wie heisst das Resultat?`,v,kk,h);
+  return C(`${q} Welcher Term passt?`,t,shuf(wr).slice(0,3),h)}
+
 /* Als Potenz schreiben und lesen */
 function gPotS(){const b=R(2,9),e=R(3,5);
   if(Math.random()<.5)return C(`Schreibe als Potenz: ${expand(b,e)}`,`${b}${sup(e)}`,[`${e}${sup(b)}`,`${b*e}`,`${b} · ${e}`],`${e} gleiche Faktoren ${b}: Basis ${b}, Exponent ${e}, also <b>${b}${sup(e)}</b>`);
@@ -938,9 +985,9 @@ function gZeit(){const t=pick([0,0,1,1,2,2,4,4,5,5,3]); /* Dezimalstunden (t 3) 
     return Q(`${x} h = □ min`,m,[],`${lead}${g} · 60 = ${g*60}, 0.${z} · 60 = ${z*6}. Zusammen <b>${m} min</b>`)}
   if(t===4){const m=R(2,9);return Q(`${m} min = □ s`,m*60,fk(m,6),`1 min = 60 s. ${m} · 60 = <b>${m*60} s</b>`)}
   const d=R(2,7);return Q(`${d} d = □ h`,d*24,[],`1 d = 24 h. ${d} · 24 = <b>${d*24} h</b>`)}
-const VS=[['kilo','1000-mal'],['dezi','Zehntel'],['zenti','Hundertstel'],['milli','Tausendstel']];
-function gVors(){if(Math.random()<.5){const[v,m]=pick(VS);return C(`Was bedeutet die Vorsilbe «${v}»?`,m,VS.map(x=>x[1]).concat(['100-mal']),`«${v}» heisst <b>${m}</b>: ${{kilo:'1 km = 1000 m, 1 kg = 1000 g',dezi:'1 dm ist ein Zehntel von 1 m',zenti:'1 cm ist ein Hundertstel von 1 m',milli:'1 mm ist ein Tausendstel von 1 m, 1 ml ein Tausendstel von 1 l'}[v]}.`)}
-  const[q,a]=pick([['Wie viele mm sind 1 m?',1000],['Wie viele cm sind 1 m?',100],['Wie viele g sind 1 kg?',1000],['Wie viele ml sind 1 l?',1000],['Wie viele dl sind 1 l?',10],['Wie viele kg sind 1 t?',1000],['Wie viele m sind 1 km?',1000],['Wie viele cl sind 1 l?',100]]);
+const VS=[['kilo','1000-mal'],['hekto','100-mal'],['dezi','Zehntel'],['zenti','Hundertstel'],['milli','Tausendstel']];
+function gVors(){if(Math.random()<.5){const[v,m]=pick(VS);return C(`Was bedeutet die Vorsilbe «${v}»?`,m,shuf(VS.map(x=>x[1]).concat(['10-mal'])),`«${v}» heisst <b>${m}</b>: ${{kilo:'1 km = 1000 m, 1 kg = 1000 g',hekto:'1 hl = 100 l',dezi:'1 dm ist ein Zehntel von 1 m',zenti:'1 cm ist ein Hundertstel von 1 m',milli:'1 mm ist ein Tausendstel von 1 m, 1 ml ein Tausendstel von 1 l'}[v]}.`)}
+  const[q,a]=pick([['Wie viele mm sind 1 m?',1000],['Wie viele cm sind 1 m?',100],['Wie viele g sind 1 kg?',1000],['Wie viele ml sind 1 l?',1000],['Wie viele dl sind 1 l?',10],['Wie viele kg sind 1 t?',1000],['Wie viele m sind 1 km?',1000],['Wie viele cl sind 1 l?',100],['Wie viele l sind 1 hl?',100],['Wie viele dl sind 1 hl?',1000]]);
   return S(q,a,[],`Die Vorsilbe verrät es: <b>${a}</b>`)}
 function gMix(){const t=R(0,3),[a,b,u1,u2,f]=[[R(1,9),R(5,95),'m','cm',100],[R(1,9),R(50,950),'kg','g',1000],[R(1,9),R(1,9),'l','dl',10],[R(1,9),R(50,950),'km','m',1000]][t];
   if(Math.random()<.5)return Q(`${a} ${u1} ${b} ${u2} = □ ${u2}`,a*f+b,[],`${a} ${u1} = ${a*f} ${u2}, dazu ${b} ${u2}: <b>${a*f+b} ${u2}</b>`);
@@ -962,7 +1009,10 @@ function gBT(){const[z,n]=pick([[1,2],[1,3],[1,4],[3,4],[2,3],[1,5],[2,5],[3,5]]
 
 /* ---------- Flächen und Volumen (Lernziele 3c) ---------- */
 const gFl=()=>conv(UN.fl,1e6), gFla=()=>conv(UN.fla,1e4), gFla1=()=>conv(UN.fla.slice(0,3),1e4), gVol=()=>conv(UN.vol,1e9); /* bis mm³ ↔ m³ und m³ ↔ km³ (Code 9) */
-function gVL(){const t=R(0,4);
+function gVL(){const t=R(0,7);
+  if(t===5){const x=R(2,40);return Q(`${x} dm³ = □ dl`,x*10,[],`1 dm³ = 1 l = 10 dl. Also <b>${x*10} dl</b>`)}
+  if(t===6){const x=R(2,9);return Math.random()<.5?Q(`${x} hl = □ dm³`,x*100,[],`1 hl = 100 l = 100 dm³. Also <b>${x*100} dm³</b>`):Q(`${x*100} dm³ = □ hl`,x,[],`100 dm³ = 100 l = 1 hl. Also <b>${x} hl</b>`)}
+  if(t===7){const x=R(2,9);return Q(`${x} m³ = □ hl`,x*10,[],`1 m³ = 1000 dm³ = 1000 l = 10 hl. Also <b>${x*10} hl</b>`)}
   if(t===0){const x=R(2,20);return Math.random()<.5?Q(`${x} dm³ = □ l`,x,[],`1 dm³ = 1 l. Also <b>${x} l</b>`):Q(`${x} l = □ dm³`,x,[],`1 l = 1 dm³. Also <b>${x} dm³</b>`)}
   if(t===1){const x=R(2,9)*50;return Q(`${x} cm³ = □ ml`,x,[],`1 cm³ = 1 ml. Also <b>${x} ml</b>`)}
   if(t===2){const x=R(2,9);return Q(`${x} m³ = □ l`,x*1000,[],`1 m³ = 1000 dm³ = 1000 l. Also <b>${fmt(x*1000)} l</b>`)}
@@ -1781,6 +1831,12 @@ const LK={
     <div class="lex"><b>Beispiel:</b> Ganzes Rechteck 8 m · 6 m, die fehlende Ecke ist ein Dreieck mit 4 m und 3 m<br>A = 8 · 6 − 4 · 3 : 2 = 48 − 6 = <b>42 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
     <p class="mut"><b>Achtung:</b> Die Höhe und gestrichelte Linien gehören nicht zum Umfang.</p>`,
+  pw:`<h2>Worte zu Termen</h2>
+    <p>Manche Rechnungen stehen in Worten. Die Fachbegriffe sagen dir, welche Rechenart gemeint ist.</p>
+    <div class="lex">die Summe von 24 und 12: <b>24 + 12</b><br>die Differenz von 60 und 10: <b>60 − 10</b><br>das Produkt von 2 und 5: <b>2 · 5</b><br>der Quotient von 20 und 4: <b>20 : 4</b></div>
+    <h3>So gehst du vor</h3><ol><li>Suche die Fachbegriffe und schreibe jeden Teil als kleine Rechnung.</li><li>Verbinde die Teile mit der Rechenart aus dem Satz.</li><li>Was zuerst gerechnet werden muss, kommt in Klammern.</li></ol>
+    <div class="lex"><b>Beispiel:</b> Die Differenz von 60 und 10 wird durch das Produkt von 2 und 5 geteilt.<br>Term: <b>(60 − 10) : (2 · 5)</b><br>= 50 : 10 = <b>5</b></div>
+    <p class="mut"><b>Achtung:</b> Ohne Klammern wäre 60 − 10 : 2 · 5 = 35. Das ist etwas ganz anderes.</p>`,
   vs:`<h2>Terme selbst schreiben</h2>
     <p>Ein Term ist eine Rechnung mit Zahlen und Variablen. Die Variable steht für eine Zahl, die du noch nicht kennst.</p>
     <h3>So gehst du vor</h3><ol><li>Lies, wofür die Variable steht.</li><li>Probiere mit einer Zahl: Wie rechnest du?</li><li>Schreibe die gleiche Rechnung mit der Variablen.</li></ol>
@@ -1910,6 +1966,7 @@ const AREAS=[
     {id:'p-3', t:'Doppelt: 3 · 4 + 5 · 6',      g:gP2},
     {id:'p-4', t:'Hunderter: 250 − 6 · 40',     g:gPH},
     {id:'p-5', t:'Klammern: (3 + 4) · 6',       g:gKl},
+    {id:'p-w', t:'Worte zu Termen',             lk:LK.pw,g:gWort},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
   ]},
   {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,with:'grund',len:6,levels:[ /* freiwillig, von Anfang an offen, weil Kapitel 1 zuerst unterrichtet wird */
@@ -2566,7 +2623,7 @@ const GOALS=[
     ['s','Ich kann die Umkehroperation nützen, um gewisse Aufgaben zu lösen.',['p-um']],
     ['u','Ich kenne den Begriff Operator und kann ihn bei Kopfrechnungen vertauschen, damit das Rechnen einfacher wird.',[],'Bewusst weggelassen.'],
     ['t','Ich kenne die Vertauschungs- und Rechenregeln (Punkt vor Strich, Klammer zuerst) und kann sie anwenden.',['p-1','p-2','p-3','p-4','p-5'],'Das Vertauschen wird nicht geübt.'],
-    ['u','Ich kann mit Worten formulierte Rechnungen als Terme notieren.',[],'Bewusst weggelassen.']]},
+    ['s','Ich kann mit Worten formulierte Rechnungen als Terme notieren.',['p-w']]]},
   {k:'2b',n:'Variablen 1',z:[
     ['u','Ich kenne die beiden Begriffe Term und Variable und kann sie erklären.',[],'Bewusst weggelassen.'],
     ['t','Ich kann für einen einfachen Sachverhalt einen Term mit einer Variablen notieren und zu einem Term einen Text schreiben.',['v-3','v-4','v-s'],'Den Term schreiben ja, den Text nur auswählen.'],

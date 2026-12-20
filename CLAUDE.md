@@ -195,7 +195,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 65 / 29 / 35 / 0, zusammen 129.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 66 / 29 / 34 / 0, zusammen 129.
 - **Kapitel zum Auf- und Zuklappen** (Wunsch der Lehrperson, 20.12.2026): zugeklappt stehen Titel und Anzahl pro Stand. `GF.op` merkt sich, was offen ist; beim Wählen eines Kapitels und beim Drucken klappt es von selbst auf.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
@@ -234,6 +234,13 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Ziele ohne Tresor kommen nicht vor. Bei teilweisen Zielen steht «Nicht im Spiel: …» (`GNOT`, Schlüssel = Nummer des Ziels). **Wird ein Ziel neu teilweise oder ganz abgedeckt, `GNOT` nachführen.**
 - Immer nur ein Kapitel offen, gemerkt in `P.gk`. `GFROM`: Runde aus der Übersicht gestartet, danach zurück dorthin.
 
+## 4u. Abgleich mit den Prüfungen 2a bis 3c (20.12.2026)
+
+- Die Lehrperson hat ihre Prüfungen geschickt (OneDrive, Ordner «Prüfungsunterlagen» der Kapitel 2 und 3). **Fokus bleibt Kopfrechnen**, Grundsatz bei jedem Abgleich.
+- Neu: `p-w` «Worte zu Termen» (Zentrale, 1. Stock, Lernkarte `LK.pw`, `gWort`): Satz mit Summe/Differenz/Produkt/Quotient, halb Term auswählen, halb Resultat; Ablenker ohne Klammern, vertauscht, falsche Rechenart, nur mit anderem Wert. Lernziel 2a.8 jetzt «Im Spiel».
+- `p-po`: ca. 30 % Vergleichen > < = (`gPotV`, z.B. 9² mit 9 · 2, 2⁵ mit 5², 3 + 3 + 3 mit 3³). `p-5`: ca. 25 % mehrere oder verschachtelte Klammern (`gKlM`). `m-5`: hekto dazu. `f-4`: auch dm³ → dl, hl ↔ dm³, m³ → hl.
+- **Bewusst nicht:** 3a ganz (Brüche aus Diagrammen), verschiedene Masseinheiten in einer Aufgabe (2 m und 1.5 dm), Codes über 9, Schätzen und Einheit wählen.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
@@ -255,7 +262,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwerke folgen dieser Reihenfolge; Fortschritt hängt an festen `id`s, nicht an der Nummer (Stocknummer wird in `floorName` gezählt, Zusatzräume zählen nicht).
 
-- **2a → 1. Stock** (`pvs`): Begriffe zuerst **auswählen** (passiv), dann **anwenden** und **schreiben** (aktiv, Wortfeld), Quadratzahlen bis 15², einfache Potenzen, Potenz schreiben, Umkehroperation, dann Punkt vor Strich. **Weglassen:** schriftlich rechnen, Operator vertauschen, Worte zu Termen. Separates Stockwerk «Potenzen» entfällt.
+- **2a → 1. Stock** (`pvs`): Begriffe zuerst **auswählen** (passiv), dann **anwenden** und **schreiben** (aktiv, Wortfeld), Quadratzahlen bis 15², einfache Potenzen, Potenz schreiben, Umkehroperation, dann Punkt vor Strich. **Weglassen:** schriftlich rechnen, Operator vertauschen. Worte zu Termen seit 20.12.2026 drin (siehe 4u). Separates Stockwerk «Potenzen» entfällt.
 - **1. Stock, Tresor 2** (`p-b2`, «Mit Begriffen rechnen»): bewusst kleine Zahlen (Plus/Minus bis ca. 30, mal/geteilt nur mit 2–5), weil es um die Begriffe geht.
 - **1. Stock, Tresor 7** (`p-um`, Umkehroperation): kleinere Zahlen (Plus/Minus bis ca. 60, mal/geteilt nur im 1×1, ohne Nullen).
 - **2b → 2. Stock** (`vari`, «Variablen 1»): Einsetzen, Term zum Text, Text zum Term, zwei Variablen. Spätere Variablen-Kapitel kommen als eigenes Stockwerk.
