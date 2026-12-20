@@ -20,7 +20,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Stand Kapitel (20.12.2026):** Kapitel 9b ist gebaut (Abschnitt 4q), damit ist kein Lernziel mehr «Noch offen». Abziehen mit Dreiecken (7b.9, `gD6b`) und passende Gleichung auswählen (8b.1, `TXG`) sind gebaut. Kapitel 1 ist als Modul in der Zentrale gebaut (Abschnitt 4r); die Lehrperson schaut danach alles an und gibt Feedback.
 
-**Brüche und Dezimalzahlen kommen erst in der 2. Sek** (Entscheid der Lehrperson, 20.12.2026): leer lassen, nicht mehr als offen melden. Die Stockwerke zeigen «kommt in der 2. Sek dazu».
+**Brüche und Dezimalzahlen kommen erst in der 2. Sek** (Entscheid der Lehrperson, 20.12.2026): das Gebäude Juwelier samt beiden Stockwerken ist ganz entfernt. Für die 2. Sek sucht die Lehrperson später etwas Passendes.
 
 **Noch offen:** Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
@@ -131,7 +131,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4g. Gebäude (19.12.2026)
 
-- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, term als Folgeauftrag; früher teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord, ganzc), **Baubüro** (rech, vier, drei), **Juwelier** (bruch, dezi).
+- Die Stockwerke sind auf **Gebäude** verteilt (`BUILDS` in `index.html`, Liste von Stockwerk-`id`s). Jedes Gebäude ist ein Auftrag der Firma: **Zentrale** (grund, pvs), **Bank** (vari, term als Folgeauftrag; früher teil, teilx), **Lagerhaus** (groe, proz, flvo), **Museum** (ganz, koord, ganzc), **Baubüro** (rech, vier, drei). Der Juwelier (bruch, dezi) ist seit 20.12.2026 entfernt.
 - Auf der Karte gibt es eine Gebäude-Leiste. Es wird immer nur ein Gebäude gezeigt. Die Stockwerke werden **pro Gebäude ab dem Erdgeschoss** gezählt (`floorName`). Mit Gebäude heisst es `fullFloor`, zum Beispiel «Bank, Erdgeschoss».
 - Ein Gebäude ist offen, sobald eines seiner Stockwerke offen ist. Am Freischalten der Stockwerke ändert sich nichts.
 - **Neuer Auftrag:** Nach dem Öffnen eines neuen Gebäudes zeigt das Ergebnis einen Knopf «Neuer Auftrag: …». Auf der Karte erscheint eine Auftragskarte mit Bild und «Auftrag annehmen» (`P.seenB`). Alte Spielstände setzen alle schon offenen Gebäude auf gesehen.
@@ -197,7 +197,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 62 / 31 / 36 / 0, zusammen 129.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 65 / 29 / 35 / 0, zusammen 129.
 - **Kapitel zum Auf- und Zuklappen** (Wunsch der Lehrperson, 20.12.2026): zugeklappt stehen Titel und Anzahl pro Stand. `GF.op` merkt sich, was offen ist; beim Wählen eines Kapitels und beim Drucken klappt es von selbst auf.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
@@ -219,6 +219,12 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Spiegeln im Häuschengitter **ohne Koordinaten** (`gp.plain`), weil 6b erst später kommt. Beschriftungen suchen sich dort selbst einen freien Platz (`free`).
 - **Weggelassen:** Konstruieren, Skizzieren, Tangram, Drehwinkel messen.
 
+## 4s. Ergänzungen zu einzelnen Lernzielen (20.12.2026)
+
+- `v-s` «Terme selbst schreiben» (Bank, Erdgeschoss, Lernkarte `LK.vs`), dazu in `tm-5` ein Teil der Terme zum Eintippen. `TW` (`eq:true`): Jede richtige Schreibweise zählt (3 · x, 3*x, 3x, x · 3), verglichen wird der Wert (`termVal`, `sameTerm`). Die strengen Abmachungen gelten nur bei `TM` ohne `eq`.
+- `k-3`: Punkte wie (2.5 | −1) auch im Gitter antippen (`gp.st:.5` = halbe Schritte).
+- `w-k` «Netz: Welche Kanten treffen sich?» in der Werkstatt (`netEdges`, `netESvg`, Lernkarte `LK.nk`).
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
@@ -230,7 +236,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4h. Titel und Ruf-Stufen (19.12.2026)
 
-- **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Plan-Prüfer/in, Juwelen-Expert/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
+- **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Plan-Prüfer/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
 - **Ruf bleibt** für Fleiss (auch Blitzrunde, Aufwärmen, Wartung) und heisst jetzt **Ruf-Stufe 1–8** (`RANKS`, gleiche Grenzen wie früher die Ränge). Shop-Gegenstände mit `r` hängen weiter daran.
 - Neues Gebäude in `BUILDS` → auch einen Titel in `TITLES` ergänzen.
 

@@ -19,7 +19,6 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Baubüro | 2. Stock | Dreiecke (7b) | nach der Prüfung darunter oder mit Code |
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a) | nach dem Baubüro oder mit Code |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b) | nach «Variablen 2: Terme» oder mit Code |
-| Juwelier | Erdgeschoss, 1. Stock | Brüche, Dezimalzahlen | Tresore folgen |
 
 **Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**
 
@@ -39,7 +38,7 @@ Dazu: Monatsrätsel (letzte Woche jedes Monats ein vergessener Tresor) und Woche
 
 ## Lehrerbereich und Codes
 
-Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag der Firma: Zentrale, Bank, Lagerhaus, Museum, Baubüro und Juwelier. Auf der Karte wählt man das Gebäude oben aus, und die Stockwerke werden in jedem Gebäude ab dem Erdgeschoss gezählt. Öffnet sich ein neues Gebäude, erscheint «Neuer Auftrag». Pro abgeschlossenem Auftrag gibt es einen neuen Titel (Auszubildende/r, Junior-Prüfer/in, Bank-Prüfer/in …); der Ruf zählt daneben als Ruf-Stufe 1–8 und schaltet Ausrüstung frei.
+Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag der Firma: Zentrale, Bank, Lagerhaus, Museum und Baubüro. Auf der Karte wählt man das Gebäude oben aus, und die Stockwerke werden in jedem Gebäude ab dem Erdgeschoss gezählt. Öffnet sich ein neues Gebäude, erscheint «Neuer Auftrag». Pro abgeschlossenem Auftrag gibt es einen neuen Titel (Auszubildende/r, Junior-Prüfer/in, Bank-Prüfer/in …); der Ruf zählt daneben als Ruf-Stufe 1–8 und schaltet Ausrüstung frei.
 
 Auf der Karte steht bei jedem Stockwerk das Kapitel im Lehrmittel (z.B. «Kapitel 2c»).
 

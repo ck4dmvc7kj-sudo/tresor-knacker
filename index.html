@@ -687,8 +687,10 @@ function gKA(){const[x,y]=rpt(),gp={pts:[{x,y,l:'A'}]};
 function gKE(){const[x,y]=rpt(),gp={pts:[]};
   return TP(`Setze den Sensor auf ${cp(x,y)}.`,[x,y],gp,`${howTo(x,y)}`+solGrid(gp,x,y,'S'))}
 /* 3 Halbe Schritte */
-function gKH(){let x,y;do{x=R(-8,8)/2;y=R(-8,8)/2}while(Number.isInteger(x)&&Number.isInteger(y)||!x&&!y);const gp={pts:[{x,y,l:'A'}]};
-  return P2('Welche Koordinaten hat der Sensor A? Er liegt auch zwischen den Linien.',[x,y],gp,`Liegt ein Punkt genau zwischen zwei Linien, ist es eine halbe Zahl, zum Beispiel 2.5 oder −1.5. ${howTo(x,y)} Also A<b>${cp(x,y)}</b>.`)}
+function gKH(){let x,y;do{x=R(-8,8)/2;y=R(-8,8)/2}while(Number.isInteger(x)&&Number.isInteger(y)||!x&&!y);const half='Liegt ein Punkt genau zwischen zwei Linien, ist es eine halbe Zahl, zum Beispiel 2.5 oder −1.5. ';
+  if(Math.random()<.5){const gp={pts:[],st:.5};return TP(`Setze den Sensor auf ${cp(x,y)}.`,[x,y],gp,half+howTo(x,y)+solGrid(gp,x,y,'S'))}
+  const gp={pts:[{x,y,l:'A'}]};
+  return P2('Welche Koordinaten hat der Sensor A? Er liegt auch zwischen den Linien.',[x,y],gp,`${half}${howTo(x,y)} Also A<b>${cp(x,y)}</b>.`)}
 /* Abbildungen */
 const MAPS={x:{n:'an der x-Achse gespiegelt',f:([x,y])=>[x,-y],r:'x bleibt gleich, y wechselt das Vorzeichen'},
   y:{n:'an der y-Achse gespiegelt',f:([x,y])=>[-x,y],r:'y bleibt gleich, x wechselt das Vorzeichen'},
@@ -792,27 +794,40 @@ function gVar2(){const a=R(2,9),b=R(2,9),t=R(0,3);
   if(t===1){const p=R(2,5),q=R(2,5);return S(`Berechne ${p} · a + ${q} · b für a = ${a} und b = ${b}.`,p*a+q*b,[],`${p} · ${a} + ${q} · ${b} = ${p*a} + ${q*b} = <b>${p*a+q*b}</b>`)}
   if(t===2){const c=R(1,5);return S(`Berechne a · (b + ${c}) für a = ${a} und b = ${b}.`,a*(b+c),b+c<=10?fk(a,b+c):[],`Klammer zuerst: ${a} · (${b} + ${c}) = ${a} · ${b+c} = <b>${a*(b+c)}</b>`)}
   const c=R(2,6);return S(`Berechne 2 · a + 2 · b für a = ${a} und b = ${b}.`,2*a+2*b,[],`2 · ${a} + 2 · ${b} = ${2*a} + ${2*b} = <b>${2*a+2*b}</b>`)}
-function gVarT(){const n=R(3,9),m=R(11,25),t=R(0,5);
-  const L=[
+const varL=()=>{const n=R(3,9),m=R(11,25),t=R(0,5);
+  return[
     [`Ein Kinoeintritt kostet ${m} Fr. Wie viel kosten x Eintritte?`,`${m} · x`,[`${m} + x`,`x : ${m}`,`x − ${m}`]],
     [`Lea ist x Jahre alt. Ihr Bruder ist ${n} Jahre älter. Wie alt ist er?`,`x + ${n}`,[`x − ${n}`,`${n} · x`,`x : ${n}`]],
     [`x Bonbons werden gerecht auf ${n} Kinder verteilt. Wie viele bekommt jedes Kind?`,`x : ${n}`,[`${n} : x`,`x − ${n}`,`${n} · x`]],
     [`Tim hat x Fr. Er gibt ${m} Fr. aus. Wie viel bleibt ihm?`,`x − ${m}`,[`${m} − x`,`x + ${m}`,`x : ${m}`]],
     [`Ein Heft kostet x Fr. Wie viel kosten ${n} Hefte?`,`${n} · x`,[`x + ${n}`,`x : ${n}`,`${n} − x`]],
-    [`Mia ist x Jahre alt. Ihre Mutter ist ${n} Jahre weniger als dreimal so alt. Wie alt ist die Mutter?`,`3 · x − ${n}`,[`3 · (x − ${n})`,`x − 3 · ${n}`,`3 + x − ${n}`]]][t];
-  return C(`Welcher Term passt? ${L[0]}`,L[1],L[2],`Passender Term: <b>${L[1]}</b>`)}
+    [`Mia ist x Jahre alt. Ihre Mutter ist ${n} Jahre weniger als dreimal so alt. Wie alt ist die Mutter?`,`3 · x − ${n}`,[`3 · (x − ${n})`,`x − 3 · ${n}`,`3 + x − ${n}`]]][t]};
+function gVarT(){const L=varL();return C(`Welcher Term passt? ${L[0]}`,L[1],L[2],`Passender Term: <b>${L[1]}</b>`)}
 function gVarR(){const n=R(3,9),t=R(0,4);
   const L=[[`${n} · x`,'das Fache'],[`x + ${n}`,'mehr'],[`x − ${n}`,'weniger'],[`x : ${n}`,'geteilt'],[`${n} − x`,'minus x']];
   const txt={0:`das ${['','','Doppelte','Dreifache','Vierfache','Fünffache','Sechsfache','Siebenfache','Achtfache','Neunfache'][n]} von x`,1:`${n} mehr als x`,2:`${n} weniger als x`,3:`der ${['','','zweite','dritte','vierte','fünfte','sechste','siebte','achte','neunte'][n]} Teil von x`,4:`${n} minus x`};
   return C(`Welcher Text passt zum Term ${L[t][0]}?`,txt[t],[0,1,2,3,4].filter(i=>i!==t).map(i=>txt[i]),`${L[t][0]} heisst: <b>${txt[t]}</b>`)}
-function gVar2T(){const p=R(2,5),t=R(0,4);let q=R(2,4);if(q>=p)q++; /* p und q verschieden, sonst wäre «p · b + q · a» auch richtig */
-  const L=[
+const var2L=()=>{const p=R(2,5),t=R(0,4);let q=R(2,4);if(q>=p)q++; /* p und q verschieden, sonst wäre «p · b + q · a» auch richtig */
+  return[
     [`Ein Apfel kostet a Fr., eine Birne b Fr. Lina kauft ${p} Äpfel und ${q} Birnen. Wie viel bezahlt sie?`,`${p} · a + ${q} · b`,[`${p} · b + ${q} · a`,`${p+q} · a · b`,`${p} + a + ${q} + b`]],
     ['Ein Rechteck ist a cm lang und b cm breit. Wie gross ist die Fläche?','a · b',['a + b','2 · a + 2 · b','a · a']],
     ['Ein Rechteck ist a cm lang und b cm breit. Wie lang ist der Umfang?','2 · a + 2 · b',['a · b','a + b','2 · a · b']],
     ['Es gibt x Schachteln mit je y Stiften. Wie viele Stifte sind es?','x · y',['x + y','x : y','y − x']],
-    [`Erwachsene zahlen a Fr., Kinder b Fr. Eintritt. Wie viel zahlen ${p} Erwachsene und ${q} Kinder?`,`${p} · a + ${q} · b`,[`${p} · b + ${q} · a`,`(${p} + ${q}) · a`,`${p} · ${q} · a · b`]]][t];
-  return C(`Welcher Term passt? ${L[0]}`,L[1],L[2],`Passender Term: <b>${L[1]}</b>`)}
+    [`Erwachsene zahlen a Fr., Kinder b Fr. Eintritt. Wie viel zahlen ${p} Erwachsene und ${q} Kinder?`,`${p} · a + ${q} · b`,[`${p} · b + ${q} · a`,`(${p} + ${q}) · a`,`${p} · ${q} · a · b`]]][t]};
+function gVar2T(){const L=var2L();return C(`Welcher Term passt? ${L[0]}`,L[1],L[2],`Passender Term: <b>${L[1]}</b>`)}
+/* Term selbst schreiben: jede richtige Schreibweise zählt (3 · x, 3x, x · 3). Verglichen wird der Wert für mehrere Zahlen. */
+function termVal(str,V){const t=String(str).replace(/\s+/g,'').replace(/[-–—−]/g,'-').replace(/[*×•∙⋅]/g,'·').replace(/[/÷]/g,':').replace(/,/g,'.');let i=0;
+  const atom=()=>{if(t[i]==='('){i++;const v=sum();if(t[i++]!==')')return NaN;return v}const m=/^\d+(\.\d+)?/.exec(t.slice(i));if(m){i+=m[0].length;return+m[0]}const c=t[i++];return c in V?V[c]:NaN};
+  const prod=()=>{let v=atom();while(i<t.length&&!'+-)'.includes(t[i])){if(t[i]===':'){i++;v/=atom()}else{if(t[i]==='·')i++;v*=atom()}}return v};
+  const sum=()=>{let sg=1;if(t[i]==='-'){sg=-1;i++}let v=sg*prod();while(t[i]==='+'||t[i]==='-'){const c=t[i++];v+=(c==='+'?1:-1)*prod()}return v};
+  if(!t)return NaN;const v=sum();return i===t.length?v:NaN}
+const sameTerm=(a,b)=>[{x:7.3,y:4.1,a:5.7,b:3.9},{x:2.9,y:8.3,a:1.7,b:6.1},{x:11.1,y:1.3,a:9.7,b:2.3}].every(V=>Math.abs(termVal(a,V)-termVal(b,V))<1e-6);
+const TW=(q,a,h)=>({...TM(q,a,h),eq:true});
+const FACH=['','','Doppelte','Dreifache','Vierfache','Fünffache','Sechsfache','Siebenfache','Achtfache','Neunfache'];
+function gVarS(){const r=Math.random(),n=R(2,9),m=R(2,15);
+  if(r<.4){const L=pick([[`${m} mehr als das ${FACH[n]} von x`,`${n} · x + ${m}`,`Das ${FACH[n]} von x ist ${n} · x`],[`${m} weniger als das ${FACH[n]} von x`,`${n} · x − ${m}`,`Das ${FACH[n]} von x ist ${n} · x`],[`${m} mehr als die Hälfte von x`,`x : 2 + ${m}`,'Die Hälfte von x ist x : 2'],[`${m} weniger als x`,`x − ${m}`,'«Weniger als x» heisst: von x abziehen'],[`das ${FACH[n]} von x, vermindert um ${m}`,`${n} · x − ${m}`,'«Vermindert um» heisst minus']]);
+    return TW(`Schreibe als Term: ${L[0]}`,L[1],`${L[2]}. Term: <b>${L[1]}</b>`)}
+  const L=r<.75?varL():var2L();return TW(`Schreibe den Term. ${L[0]}`,L[1],`Passender Term: <b>${L[1]}</b>`)}
 
 /* ---------- Teiler und Teilbarkeit (Lernziele 2c) ---------- */
 const PRIM=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
@@ -971,7 +986,7 @@ function foldNet(cells){const key=c=>c[0]+','+c[1],has=new Set(cells.map(key)),s
   while(q.length){const c=q.shift();for(const d in roll){const[dx,dy]=d.split(',').map(Number),n=[c[0]+dx,c[1]+dy],k=key(n);if(has.has(k)&&!st[k]){st[k]=roll[d](st[key(c)]);q.push(n)}}}
   const bot=cells.map(c=>st[key(c)].b),ok=new Set(bot).size===6;let clash=[];
   if(!ok)for(let i=0;i<6&&!clash.length;i++)for(let j=i+1;j<6;j++)if(bot[i]===bot[j]){clash=[i,j];break}
-  return{ok,bot,clash}}
+  return{ok,bot,clash,st:cells.map(c=>st[key(c)])}}
 function hexomino(){const cs=[[0,0]],has=new Set(['0,0']);while(cs.length<6){const[x,y]=pick(cs),[dx,dy]=pick([[1,0],[-1,0],[0,1],[0,-1]]),k=(x+dx)+','+(y+dy);if(!has.has(k)){has.add(k);cs.push([x+dx,y+dy])}}
   const mx=Math.min(...cs.map(c=>c[0])),my=Math.min(...cs.map(c=>c[1]));return cs.map(([x,y])=>[x-mx,y-my])}
 function netSvg(cells,fill){const u=40,w=Math.max(...cells.map(c=>c[0]))+1,h=Math.max(...cells.map(c=>c[1]))+1;
@@ -984,6 +999,16 @@ function gNetz(){const yes=Math.random()<.5,easy=Math.random()<.3,blk=c=>{const 
   const h=f.ok?`Ja. Beim Falten wird jedes Quadrat eine andere Würfelfläche. Gleiche Farbe = Flächen, die sich gegenüberliegen; jede Farbe kommt genau zweimal vor.${netSvg(c,i=>WPAIR[opp[f.bot[i]]])}`
     :`Nein. ${sq?'Vier Quadrate bilden ein grosses Quadrat: Beim Falten liegen sie übereinander.':row?'Fünf Quadrate in einer Reihe: Die fünfte Fläche landet wieder auf der ersten.':'Beim Falten landen die zwei roten Quadrate auf derselben Würfelseite, und eine Seite bleibt offen.'}${netSvg(c,i=>f.clash.includes(i)?WR:'#56627a')}`;
   return JN('Ist das ein Würfelnetz?',f.ok,h,netSvg(c))}
+
+/* Welche Kanten treffen sich beim Falten? Aussenkante = [Quadrat, Richtung]; zwei gehören zusammen, wenn sie zwischen den gleichen zwei Würfelflächen liegen */
+const NDIR={n:[0,-1],s:[0,1],e:[1,0],w:[-1,0]};
+function netEdges(c){const f=foldNet(c),has=new Set(c.map(String)),E=[];c.forEach((p,i)=>{for(const d in NDIR)if(!has.has([p[0]+NDIR[d][0],p[1]+NDIR[d][1]]+''))E.push({i,d,k:[f.st[i].b,f.st[i][d]].sort().join('')})});return E}
+/* E:[{i,d,l,c}] markierte Kanten mit Buchstabe l und Farbe c */
+function netESvg(c,E){const u=46,w=Math.max(...c.map(p=>p[0]))+1,h=Math.max(...c.map(p=>p[1]))+1;
+  return `<svg viewBox="-6 -6 ${w*u+12} ${h*u+12}" style="max-width:${Math.min(320,w*u*1.3)}px" aria-hidden="true">${c.map(([x,y])=>`<rect x="${x*u}" y="${y*u}" width="${u}" height="${u}" fill="#56627a" fill-opacity=".35" stroke="currentColor" stroke-width="1.5"/>`).join('')}${E.map(({i,d,l,c:col})=>{const[x,y]=c[i],[dx,dy]=NDIR[d],mx=(x+.5+dx*.5)*u,my=(y+.5+dy*.5)*u,k=u*.42;return `<line x1="${mx-Math.abs(dy)*k}" y1="${my-Math.abs(dx)*k}" x2="${mx+Math.abs(dy)*k}" y2="${my+Math.abs(dx)*k}" stroke="${col}" stroke-width="6" stroke-linecap="round"/>${l?`<text x="${mx-dx*13}" y="${my-dy*13+5}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${l}</text>`:''}`}).join('')}</svg>`}
+function gKanten(){let c;do c=hexomino();while(!foldNet(c).ok);const E=netEdges(c),e=pick(E),a=E.find(x=>x!==e&&x.k===e.k),L=['A','B','C','D'];
+  const opt=shuf([a,...shuf(E.filter(x=>x!==e&&x!==a)).slice(0,3)]).sort((p,q)=>c[p.i][1]-c[q.i][1]||c[p.i][0]-c[q.i][0]),r=L[opt.indexOf(a)],mk={...e,c:WG};
+  return C('Das Netz wird zu einem Würfel gefaltet. Welche Kante trifft auf die gelbe Kante?',r,L,`Richtig ist <b>${r}</b>. Die zwei gelben Kanten werden zu einer einzigen Würfelkante. Nimm ein Quadrat als Boden und klappe die anderen in Gedanken hoch.${netESvg(c,[mk,{...a,l:r,c:WG}])}`,true,netESvg(c,[mk,...opt.map((x,i)=>({...x,l:L[i],c:'#5aa9e6'}))]))}
 
 /* Körper als Schrägbild: V = Ecken (x, y nach oben, z nach hinten), hid = verdeckte Ecken (ihre Kanten gestrichelt) */
 const BODY={
@@ -1338,6 +1363,7 @@ const lc=s=>s[0].toLowerCase()+s.slice(1);
 function gTm5(){const s=pick(SIT)(),t=R(0,2);
   if(t===0)return C(`${s.c} Der Term ${s.t} beschreibt: ${s.m}. Wofür steht x?`,`x = ${s.v}`,s.vw.map(w=>`x = ${w}`),`<b>x = ${s.v}</b>. Eine gute Beschreibung sagt genau, was x ist, mit Einheit.`);
   if(t===1)return C(`${s.c} x = ${s.v}. Was beschreibt der Term ${s.t}?`,s.m,s.mw,`${s.t} beschreibt: <b>${lc(s.m)}</b>.`);
+  if(Math.random()<.6)return TW(`${s.c} x = ${s.v}. Schreibe den Term für: ${s.m}`,s.t,`Passender Term: <b>${s.t}</b>`);
   return C(`${s.c} x = ${s.v}. Welcher Term beschreibt: ${s.m}?`,s.t,s.tw,`Richtig ist <b>${s.t}</b>.`)}
 /* Zwei Wege: n(x + m) oder nx + n·m */
 const TWO=[
@@ -1747,6 +1773,19 @@ const LK={
     <div class="lex"><b>Beispiel:</b> Ganzes Rechteck 8 m · 6 m, die fehlende Ecke ist ein Dreieck mit 4 m und 3 m<br>A = 8 · 6 − 4 · 3 : 2 = 48 − 6 = <b>42 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
     <p class="mut"><b>Achtung:</b> Die Höhe und gestrichelte Linien gehören nicht zum Umfang.</p>`,
+  vs:`<h2>Terme selbst schreiben</h2>
+    <p>Ein Term ist eine Rechnung mit Zahlen und Variablen. Die Variable steht für eine Zahl, die du noch nicht kennst.</p>
+    <h3>So gehst du vor</h3><ol><li>Lies, wofür die Variable steht.</li><li>Probiere mit einer Zahl: Wie rechnest du?</li><li>Schreibe die gleiche Rechnung mit der Variablen.</li></ol>
+    <div class="lex"><b>Beispiel:</b> Ein Heft kostet x Fr. Wie viel kosten 6 Hefte?<br>Mit 2 Fr.: 6 · 2<br>Mit x Fr.: <b>6 · x</b></div>
+    <h3>Vom Wort zum Zeichen</h3>
+    <div class="lex">das Dreifache von x: <b>3 · x</b><br>die Hälfte von x: <b>x : 2</b><br>5 mehr als x: <b>x + 5</b><br>5 weniger als x: <b>x − 5</b></div>
+    <p class="mut"><b>Achtung:</b> «5 weniger als x» ist x − 5, nicht 5 − x.<br><b>Beim Eintippen</b> darfst du 3 · x, 3*x oder kurz 3x schreiben.</p>`,
+  nk:`<h2>Kanten im Würfelnetz</h2>
+    <p>Ein Würfel hat 12 Kanten. Beim Falten treffen immer <b>zwei Aussenkanten</b> des Netzes aufeinander und werden zu <b>einer Würfelkante</b>.</p>
+    <div class="lfig">${netESvg([[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],[{i:0,d:'w',c:WG},{i:1,d:'n',c:WG},{i:1,d:'w',c:WPAIR[1]},{i:4,d:'e',c:WPAIR[1]}])}</div>
+    <div class="lex"><b>Gleiche Farbe = treffen sich</b><br>Gelb: Die Kanten stossen schon im Netz an einer Ecke zusammen.<br>Blau: Vier Quadrate in einer Reihe schliessen sich zum Ring. Anfang und Ende treffen sich.</div>
+    <h3>So gehst du vor</h3><ol><li>Wähle ein Quadrat als Boden.</li><li>Klappe die Nachbarn in Gedanken hoch.</li><li>Verfolge, wo die markierte Kante landet.</li></ol>
+    <p class="mut"><b>Tipp:</b> Zeichne das Netz ab, schneide es aus und falte es. So siehst du es sofort.</p>`,
   k1:`<h2>Achsensymmetrie</h2>
     <p>Eine Figur ist <b>achsensymmetrisch</b>, wenn man sie so falten kann, dass beide Hälften genau aufeinanderliegen. Die Faltlinie heisst <b>Symmetrieachse</b>.</p>
     <div class="lfig">${symSvg(SYM[9],{ax:SYM[9].ax})}</div>
@@ -1881,6 +1920,7 @@ const AREAS=[
     {id:'v-3', t:'Welcher Term passt zum Text?',g:gVarT},
     {id:'v-4', t:'Welcher Text passt zum Term?',g:gVarR},
     {id:'v-5', t:'Terme mit zwei Variablen',    g:gVar2T},
+    {id:'v-s', t:'Terme selbst schreiben',      nb:true,lk:LK.vs,g:gVarS},
     {id:'v-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vari')},
   ]},
   {id:'teil',n:'Teiler und Teilbarkeit',kap:'2c',after:true,extra:true,with:'vari',len:5,levels:[ /* seit 19.12.2026 freiwillig (Zusatzraum) */
@@ -1932,6 +1972,7 @@ const AREAS=[
   ]},
   {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',len:6,levels:[
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
+    {id:'w-k',t:'Netz: Welche Kanten treffen sich?',nb:true,lk:LK.nk,g:gKanten},
     {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
     {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
     {id:'w-4',t:'Ansichten: oben, vorne, rechts',nb:true,g:gAns},
@@ -1994,7 +2035,7 @@ const AREAS=[
     {id:'tm-2',t:'Zusammenfassen: 3x + 5x',      nb:true,g:gTm2},
     {id:'tm-3',t:'Multiplizieren: 3 · 4x',       nb:true,g:gTm3},
     {id:'tm-4',t:'Einsetzen mit Klammern',       g:gTm4},
-    {id:'tm-5',t:'Variable beschreiben',         g:gTm5},
+    {id:'tm-5',t:'Variable beschreiben',         nb:true,g:gTm5},
     {id:'tm-6',t:'Zwei Wege, ein Term',          g:gTm6},
     {id:'tm-7',t:'Ausmultiplizieren: 4(x + 3)',  nb:true,g:gTm7},
     {id:'tm-8',t:'Ausklammern und gleichwertig', nb:true,g:gTm8},
@@ -2020,8 +2061,6 @@ const AREAS=[
     {id:'o-6',t:'Quader: fehlende Seite',        lk:LK.o6,g:seiteQ},
     {id:'o-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koer')},
   ]},
-  {id:'bruch',n:'Brüche',              after:true,pre:'BRUCH',levels:[]},
-  {id:'dezi', n:'Dezimalzahlen',       after:true,pre:'DEZI', levels:[]},
 ];
 const LV={};AREAS.forEach((A,a)=>A.levels.forEach((L,i)=>{L.a=a;L.i=i;LV[L.id]=L}));
 const ALL=AREAS.flatMap(A=>A.levels);
@@ -2038,9 +2077,7 @@ const BUILDS=[
   {id:'mus',n:'Museum',     c:'#a98bd9',d:'Negative Zahlen, Koordinaten, Rechnen mit ganzen Zahlen',areas:['ganz','koord','ganzc'],
    t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
   {id:'arch',n:'Baubüro',c:'#e88c7d',d:'Rechtecke, Vierecke, Dreiecke, Körper',areas:['rech','vier','drei','koer'],
-   t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'},
-  {id:'juwel',n:'Juwelier', c:'#5fc9b0',d:'Brüche, Dezimalzahlen',areas:['bruch','dezi'],
-   t:'Beim Juwelier zählt jedes kleine Teilchen: Brüche und Dezimalzahlen.'}];
+   t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'}];
 const bOf=x=>{const id=AREAS[ai(x)].id;return BUILDS.findIndex(B=>B.areas.includes(id))};
 const bAreas=b=>BUILDS[b].areas.map(ai);
 const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Modul';const n=bAreas(bOf(a)).filter(i=>i<a&&!AREAS[i].extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
@@ -2058,8 +2095,7 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<path d="M22 34 60 12l38 22Z" fill="${c}"/><rect x="24" y="34" width="72" height="6" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${30+k*18}" y="42" width="7" height="30" fill="${c}"/>`).join('')}<rect x="20" y="72" width="80" height="5" fill="${c}"/><rect x="16" y="77" width="88" height="5" fill="${c}"/>`,
   `<path d="M14 40 34 26v14l20-14v14l20-14v14l20-14v56H14Z" fill="${c}"/><rect x="40" y="52" width="40" height="30" fill="${w}"/>${[0,1,2,3].map(k=>`<rect x="40" y="${56+k*7}" width="40" height="2" fill="${c}"/>`).join('')}`,
   `<path d="M40 30a20 20 0 0 1 40 0Z" fill="${c}"/><rect x="58" y="4" width="4" height="8" fill="${c}"/><rect x="28" y="30" width="64" height="6" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${32+k*13}" y="38" width="5" height="34" fill="${c}"/>`).join('')}<rect x="24" y="72" width="72" height="10" fill="${c}"/>`,
-  `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`,
-  `<rect x="24" y="30" width="72" height="52" fill="${c}"/><path d="M20 22h80l-6 12H26Z" fill="${c}" opacity=".7"/><path d="M60 40l10 9-10 13-10-13Z" fill="${w}"/><rect x="34" y="64" width="16" height="18" fill="${w}"/><rect x="70" y="64" width="16" height="18" fill="${w}"/>`][b]||'';
+  `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`][b]||'';
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.find(L=>L.ex);return ls.length>0&&(ex&&(P.stars[ex.id]||0)>=1||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht, auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
@@ -2085,7 +2121,7 @@ const PLACE=[
 /* Ruf-Stufen (für Fleiss, schalten Ausrüstung frei). Der Titel hängt an den Aufträgen (TITLES). */
 const RANKS=[[0,'Stufe 1'],[250,'Stufe 2'],[700,'Stufe 3'],[1500,'Stufe 4'],[3000,'Stufe 5'],[5000,'Stufe 6'],[8000,'Stufe 7'],[12000,'Stufe 8']];
 /* Titel: einer am Anfang, dann einer pro abgeschlossenem Auftrag (Gebäude der Reihe nach) */
-const TITLES=['Auszubildende/r','Junior-Prüfer/in','Bank-Prüfer/in','Logistik-Expert/in','Sicherheits-Chef/in','Plan-Prüfer/in','Juwelen-Expert/in'];
+const TITLES=['Auszubildende/r','Junior-Prüfer/in','Bank-Prüfer/in','Logistik-Expert/in','Sicherheits-Chef/in','Plan-Prüfer/in'];
 const titleOf=P=>{let i=0;while(i<BUILDS.length&&bDone(P,i))i++;return TITLES[Math.min(i,TITLES.length-1)]};
 function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],nx=RANKS[i+1]?.[0];return{i,n:RANKS[i][1],next:nx,pct:nx?Math.round((xp-lo)/(nx-lo)*100):100}}
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
@@ -2421,7 +2457,7 @@ function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,le
 function renderLeds(){if(RD.mode==='blitz')return;const q=RD.qs[RD.i];
   $('leds').innerHTML=Array.from({length:RD.n},(_,i)=>`<i class="${RD.res[i]||''}${q&&!q.rep&&q.ix===i&&!RD.res[i]?' now':''}"></i>`).join('')}
 function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.s||/[=□]/.test(q.q)?q.q:q.q+' =';$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair;$('negb').hidden=!ng;$('sepb').hidden=$('dotb').hidden=!q.pair;const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
-  $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.placeholder=q.term?'Term':'';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
+  $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.placeholder=q.eq?'z.B. 4x + 1':q.term?'Term':'';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
   const cb=$('chs');cb.hidden=!q.ch;cb.classList.toggle('one',!!q.ch&&q.ch.some(o=>o.length>14));cb.innerHTML=q.ch?q.ch.map((o,i)=>`<button data-act="ch" data-v="${i}">${esc(o)}</button>`).join(''):'';
   $('card').className='lcd';$('fb').textContent=q.rep?'Nochmals, diesmal klappt’s.':'';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();renderLeds()}
 const showPart=t=>t===''?'?':t==='-'?'−':t.replace('-','−');
@@ -2433,7 +2469,7 @@ function renderAns(){const q=RD.qs[RD.i],a=$('ans');a.classList.toggle('pair',!!
   if(q.pair){const[x='',y]=RD.inp.split('|');a.textContent=RD.inp?`(${showPart(x)} | ${y==null?'?':showPart(y)})`:'( ? | ? )';a.classList.toggle('empty',!RD.inp);return}
   a.textContent=RD.inp==='-'?'−':!RD.inp?'?':RD.inp.includes('.')?(RD.inp[0]==='-'?'−':'')+fmt(+RD.inp.replace('-','').split('.')[0])+'.'+RD.inp.split('.')[1]:fmt(+RD.inp);a.classList.toggle('empty',!RD.inp);a.classList.toggle('long',a.textContent.length>8);a.classList.toggle('xlong',a.textContent.length>11)}
 function pairOk(inp,a){const p=inp.split('|');return p.length===2&&p.every(t=>t!==''&&t!=='-'&&t!=='.')&&p.every((t,i)=>Math.abs(parseFloat(t)-a[i])<1e-9)}
-function moveTap(dx,dy){const q=RD.qs[RD.i],m=q.gp.R||5,t=RD.tap||[0,0];RD.tap=[Math.max(-m,Math.min(m,t[0]+dx)),Math.max(-m,Math.min(m,t[1]+dy))];drawImg();renderAns()}
+function moveTap(dx,dy){const q=RD.qs[RD.i],m=q.gp.R||5,st=q.gp.st||1,t=RD.tap||[0,0];RD.tap=[Math.max(-m,Math.min(m,t[0]+dx*st)),Math.max(-m,Math.min(m,t[1]+dy*st))];drawImg();renderAns()}
 function renderStreak(){$('pstreak').innerHTML=RD.streak?ic('fl')+RD.streak:''}
 function key(v){if(!RD||busy)return;
   if(RD.st==='wrong'){if(v==='ok')nextQ();return}
@@ -2453,14 +2489,14 @@ function key(v){if(!RD||busy)return;
 function choose(i){if(!RD||busy||RD.st!=='ask')return;const q=RD.qs[RD.i];if(!q.ch||q.ch[i]==null)return;RD.inp=q.ch[i];
   [...$('chs').children].forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.a)b.classList.add('right');else if(j===+i)b.classList.add('wrong')});check()}
 function touchDay(P){const t=today();if(P.days.last!==t){P.days.streak=P.days.last===yday()?P.days.streak+1:1;P.days.last=t}if(P.daily.date!==t)P.daily={date:t,n:0};P.daily.n++}
-function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
+function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q.a):q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
   if(!q.rep&&!bl)RD.res[q.ix]=ok?'ok':'bad';
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
     const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.gold+=1;if(!q.rep)RD.ok++;
     $('card').className='lcd good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Klick!','Genau!','Stark!','Offen!'])+` +${g} Ruf`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
     sGood();busy=true;renderLeds();setTimeout(()=>{busy=false;nextQ()},bl?350:700)}
   else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').textContent=q.sol?`Nicht ganz. ${q.sol}.`:`Nicht ganz. Richtig ist ${ansText(q.a)}.`;
-    $('hint').innerHTML=(q.term&&[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase()))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
+    $('hint').innerHTML=(q.term&&(q.eq?sameTerm(RD.inp.toLowerCase(),q.a):[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase())))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
     if(pl&&!RD.fails.includes(q.grp))RD.fails.push(q.grp);
     if(bl){busy=true;setTimeout(()=>{busy=false;nextQ()},1800)}
     else{RD.st='wrong';$('okb').textContent='Weiter';if(!pl&&RD.extra<5){RD.extra++;RD.qs.splice(Math.min(RD.i+4,RD.qs.length),0,{...q,rep:true})}}}
@@ -2558,8 +2594,8 @@ const GOALS=[
     ['u','Ich kann mit Worten formulierte Rechnungen als Terme notieren.',[],'Bewusst weggelassen.']]},
   {k:'2b',n:'Variablen 1',z:[
     ['u','Ich kenne die beiden Begriffe Term und Variable und kann sie erklären.',[],'Bewusst weggelassen.'],
-    ['t','Ich kann für einen einfachen Sachverhalt einen Term mit einer Variablen notieren und zu einem Term einen Text schreiben.',['v-3','v-4'],'Die Lernenden wählen aus, schreiben aber nicht selbst.'],
-    ['t','Ich kann für einen einfachen Sachverhalt einen Term mit zwei Variablen notieren.',['v-5'],'Die Lernenden wählen aus, schreiben aber nicht selbst.'],
+    ['t','Ich kann für einen einfachen Sachverhalt einen Term mit einer Variablen notieren und zu einem Term einen Text schreiben.',['v-3','v-4','v-s'],'Den Term schreiben ja, den Text nur auswählen.'],
+    ['s','Ich kann für einen einfachen Sachverhalt einen Term mit zwei Variablen notieren.',['v-5','v-s']],
     ['s','Ich kann in einem Term für die Variable(n) Zahlenwerte einsetzen und den Wert des Terms bestimmen.',['v-1','v-2']]]},
   {k:'2c',n:'Teiler und Vielfache',z:[
     ['s','Ich kann entscheiden, ob eine Zahl Teiler oder Vielfaches einer anderen Zahl ist, und verstehe die beiden Begriffe.',['t-1','t-2']],
@@ -2593,7 +2629,7 @@ const GOALS=[
     ['u','Ich kann Netze von verschiedenen Körpern durch Abrollen, Aufklappen oder mit reiner Vorstellungskraft skizzieren.',[],'Skizzieren.'],
     ['t','Ich kann bei sechs kongruenten Quadraten entscheiden, ob es sich um ein Würfelnetz handelt oder nicht (mit Begründung).',['w-1'],'Entscheiden ja, selbst begründen nein.'],
     ['s','Ich kann Bilder, Teilflächen oder Netze von geometrischen Körpern ihren Namen zuordnen.',['w-2']],
-    ['u','Ich kann mir beim Netz vorstellen, welche Kanten im Körper zusammenkommen, und kann Laschen einzeichnen und zählen.',[],'Einzeichnen.'],
+    ['t','Ich kann mir beim Netz vorstellen, welche Kanten im Körper zusammenkommen, und kann Laschen einzeichnen und zählen.',['w-k'],'Kanten finden ja, Laschen einzeichnen und zählen nein.'],
     ['s','Ich kenne die Begriffe Körper, Ecke, Kante, Fläche, Grundfläche, Deckfläche und Seitenfläche.',['w-3']]]},
   {k:'4b',n:'Körper und ihre Ansichten',z:[
     ['u','Ich kann die Lageveränderung eines Würfelkörpers beschreiben.',[],'Beschreiben.'],
@@ -2614,7 +2650,7 @@ const GOALS=[
     ['s','Ich kann Informationen aus Säulen- oder Liniendiagrammen mit negativen Zahlen richtig herauslesen.',['z-7']]]},
   {k:'6b',n:'Koordinaten',z:[
     ['t','Ich kenne die Bezeichnungen beim Koordinatensystem und kann ein Koordinatensystem korrekt zeichnen.',['k-1','k-4','k-5'],'Die Bezeichnungen kommen vor, zeichnen nicht.'],
-    ['t','Ich kann Punkte aus dem Koordinatensystem herauslesen und einzeichnen (ganzzahlige und nicht ganzzahlige Koordinaten).',['k-1','k-2','k-3'],'Punkte wie (2.5 | −1) nur ablesen, nicht einzeichnen.'],
+    ['s','Ich kann Punkte aus dem Koordinatensystem herauslesen und einzeichnen (ganzzahlige und nicht ganzzahlige Koordinaten).',['k-1','k-2','k-3']],
     ['s','Ich kann an einfachen Figuren Kongruenzabbildungen im Koordinatensystem durchführen und kenne die Auswirkungen auf die Koordinaten.',['k-4','k-5','k-6','k-7']],
     ['u','Ich kann die Koordinaten einer Figur bestimmen, die durch Terme mit einer Variablen beschrieben sind.',[],'Bewusst weggelassen.'],
     ['u','Ich kann Distanzen in Wirklichkeit aus der Distanz auf der Karte und dem Massstab bestimmen.',[],'Mit echten Karten.'],
@@ -2643,7 +2679,7 @@ const GOALS=[
     ['u','Ich kann Dreiecke und Vierecke nach vorgegebenen Angaben konstruieren (mit Schaufigur).',[],'Konstruieren.'],
     ['u','Ich kann Höhen im Dreieck und Viereck und den Höhenschnittpunkt im Dreieck konstruieren.',[],'Konstruieren.']]},
   {k:'8a',n:'Terme und Termumformungen',sub:{0:'1. Teil',6:'2. Teil'},z:[
-    ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen darstellen (vom Text zum Term).',['v-3','v-5','tm-5'],'Die Lernenden wählen aus, schreiben aber nicht selbst.'],
+    ['s','Ich kann Sachsituationen mit Hilfe von Variablen und Termen darstellen (vom Text zum Term).',['v-3','v-5','v-s','tm-5']],
     ['t','Ich kann aus Zeichnungen, Termen und Variablen eine Sachsituation erzählen (vom Term zum Text).',['v-4','tm-5'],'Auswählen ja, selbst erzählen und Zeichnungen nein.'],
     ['s','Ich kann in Terme konkrete Zahlen einfügen und berechnen.',['tm-4']],
     ['s','Ich kenne wichtige Abmachungen beim Schreiben von Variablen und Zahlen.',['tm-1']],
@@ -2800,7 +2836,7 @@ const ACT={
   quit:()=>dlg({t:'Runde abbrechen? Sie zählt dann nicht.',yes:'Abbrechen',no:'Weiterspielen',danger:true,fn:()=>{clearInterval(timerI);RD=null;home()}}),
   buy:v=>buy(v),
   ava:v=>setAva(v),
-  code:()=>dlg({t:'Code eingeben, den du von deiner Lehrperson bekommen hast:',input:'z.B. BRUCH-7K2X',yes:'Freischalten',fn:v=>redeem(v)}),
+  code:()=>dlg({t:'Code eingeben, den du von deiner Lehrperson bekommen hast:',input:'z.B. TERM-7K2X',yes:'Freischalten',fn:v=>redeem(v)}),
   sound:()=>{DB.sound=!DB.sound;save();renderTop()},
   teach:()=>{show('s-teach');renderTeach()},
   back:()=>{show('s-prof');renderProfiles()},
@@ -2812,8 +2848,9 @@ const ACT={
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;ACT[t.dataset.act]?.(t.dataset.v,t)});
 document.addEventListener('pointerdown',e=>{const g=e.target.closest('#qimg svg[data-grid]');if(!g||!RD||busy||RD.st!=='ask')return;const q=RD.qs[RD.i];if(!q.tap)return;
-  const b=g.getBoundingClientRect(),m=q.gp.R||5,u=(GW-2*GP)/(2*m),sx=(e.clientX-b.left)/b.width*GW,sy=(e.clientY-b.top)/b.height*GW;
-  RD.tap=[Math.max(-m,Math.min(m,Math.round((sx-GP)/u-m))),Math.max(-m,Math.min(m,Math.round(m-(sy-GP)/u)))];sKey();drawImg();renderAns()});
+  const b=g.getBoundingClientRect(),m=q.gp.R||5,st=q.gp.st||1, /* st = Schritt: .5 erlaubt Punkte zwischen den Linien */
+    u=(GW-2*GP)/(2*m),sx=(e.clientX-b.left)/b.width*GW,sy=(e.clientY-b.top)/b.height*GW;
+  RD.tap=[Math.max(-m,Math.min(m,st*Math.round(((sx-GP)/u-m)/st))),Math.max(-m,Math.min(m,st*Math.round((m-(sy-GP)/u)/st)))];sKey();drawImg();renderAns()});
 document.addEventListener('submit',e=>{if(e.target.id==='tf'){e.preventDefault();teachSubmit()}});
 addEventListener('keydown',e=>{
   if(!$('modal').hidden){if(e.key==='Escape')closeModal();else if(e.key==='Enter'&&!$('myes').hidden&&document.activeElement===$('minp')){e.preventDefault();ACT.myes()}return}
