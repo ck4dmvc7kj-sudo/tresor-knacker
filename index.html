@@ -1253,7 +1253,19 @@ function gD4(){let g,h;do{g=R(3,12);h=R(3,10)}while(g*h%2);const p=Math.random()
 function gD5(){let g,h;do{g=R(3,12);h=R(3,10)}while(g*h%2);const A=g*h/2,p=+(g*(.25+Math.random()*.5)).toFixed(2),u='cm';
   if(Math.random()<.5)return S(`Das Dreieck hat die Fläche A = ${A} ${u}². Wie gross ist die Höhe h (in ${u})?`,h,g<=10?fk(g,h):[],`A = g · h : 2, also h = A · 2 : g = ${A} · 2 : ${g} = ${2*A} : ${g} = <b>${h} ${u}</b>`,triFig(g,h,p,{g:`g = ${g} ${u}`,h:'h = ?',hl:true}));
   return S(`Das Dreieck hat die Fläche A = ${A} ${u}². Wie lang ist die Grundlinie g (in ${u})?`,g,g<=10?fk(g,h):[],`A = g · h : 2, also g = A · 2 : h = ${A} · 2 : ${h} = ${2*A} : ${h} = <b>${g} ${u}</b>`,triFig(g,h,p,{g:'g = ?',h:`h = ${h} ${u}`}))}
-function gD6(){const u='m',area=Math.random()<.6;
+/* Abziehen: Rechteck mit schräg abgeschnittener Ecke oder mit dreieckiger Kerbe */
+function cutFig(W,H,a,b,sl,u){const z=Math.min(260/W,180/H),P=[[0,0],[W,0],[W,H-b],[W-a,H],[0,H]]; /* a, b = Seiten der fehlenden Ecke, sl = schräge Seite */
+  return figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:2,t:sl?`${sl} ${u}`:''},{i:4,t:`${H} ${u}`}],ln:[[[W-a,H],[W,H]],[[W,H],[W,H-b]]],tx:[[W-a/2,H+14/z,`${a} ${u}`],[W+22/z,H-b/2,`${b} ${u}`]]})}
+function kerbFig(W,H,p,hb,r,sl,u){const z=Math.min(260/W,180/H),P=[[0,0],[W,0],[W,H],[p+2*hb,H],[p+hb,H-r],[p,H],[0,H]];
+  return figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:1,t:`${H} ${u}`},...(sl?[{i:4,t:''}]:[])],h:[[p+hb,H-r],[p+hb,H],`${r} ${u}`],ln:[[[p,H],[p+2*hb,H]]],tx:[[p+hb,H+14/z,`${2*hb} ${u}`],...(sl?[[p+hb*.5-19/z,H-r*.5-12/z,`${sl} ${u}`]]:[])]})}
+function gD6b(){const u='m',area=Math.random()<.65;
+  if(Math.random()<.5){const[a,b,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),W=a+R(2,5),H=b+R(2,4),A=W*H-a*b/2,U=W+(H-b)+c+(W-a)+H,img=cutFig(W,H,a,b,area?0:c,u);
+    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,A,[],`Ganzes Rechteck minus die fehlende Ecke (Dreieck): ${W} · ${H} − ${a} · ${b} : 2 = ${W*H} − ${a*b/2} = <b>${A} ${u}²</b>`,img);
+    return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,U,[],`Nur die Seiten aussen herum: unten ${W}, rechts ${H} − ${b} = ${H-b}, schräg ${c}, oben ${W} − ${a} = ${W-a}, links ${H}. ${W} + ${H-b} + ${c} + ${W-a} + ${H} = <b>${U} ${u}</b>. Die gestrichelten Linien gehören nicht dazu.`,img)}
+  const[hb,r,c]=pick([[3,4,5],[4,3,5]]),W=2*hb+R(3,5),H=r+R(2,5),p=R(2,W-2*hb-1),A=W*H-hb*r,U=W+2*H+(W-2*hb)+2*c,img=kerbFig(W,H,p,hb,r,area?0:c,u);
+  if(area)return S(`Aus dem Rechteck ist ein Dreieck ausgeschnitten. Wie gross ist die Fläche der Figur (in ${u}²)?`,A,[],`Rechteck minus Dreieck: ${W} · ${H} − ${2*hb} · ${r} : 2 = ${W*H} − ${hb*r} = <b>${A} ${u}²</b>`,img);
+  return S(`Aus dem Rechteck ist ein Dreieck ausgeschnitten. Die zwei schrägen Seiten sind je ${c} ${u} lang. Wie gross ist der Umfang (in ${u})?`,U,[],`Unten ${W}, zwei Seiten je ${H}, oben ${W} − ${2*hb} = ${W-2*hb}, zwei schräge Seiten je ${c}: ${W} + 2 · ${H} + ${W-2*hb} + 2 · ${c} = <b>${U} ${u}</b>`,img)}
+function gD6(){if(Math.random()<.5)return gD6b();const u='m',area=Math.random()<.6;
   if(Math.random()<.55){const[hb,r,s]=pick([[4,3,5],[3,4,5],[6,8,10],[8,6,10]]),W=2*hb,H=R(3,8),P=[[0,0],[W,0],[W,H],[hb,H+r],[0,H]];
     const img=figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:1,t:`${H} ${u}`},{i:2,t:`${s} ${u}`}],h:[[hb,H+r],[hb,H],`${r} ${u}`],ln:[[[0,H],[W,H]]]});
     if(area)return S(`Grundriss eines Tresorraums mit Spitze. Wie gross ist die Fläche (in ${u}²)?`,W*H+W*r/2,[],`Rechteck plus Dreieck: ${W} · ${H} + ${W} · ${r} : 2 = ${W*H} + ${W*r/2} = <b>${W*H+W*r/2} ${u}²</b>`,img);
@@ -1376,12 +1388,18 @@ function gGl5(){const a=R(2,9),x=-R(1,9),t=R(0,1); /* ohne −ax (Wunsch der Leh
   const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),`+ ${b}: ${a}x = ${sgn(c)} + ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
 function gGl6(){const c=R(1,6),a=c+R(2,7),x=R(1,9),b=R(1,15),d=(a-c)*x+b;
   return S(`Löse: ${a}x + ${b} = ${mono(c,'x')} + ${d}`,x,fk(a-c,x),`− ${mono(c,'x')}: ${mono(a-c,'x')} + ${b} = ${d}. − ${b}: ${mono(a-c,'x')} = ${d-b}.${a-c>1?` : ${a-c}:`:''} x = <b>${x}</b>`)}
-function gGl7(){const t=R(0,4);
-  if(t===0){const a=R(2,9),b=R(2,20),x=R(2,12);return S(`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${a*x+b}. Welche Zahl habe ich gedacht?`,x,fk(a,x),`Gleichung: ${a}x + ${b} = ${a*x+b}. − ${b}: ${a}x = ${a*x}. : ${a}: x = <b>${x}</b>`)}
-  if(t===1){const n=R(3,8),x=R(2,5),m=R(2,6);return S(`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${n*x+m} Fr. Wie viel kostet ein Heft (in Fr.)?`,x,fk(n,x),`x = Preis eines Hefts in Fr. Gleichung: ${n}x + ${m} = ${n*x+m}. − ${m}: ${n}x = ${n*x}. : ${n}: x = <b>${x}</b>`)}
-  if(t===2){const g=R(5,15),h=R(3,6),x=R(4,9);return S(`Ein Velo kostet pro Stunde gleich viel Miete und einmal ${g} Fr. Grundgebühr. Für ${h} Stunden bezahlt man ${h*x+g} Fr. Wie viel kostet eine Stunde (in Fr.)?`,x,fk(h,x),`x = Preis pro Stunde in Fr. Gleichung: ${h}x + ${g} = ${h*x+g}. − ${g}: ${h}x = ${h*x}. : ${h}: x = <b>${x}</b>`)}
-  if(t===3){const b=R(2,9);return S(`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${6*b} cm. Wie breit ist es (in cm)?`,b,fk(6,b),`x = Breite in cm, Länge = 2x. Umfang: x + 2x + x + 2x = 6x = ${6*b}. : 6: x = <b>${b}</b>`)}
-  const x=R(5,30);return S(`Drei aufeinanderfolgende Zahlen ergeben zusammen ${3*x+3}. Wie heisst die kleinste?`,x,[],`x + (x + 1) + (x + 2) = 3x + 3 = ${3*x+3}. − 3: 3x = ${3*x}. : 3: x = <b>${x}</b>`)}
+/* Textgleichungen: T Text, F Frage, X was x ist, x Lösung, G passende Gleichung, W falsche Gleichungen, L Lösungsweg.
+   Entweder die passende Gleichung auswählen oder die Aufgabe ganz lösen */
+const TXG=[
+  ()=>{const a=R(2,9),b=R(2,20),x=R(2,12),c=a*x+b;return{T:`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${c}.`,F:'Welche Zahl habe ich gedacht?',X:'die gedachte Zahl',x,k:fk(a,x),G:`${a}x + ${b} = ${c}`,W:[`${a}(x + ${b}) = ${c}`,`${b}x + ${a} = ${c}`,`${a}x − ${b} = ${c}`],L:`− ${b}: ${a}x = ${a*x}. : ${a}: x = <b>${x}</b>`,E:`Zuerst mal ${a}, dann plus ${b}`}},
+  ()=>{const n=R(3,8),x=R(2,5),m=R(2,6),c=n*x+m;return{T:`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${c} Fr.`,F:'Wie viel kostet ein Heft (in Fr.)?',X:'Preis eines Hefts in Fr.',x,k:fk(n,x),G:`${n}x + ${m} = ${c}`,W:[`${n}(x + ${m}) = ${c}`,`${m}x + ${n} = ${c}`,`${n}x − ${m} = ${c}`],L:`− ${m}: ${n}x = ${n*x}. : ${n}: x = <b>${x}</b>`,E:`${n} Hefte kosten ${n}x, dazu einmal der Stift`}},
+  ()=>{const g=R(5,15),h=R(3,6),x=R(4,9),c=h*x+g;return{T:`Ein Velo kostet pro Stunde gleich viel Miete und einmal ${g} Fr. Grundgebühr. Für ${h} Stunden bezahlt man ${c} Fr.`,F:'Wie viel kostet eine Stunde (in Fr.)?',X:'Preis pro Stunde in Fr.',x,k:fk(h,x),G:`${h}x + ${g} = ${c}`,W:[`${h}(x + ${g}) = ${c}`,`${g}x + ${h} = ${c}`,`${h}x − ${g} = ${c}`],L:`− ${g}: ${h}x = ${h*x}. : ${h}: x = <b>${x}</b>`,E:`${h} Stunden kosten ${h}x, dazu einmal die Grundgebühr`}},
+  ()=>{const b=pick([2,4,5,6,7,8,9]),c=6*b;return{T:`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${c} cm.`,F:'Wie breit ist es (in cm)?',X:'Breite in cm',x:b,k:fk(6,b),G:`x + 2x + x + 2x = ${c}`,W:[`x + 2x = ${c}`,`x · 2x = ${c}`,`x + 2 + x + 2 = ${c}`],L:`Zusammengefasst: 6x = ${c}. : 6: x = <b>${b}</b>`,E:'Die Länge ist 2x, und der Umfang besteht aus allen vier Seiten'}},
+  ()=>{const x=R(5,30),c=3*x+3;return{T:`Drei aufeinanderfolgende Zahlen ergeben zusammen ${c}.`,F:'Wie heisst die kleinste?',X:'die kleinste Zahl',x,k:[],G:`x + (x + 1) + (x + 2) = ${c}`,W:[`x + 2x + 3x = ${c}`,`x + x + x = ${c}`,`x + 1 + 2 = ${c}`],L:`Zusammengefasst: 3x + 3 = ${c}. − 3: 3x = ${3*x}. : 3: x = <b>${x}</b>`,E:'Die nächste Zahl ist um 1 grösser, die übernächste um 2'}},
+  ()=>{const x=R(8,16),d=R(2,6),c=2*x+d;return{T:`Mia ist ${d} Jahre älter als Noah. Zusammen sind sie ${c} Jahre alt.`,F:'Wie alt ist Noah?',X:'Alter von Noah in Jahren',x,k:fk(2,x),G:`x + (x + ${d}) = ${c}`,W:[`x + ${d} = ${c}`,`x + ${d}x = ${c}`,`x + (x − ${d}) = ${c}`],L:`Zusammengefasst: 2x + ${d} = ${c}. − ${d}: 2x = ${2*x}. : 2: x = <b>${x}</b>`,E:`Noah ist x, Mia ist x + ${d} Jahre alt`}}];
+function gGl7(){const A=pick(TXG)();
+  if(Math.random()<.5)return C(`${A.T} x\u00a0=\u00a0${A.X}${A.X.endsWith('.')?'':'.'} Welche Gleichung passt?`,A.G,A.W,`${A.E}: <b>${A.G}</b>`);
+  return S(`${A.T} ${A.F}`,A.x,A.k,`x = ${A.X}${A.X.endsWith('.')?'':'.'} Gleichung: ${A.G}. ${A.L}`)}
 
 /* ---------- Kapitel 9b: Volumen und Oberfläche (Baubüro, Folgeauftrag) ---------- */
 /* Körper aus Quadern: Vorderseite P (Ecken gegen den Uhrzeigersinn, y nach oben), t = Tiefe.
@@ -1625,7 +1643,8 @@ const LK={
     <p>Mit einer Gleichung kannst du eine unbekannte Zahl aus einem Text finden.</p>
     <h3>So gehst du vor</h3><ol><li>Lege fest, was x ist.</li><li>Schreibe die Gleichung auf.</li><li>Löse die Gleichung.</li><li>Prüfe die Lösung am Text.</li></ol>
     <div class="lex"><b>Beispiel</b><br>Lea kauft 4 gleiche Hefte und einen Stift für 3 Fr. Sie bezahlt 23 Fr.<br>x = Preis eines Hefts in Fr.<br>4x + 3 = 23 &nbsp;&nbsp;| − 3<br>4x = 20 &nbsp;&nbsp;| : 4<br>x = 5. Ein Heft kostet <b>5 Fr.</b><br>Probe: 4 · 5 Fr. + 3 Fr. = 23 Fr. ✓</div>
-    <p class="mut"><b>Tipp:</b> «doppelt so viel» heisst 2x, «3 mehr» heisst + 3.</p>`,
+    <h3>Welche Gleichung passt?</h3><p>Übersetze den Text Stück für Stück. Was mehrmals vorkommt, gehört zu x. Was nur einmal vorkommt, steht ohne x.</p>
+    <p class="mut"><b>Tipp:</b> «doppelt so viel» heisst 2x, «3 mehr» heisst x + 3.</p>`,
   r1:`<h2>Rechteck: Fläche und Umfang</h2>
     <p>Die <b>Fläche A</b> sagt, wie viel Platz die Figur bedeckt (in cm², m²). Der <b>Umfang u</b> ist der Weg einmal rundherum (in cm, m).</p>
     <div class="lex"><b>Rechteck:</b> A = a · b &nbsp;und&nbsp; u = 2 · a + 2 · b<br><b>Quadrat:</b> A = s · s &nbsp;und&nbsp; u = 4 · s</div>
@@ -1719,10 +1738,15 @@ const LK={
     <div class="lex"><b>Beispiel: A = 15 cm², g = 6 cm</b><br>A · 2 = 30 cm²<br>h = 30 : 6 = <b>5 cm</b></div>
     <p class="mut"><b>Achtung:</b> Das · 2 nicht vergessen!</p>`,
   d6:`<h2>Figuren mit Dreiecken</h2>
-    <h3>Fläche</h3><p>Zerlege die Figur in Rechteck und Dreieck. Rechne beide Flächen und zähle sie zusammen.</p>
+    <p>Für die Fläche gibt es zwei Wege. Schau zuerst, ob ein Dreieck angesetzt ist oder fehlt.</p>
+    <h3>Dreieck angesetzt: zusammenzählen</h3>
+    <div class="lfig">${figSvg({P:[[0,0],[8,0],[8,5],[4,8],[0,5]],side:[{i:0,t:'8 m'},{i:1,t:'5 m'}],h:[[4,8],[4,5],'3 m'],ln:[[[0,5],[8,5]]]})}</div>
     <div class="lex"><b>Beispiel:</b> Rechteck 8 m · 5 m mit einem Dach: Dreieck mit g = 8 m, h = 3 m<br>A = 8 · 5 + 8 · 3 : 2 = 40 + 12 = <b>52 m²</b></div>
+    <h3>Dreieck fehlt: abziehen</h3>
+    <div class="lfig">${cutFig(8,6,4,3,0,'m')}</div>
+    <div class="lex"><b>Beispiel:</b> Ganzes Rechteck 8 m · 6 m, die fehlende Ecke ist ein Dreieck mit 4 m und 3 m<br>A = 8 · 6 − 4 · 3 : 2 = 48 − 6 = <b>42 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
-    <p class="mut"><b>Achtung:</b> Die Höhe und die Trennlinie innen gehören nicht zum Umfang.</p>`,
+    <p class="mut"><b>Achtung:</b> Die Höhe und gestrichelte Linien gehören nicht zum Umfang.</p>`,
   k1:`<h2>Achsensymmetrie</h2>
     <p>Eine Figur ist <b>achsensymmetrisch</b>, wenn man sie so falten kann, dass beide Hälften genau aufeinanderliegen. Die Faltlinie heisst <b>Symmetrieachse</b>.</p>
     <div class="lfig">${symSvg(SYM[9],{ax:SYM[9].ax})}</div>
@@ -1983,7 +2007,7 @@ const AREAS=[
     {id:'gl-4',t:'Mit Klammern',                 lk:LK.gl4,g:gGl4},
     {id:'gl-5',t:'Mit negativen Zahlen',         g:gGl5},
     {id:'gl-6',t:'x auf beiden Seiten',          lk:LK.gl6,g:gGl6},
-    {id:'gl-7',t:'Textgleichungen',              lk:LK.gl7,g:gGl7},
+    {id:'gl-7',t:'Textgleichungen',              nb:true,lk:LK.gl7,g:gGl7},
     {id:'gl-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('glei')},
   ]},
   {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
@@ -2289,7 +2313,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a);if(A.fol&&!open)return''; /* Folgeauftrag erst zeigen, wenn er offen ist */const n=A.levels.filter(L=>P.stars[L.id]).length;
     const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
     let body;
-    if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk ist im Bau. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
+    if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk kommt in der 2. Sek dazu.</p>`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}`:A.after?(bOf(prevFloor(a))!==bOf(a)?`Öffnet sich, sobald du den Auftrag «${BUILDS[bOf(prevFloor(a))].n}» abgeschlossen hast.`:'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.')+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<div class="tw"><button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${starsHtml(s)}</button>${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`;
@@ -2482,7 +2506,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
   AREAS.forEach((A,a)=>{if(A.extra)return;
     if(!a0[a]&&areaOpen(P,a)&&A.fol){const b=bOf(a);info.rows.push(['Folgeauftrag',BUILDS[b].n]);info.btns.unshift([`Folgeauftrag: ${BUILDS[b].n}`,'bld',b]);info.cheer=true;return}
     if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
-  BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
+  BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)&&bAreas(b).some(a=>AREAS[a].levels.length)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
   stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
   show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;
   $('rsafe').innerHTML=safeSvg(P.eq.d,false,info.stars??(info.open||info.cheer?2:0));
@@ -2613,7 +2637,7 @@ const GOALS=[
     ['s','Ich kann Dreiecke aufgrund ihrer Eigenschaften benennen.',['d-2']],
     ['s','Ich kann Winkel im Dreieck berechnen.',['d-3']],
     ['s','Ich kann aus zwei gegebenen Grössen (Fläche, Grundlinie, Höhe) die jeweils dritte berechnen.',['d-4','d-5']],
-    ['t','Ich kann in einer zusammengesetzten Figur den Flächeninhalt (Addition oder Subtraktion von Teilfiguren) und den Umfang bestimmen.',['d-6'],'Mit Dreiecken nur zusammenzählen, abziehen fehlt noch.']]},
+    ['s','Ich kann in einer zusammengesetzten Figur den Flächeninhalt (Addition oder Subtraktion von Teilfiguren) und den Umfang bestimmen.',['d-6']]]},
   {k:'7c',n:'Konstruktionen von Dreiecken und Vierecken',z:[
     ['s','Ich kann Dreiecke und Vierecke richtig beschriften (Ecken, Seiten, Diagonalen, Winkel, Höhen).',['q-1','d-1']],
     ['u','Ich kann Dreiecke und Vierecke nach vorgegebenen Angaben konstruieren (mit Schaufigur).',[],'Konstruieren.'],
@@ -2630,7 +2654,7 @@ const GOALS=[
     ['s','Ich kann Terme und Sachsituationen auf zwei Arten darstellen und sie durch Ausmultiplizieren und Ausklammern ineinander verwandeln.',['tm-6','tm-7','tm-8']],
     ['s','Ich kann algebraische Terme mit und ohne Klammern umformen und gleichwertige Terme erkennen.',['tm-2','tm-3','tm-7','tm-8']]]},
   {k:'8b',n:'Gleichungen',z:[
-    ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen als Gleichungen darstellen.',['gl-7'],'Nur die Lösung wird verlangt, die Gleichung steht erst im Tipp.'],
+    ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen als Gleichungen darstellen.',['gl-7'],'Die passende Gleichung auswählen ja, selbst aufschreiben nein.'],
     ['u','Ich sehe bei einfachen Gleichungsauflösungen den Zusammenhang der Schritte mit der Sachsituation.',[],'Gespräch im Unterricht.'],
     ['s','Ich kann die Lösung einer Gleichung durch Einsetzen in die Ausgangsgleichung überprüfen.',['gl-1']],
     ['s','Ich kann zeigen, was bei einer Äquivalenzumformung gemacht wird.',['gl-2']],

@@ -18,9 +18,11 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Lernziele abgeglichen (20.12.2026):** Die Ansicht «Lernziele» im Lehrerbereich (Abschnitt 4p) zeigt alle Lernziele mit ihrem Stand. Die frühere Erinnerung ist damit erledigt. **Bei jedem neuen oder geänderten Tresor `GOALS` nachführen** (Stand, Tresor-`id`, Bemerkung).
 
-**Stand Kapitel (20.12.2026):** Kapitel 9b ist gebaut (Abschnitt 4q), damit ist kein Lernziel mehr «Noch offen». Vorgeschlagen, noch nicht bestellt: Abziehen mit Dreiecken (7b.9), Gleichung aufstellen (8b.1). Kapitel 1 ist als Modul in der Zentrale gebaut (Abschnitt 4r); die Lehrperson schaut danach alles an und gibt Feedback.
+**Stand Kapitel (20.12.2026):** Kapitel 9b ist gebaut (Abschnitt 4q), damit ist kein Lernziel mehr «Noch offen». Abziehen mit Dreiecken (7b.9, `gD6b`) und passende Gleichung auswählen (8b.1, `TXG`) sind gebaut. Kapitel 1 ist als Modul in der Zentrale gebaut (Abschnitt 4r); die Lehrperson schaut danach alles an und gibt Feedback.
 
-**Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
+**Brüche und Dezimalzahlen kommen erst in der 2. Sek** (Entscheid der Lehrperson, 20.12.2026): leer lassen, nicht mehr als offen melden. Die Stockwerke zeigen «kommt in der 2. Sek dazu».
+
+**Noch offen:** Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
 
@@ -195,7 +197,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 61 / 32 / 36 / 0, zusammen 129.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 62 / 31 / 36 / 0, zusammen 129.
 - **Kapitel zum Auf- und Zuklappen** (Wunsch der Lehrperson, 20.12.2026): zugeklappt stehen Titel und Anzahl pro Stand. `GF.op` merkt sich, was offen ist; beim Wählen eines Kapitels und beim Drucken klappt es von selbst auf.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
