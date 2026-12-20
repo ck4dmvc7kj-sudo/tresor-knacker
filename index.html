@@ -281,6 +281,19 @@ button.chip:hover{color:var(--ink)}
 
 @media(max-width:760px){.hero,.tafel,.shopw{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.art{order:-1}.art .safe{width:min(62vw,260px)}.blitz{grid-template-columns:minmax(0,1fr)}.bolt{display:none}.bay{min-height:260px}}
 @media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pad button{min-height:58px}}
+/* Querformat (iPad, Laptop): Display links, Tasten rechts, damit alles ohne Scrollen Platz hat. Hochformat bleibt unverändert. */
+@media(orientation:landscape) and (min-width:800px) and (max-height:1000px){
+  #s-play{max-width:980px}
+  #s-play .unit{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:0 20px;align-items:start}
+  #timer{grid-column:1/-1}
+  #s-play .lcd{padding:14px 14px 12px}
+  #ans{margin-top:8px;line-height:1.15}
+  .pr{display:flex;flex-direction:column}
+  .pr .pad,.pr .chs{margin:0;width:100%}
+  .pr #hint{order:1;margin-top:14px} /* Tipp unter den Tasten */
+  #qimg svg{max-height:40vh}
+  #qimg svg[data-grid]{max-height:none;max-width:min(400px,42vh)}
+}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   body{background:#fff;color:#000}
@@ -338,6 +351,7 @@ button.chip:hover{color:var(--ink)}
   <div class="pbar"><button class="ghost" data-act="quit">Abbrechen</button><b id="ptitle"></b><button class="ghost" data-act="learn" id="lkb" hidden><svg class="ic" aria-hidden="true"><use href="#i-book"/></svg> Lernkarte</button><span id="pstreak" class="streak"></span></div>
   <div class="unit">
     <div id="timer" hidden><div id="tbar"></div></div>
+    <div class="pl">
     <div id="card" class="lcd" aria-live="polite">
       <div id="qimg"></div><div id="qtext"></div>
       <div id="ans" class="empty">?</div>
@@ -345,6 +359,8 @@ button.chip:hover{color:var(--ink)}
     </div>
     <div class="leds" id="leds"></div>
     <div id="fb"></div>
+    </div>
+    <div class="pr">
     <div id="hint" hidden></div>
     <div class="chs" id="chs" hidden></div>
     <div class="pad" id="pad">
@@ -352,6 +368,7 @@ button.chip:hover{color:var(--ink)}
       <button data-act="key" data-v="4">4</button><button data-act="key" data-v="5">5</button><button data-act="key" data-v="6">6</button>
       <button data-act="key" data-v="1">1</button><button data-act="key" data-v="2">2</button><button data-act="key" data-v="3">3</button>
       <button data-act="key" data-v="del" class="del" aria-label="Löschen">⌫</button><button data-act="key" data-v="0">0</button><button data-act="key" data-v="ok" class="ok" id="okb">OK</button>
+    </div>
     </div>
   </div>
 </section>
