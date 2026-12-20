@@ -985,8 +985,8 @@ function gZeit(){const t=pick([0,0,1,1,2,2,4,4,5,5,3]); /* Dezimalstunden (t 3) 
     return Q(`${x} h = □ min`,m,[],`${lead}${g} · 60 = ${g*60}, 0.${z} · 60 = ${z*6}. Zusammen <b>${m} min</b>`)}
   if(t===4){const m=R(2,9);return Q(`${m} min = □ s`,m*60,fk(m,6),`1 min = 60 s. ${m} · 60 = <b>${m*60} s</b>`)}
   const d=R(2,7);return Q(`${d} d = □ h`,d*24,[],`1 d = 24 h. ${d} · 24 = <b>${d*24} h</b>`)}
-const VS=[['kilo','1000-mal'],['hekto','100-mal'],['dezi','Zehntel'],['zenti','Hundertstel'],['milli','Tausendstel']];
-function gVors(){if(Math.random()<.5){const[v,m]=pick(VS);return C(`Was bedeutet die Vorsilbe «${v}»?`,m,shuf(VS.map(x=>x[1]).concat(['10-mal'])),`«${v}» heisst <b>${m}</b>: ${{kilo:'1 km = 1000 m, 1 kg = 1000 g',hekto:'1 hl = 100 l',dezi:'1 dm ist ein Zehntel von 1 m',zenti:'1 cm ist ein Hundertstel von 1 m',milli:'1 mm ist ein Tausendstel von 1 m, 1 ml ein Tausendstel von 1 l'}[v]}.`)}
+const VS=[['kilo','1000-mal'],['hekto','100-mal'],['dezi','Zehntel'],['centi','Hundertstel'],['milli','Tausendstel']];
+function gVors(){if(Math.random()<.5){const[v,m]=pick(VS);return C(`Was bedeutet die Vorsilbe «${v}»?`,m,shuf(VS.map(x=>x[1]).concat(['10-mal'])),`«${v}» heisst <b>${m}</b>: ${{kilo:'1 km = 1000 m, 1 kg = 1000 g',hekto:'1 hl = 100 l',dezi:'1 dm ist ein Zehntel von 1 m',centi:'1 cm ist ein Hundertstel von 1 m',milli:'1 mm ist ein Tausendstel von 1 m, 1 ml ein Tausendstel von 1 l'}[v]}.`)}
   const[q,a]=pick([['Wie viele mm sind 1 m?',1000],['Wie viele cm sind 1 m?',100],['Wie viele g sind 1 kg?',1000],['Wie viele ml sind 1 l?',1000],['Wie viele dl sind 1 l?',10],['Wie viele kg sind 1 t?',1000],['Wie viele m sind 1 km?',1000],['Wie viele cl sind 1 l?',100],['Wie viele l sind 1 hl?',100],['Wie viele dl sind 1 hl?',1000]]);
   return S(q,a,[],`Die Vorsilbe verrät es: <b>${a}</b>`)}
 function gMix(){const t=R(0,3),[a,b,u1,u2,f]=[[R(1,9),R(5,95),'m','cm',100],[R(1,9),R(50,950),'kg','g',1000],[R(1,9),R(1,9),'l','dl',10],[R(1,9),R(50,950),'km','m',1000]][t];

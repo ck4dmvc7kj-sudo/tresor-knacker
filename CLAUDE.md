@@ -238,8 +238,8 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 - Die Lehrperson hat ihre Prüfungen geschickt (OneDrive, Ordner «Prüfungsunterlagen» der Kapitel 2 und 3). **Fokus bleibt Kopfrechnen**, Grundsatz bei jedem Abgleich.
 - Neu: `p-w` «Worte zu Termen» (Zentrale, 1. Stock, Lernkarte `LK.pw`, `gWort`): Satz mit Summe/Differenz/Produkt/Quotient, halb Term auswählen, halb Resultat; Ablenker ohne Klammern, vertauscht, falsche Rechenart, nur mit anderem Wert. Lernziel 2a.8 jetzt «Im Spiel».
-- `p-po`: ca. 30 % Vergleichen > < = (`gPotV`, z.B. 9² mit 9 · 2, 2⁵ mit 5², 3 + 3 + 3 mit 3³). `p-5`: ca. 25 % mehrere oder verschachtelte Klammern (`gKlM`). `m-5`: hekto dazu. `f-4`: auch dm³ → dl, hl ↔ dm³, m³ → hl.
-- **Bewusst nicht:** 3a ganz (Brüche aus Diagrammen), verschiedene Masseinheiten in einer Aufgabe (2 m und 1.5 dm), Codes über 9, Schätzen und Einheit wählen.
+- `p-po`: ca. 30 % Vergleichen > < = (`gPotV`, z.B. 9² mit 9 · 2, 2⁵ mit 5², 3 + 3 + 3 mit 3³). `p-5`: ca. 25 % mehrere oder verschachtelte Klammern (`gKlM`). `m-5`: hekto dazu, «centi» statt «zenti» (Wunsch der Lehrperson). `f-4`: auch dm³ → dl, hl ↔ dm³, m³ → hl.
+- **Bewusst nicht:** Rückwärtsrechnen bei 2b (Sack B → Sack A), 3a ganz (Brüche aus Diagrammen), verschiedene Masseinheiten in einer Aufgabe (2 m und 1.5 dm), Codes über 9, Schätzen und Einheit wählen.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
