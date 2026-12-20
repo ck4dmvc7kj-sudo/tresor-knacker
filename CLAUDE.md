@@ -224,6 +224,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4s. Ergänzungen zu einzelnen Lernzielen (20.12.2026)
 
 - `v-s` «Terme selbst schreiben» (Bank, Erdgeschoss, Lernkarte `LK.vs`), dazu in `tm-5` ein Teil der Terme zum Eintippen. `TW` (`eq:true`): Jede richtige Schreibweise zählt (3 · x, 3*x, 3x, x · 3), verglichen wird der Wert (`termVal`, `sameTerm`). Die strengen Abmachungen gelten nur bei `TM` ohne `eq`.
+- `v-s` bewusst einfach (Wunsch der Lehrperson, 20.12.2026): meist ein Rechenschritt, kleine Zahlen, zwei Schritte nur in Leserichtung («das Dreifache von x plus 5»), nicht «5 weniger als das Dreifache».
 - `k-3`: Punkte wie (2.5 | −1) auch im Gitter antippen (`gp.st:.5` = halbe Schritte).
 - `w-k` «Netz: Welche Kanten treffen sich?» in der Werkstatt (`netEdges`, `netESvg`, Lernkarte `LK.nk`).
 

@@ -831,10 +831,13 @@ function termVal(str,V){const t=String(str).replace(/\s+/g,'').replace(/[-–—
 const sameTerm=(a,b)=>[{x:7.3,y:4.1,a:5.7,b:3.9},{x:2.9,y:8.3,a:1.7,b:6.1},{x:11.1,y:1.3,a:9.7,b:2.3}].every(V=>Math.abs(termVal(a,V)-termVal(b,V))<1e-6);
 const TW=(q,a,h)=>({...TM(q,a,h),eq:true});
 const FACH=['','','Doppelte','Dreifache','Vierfache','Fünffache','Sechsfache','Siebenfache','Achtfache','Neunfache'];
-function gVarS(){const r=Math.random(),n=R(2,9),m=R(2,15);
-  if(r<.4){const L=pick([[`${m} mehr als das ${FACH[n]} von x`,`${n} · x + ${m}`,`Das ${FACH[n]} von x ist ${n} · x`],[`${m} weniger als das ${FACH[n]} von x`,`${n} · x − ${m}`,`Das ${FACH[n]} von x ist ${n} · x`],[`${m} mehr als die Hälfte von x`,`x : 2 + ${m}`,'Die Hälfte von x ist x : 2'],[`${m} weniger als x`,`x − ${m}`,'«Weniger als x» heisst: von x abziehen'],[`das ${FACH[n]} von x, vermindert um ${m}`,`${n} · x − ${m}`,'«Vermindert um» heisst minus']]);
+/* Bewusst einfach (Wunsch der Lehrperson, 20.12.2026): meist nur ein Rechenschritt, kleine Zahlen, zwei Schritte nur in Leserichtung */
+function gVarS(){const r=Math.random(),n=R(2,5),m=R(2,10);
+  if(r<.45){const L=pick([[`${m} mehr als x`,`x + ${m}`,'«Mehr als x» heisst: zu x dazuzählen'],[`${m} weniger als x`,`x − ${m}`,'«Weniger als x» heisst: von x abziehen'],[`das ${FACH[n]} von x`,`${n} · x`,`Das ${FACH[n]} heisst: mal ${n}`],['die Hälfte von x','x : 2','Die Hälfte heisst: geteilt durch 2'],[`x geteilt durch ${n}`,`x : ${n}`,'«Geteilt durch» schreibt man mit :']]);
     return TW(`Schreibe als Term: ${L[0]}`,L[1],`${L[2]}. Term: <b>${L[1]}</b>`)}
-  const L=r<.75?varL():var2L();return TW(`Schreibe den Term. ${L[0]}`,L[1],`Passender Term: <b>${L[1]}</b>`)}
+  if(r<.6){const pl=Math.random()<.5;return TW(`Schreibe als Term: das ${FACH[n]} von x ${pl?'plus':'minus'} ${m}`,`${n} · x ${pl?'+':'−'} ${m}`,`Das ${FACH[n]} von x ist ${n} · x. Dann ${pl?'plus':'minus'} ${m}: <b>${n} · x ${pl?'+':'−'} ${m}</b>`)}
+  let L;do L=r<.85?varL():var2L();while(/dreimal|Umfang/.test(L[0])); /* ohne die zwei schwierigsten Texte */
+  return TW(`Schreibe den Term. ${L[0]}`,L[1],`Passender Term: <b>${L[1]}</b>`)}
 
 /* ---------- Teiler und Teilbarkeit (Lernziele 2c) ---------- */
 const PRIM=[2,3,5,7,11,13,17,19,23,29,31,37,41,43,47,53,59,61,67,71,73,79,83,89,97];
