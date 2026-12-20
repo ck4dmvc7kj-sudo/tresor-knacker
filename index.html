@@ -91,7 +91,9 @@ button.chip:hover{color:var(--ink)}
 .ovt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ovt .chip{font-size:13px;text-align:left}
 .ovx li{margin:4px 0}details.note summary{cursor:pointer;font-weight:600}
 .gfil{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}.gfil .chip.on{border-color:var(--br);color:var(--ink);background:var(--pan2)}.gfil .chip i{width:11px;height:11px;border-radius:50%}.gpr{display:none}
-.gkt{margin:24px 0 8px}.glist{background:var(--pan);border-radius:12px;overflow:hidden}.glist h4{margin:0;padding:12px 16px 4px;color:var(--mut)}
+.gk{background:var(--pan);border-radius:12px;margin:10px 0;overflow:hidden}.gk summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:13px 16px;min-height:52px;cursor:pointer;list-style:none}.gk summary::-webkit-details-marker{display:none}.gk summary:hover{background:var(--pan2)}
+.gk summary::before{content:'';width:8px;height:8px;border:solid var(--br);border-width:0 3px 3px 0;transform:rotate(-45deg);flex:none}.gk[open] summary::before{transform:rotate(45deg)}.gk[open] summary{border-bottom:1px solid var(--line)}
+.gkn{font-family:var(--hd);font-size:20px;min-width:30px}.gkt{font-weight:600;flex:1 1 auto}.gnum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}.gnum span{display:inline-flex;gap:6px;align-items:center}.gnum i{width:10px;height:10px;border-radius:50%}.glist h4{margin:0;padding:12px 16px 4px;color:var(--mut)}
 .goal{display:grid;grid-template-columns:48px 1fr 118px;gap:12px;padding:12px 16px;border-left:6px solid var(--gc);border-bottom:1px solid var(--line)}.goal p{margin:0}.goal .gnote{font-size:15px;margin-top:3px}.goal .ovt .chip{min-height:34px;display:inline-block}
 .gnr{font-family:var(--hd)}.gst{color:var(--gc);font-weight:600;font-size:15px;text-align:right}.gst small{display:block;color:var(--mut);font-weight:400}
 @media(max-width:640px){.goal{grid-template-columns:44px 1fr}.gst{grid-column:2;text-align:left}.gst small{display:inline;margin-left:8px}}
@@ -304,7 +306,7 @@ button.chip:hover{color:var(--ink)}
   body{background:#fff;color:#000}
   .noprint,.modal,.toast{display:none!important}
   #s-teach{max-width:none;padding:0}
-  .gpr{display:block}.glist,.goal .chip{background:#fff}.goal{break-inside:avoid;border-bottom-color:#999;padding:7px 10px}.gkt{break-after:avoid}.goal .ovt .chip{border:0;padding:0 12px 0 0;min-height:0}.goal *,.glist h4{color:#000!important}
+  .gpr{display:block}.glist,.goal .chip{background:#fff}.goal{break-inside:avoid;border-bottom-color:#999;padding:7px 10px}.gk{background:#fff;overflow:visible}.gk summary{break-after:avoid;padding:8px 0}.gk summary::before{display:none}.gnum{color:#000}.goal .ovt .chip{border:0;padding:0 12px 0 0;min-height:0}.goal *,.glist h4{color:#000!important}
   .clist{background:#fff}.clist th,.clist td{border-bottom:1px solid #999;color:#000}
 }
 </style>
@@ -2473,7 +2475,7 @@ const GOALS=[
     ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Am Computer.']]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
 const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${G.k}.${i+1}`))));
-const GF={f:'all',k:'all'};
+const GF={f:'all',k:'all',op:new Set()}; /* op = aufgeklappte Kapitel */
 const GFIL={all:['Alle Lernziele',()=>true],mine:['Was ich unterrichten muss',s=>s!=='s'],s:['Im Spiel',s=>s==='s'],t:['Teilweise',s=>s==='t'],u:['Im Unterricht',s=>s==='u'],o:['Noch offen',s=>s==='o']};
 function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(inK).flatMap(G=>G.z.map(z=>z[0])),cnt=f=>sts.filter(GFIL[f][1]).length;
   const ks=[...new Set(GOALS.map(G=>G.k[0]))],btn=(act,v,on,t)=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
@@ -2483,11 +2485,13 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
   let h=`<h2>Lernziele</h2><p class="mut noprint">Wo deine Lernziele im Spiel vorkommen und was du selbst unterrichtest. Ein Klick auf einen Tresor öffnet ihn in der Vorschau.</p>
     <p class="gpr">${GF.k==='all'?'Alle Kapitel':'Kapitel '+GF.k}, ${GFIL[GF.f][0]} (${cnt(GF.f)})</p>
     <div class="gfil noprint" role="group" aria-label="Stand">${Object.keys(GFIL).map(f=>btn('gfil',f,GF.f===f,`${GST[f]?`<i style="background:${GST[f][1]}"></i>`:''}${GFIL[f][0]} <b>${cnt(f)}</b>`)).join('')}</div>
-    <div class="gfil noprint" role="group" aria-label="Kapitel">${btn('gkap','all',GF.k==='all','Alle Kapitel')}${ks.map(k=>btn('gkap',k,GF.k===k,'Kapitel '+k)).join('')}<button class="btn alt" data-act="print">Liste drucken</button></div>`;
+    <div class="gfil noprint" role="group" aria-label="Kapitel">${btn('gkap','all',GF.k==='all','Alle Kapitel')}${ks.map(k=>btn('gkap',k,GF.k===k,'Kapitel '+k)).join('')}</div>
+    <div class="row noprint"><button class="btn alt" data-act="gopen" data-v="1">Alle aufklappen</button><button class="btn alt" data-act="gopen" data-v="0">Alle zuklappen</button><button class="btn alt" data-act="print">Liste drucken</button></div>`;
   let any=false;
   GOALS.filter(inK).forEach(G=>{const rows=G.z.map((z,i)=>({z,i})).filter(({z})=>GFIL[GF.f][1](z[0]));if(!rows.length)return;any=true;let sub=null;
-    h+=`<h3 class="gkt">${G.k} ${esc(G.n)}</h3><div class="glist">${rows.map(({z,i})=>{let s='';if(G.sub){const t=G.sub[Object.keys(G.sub).map(Number).filter(n=>n<=i).pop()];if(t!==sub){sub=t;s=`<h4>${t}</h4>`}}
-      return `${s}<div class="goal" style="--gc:${GST[z[0]][1]}"><b class="gnr">${G.k}.${i+1}</b><div><p>${esc(z[1])}</p>${z[3]?`<p class="mut gnote">${esc(z[3])}</p>`:''}${z[2].length?`<div class="ovt">${z[2].map(where).join('')}</div>`:''}</div><span class="gst">${GST[z[0]][0]}${free(z)?'<small>freiwillig</small>':''}</span></div>`}).join('')}</div>`});
+    const num=Object.keys(GST).map(x=>[x,G.z.filter(z=>z[0]===x).length]).filter(([x,n])=>n&&GFIL[GF.f][1](x));
+    h+=`<details class="gk" data-gk="${G.k}"${GF.op.has(G.k)?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gnum">${num.map(([x,n])=>`<span><i style="background:${GST[x][1]}"></i>${n} ${lc(GST[x][0])}</span>`).join('')}</span></summary><div class="glist">${rows.map(({z,i})=>{let s='';if(G.sub){const t=G.sub[Object.keys(G.sub).map(Number).filter(n=>n<=i).pop()];if(t!==sub){sub=t;s=`<h4>${t}</h4>`}}
+      return `${s}<div class="goal" style="--gc:${GST[z[0]][1]}"><b class="gnr">${G.k}.${i+1}</b><div><p>${esc(z[1])}</p>${z[3]?`<p class="mut gnote">${esc(z[3])}</p>`:''}${z[2].length?`<div class="ovt">${z[2].map(where).join('')}</div>`:''}</div><span class="gst">${GST[z[0]][0]}${free(z)?'<small>freiwillig</small>':''}</span></div>`}).join('')}</div></details>`});
   if(!any)h+='<p>In dieser Auswahl gibt es keine Lernziele.</p>';
   return h+`<p class="mut noprint" style="margin-top:18px">«Im Spiel» heisst: Das Lernziel wird dort geübt. «Freiwillig» heisst: Es kommt nur in der Weiterbildung vor, nicht alle machen sie. Das Erdgeschoss der Zentrale (1×1) ist Voraussetzung und hat kein eigenes Lernziel, der Tresor «Nur Umfang» im Baubüro ist eine Ergänzung. Kapitel 1 und 5 sind weggelassen.</p>`}
 
@@ -2550,6 +2554,11 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
     save();renderProfiles();toast(ps.length===1?`Profil «${ps[0].name.slice(0,16)}» geladen`:`${ps.length} Profile geladen`)};
   if(ex.length)dlg({t:`${ex.map(p=>'«'+p.name.slice(0,16)+'»').join(', ')} gibt es auf diesem Gerät schon. Mit dem Stand aus der Datei ersetzen?`,yes:'Ersetzen',fn:go,danger:true});else go()});
 
+/* Kapitel der Lernziele: merken, was aufgeklappt ist; beim Drucken alles aufklappen */
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.gk;if(k&&!GF.pr)GF.op[e.target.open?'add':'delete'](k)},true);
+addEventListener('beforeprint',()=>{GF.pr=[...document.querySelectorAll('details.gk:not([open])')];GF.pr.forEach(d=>{d.open=true})});
+addEventListener('afterprint',()=>{(GF.pr||[]).forEach(d=>{d.open=false});setTimeout(()=>{GF.pr=null},50)});
+
 /* ---------- Ereignisse ---------- */
 function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id)});
   const fl=AREAS.map((A,a)=>a).filter(a=>!AREAS[a].extra&&AREAS[a].levels.length);P.monA=pick(fl);PREV=P;BLD=null;home('map')}
@@ -2569,7 +2578,8 @@ const ACT={
   prevoff:()=>endPreview(),
   tview:v=>{TVIEW=v;renderTeach()},
   gfil:v=>{GF.f=v;renderTeach()},
-  gkap:v=>{GF.k=v;renderTeach()},
+  gkap:v=>{GF.k=v;if(v!=='all')GOALS.filter(G=>G.k[0]===v).forEach(G=>GF.op.add(G.k));renderTeach()},
+  gopen:v=>document.querySelectorAll('details.gk').forEach(d=>{d.open=v==='1'}),
   learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
   learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
   learnback:()=>{if(LEARN.play){show('s-play');return}home('map')},
