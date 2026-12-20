@@ -22,6 +22,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Brüche und Dezimalzahlen kommen erst in der 2. Sek** (Entscheid der Lehrperson, 20.12.2026): das Gebäude Juwelier samt beiden Stockwerken ist ganz entfernt. Für die 2. Sek sucht die Lehrperson später etwas Passendes.
 
+**Plan der Lehrperson (20.12.2026):** Das 1. Jahr ist inhaltlich fast fertig, die Lehrperson testet es jetzt und will es zuerst perfekt haben. Die grauen Zeilen (`GNOT`) bleiben vorerst so. Danach zusammen das 2. Jahr **organisatorisch** planen: Übergang vom 1. Jahr, Ziel und Rahmengeschichte (weiter Tresore knacken oder etwas anderes). Dann gibt sie alle Lernziele des 2. Jahres, und Claude macht einen Vorschlag. Im 2. Jahr sollen die Lernenden vermehrt **selbstständig mit Lernkarten** Themen erarbeiten, im 3. Jahr sehr vieles selbstorganisiert. Nichts davon vorziehen.
+
 **Noch offen:** Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
