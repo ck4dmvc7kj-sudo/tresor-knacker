@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tresor-Knacker</title>
-<meta name="claude:search" content="Ein Kopfrechentrainer im Tresor-Look: Man prüft als Sicherheitsteam die Tresore einer Firma und öffnet sie mit richtigen Rechnungen, Stockwerk für Stockwerk, vom 1×1 über Rechnen mit Nullen und Rechentricks bis Punkt vor Strich. Die Aufgaben stehen auf einem leuchtenden Tresor-Display mit Zahlentastatur. Mit Sternen, Ruf, Rängen, Goldbarren, Ausrüstung für Tresor, Display und Bedienfeld, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel, einem Einstufungstest und einem Lehrerbereich, der weitere Stockwerke per QR-Code freischaltet. Ähnlich wie ein Lernspiel oder Mathe-Trainer mit Spielerprofilen.">
+<meta name="claude:search" content="Ein Kopfrechentrainer im Tresor-Look: Man prüft als Sicherheitsteam die Tresore einer Firma und öffnet sie mit richtigen Rechnungen, Stockwerk für Stockwerk, vom 1×1 über Rechnen mit Nullen und Rechentricks bis Punkt vor Strich. Die Aufgaben stehen auf einem leuchtenden Tresor-Display mit Zahlentastatur. Mit Sternen, Erfahrung, Stufen, Goldbarren, Ausrüstung für Tresor, Display und Bedienfeld, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel, einem Einstufungstest und einem Lehrerbereich, der weitere Stockwerke per QR-Code freischaltet. Ähnlich wie ein Lernspiel oder Mathe-Trainer mit Spielerprofilen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
@@ -2130,7 +2130,7 @@ const PLACE=[
   {ids:['g-n1'],g:()=>Math.random()<.5?gZ1():gZ2()},{ids:['g-n2'],g:gZ3},{ids:['g-n3'],g:gZd}];
 
 /* ---------- Ränge, Abzeichen, Ausrüstung ---------- */
-/* Ruf-Stufen (für Fleiss, schalten Ausrüstung frei). Der Titel hängt an den Aufträgen (TITLES). */
+/* Stufen der Erfahrung (für Fleiss, schalten Ausrüstung frei). Der Titel hängt an den Aufträgen (TITLES). */
 const RANKS=[[0,'Stufe 1'],[250,'Stufe 2'],[700,'Stufe 3'],[1500,'Stufe 4'],[3000,'Stufe 5'],[5000,'Stufe 6'],[8000,'Stufe 7'],[12000,'Stufe 8']];
 /* Titel: einer am Anfang, dann einer pro abgeschlossenem Auftrag (Gebäude der Reihe nach) */
 const TITLES=['Auszubildende/r','Junior-Prüfer/in','Bank-Prüfer/in','Logistik-Expert/in','Sicherheits-Chef/in','Plan-Prüfer/in'];
@@ -2235,7 +2235,7 @@ function applyPanel(eq){const k=panelOf(eq),u=document.querySelector('.unit');
 /* Freischaltung: r = ab Rang (Index in RANKS), a = wenn dieses Stockwerk fertig ist */
 const inSeason=it=>{if(!it.when)return true;const d=today().slice(5),[f,t]=it.when;return f<=t?d>=f&&d<=t:d>=f||d<=t};
 const avail=(P,it)=>(it.r==null||rankOf(P.xp).i>=it.r)&&(it.a==null||areaDone(P,it.a))&&inSeason(it);
-const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab Ruf-${RANKS[it.r][1]}`:`${fullFloor(it.a)} fertig`;
+const needText=it=>!inSeason(it)?'Gerade nicht erhältlich':it.r!=null?`Ab ${RANKS[it.r][1]}`:`${fullFloor(it.a)} fertig`;
 const availCount=P=>Object.values(SHOP).flat().filter(it=>avail(P,it)).length;
 const item=(k,id)=>SHOP[k].find(x=>x.id===id)||SHOP[k][0];
 const lightOf=eq=>item('l',eq.l).c;
@@ -2337,7 +2337,7 @@ function renderProfiles(){
 }
 function dayStreak(P){return P.days.last===today()||P.days.last===yday()?P.days.streak:0}
 function renderTop(){const P=prof(),r=rankOf(P.xp),d=dayStreak(P);
-  $('me').innerHTML=`${avatar(P)}<div style="flex:1"><b>${esc(P.name)}</b><small class="ttl">${titleOf(P)}</small><div class="xpb"><i style="width:${r.pct}%"></i></div><small>Ruf-${r.n}: ${P.xp} Ruf${r.next?' · nächste Stufe bei '+r.next:''}</small></div>`;
+  $('me').innerHTML=`${avatar(P)}<div style="flex:1"><b>${esc(P.name)}</b><small class="ttl">${titleOf(P)}</small><div class="xpb"><i style="width:${r.pct}%"></i></div><small>${r.n}: ${P.xp} Erfahrung${r.next?' · nächste Stufe bei '+r.next:''}</small></div>`;
   $('stats').innerHTML=`<span class="chip" title="Goldbarren für die Ausrüstung"><span class="gold">${ic('bar')}</span>${P.gold} Goldbarren</span><span class="chip"><span class="gold">${ic('fl')}</span>${d} ${d===1?'Tag':'Tage'} in Folge</span><span class="chip"><span class="gold">${ic('star')}</span>${starCount(P)} / ${ALL.length*3}</span><button class="chip" data-act="code">Code eingeben</button><button class="chip" data-act="export">Spielstand speichern</button><button class="chip" data-act="sound">${DB.sound?'Ton an':'Ton aus'}</button><button class="chip" data-act="switch">Profil wechseln</button>`;
 }
 const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3].map(i=>ic('star',i<=s?'on':'')).join('')}</span>`;
@@ -2366,7 +2366,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
 
 /* Blitzrunde: steht im Reiter «1×1» unter der Tafel */
-const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Ruf.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
+const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Erfahrung.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
 
 function renderTafel(){const P=prof();let h='<div class="hd">·</div>'+TEN.map(n=>`<div class="hd">${n}</div>`).join(''),cnt=[0,0,0,0];
   for(const a of TEN){h+=`<div class="hd">${a}</div>`;for(const b of TEN){const s=status(P.facts[fk(a,b)]);cnt[s]++;h+=`<div class="s${s}" title="${a} · ${b} = ${a*b}">${a*b}</div>`}}
@@ -2389,7 +2389,7 @@ function renderShop(){const P=prof();
 <b>Frisur</b><div class="arow">${AVA.h.map((n,i)=>opt('h',i,avatar(P,{h:'h-ohne',j:'j-pulli'},{h:i,g:0},true),n)).join('')}</div>
 <b>Haarfarbe</b><div class="arow">${AVA.c.map((c,i)=>opt('c',i,`<i style="background:${c}"></i>`,'Haarfarbe '+(i+1))).join('')}</div>
 <b>Brille</b><div class="arow">${AVA.g.map((n,i)=>opt('g',i,avatar(P,{h:'h-ohne',j:'j-pulli'},{g:i},true),n)).join('')}</div></div>`;
-  $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Kleidung und Ausrüstung für deine Figur und Tresor-Designs, Lichtfarben und Bedienfelder für deinen Rechner. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jeder neuen Ruf-Stufe und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P)}${safeSvg(P.eq.d)}</div>${look}</div><div>${grp('j','Kleidung')}${grp('h','Kopf')}${grp('w','Werkzeug')}${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('k','Bedienfeld')}</div></div>`}
+  $('p-shop').innerHTML=`<div class="shopw"><div><h2>Ausrüstung</h2><p class="mut">Mit Goldbarren kaufst du Kleidung und Ausrüstung für deine Figur und Tresor-Designs, Lichtfarben und Bedienfelder für deinen Rechner. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p><p class="mut">Mit jeder neuen Stufe und jedem fertigen Stockwerk kommt neue Ausrüstung dazu.</p><div class="bay">${avatar(P)}${safeSvg(P.eq.d)}</div>${look}</div><div>${grp('j','Kleidung')}${grp('h','Kopf')}${grp('w','Werkzeug')}${grp('d','Tresor-Design')}${grp('l','Lichtfarbe')}${grp('k','Bedienfeld')}</div></div>`}
 function setAva(v){const P=prof(),[k,i]=v.split(':');if(!(k in AVA))return;P.ava={...AVA0,...P.ava,[k]:+i};save();renderTop();renderShop()}
 function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)return;
   if(!P.own.includes(id)){if(!avail(P,it)){toast(`Noch gesperrt: ${needText(it)}`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin();burst()}
@@ -2474,7 +2474,7 @@ function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q
   if(!q.rep&&!bl)RD.res[q.ix]=ok?'ok':'bad';
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
     const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.gold+=1;if(!q.rep)RD.ok++;
-    $('card').className='lcd good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Klick!','Genau!','Stark!','Offen!'])+` +${g} Ruf`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
+    $('card').className='lcd good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Klick!','Genau!','Stark!','Offen!'])+` +${g} Erfahrung`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
     sGood();busy=true;renderLeds();setTimeout(()=>{busy=false;nextQ()},bl?350:700)}
   else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').textContent=q.sol?`Nicht ganz. ${q.sol}.`:`Nicht ganz. Richtig ist ${ansText(q.a)}.`;
     $('hint').innerHTML=(q.term&&(q.eq?sameTerm(RD.inp.toLowerCase(),q.a):[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase())))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
@@ -2492,7 +2492,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     P.stars[L.id]=Math.max(s,prev);P.last=AREAS[L.a].id; /* 0 = gespielt, aber noch nicht geknackt */if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
     const need=Math.ceil(rd.n*.7);
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
-    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Ruf pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
+    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Erfahrung pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
     const nx=nextIn(P,L.a,L.i),nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
     if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die Prüfung':'Tresor '+(nw.i+1)}.`;
     info.btns.push(['Nochmal','again',null,'alt']);if(nx&&nx!==L)info.btns.push([`Weiter zu ${nx.ex?'Prüfung':'Tresor '+(nx.i+1)}`,'level',nx.id]);if(GFROM)info.btns.push(['Zu den Lernzielen','tab','goals','alt']);else info.btns.push(['Zum Gebäude','map',null,'alt'])}
@@ -2508,8 +2508,8 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
   else{P.repairs++;P.rounds++;info.title='Wartung abgeschlossen';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Schau auf deiner 1×1-Tafel, welche Felder schon golden sind.`;info.cheer=rd.ok>=7;
     info.btns.push(['Nochmals warten','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
   P.xp+=rd.xp;P.gold+=rd.gold;
-  info.rows=[['Ruf','+'+rd.xp],['Goldbarren','+'+rd.gold],['Beste Serie',rd.maxs]];
-  const r1=rankOf(P.xp);if(r1.i>r0){info.rows.push(['Neue Ruf-Stufe',r1.n.replace('Stufe ','')]);info.cheer=true}
+  info.rows=[['Erfahrung','+'+rd.xp],['Goldbarren','+'+rd.gold],['Beste Serie',rd.maxs]];
+  const r1=rankOf(P.xp);if(r1.i>r0){info.rows.push(['Neue Stufe',r1.n.replace('Stufe ','')]);info.cheer=true}
   const t1=titleOf(P);if(t1!==t0){info.rows.unshift(['Neuer Titel',t1]);info.cheer=true}
   const nv=availCount(P)-v0;if(nv>0){info.rows.push(['Neue Ausrüstung',nv===1?'1 Gegenstand':nv+' Gegenstände']);info.cheer=true}
   const nmod=AREAS.filter((A,a)=>A.extra&&!a0[a]&&areaOpen(P,a)&&A.levels.length);
@@ -2738,7 +2738,7 @@ const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (St
     <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
     <li><b>Blitzrunde:</b> 60 Sekunden reines 1×1 aus geknackten Tresoren (Reiter «1×1»), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
-    <li><b>Ruf und Ruf-Stufen:</b> Ruf gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
+    <li><b>Erfahrung und Stufen:</b> Erfahrung gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
     <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}.</li>
     <li><b>Abzeichen:</b> ${BADGES.length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>

@@ -243,7 +243,9 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z5` (Grundstücke), `b-z4`, `b-z1` (Symmetrie).
 - Neues freiwilliges Thema = neues Modul: `extra:true`, `after:true`, `with:'<Stockwerk-id>'`, `kap`, id in `BUILDS[0].areas`, ein Zertifikat-Abzeichen.
 
-## 4h. Titel und Ruf-Stufen (19.12.2026)
+## 4h. Titel und Stufen (19.12.2026)
+
+- **«Ruf» heisst seit 20.12.2026 «Erfahrung»** (Wunsch der Lehrperson), die Ruf-Stufen heissen nur noch «Stufe 1–8». Im Code bleibt `P.xp`. Alles unten mit «Ruf» meint die Erfahrung.
 
 - **Titel pro Auftrag** (`TITLES`, `titleOf`): Auszubildende/r, dann nach jedem abgeschlossenen Gebäude (der Reihe nach) Junior-Prüfer/in, Bank-Prüfer/in, Logistik-Expert/in, Sicherheits-Chef/in, Plan-Prüfer/in. Er steht unter dem Namen und auf der Profilkarte; das Ergebnis zeigt «Neuer Titel».
 - **Ruf bleibt** für Fleiss (auch Blitzrunde, Aufwärmen, Wartung) und heisst jetzt **Ruf-Stufe 1–8** (`RANKS`, gleiche Grenzen wie früher die Ränge). Shop-Gegenstände mit `r` hängen weiter daran.

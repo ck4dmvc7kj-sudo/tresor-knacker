@@ -38,11 +38,11 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 
 Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und die Ansicht «Lernziele»: alle Lernziele nach Kapiteln mit Stand (im Spiel, teilweise, im Unterricht, noch offen), Tresoren zum Anklicken, Filter und Druck. In der Vorschau steht bei jedem Tresor die Nummer des Lernziels. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.
 
-Dazu: Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Ruf-Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Reiter «1×1» mit Tafel, Wartung und Blitzrunde (60 Sekunden reines 1×1).
+Dazu: Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Erfahrung und Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Reiter «1×1» mit Tafel, Wartung und Blitzrunde (60 Sekunden reines 1×1).
 
 ## Lehrerbereich und Codes
 
-Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag der Firma: Zentrale, Bank, Lagerhaus, Museum und Baubüro. Auf der Karte wählt man das Gebäude oben aus, und die Stockwerke werden in jedem Gebäude ab dem Erdgeschoss gezählt. Öffnet sich ein neues Gebäude, erscheint «Neuer Auftrag». Pro abgeschlossenem Auftrag gibt es einen neuen Titel (Auszubildende/r, Junior-Prüfer/in, Bank-Prüfer/in …); der Ruf zählt daneben als Ruf-Stufe 1–8 und schaltet Ausrüstung frei.
+Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag der Firma: Zentrale, Bank, Lagerhaus, Museum und Baubüro. Auf der Karte wählt man das Gebäude oben aus, und die Stockwerke werden in jedem Gebäude ab dem Erdgeschoss gezählt. Öffnet sich ein neues Gebäude, erscheint «Neuer Auftrag». Pro abgeschlossenem Auftrag gibt es einen neuen Titel (Auszubildende/r, Junior-Prüfer/in, Bank-Prüfer/in …); die Erfahrung zählt daneben als Stufe 1–8 und schaltet Ausrüstung frei.
 
 Auf der Karte steht bei jedem Stockwerk das Kapitel im Lehrmittel (z.B. «Kapitel 2c»).
 
