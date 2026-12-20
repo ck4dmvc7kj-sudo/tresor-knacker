@@ -1158,6 +1158,26 @@ function gV4(){const u='cm';let g,dx,h,s;const rh=Math.random()<.25;
   if(rh){[dx,h,s]=pick(PTRI.filter(t=>t[2]<=10));g=s}else{do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10)}
   const img=parFig(g,dx,h,s,{g:`${g} ${u}`,s:`${s} ${u}`,h:`h = ${h} ${u}`});
   return S(`Wie gross ist die Fläche dieses ${rh?'Rhombus':'Parallelogramms'} (in ${u}²)?`,g*h,g<=10&&h<=10?fk(g,h):[],`A = g · h = ${g} · ${h} = <b>${g*h} ${u}²</b>. Die schräge Seite (${s} ${u}) brauchst du dafür nicht.`,img)}
+/* Umfang: alle Vierecke aus ganzzahligen Seiten, massstabgetreu gezeichnet */
+function quadFromSides(a,b,c,d){for(let t=0;t<40;t++){const e=Math.max(Math.abs(a-b),Math.abs(c-d))+Math.random()*(Math.min(a+b,c+d)-Math.max(Math.abs(a-b),Math.abs(c-d)));
+    const x=(a*a+e*e-b*b)/(2*a),y=Math.sqrt(Math.max(0,e*e-x*x)),f=Math.atan2(y,x)+Math.acos((e*e+d*d-c*c)/(2*e*d)),P=[[0,0],[a,0],[x,y],[d*Math.cos(f),d*Math.sin(f)]];
+    const w=quadAng(P);if(Math.abs(w.reduce((p,q)=>p+q,0)-360)<.01&&w.every(q=>q>=58&&q<=135))return P}return null}
+function gVU(){const t=Math.random(),u=pick(['cm','m']),L=x=>`${x} ${u}`;
+  if(t<.2){let a,b,c,d,P;do{[a,b,c,d]=[R(5,12),R(4,9),R(4,10),R(4,9)];P=new Set([a,b,c,d]).size===4?quadFromSides(a,b,c,d):null}while(!P);
+    return S(`Wie gross ist der Umfang dieses Vierecks (in ${u})?`,a+b+c+d,[],`Alle vier Seiten zusammenzählen: u = ${a} + ${b} + ${c} + ${d} = <b>${L(a+b+c+d)}</b>`,figSvg({P,side:[a,b,c,d].map((x,i)=>({i,t:L(x)}))}))}
+  const r=R(56,70)*Math.PI/180;
+  if(t<.5){const s=R(3,12),sq=t<.28,P=sq?[[0,0],[s,0],[s,s],[0,s]]:[[0,0],[s,0],[s+s*Math.cos(r),s*Math.sin(r)],[s*Math.cos(r),s*Math.sin(r)]];
+    return S(`Wie gross ist der Umfang dieses ${sq?'Quadrats':'Rhombus'} (in ${u})?`,4*s,s<=10?fk(4,s):[],`${sq?'Im Quadrat':'Im Rhombus'} sind alle vier Seiten gleich lang: u = 4 · ${s} = <b>${L(4*s)}</b>`,figSvg({P,side:[{i:0,t:L(s)}]}))}
+  let a,b;do{a=R(4,12);b=R(3,9)}while(a===b);const re=t<.6,P=re?[[0,0],[a,0],[a,b],[0,b]]:[[0,0],[a,0],[a+b*Math.cos(r),b*Math.sin(r)],[b*Math.cos(r),b*Math.sin(r)]];
+  return S(`Wie gross ist der Umfang dieses ${re?'Rechtecks':'Parallelogramms'} (in ${u})?`,2*a+2*b,[],`Gegenüberliegende Seiten sind gleich lang: u = 2 · ${a} + 2 · ${b} = ${2*a} + ${2*b} = <b>${L(2*a+2*b)}</b>`,figSvg({P,side:[{i:0,t:L(a)},{i:1,t:L(b)}]}))}
+/* Umfang und Fläche gemischt: Grundlinie, schräge Seite und Höhe sind angegeben, man muss die richtigen auswählen */
+function gVM(){const u=pick(['cm','m']),area=Math.random()<.5,t=Math.random(),L=x=>`${x} ${u}`;
+  if(t<.2){let a,b;do{a=R(4,10);b=R(3,9)}while(a<=b);const img=figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:[{i:0,t:L(a)},{i:1,t:L(b)}]});
+    return area?S(`Wie gross ist die Fläche dieses Rechtecks (in ${u}²)?`,a*b,fk(a,b),`Fläche = innen: A = ${a} · ${b} = <b>${a*b} ${u}²</b>`,img):S(`Wie gross ist der Umfang dieses Rechtecks (in ${u})?`,2*a+2*b,[],`Umfang = aussen herum: u = 2 · ${a} + 2 · ${b} = <b>${L(2*a+2*b)}</b>`,img)}
+  let g,dx,h,s;const rh=t<.45;if(rh){[dx,h,s]=pick(PTRI.filter(p=>p[2]<=10));g=s}else{do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10||g===s)}
+  const img=parFig(g,dx,h,s,{g:L(g),s:L(s),h:`h = ${L(h)}`}),nm=rh?'Rhombus':'Parallelogramms';
+  return area?S(`Wie gross ist die Fläche dieses ${nm} (in ${u}²)?`,g*h,g<=10&&h<=10?fk(g,h):[],`Fläche = innen: A = g · h = ${g} · ${h} = <b>${g*h} ${u}²</b>. Die schräge Seite (${L(s)}) brauchst du dafür nicht.`,img)
+    :S(`Wie gross ist der Umfang dieses ${nm} (in ${u})?`,2*g+2*s,rh&&s<=10?fk(4,s):[],`Umfang = aussen herum: u = ${rh?`4 · ${s}`:`2 · ${g} + 2 · ${s}`} = <b>${L(2*g+2*s)}</b>. Die Höhe (${L(h)}) brauchst du dafür nicht.`,img)}
 function gV5(){const u='cm';let g,dx,h,s;do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10);const A=g*h;
   if(Math.random()<.5)return S(`Das Parallelogramm hat die Fläche A = ${A} ${u}². Wie gross ist die Höhe h (in ${u})?`,h,g<=10?fk(g,h):[],`A = g · h, also h = A : g = ${A} : ${g} = <b>${h} ${u}</b>`,parFig(g,dx,h,s,{g:`${g} ${u}`,s:'',h:'h = ?',hl:true}));
   return S(`Das Parallelogramm hat die Fläche A = ${A} ${u}². Wie lang ist die Grundlinie g (in ${u})?`,g,g<=10?fk(g,h):[],`A = g · h, also g = A : h = ${A} : ${h} = <b>${g} ${u}</b>`,parFig(g,dx,h,s,{g:'g = ?',s:'',h:`h = ${h} ${u}`}))}
@@ -1471,12 +1491,25 @@ const LK={
     <div class="lex"><b>Beispiel:</b> α = 80°, β = 110°, γ = 95°<br>δ = 360° − 80° − 110° − 95° = <b>75°</b></div>
     <h3>Besondere Vierecke</h3><ol><li><b>Parallelogramm:</b> Gegenüberliegende Winkel sind gleich gross (α = γ). Zwei Nachbarwinkel geben zusammen 180°.</li><li><b>Drachen:</b> Die zwei Winkel neben der Symmetrieachse sind gleich gross (β = δ).</li></ol>
     <p class="mut"><b>Tipp:</b> Zerlege das Viereck mit einer Diagonale in zwei Dreiecke: 2 · 180° = 360°.</p>`,
+  qu:`<h2>Umfang von Vierecken</h2>
+    <p>Der Umfang u ist der Weg <b>einmal aussen herum</b>. Zähle alle vier Seiten zusammen.</p>
+    <div class="lfig">${figSvg({P:[[0,0],[8,0],[10.1,4.5],[2.1,4.5]],side:[{i:0,t:'8 cm'},{i:1,t:'5 cm'},{i:2,t:'8 cm'},{i:3,t:'5 cm'}]})}</div>
+    <h3>Schneller geht es so</h3><ol><li><b>Quadrat und Rhombus:</b> Alle Seiten sind gleich lang, also u = 4 · s.</li><li><b>Rechteck und Rhomboid:</b> Gegenüberliegende Seiten sind gleich lang, also u = 2 · a + 2 · b.</li><li><b>Andere Vierecke:</b> u = a + b + c + d.</li></ol>
+    <div class="lex"><b>Beispiel: a = 8 cm, b = 5 cm</b><br>u = 2 · 8 + 2 · 5 = 16 + 10 = <b>26 cm</b></div>
+    <p class="mut"><b>Tipp:</b> Oft sind nur zwei Seiten angeschrieben. Die anderen zwei gehören trotzdem dazu.</p>`,
   q4:`<h2>Fläche des Parallelogramms</h2>
     <div class="lfig">${parFig(6,2,3,3.6,{g:'g',s:'',h:'h'})}</div>
     <p><b>A = g · h</b>. Die Höhe h steht <b>senkrecht</b> auf der Grundlinie g.</p>
     <p>Warum? Schneide links das Dreieck ab und setze es rechts an. Es entsteht ein Rechteck mit den Seiten g und h.</p>
     <div class="lex"><b>Beispiel: g = 8 cm, h = 5 cm</b><br>A = 8 · 5 = <b>40 cm²</b></div>
     <p class="mut"><b>Achtung:</b> Die schräge Seite brauchst du für die Fläche nicht, nur für den Umfang.</p>`,
+  qm:`<h2>Umfang oder Fläche?</h2>
+    <div class="lfig">${parFig(9,3,4,5,{g:'9 cm',s:'5 cm',h:'h = 4 cm'})}</div>
+    <h3>Umfang: aussen herum</h3><p>Du brauchst die <b>Seiten</b>. Die Höhe brauchst du nicht.</p>
+    <div class="lex">u = 2 · 9 + 2 · 5 = 18 + 10 = <b>28 cm</b></div>
+    <h3>Fläche: innen</h3><p>Du brauchst die Grundlinie und die <b>Höhe</b>. Die schräge Seite brauchst du nicht.</p>
+    <div class="lex">A = 9 · 4 = <b>36 cm²</b></div>
+    <p class="mut"><b>Tipp:</b> Schau auf die Einheit. Beim Umfang steht cm oder m, bei der Fläche cm² oder m².</p>`,
   q5:`<h2>Fehlende Grösse im Parallelogramm</h2>
     <p>Aus A = g · h folgt:</p>
     <div class="lex"><b>h = A : g</b> &nbsp;·&nbsp; <b>g = A : h</b></div>
@@ -1651,7 +1684,9 @@ const AREAS=[
     {id:'q-1', t:'Beschriften: a, b, c, d, α, β …',lk:LK.q1,g:gV1},
     {id:'q-2', t:'Vierecke erkennen',            lk:LK.q2,g:gV2},
     {id:'q-3', t:'Winkel im Viereck',            lk:LK.q3,g:gV3},
-    {id:'q-4', t:'Fläche Parallelogramm: g · h', lk:LK.q4,g:gV4},
+    {id:'q-u', t:'Nur Umfang',                   len:5,lk:LK.qu,g:gVU},
+    {id:'q-4', t:'Nur Fläche: g · h',            len:5,lk:LK.q4,g:gV4},
+    {id:'q-uf',t:'Umfang und Fläche gemischt',   lk:LK.qm,g:gVM},
     {id:'q-5', t:'Fehlende Grösse',              lk:LK.q5,g:gV5},
     {id:'q-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vier')},
   ]},
