@@ -14,7 +14,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Erinnerung Kapitel 8 (Wunsch der Lehrperson, 19.12.2026):** Sobald die Lehrperson im Unterricht bei Kapitel 8 ist (sie meldet sich oder erwähnt Terme/Variablen 2), **von selbst daran erinnern**, dass sie die Aufgaben anschauen und bei Bedarf Beispiele schicken kann: Tresor 5 «Variable beschreiben» (passt die Art der Beschreibung?), Tresor 6 «Zwei Wege, ein Term» (typische Sachsituationen), Tresor 8 «Ausklammern» (immer grösste Zahl? auch Variablen ausklammern?), Modul Gleichungen (Textgleichungen in ihrem Stil). Sagt sie nichts dazu, gefallen ihr die Aufgaben: nichts ändern.
 
-**Erinnerung Kapitel 7, Teil 2 (Wunsch der Lehrperson, 19.12.2026):** Die Lehrperson hat Teil 1 ihrer Broschüre zum selbstorganisierten Lernen in Kapitel 7 (7b: Parallelogramme, Dreiecke) geschickt. **Teil 2 fehlt noch.** Zu Beginn einer neuen Unterhaltung **von selbst daran erinnern**, dass sie ihn schicken kann, bis er da ist. Dann wie bei Teil 1 prüfen: Menge, Fehler in den Lösungen, Abgleich mit dem Baubüro. Die Lernkarten ersetzen ihre Tutorials, mehr Übungen braucht es nicht.
+**Kapitel 7, Broschüren (berichtigt am 20.12.2026):** Die Lehrperson hat beide Broschüren zum selbstorganisierten Lernen geschickt: 7a (Rechteck, Quadrat, zusammengesetzte Figuren) und «7b Teil 1» (Parallelogramme, Dreiecke). Was sie als «Teil 2» vermisste, war 7a. Die Erinnerung ist damit erledigt. Im Ordner liegt kein «7b Teil 2»; ob es einen gibt, weiss nur sie. Die Lernkarten ersetzen ihre Tutorials, mehr Übungen braucht es nicht.
 
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
