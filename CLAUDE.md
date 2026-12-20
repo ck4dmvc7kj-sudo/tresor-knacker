@@ -18,7 +18,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Lernziele abgeglichen (20.12.2026):** Die Ansicht «Lernziele» im Lehrerbereich (Abschnitt 4p) zeigt alle Lernziele mit ihrem Stand. Die frühere Erinnerung ist damit erledigt. **Bei jedem neuen oder geänderten Tresor `GOALS` nachführen** (Stand, Tresor-`id`, Bemerkung).
 
-**Stand Kapitel (20.12.2026):** Kapitel 9b ist gebaut (Abschnitt 4q), damit ist kein Lernziel mehr «Noch offen». Vorgeschlagen, noch nicht bestellt: Abziehen mit Dreiecken (7b.9), Gleichung aufstellen (8b.1). Idee der Lehrperson: Kapitel 1 (Kongruenzabbildungen) könnte man in der Zentrale noch als Modul einfügen.
+**Stand Kapitel (20.12.2026):** Kapitel 9b ist gebaut (Abschnitt 4q), damit ist kein Lernziel mehr «Noch offen». Vorgeschlagen, noch nicht bestellt: Abziehen mit Dreiecken (7b.9), Gleichung aufstellen (8b.1). Kapitel 1 ist als Modul in der Zentrale gebaut (Abschnitt 4r); die Lehrperson schaut danach alles an und gibt Feedback.
 
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
@@ -195,11 +195,11 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 55 / 22 / 31 / 0, zusammen 108.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 61 / 32 / 36 / 0, zusammen 129.
 - **Kapitel zum Auf- und Zuklappen** (Wunsch der Lehrperson, 20.12.2026): zugeklappt stehen Titel und Anzahl pro Stand. `GF.op` merkt sich, was offen ist; beim Wählen eines Kapitels und beim Drucken klappt es von selbst auf.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
-- **Entscheide:** Prozente bleiben bei 3b (3b.6 bis 3b.8), obwohl sie in ihrer Datei ein eigener Titel sind. Begriffe Term und Variable (2b.1) weglassen. Kapitel 1 und 5 nicht in der Liste.
+- **Entscheide:** Prozente bleiben bei 3b (3b.6 bis 3b.8), obwohl sie in ihrer Datei ein eigener Titel sind. Begriffe Term und Variable (2b.1) weglassen. Kapitel 5 nicht in der Liste (Kapitel 1 seit 20.12.2026 drin, aus «Lernziele 1.docx»).
 
 ## 4q. Kapitel 9b: Volumen und Oberfläche (20.12.2026)
 
@@ -209,13 +209,21 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Weggelassen:** 9a (skizzieren, bauen, Bauanleitung) und Excel.
 - `koer` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 
+## 4r. Kapitel 1: Symmetrie und Spiegeln (20.12.2026)
+
+- Freiwilliges Modul `kong` in der Zentrale (`with:'grund'`, also von Anfang an offen, weil Kapitel 1 zuerst unterrichtet wird; kein Code), `len:6`, Prüfung 10, Zertifikat `b-z1`. Der Knopf «Weiter» schlägt zuerst Pflichttresore vor (`curLevel`).
+- Tresore `ks-1` bis `ks-7`, `ks-ex`, Lernkarten `LK.k1` bis `LK.k7`: Achsensymmetrie, Drehsymmetrie und Drehwinkel, Punktsymmetrie, Begriffe, an der Achse spiegeln, am Zentrum spiegeln, Achse und Zentrum finden.
+- Figuren `SYF`/`SYM`: Achsen (`axesOf`) und Drehungen (`rotOf`) werden aus den Ecken berechnet. Neue Figur = nur Ecken eintragen.
+- Spiegeln im Häuschengitter **ohne Koordinaten** (`gp.plain`), weil 6b erst später kommt. Beschriftungen suchen sich dort selbst einen freien Platz (`free`).
+- **Weggelassen:** Konstruieren, Skizzieren, Tangram, Drehwinkel messen.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
 - Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code.
 - Neu geöffnete Module: Ergebnis zeigt «Neues Weiterbildungsmodul» und den Knopf «Zur Weiterbildung», die Zentrale hat in der Leiste «Neu», das Modul ein «Neu»-Schild, bis die Zentrale angezeigt wurde (`P.seenM`).
 - Übersicht (`modStat`): In der Gebäude-Leiste steht bei der Zentrale «Erledigt · N Module offen», solange geöffnete Module nicht fertig sind; unter «Weiterbildung» stehen abgeschlossen / offen / noch gesperrt.
-- Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z5` (Grundstücke), `b-z4`.
+- Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z5` (Grundstücke), `b-z4`, `b-z1` (Symmetrie).
 - Neues freiwilliges Thema = neues Modul: `extra:true`, `after:true`, `with:'<Stockwerk-id>'`, `kap`, id in `BUILDS[0].areas`, ein Zertifikat-Abzeichen.
 
 ## 4h. Titel und Ruf-Stufen (19.12.2026)

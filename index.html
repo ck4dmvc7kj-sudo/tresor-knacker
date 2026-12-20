@@ -652,15 +652,26 @@ const GW=340,GP=22;
 /* Gitter: gp={R, pts:[{x,y,l,ok}], poly:[[x,y]..], poly2:[[x,y]..], ax:'x'|'y'|'o'}; tap = angetippter Punkt */
 function gridSvg(gp,tap,live){const m=gp.R||5,u=(GW-2*GP)/(2*m),X=x=>GP+(x+m)*u,Y=y=>GP+(m-y)*u;let g='';
   for(let i=-m;i<=m;i++){g+=`<line x1="${X(i)}" y1="${Y(-m)}" x2="${X(i)}" y2="${Y(m)}" stroke="currentColor" stroke-opacity=".16"/><line x1="${X(-m)}" y1="${Y(i)}" x2="${X(m)}" y2="${Y(i)}" stroke="currentColor" stroke-opacity=".16"/>`;
-    if(i)g+=`<text x="${X(i)}" y="${Y(0)+17}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".85">${fmt(i)}</text><text x="${X(0)-5}" y="${Y(i)+4.5}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".85">${fmt(i)}</text>`}
-  const hx=gp.ax==='x',hy=gp.ax==='y';
+    if(i&&!gp.plain)g+=`<text x="${X(i)}" y="${Y(0)+17}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".85">${fmt(i)}</text><text x="${X(0)-5}" y="${Y(i)+4.5}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".85">${fmt(i)}</text>`}
+  const hx=gp.ax==='x',hy=gp.ax==='y';if(!gp.plain){
   g+=`<line x1="${X(-m)-8}" y1="${Y(0)}" x2="${X(m)+10}" y2="${Y(0)}" stroke="${hx?'#ff9f43':'currentColor'}" stroke-width="${hx?4:2}"/><path d="M${X(m)+14} ${Y(0)}l-8-4v8Z" fill="currentColor"/><text x="${X(m)+10}" y="${Y(0)-8}" font-size="13" fill="currentColor">x</text>`;
   g+=`<line x1="${X(0)}" y1="${Y(-m)+8}" x2="${X(0)}" y2="${Y(m)-10}" stroke="${hy?'#ff9f43':'currentColor'}" stroke-width="${hy?4:2}"/><path d="M${X(0)} ${Y(m)-14}l-4 8h8Z" fill="currentColor"/><text x="${X(0)+8}" y="${Y(m)-6}" font-size="13" fill="currentColor">y</text>`;
-  g+=`<text x="${X(0)-5}" y="${Y(0)+16}" text-anchor="end" font-size="13" fill="currentColor">0</text>`;
+  g+=`<text x="${X(0)-5}" y="${Y(0)+16}" text-anchor="end" font-size="13" fill="currentColor">0</text>`}
   if(gp.ax==='o')g+=`<circle cx="${X(0)}" cy="${Y(0)}" r="7" fill="none" stroke="#ff9f43" stroke-width="3"/>`;
   const poly=(ps,col,dash)=>`<polygon points="${ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="6 4"':''}/>`;
   if(gp.poly)g+=poly(gp.poly,'#d9a441');if(gp.poly2)g+=poly(gp.poly2,'#46f08c',true);
-  for(const p of gp.pts||[]){const c=p.ok?'#46f08c':'#d9a441';g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${c}" stroke="#000" stroke-opacity=".4"/>`;if(p.l)g+=`<text x="${X(p.x)+8}" y="${Y(p.y)-8}" font-size="15" fill="${c}">${p.l}</text>`}
+  /* Kapitel 1: ln = Achse, lns = [[Linie, Name]…], open = offene Figur, seg = Verbindung, z = Zentrum */
+  /* freier Platz für eine Beschriftung: möglichst weit weg von allen Linien und Punkten (nur Kapitel 1) */
+  const segs=[],dots=(gp.pts||[]).map(p=>[X(p.x),Y(p.y)]),px=p=>[X(p[0]),Y(p[1])];if(gp.plain){for(const P of[gp.poly,gp.poly2])if(P)P.forEach((p,i)=>segs.push([px(p),px(P[(i+1)%P.length])]));if(gp.open)gp.open.slice(1).forEach((p,i)=>segs.push([px(gp.open[i]),px(p)]));for(const q of[gp.seg,gp.seg2,gp.ln,...(gp.lns||[]).map(l=>l[0])])if(q)segs.push(q.map(px))}
+  const dSeg=([x,y],[a,b])=>{const dx=b[0]-a[0],dy=b[1]-a[1],t=Math.max(0,Math.min(1,((x-a[0])*dx+(y-a[1])*dy)/(dx*dx+dy*dy||1)));return Math.hypot(x-a[0]-t*dx,y-a[1]-t*dy)};
+  const free=cs=>{let b=null,bd=-1;for(const c of cs){if(c[0]<9||c[1]<9||c[0]>GW-9||c[1]>GW-9)continue;const d=Math.min(22,...segs.map(q=>dSeg(c,q)),...dots.map(p=>Math.hypot(p[0]-c[0],p[1]-c[1])-4));if(d>bd+.5){bd=d;b=c}}if(b)dots.push(b);return b||cs[0]};
+  const txt=([x,y],l,z,c)=>`<text x="${x.toFixed(1)}" y="${(y+z*.36).toFixed(1)}" text-anchor="middle" font-size="${z}" fill="${c}">${l}</text>`,round=(x,y)=>[18,22].flatMap(r=>Array.from({length:16},(_,i)=>[x+r*Math.cos(i*Math.PI/8-.8),y+r*Math.sin(i*Math.PI/8-.8)]));
+  const line=([p,q],o)=>`<path d="M${X(p[0])} ${Y(p[1])}L${X(q[0])} ${Y(q[1])}" ${o}/>`;
+  if(gp.open)g+=`<polyline points="${gp.open.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>`;
+  for(const q of [gp.seg,gp.seg2])if(q)g+=line(q,'stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"');
+  if(gp.ln)g+=line(gp.ln,'stroke="#ff9f43" stroke-width="3.5" stroke-dasharray="10 5"');
+  for(const[q,l]of gp.lns||[]){const a=px(q[0]),b=px(q[1]),n=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/n,(b[1]-a[1])/n];g+=line(q,'stroke="#ff9f43" stroke-width="3" stroke-dasharray="10 5"')+txt(free([10,n-10,28,n-28,48,n-48].flatMap(t=>[13,-13].map(h=>[a[0]+u[0]*t-u[1]*h,a[1]+u[1]*t+u[0]*h]))),l,18,'#ff9f43')}
+  for(const p of gp.pts||[]){const c=p.z?'#ff9f43':p.ok?'#46f08c':'#d9a441';g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${c}" stroke="#000" stroke-opacity=".4"/>`;if(p.l&&gp.plain)g+=txt(free(round(X(p.x),Y(p.y))),p.l,15,c);else if(p.l)g+=`<text x="${X(p.x)+8}" y="${Y(p.y)-8}" font-size="15" fill="${c}">${p.l}</text>`}
   if(tap)g+=`<circle cx="${X(tap[0])}" cy="${Y(tap[1])}" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M${X(tap[0])-14} ${Y(tap[1])}h28M${X(tap[0])} ${Y(tap[1])-14}v28" stroke="currentColor" stroke-width="2"/>`;
   return `<svg viewBox="0 0 ${GW} ${GW}" ${SVGF}${live?' data-grid="1"':''} aria-hidden="true">${g}</svg>`}
 const cp=(x,y)=>`(${fmt(x)} | ${fmt(y)})`;
@@ -1424,6 +1435,95 @@ function kanteQ(){const u=UV(),k=Math.random()<.15?pick([7,8,9]):pick([2,3,4,5,6
 function seiteQ(){const u=UV(),d=[R(3,10),R(2,6),R(2,9)];if(d[0]*d[1]>60||d[0]===d[1]&&d[1]===d[2])return seiteQ();const i=R(0,2),V=d[0]*d[1]*d[2],[x,y]=d.filter((_,j)=>j!==i),N=['a','b','c'],l=d.map((v,j)=>j===i?`${N[j]} = ?`:`${v} ${u}`);
   return S(`Der Quader hat das Volumen V = ${V} ${u}³. Wie lang ist die Seite ${N[i]} (in ${u})?`,d[i],fk(x,y),`Zuerst die zwei bekannten Seiten: ${x} · ${y} = ${x*y}. Dann ${N[i]} = V : ${x*y} = ${V} : ${x*y} = <b>${d[i]} ${u}</b>. Probe: ${d.join(' · ')} = ${V}`,boxSvg(...d,...l))}
 
+/* ---------- Kapitel 1: Kongruenzabbildungen (Weiterbildungsmodul) ---------- */
+const DEG=Math.PI/180,ring=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat(),pol=(r,w)=>[r*Math.cos(w*DEG),r*Math.sin(w*DEG)];
+const regP=n=>ring(n,i=>[pol(1,90+i*360/n)]),starP=(n,r)=>ring(n,i=>[pol(1,90+i*360/n),pol(r,90+(i+.5)*360/n)]),windP=n=>ring(n,i=>[pol(1,90+i*360/n),pol(.5,90+(i+.06)*360/n)]);
+/* Figuren: Achsen und Drehungen werden aus den Ecken berechnet (axesOf, rotOf), nicht von Hand eingetragen */
+const SYF=[regP(3),regP(4),regP(5),regP(6),regP(8),starP(4,.42),starP(5,.42),starP(6,.55),starP(3,.3),
+  [[0,0],[5,0],[5,3],[0,3]],[[0,-3],[2,0],[0,3],[-2,0]],[[0,0],[5,0],[6.6,2.8],[1.6,2.8]],[[0,0],[4,0],[6,3],[2,3]],[[0,-3],[1.9,.7],[0,2],[-1.9,.7]],[[0,0],[6,0],[4.6,3],[1.4,3]],[[0,0],[4,0],[2,5]],
+  [[0,1],[3,1],[3,0],[5,2],[3,4],[3,3],[0,3]],[[1,0],[2,0],[2,1],[3,1],[3,2],[2,2],[2,3],[1,3],[1,2],[0,2],[0,1],[1,1]],[[0,0],[3,0],[3,1],[2,1],[2,3],[4,3],[4,4],[1,4],[1,1],[0,1]],[[0,0],[4,0],[4,1],[1,1],[1,3],[0,3]],[[0,0],[5,.4],[4,3],[1,2.4]],
+  [[0,0],[3,0],[3,1],[4,1],[4,2],[1,2],[1,1],[0,1]],[[0,0],[3,0],[3,1],[2,1],[2,3],[3,3],[3,4],[0,4],[0,3],[1,3],[1,1],[0,1]],[[0,0],[4,0],[4,1],[2.5,1],[2.5,4],[1.5,4],[1.5,1],[0,1]],windP(3),windP(4),windP(5),windP(6),windP(8)];
+const mid0=P=>{const n=P.length,m=[0,1].map(k=>P.reduce((s,p)=>s+p[k],0)/n);return P.map(p=>[p[0]-m[0],p[1]-m[1]])};
+const sameP=(P,Q)=>P.every(p=>Q.some(q=>Math.hypot(p[0]-q[0],p[1]-q[1])<.01));
+const mirA=([x,y],w)=>{const c=Math.cos(2*w*DEG),s=Math.sin(2*w*DEG);return[x*c+y*s,x*s-y*c]}; /* Spiegelung an der Geraden durch die Mitte mit Winkel w */
+/* mögliche Achsen: durch die Mitte und eine Ecke oder eine Seitenmitte */
+function candA(P){const n=P.length,o=[];P.forEach((p,i)=>{const q=P[(i+1)%n];for(const v of[p,[(p[0]+q[0])/2,(p[1]+q[1])/2]]){if(Math.hypot(...v)<.05)continue;const w=((Math.atan2(v[1],v[0])/DEG)%180+180)%180;if(!o.some(u=>{const d=Math.abs(u-w);return d<.5||d>179.5}))o.push(w)}});return o}
+const axesOf=P=>candA(P).filter(w=>sameP(P.map(p=>mirA(p,w)),P));
+const rotOf=P=>{for(let n=12;n>1;n--)if(sameP(rotP(P,360/n),P))return n;return 1};
+const SYM=SYF.map(P=>{const Q=mid0(P),m=Math.max(...Q.map(p=>Math.hypot(...p))),N=Q.map(p=>p.map(v=>v/m)),ax=axesOf(N);return{P:N,ax,no:candA(N).filter(w=>!ax.includes(w)),n:rotOf(N)}});
+/* o.ax = Achsen (Winkel), o.rot = ganze Figur drehen, o.ct = Drehpunkt, o.w = Drehwinkel einzeichnen */
+function symSvg(F,o={}){const r=82,t=o.rot||0,P=rotP(F.P,t),X=([x,y])=>`${(170+x*r).toFixed(1)},${(105-y*r).toFixed(1)}`;let g=`<polygon points="${P.map(X).join(' ')}" fill="${WG}" fill-opacity=".3" stroke="${WG}" stroke-width="3" stroke-linejoin="round"/>`;
+  for(const w of o.ax||[]){const a=pol(1.2,w+t),b=[-a[0],-a[1]];g+=`<path d="M${X(a)}L${X(b)}" stroke="currentColor" stroke-width="2.5" stroke-dasharray="8 5"/>`}
+  if(o.w){const a=pol(1.1,90+t),b=pol(1.1,90+t-o.w),c=pol(.42,90+t),d=pol(.42,90+t-o.w);g+=`<path d="M${X(a)}L170,105L${X(b)}" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="5 4"/><path d="M${X(c)}A${.42*r} ${.42*r} 0 ${o.w>180?1:0} 1 ${X(d)}" fill="none" stroke="currentColor" stroke-width="2.5"/>`}
+  if(o.ct||o.w)g+='<circle cx="170" cy="105" r="5" fill="currentColor"/>';
+  return `<svg viewBox="0 0 340 210" ${SVGF} aria-hidden="true">${g}</svg>`}
+const axN=n=>n===0?'keine Symmetrieachse':n===1?'1 Symmetrieachse':n+' Symmetrieachsen',rotR=()=>pick([0,0,0,15,-20,30]);
+/* 1 Achsensymmetrie */
+function aSymQ(){const r=Math.random(),rot=rotR();
+  if(r<.5){const F=pick(SYM.filter(f=>f.ax.length<=6)),n=F.ax.length;return S('Wie viele Symmetrieachsen hat diese Figur?',n,[],n?`Faltest du entlang der Achse, liegen beide Hälften genau aufeinander. Die Figur hat <b>${axN(n)}</b>.${symSvg(F,{rot,ax:F.ax})}`:`Egal, wie du faltest: Die Hälften passen nie genau aufeinander. Die Figur hat <b>${axN(0)}</b>, also 0.`,symSvg(F,{rot}))}
+  const yes=r<.72,F=pick(SYM.filter(f=>yes?f.ax.length:f.no.length)),w=pick(yes?F.ax:F.no);
+  return JN('Ist die gestrichelte Linie eine Symmetrieachse?',yes,yes?'<b>Ja</b>. Faltest du entlang der Linie, liegen beide Hälften genau aufeinander.':`<b>Nein</b>. Faltest du entlang der Linie, passen die Hälften nicht aufeinander. ${F.ax.length?`Richtig sind diese Achsen:${symSvg(F,{rot,ax:F.ax})}`:'Diese Figur hat gar keine Symmetrieachse.'}`,symSvg(F,{rot,ax:[w]}))}
+/* 2 Drehsymmetrie */
+function dSymQ(){const r=Math.random(),rot=rotR();
+  if(r<.35){const yes=Math.random()<.5,F=pick(SYM.filter(f=>(f.n>1)===yes));return JN('Ist diese Figur drehsymmetrisch?',yes,yes?`<b>Ja</b>. Nach einer Drehung um ${360/F.n}° sieht sie wieder gleich aus.`:'<b>Nein</b>. Erst nach einer ganzen Drehung (360°) sieht sie wieder gleich aus.',symSvg(F,{rot,ct:true}))}
+  if(r<.8){const n=pick([2,3,4,5,6,8]),F=pick(SYM.filter(f=>f.n===n));return S('Wie gross ist der kleinste Drehwinkel (in °)?',360/n,[],`Bei einer ganzen Drehung passt die Figur ${n}-mal auf sich selbst: 360° : ${n} = <b>${360/n}°</b>${symSvg(F,{rot,w:360/n})}`,symSvg(F,{rot,ct:true}))}
+  const n=pick([2,3,4,5,6,8,9,10,12]);return S(`Der kleinste Drehwinkel einer Figur ist ${360/n}°. Wie oft passt sie bei einer ganzen Drehung auf sich selbst?`,n,[],`Eine ganze Drehung hat 360°: 360 : ${360/n} = <b>${n}</b>`)}
+/* 3 Punktsymmetrie und Vergleich */
+function pSymQ(){const rot=rotR();
+  if(Math.random()<.5){const yes=Math.random()<.5,F=pick(SYM.filter(f=>(f.n%2===0)===yes));return JN('Ist diese Figur punktsymmetrisch?',yes,yes?'<b>Ja</b>. Nach einer halben Drehung (180°) sieht sie wieder gleich aus.':`<b>Nein</b>. Auf den Kopf gestellt (180° gedreht) sieht sie anders aus.${F.n>1?` Sie ist aber drehsymmetrisch mit ${360/F.n}°.`:''}`,symSvg(F,{rot,ct:true}))}
+  const L=['nur achsensymmetrisch','nur punktsymmetrisch','beides','keines von beidem'],k=R(0,3),F=pick(SYM.filter(f=>(f.ax.length?f.n%2===0?2:0:f.n%2===0?1:3)===k));
+  return C('Ist diese Figur achsensymmetrisch, punktsymmetrisch oder beides?',L[k],L,`Achsen: ${F.ax.length?axN(F.ax.length):'keine'}. Halbe Drehung (180°): ${F.n%2?'passt nicht':'passt'}. Also <b>${L[k]}</b>.${F.n%2&&F.n>1?` Drehsymmetrisch ist sie trotzdem, mit ${360/F.n}°.`:''}${F.ax.length?symSvg(F,{rot,ax:F.ax}):''}`,true,symSvg(F,{rot}))}
+/* 4 Begriffe und Merkmale */
+function begSvg(z,m){const T=(x,y,t,h)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="18" fill="${h?WG:'currentColor'}">${t}</text>`,tri=(p,h)=>`<polygon points="${p.map(v=>v.join(',')).join(' ')}" fill="${h?WG:'currentColor'}" fill-opacity="${h?.45:.12}" stroke="${h?WG:'currentColor'}" stroke-width="2.5" stroke-linejoin="round"/>`;
+  const A=[[60,150],[125,130],[80,50]],f=z?([x,y])=>[340-x,200-y]:([x,y])=>[340-x,y],B=A.map(f),dot=(p,h)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${h?8:5}" fill="${h?WG:'currentColor'}"/>`;
+  return `<svg viewBox="0 0 340 206" ${SVGF} aria-hidden="true">${z?'':`<path d="M170 8V196" stroke="${m==='ax'?WG:'currentColor'}" stroke-width="${m==='ax'?6:2.5}" stroke-dasharray="${m==='ax'?'':'8 5'}"/>`}${tri(A,m==='of')}${tri(B,m==='bf')}${z?`<path d="M${A[2]}L${B[2]}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>`+dot([170,100],m==='z')+T(186,94,'Z',m==='z'):''}${dot(A[2],m==='op')}${dot(B[2],m==='bp')}${T(64,44,'A',m==='op')}${T(B[2][0]+18,B[2][1]+(z?18:-4),"A'",m==='bp')}</svg>`}
+const MB=['Spiegelachse','Spiegelzentrum','Originalpunkt','Bildpunkt','Originalfigur','Bildfigur'];
+const BGQ=[
+  ()=>[false,'ax','Spiegelachse','An der Spiegelachse (auch Symmetrieachse) wird gespiegelt.'],()=>[true,'z','Spiegelzentrum','Am Spiegelzentrum Z (auch Symmetriezentrum) wird gespiegelt.'],
+  z=>[z,'op','Originalpunkt','A ist der Punkt vor dem Spiegeln.'],z=>[z,'bp','Bildpunkt',"A' (mit Strich) ist der Punkt nach dem Spiegeln."],z=>[z,'of','Originalfigur','Das ist die Figur vor dem Spiegeln.'],z=>[z,'bf','Bildfigur','Das ist die Figur nach dem Spiegeln.']];
+const BGT=[ /* [Bild: 0 Achse, 1 Punkt, null keines, Frage, Antwort, falsche, Erklärung] */
+  [0,"Achsenspiegelung: Wie liegt die Verbindung von A nach A' zur Spiegelachse?",'senkrecht',['parallel','schräg'],'Die Verbindung steht im rechten Winkel zur Achse.'],
+  [0,"Achsenspiegelung: Wie weit sind A und A' von der Spiegelachse entfernt?",'gleich weit',['A ist näher',"A' ist näher"],'Die Achse halbiert die Verbindung.'],
+  [0,'Achsenspiegelung: Was passiert mit einem Punkt, der auf der Spiegelachse liegt?','Er bleibt am gleichen Ort.',['Er wird verdoppelt.','Er kommt auf die andere Seite.'],'Sein Abstand zur Achse ist 0.'],
+  [1,"Punktspiegelung: Wo liegt das Spiegelzentrum Z auf der Verbindung von A nach A'?",'genau in der Mitte',['näher bei A',"näher bei A'"],"A und A' sind gleich weit von Z entfernt."],
+  [1,'Punktspiegelung: Welche Drehung um Z gibt das gleiche Bild?','180°',['90°','120°','360°'],'Eine Punktspiegelung ist eine halbe Drehung.'],
+  [1,'Punktspiegelung: Wie liegen eine Strecke und ihre Bildstrecke zueinander?','parallel',['senkrecht','Sie kreuzen sich immer.'],'Bei einer halben Drehung bleibt die Richtung der Strecke gleich.'],
+  [null,'Original und Bild haben die gleiche Form und die gleiche Grösse. Wie heisst das?','kongruent',['senkrecht','parallel','drehsymmetrisch'],'Kongruent heisst deckungsgleich: Die Figuren passen genau aufeinander.'],
+  [null,'Welches Wort bedeutet das Gleiche wie «kongruent»?','deckungsgleich',['spiegelverkehrt','rechtwinklig','gleich gefärbt'],'Kongruente Figuren decken sich genau, wenn man sie aufeinanderlegt.'],
+  [null,'Was bleibt beim Spiegeln immer gleich?','Längen und Winkel',['der Ort der Figur','die Farbe der Achse'],'Original und Bild sind kongruent, also gleich gross und gleich geformt.']];
+function begQ(){if(Math.random()<.45){const[z,m,a,h]=pick(BGQ)(Math.random()<.5),no=shuf(MB.filter(x=>x!==a&&x!==(z?'Spiegelachse':'Spiegelzentrum')));return C('Was ist gelb markiert?',a,no.slice(0,3),`Das ist: <b>${a}</b>. ${h}`,false,begSvg(z,m))}
+  const[b,q,a,no,h]=pick(BGT);return C(q,a,no,`<b>${a}</b>. ${h}`,false,b===null?undefined:begSvg(!!b))}
+/* Spiegeln im Häuschengitter, ohne Koordinaten (Kapitel 6b kommt später). Achse [typ, m]: v x = m, h y = m, d y = x + m, e y = −x + m */
+const AXF={v:(p,m)=>[2*m-p[0],p[1]],h:(p,m)=>[p[0],2*m-p[1]],d:(p,m)=>[p[1]-m,p[0]+m],e:(p,m)=>[m-p[1],m-p[0]]};
+const axL=([t,m])=>t==='v'?[[m,-5],[m,5]]:t==='h'?[[-5,m],[5,m]]:t==='d'?[[Math.max(-5,-5-m),Math.max(-5,-5-m)+m],[Math.min(5,5-m),Math.min(5,5-m)+m]]:[[Math.max(-5,m-5),m-Math.max(-5,m-5)],[Math.min(5,m+5),m-Math.min(5,m+5)]];
+/* Dreieck ganz auf einer Seite der Achse; Zentrum nicht im Dreieck */
+const oneS=(T,t,m)=>{const v=T.map(([x,y])=>Math.sign(t==='v'?x-m:t==='h'?y-m:t==='d'?y-x-m:x+y-m));return v[0]!==0&&v.every(a=>a===v[0])};
+const zOut=(T,z)=>area2(T[0],T[1],z)+area2(T[1],T[2],z)+area2(T[2],T[0],z)>area2(...T);
+const inG=ps=>ps.every(p=>Math.abs(p[0])<=5&&Math.abs(p[1])<=5),eqP=(p,q)=>p[0]===q[0]&&p[1]===q[1],gPt=()=>[R(-5,5),R(-5,5)],LABC=['A','B','C'];
+const area2=(a,b,c)=>Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]));
+const triG=()=>{let T;do{const a=gPt();T=[a,[a[0]+R(1,3),a[1]+R(-2,2)],[a[0]+R(-2,2),a[1]+R(1,3)]]}while(!inG(T)||area2(...T)<3);return T};
+const ptsL=(T,s='',ok)=>T.map((p,i)=>({x:p[0],y:p[1],l:LABC[i]+s,ok})),GT=(q,a,gp,h,sol)=>({...TP(q,a,gp,h+gridSvg({...gp,...sol,pts:[...(gp.pts||[]),...(sol?.pts||[{x:a[0],y:a[1],ok:true}])]})),sol:'Schau dir das Bild an'});
+/* 5 an der Achse */
+function achsQ(){const t=pick(['v','v','h','h','d','e']),f=p=>AXF[t](p,m);let m;const r=Math.random();
+  const how=t==='v'||t==='h'?'Gehe von jedem Punkt senkrecht zur Achse und auf der anderen Seite gleich viele Häuschen weiter.':'Gehe von jedem Punkt senkrecht zur schrägen Achse, also diagonal durch die Häuschen, und auf der anderen Seite gleich weit.';
+  if(r<.35){let a;do{m=t==='v'||t==='h'?R(-2,2):R(-2,2);a=gPt()}while(!inG([f(a)])||eqP(a,f(a)));const b=f(a);return GT("Spiegle A an der gestrichelten Achse. Tippe dort, wo A' liegt.",b,{plain:true,ln:axL([t,m]),pts:[{x:a[0],y:a[1],l:'A'}]},how,{pts:[{x:b[0],y:b[1],l:"A'",ok:true}]})}
+  if(r<.75){let T,B;do{m=R(-1,1);T=triG();B=T.map(f)}while(!inG(B)||!oneS(T,t,m));const i=R(0,2);return GT(`Das Dreieck wird an der Achse gespiegelt. Tippe dort, wo ${LABC[i]}' liegt.`,B[i],{plain:true,ln:axL([t,m]),poly:T,pts:ptsL(T)},how,{poly2:B,pts:ptsL(B,"'",true)})}
+  /* Figur ergänzen: zwei Punkte auf der Achse (senkrecht oder waagrecht), zwei Paare daneben, eine Ecke fehlt */
+  m=R(-1,1);const u=R(1,3),v=R(1,4),fl=Math.random()<.5,P=[[0,4],[-u,R(1,2)],[-v,R(-2,-1)],[0,-4],[v,0],[u,0]];P[4][1]=P[2][1];P[5][1]=P[1][1];const k=pick([1,2,4,5]),Q=P.map(([x,y])=>fl?[y,x+m]:[x+m,y]),a=Q[k],ln=axL([fl?'h':'v',m]),open=[1,2,3,4,5].map(i=>Q[(k+i)%6]);
+  return GT('Die Figur soll achsensymmetrisch werden. Tippe dort, wo die fehlende Ecke liegt.',a,{plain:true,ln,open},'Suche die Ecke gegenüber. Die fehlende Ecke ist auf der anderen Seite der Achse gleich weit weg.',{poly2:Q})}
+/* 6 am Zentrum */
+function zentQ(){const r=Math.random(),how='Verbinde den Punkt mit Z und gehe über Z hinaus gleich weit: gleich viele Häuschen zur Seite und gleich viele nach oben oder unten.';let z;const f=p=>[2*z[0]-p[0],2*z[1]-p[1]],Zp=()=>({x:z[0],y:z[1],l:'Z',z:true});
+  if(r<.35){let a;do{z=[R(-2,2),R(-2,2)];a=gPt()}while(!inG([f(a)])||eqP(a,z)||Math.hypot(a[0]-z[0],a[1]-z[1])<2);const b=f(a);return GT("Spiegle A am Zentrum Z. Tippe dort, wo A' liegt.",b,{plain:true,pts:[Zp(),{x:a[0],y:a[1],l:'A'}]},how,{pts:[{x:b[0],y:b[1],l:"A'",ok:true}],seg:[a,b]})}
+  if(r<.75){let T,B;do{z=[R(-1,1),R(-1,1)];T=triG();B=T.map(f)}while(!inG(B)||!zOut(T,z));const i=R(0,2);return GT(`Das Dreieck wird am Zentrum Z gespiegelt. Tippe dort, wo ${LABC[i]}' liegt.`,B[i],{plain:true,poly:T,pts:[Zp(),...ptsL(T)]},how,{poly2:B,pts:ptsL(B,"'",true),seg:[T[i],B[i]]})}
+  z=[R(-1,1),R(-1,1)];const H=[[R(3,4),R(0,1)],[R(1,2),R(2,3)],[-R(1,3),R(2,4)]],P=[...H,...H.map(p=>[-p[0],-p[1]])].map(p=>[p[0]+z[0],p[1]+z[1]]),k=R(0,5);
+  return GT('Die Figur soll punktsymmetrisch werden. Tippe dort, wo die fehlende Ecke liegt.',P[k],{plain:true,open:[1,2,3,4,5].map(i=>P[(k+i)%6]),pts:[Zp()]},'Die fehlende Ecke liegt der Ecke gegenüber, auf der anderen Seite von Z und gleich weit weg.',{poly2:P,seg:[P[k],P[(k+3)%6]]})}
+/* 7 Achse oder Zentrum finden */
+function findQ(){if(Math.random()<.5){let T,B,z;do{z=[R(-1,1),R(-1,1)];T=triG();B=T.map(p=>[2*z[0]-p[0],2*z[1]-p[1]])}while(!inG(B)||!zOut(T,z));
+    return GT('Das grüne Dreieck ist das Bild einer Punktspiegelung. Tippe dort, wo das Spiegelzentrum Z liegt.',z,{plain:true,poly:T,poly2:B,pts:[...ptsL(T),...ptsL(B,"'",true)]},"Verbinde A mit A' und B mit B'. Wo sich die Verbindungen kreuzen, genau in der Mitte, liegt Z.",{pts:[{x:z[0],y:z[1],l:'Z',z:true}],seg:[T[0],B[0]],seg2:[T[1],B[1]]})}
+  let T,B,m,t;do{t=pick(['v','h','d','e']);m=t==='v'||t==='h'?R(-1,1):R(-2,2);T=triG();B=T.map(p=>AXF[t](p,m))}while(!inG(B)||!oneS(T,t,m));
+  const alt=t==='v'||t==='h'?[[t,m+pick([-1,1])],[t==='v'?'h':'v',m]]:[[t,m+pick([-2,2])],[t==='d'?'e':'d',m]],ord=shuf([[t,m],...alt]),L=['g','h','k'],a=L[ord.findIndex(x=>x[0]===t&&x[1]===m)];
+  const base={plain:true,poly:T,poly2:B};return C('Das grüne Dreieck ist das Spiegelbild. Welche Linie ist die Spiegelachse?',a,L,`Die Achse liegt genau in der Mitte zwischen jedem Punkt und seinem Bildpunkt und steht senkrecht auf der Verbindung. Das ist <b>${a}</b>.${gridSvg({...base,ln:axL([t,m]),seg:[T[0],B[0]],seg2:[T[1],B[1]]})}`,true,gridSvg({...base,lns:ord.map((x,i)=>[axL(x),L[i]])}))}
+
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 const LK={
   tv:`<h2>Teiler und Vielfache</h2>
@@ -1623,6 +1723,46 @@ const LK={
     <div class="lex"><b>Beispiel:</b> Rechteck 8 m · 5 m mit einem Dach: Dreieck mit g = 8 m, h = 3 m<br>A = 8 · 5 + 8 · 3 : 2 = 40 + 12 = <b>52 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
     <p class="mut"><b>Achtung:</b> Die Höhe und die Trennlinie innen gehören nicht zum Umfang.</p>`,
+  k1:`<h2>Achsensymmetrie</h2>
+    <p>Eine Figur ist <b>achsensymmetrisch</b>, wenn man sie so falten kann, dass beide Hälften genau aufeinanderliegen. Die Faltlinie heisst <b>Symmetrieachse</b>.</p>
+    <div class="lfig">${symSvg(SYM[9],{ax:SYM[9].ax})}</div>
+    <div class="lex"><b>Rechteck: 2 Symmetrieachsen</b><br>Die Diagonale ist keine Achse. Faltest du dort, passen die Hälften nicht aufeinander.</div>
+    <h3>So prüfst du eine Figur</h3><ol><li>Falte das Papier entlang der Linie.</li><li>Oder stelle einen Spiegel auf die Linie: Sieht die Figur gleich aus?</li></ol>
+    <p class="mut"><b>Tipp:</b> Eine Figur kann keine, eine oder mehrere Achsen haben. Suche senkrecht, waagrecht und schräg.</p>`,
+  k2:`<h2>Drehsymmetrie</h2>
+    <p>Eine Figur ist <b>drehsymmetrisch</b>, wenn sie schon <b>vor einer ganzen Drehung</b> wieder gleich aussieht. Sie dreht sich um den <b>Drehpunkt D</b> in der Mitte.</p>
+    <div class="lfig">${symSvg(SYM[24],{w:120})}</div>
+    <div class="lex"><b>Kleinster Drehwinkel</b><br>Das Windrad passt bei einer ganzen Drehung 3-mal auf sich selbst.<br>360° : 3 = <b>120°</b></div>
+    <h3>So prüfst du eine Figur</h3><ol><li>Pause die Figur ab.</li><li>Halte das Papier im Drehpunkt fest und drehe es.</li><li>Zähle, wie oft die Figuren aufeinanderpassen.</li></ol>
+    <p class="mut"><b>Achtung:</b> Nach 360° sieht jede Figur wieder gleich aus. Das zählt nicht als Drehsymmetrie.</p>`,
+  k3:`<h2>Punktsymmetrie</h2>
+    <p>Eine Figur ist <b>punktsymmetrisch</b>, wenn sie nach einer <b>halben Drehung (180°)</b> wieder gleich aussieht. Punktsymmetrie ist also ein Spezialfall der Drehsymmetrie.</p>
+    <div class="lfig">${symSvg(SYM[11],{ct:true})}</div>
+    <div class="lex"><b>Beispiele</b><br>Parallelogramm wie im Bild: nur punktsymmetrisch<br>Rechteck: achsensymmetrisch und punktsymmetrisch<br>gleichseitiges Dreieck: achsensymmetrisch, aber nicht punktsymmetrisch</div>
+    <p class="mut"><b>Tipp:</b> Stell das Blatt auf den Kopf. Sieht die Figur gleich aus, ist sie punktsymmetrisch.</p>`,
+  k4:`<h2>Begriffe beim Spiegeln</h2>
+    <h3>Achsenspiegelung</h3><div class="lfig">${begSvg(false)}</div>
+    <p>Das <b>Original</b> wird an der <b>Spiegelachse</b> (Symmetrieachse) gespiegelt. Es entsteht das <b>Bild</b>. Der Bildpunkt von A heisst A'.</p>
+    <div class="lex"><b>Merkmale</b><br>Die Verbindung von A nach A' steht senkrecht auf der Achse.<br>A und A' sind gleich weit von der Achse entfernt.<br>Punkte auf der Achse bleiben am Ort.</div>
+    <h3>Punktspiegelung</h3><div class="lfig">${begSvg(true)}</div>
+    <div class="lex"><b>Merkmale</b><br>Das <b>Spiegelzentrum Z</b> (Symmetriezentrum) liegt genau in der Mitte zwischen A und A'.<br>Die Punktspiegelung ist eine Drehung um 180°.<br>Eine Strecke und ihre Bildstrecke sind parallel.</div>
+    <p>Original und Bild sind immer <b>kongruent</b>, das heisst deckungsgleich: gleiche Form, gleiche Grösse.</p>`,
+  k5:`<h2>An der Achse spiegeln</h2>
+    <div class="lfig">${gridSvg({plain:true,ln:[[0,-5],[0,5]],poly:[[-4,-1],[-1,0],[-3,3]],poly2:[[4,-1],[1,0],[3,3]],pts:[{x:-4,y:-1,l:'A'},{x:4,y:-1,l:"A'",ok:true}],seg:[[-4,-1],[4,-1]]})}</div>
+    <ol><li>Gehe von A senkrecht zur Achse und zähle die Häuschen.</li><li>Gehe auf der anderen Seite gleich viele Häuschen weiter. Dort liegt A'.</li><li>Mach das Gleiche mit jeder Ecke und verbinde die Bildpunkte.</li></ol>
+    <div class="lex"><b>Beispiel:</b> A ist 4 Häuschen links der Achse, also ist A' <b>4 Häuschen rechts</b> der Achse.</div>
+    <p class="mut"><b>Schräge Achse:</b> Geht die Achse diagonal durch die Häuschen, gehst du auch diagonal, aber quer zur Achse.</p>`,
+  k6:`<h2>Am Zentrum spiegeln</h2>
+    <div class="lfig">${gridSvg({plain:true,poly:[[-4,1],[-1,2],[-3,4]],poly2:[[4,-1],[1,-2],[3,-4]],pts:[{x:0,y:0,l:'Z',z:true},{x:-4,y:1,l:'A'},{x:4,y:-1,l:"A'",ok:true}],seg:[[-4,1],[4,-1]]})}</div>
+    <ol><li>Zähle, wie du von A zu Z kommst.</li><li>Gehe von Z aus nochmals genau gleich weiter. Dort liegt A'.</li><li>Mach das Gleiche mit jeder Ecke.</li></ol>
+    <div class="lex"><b>Beispiel:</b> Von A zu Z: 4 nach rechts, 1 nach unten.<br>Von Z zu A': nochmals <b>4 nach rechts, 1 nach unten</b>.</div>
+    <p class="mut"><b>Tipp:</b> Zur Kontrolle: Z liegt genau in der Mitte zwischen A und A'.</p>`,
+  k7:`<h2>Achse und Zentrum finden</h2>
+    <p>Original und Bild sind da, aber die Achse oder das Zentrum fehlt.</p>
+    <h3>Spiegelachse</h3><ol><li>Verbinde A mit A'.</li><li>Die Achse geht durch die Mitte und steht senkrecht auf der Verbindung.</li></ol>
+    <div class="lfig">${gridSvg({plain:true,ln:[[1,-5],[1,5]],poly:[[-3,-2],[-1,-1],[-2,2]],poly2:[[5,-2],[3,-1],[4,2]],pts:[{x:-3,y:-2,l:'A'},{x:5,y:-2,l:"A'",ok:true}],seg:[[-3,-2],[5,-2]]})}</div>
+    <h3>Spiegelzentrum</h3><ol><li>Verbinde A mit A' und B mit B'.</li><li>Wo sich die Verbindungen kreuzen, liegt Z.</li></ol>
+    <p class="mut"><b>Auf Papier:</b> Die Achse konstruierst du als Mittelsenkrechte der Verbindung von A und A'.</p>`,
   o1:`<h2>Volumen von Quader und Würfel</h2>
     <p>Das <b>Volumen V</b> sagt, wie viel <b>innen</b> Platz hat. Man misst es mit kleinen Würfeln, zum Beispiel cm³.</p>
     <div class="lfig">${boxSvg(5,3,2,'a','b','c')}</div>
@@ -1700,6 +1840,16 @@ const AREAS=[
     {id:'p-4', t:'Hunderter: 250 − 6 · 40',     g:gPH},
     {id:'p-5', t:'Klammern: (3 + 4) · 6',       g:gKl},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
+  ]},
+  {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,with:'grund',len:6,levels:[ /* freiwillig, von Anfang an offen, weil Kapitel 1 zuerst unterrichtet wird */
+    {id:'ks-1',t:'Achsensymmetrie',              nb:true,lk:LK.k1,g:aSymQ},
+    {id:'ks-2',t:'Drehsymmetrie und Drehwinkel', nb:true,lk:LK.k2,g:dSymQ},
+    {id:'ks-3',t:'Punktsymmetrie',               nb:true,lk:LK.k3,g:pSymQ},
+    {id:'ks-4',t:'Begriffe beim Spiegeln',       nb:true,lk:LK.k4,g:begQ},
+    {id:'ks-5',t:'An der Achse spiegeln',        nb:true,lk:LK.k5,g:achsQ},
+    {id:'ks-6',t:'Am Zentrum spiegeln',          nb:true,lk:LK.k6,g:zentQ},
+    {id:'ks-7',t:'Achse und Zentrum finden',     nb:true,lk:LK.k7,g:findQ},
+    {id:'ks-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,nb:true,g:exam('kong')},
   ]},
   {id:'vari',n:'Variablen 1: Terme und Einsetzen',kap:'2b',after:true,pre:'VARI',len:7,levels:[
     {id:'v-1', t:'Einsetzen: 3 · x + 5 für x = 4',g:gVar1},
@@ -1855,7 +2005,7 @@ const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
 /* Gebäude = Aufträge der Firma. Jedes Gebäude fasst Stockwerke zusammen (feste ids in AREAS).
    Die Stockwerke werden pro Gebäude ab dem Erdgeschoss gezählt. */
 const BUILDS=[
-  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','teil','teilx','proz','flur','werk','glei'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
+  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','kong','teil','teilx','proz','flur','werk','glei'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
    t:'In der Zentrale der Firma lernst du das Handwerk: das 1×1, die Begriffe und die Rechenregeln. Später warten hier freiwillige Weiterbildungsmodule auf dich.'},
   {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Terme',areas:['vari','term'],
    t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
@@ -1897,7 +2047,7 @@ const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)
 const unlocked=(P,L)=>!!P.preview||areaOpen(P,L.a)&&(L.i===0||(P.stars[L.id]||0)>=1||(P.stars[AREAS[L.a].levels[L.i-1].id]||0)>=1);
 const starCount=P=>ALL.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 const openLevels=P=>ALL.filter(L=>unlocked(P,L));
-function curLevel(){const P=prof(),o=openLevels(P);return o.find(L=>!P.stars[L.id])||o[o.length-1]}
+function curLevel(){const P=prof(),o=openLevels(P);return o.find(L=>!P.stars[L.id]&&!AREAS[L.a].extra)||o.find(L=>!P.stars[L.id])||o[o.length-1]} /* Pflicht vor freiwilligen Modulen */
 
 /* Einstufung: je 2 Aufgaben pro Gruppe; bestandene Gruppen von vorne öffnen ihre Tresore mit 1 Stern. */
 const HARD=[3,4,5,6,7,8,9];
@@ -1952,8 +2102,9 @@ const BADGES=[
   {id:'b-z2',   s:'ggT',n:'Zertifikat ggT/kgV',d:'Weiterbildung «ggT, kgV, Primfaktoren» abgeschlossen',c:P=>areaDone(P,'teilx')},
   {id:'b-z3',   s:'%',  n:'Zertifikat Prozent',d:'Weiterbildung «Prozente» abgeschlossen',c:P=>areaDone(P,'proz')},
   {id:'b-z5',   s:'ha', n:'Zertifikat Grundstücke',d:'Weiterbildung «Grundstücke» abgeschlossen',c:P=>areaDone(P,'flur')},
+  {id:'b-z1',   s:'◫',  n:'Zertifikat Symmetrie',d:'Weiterbildung «Symmetrie und Spiegeln» abgeschlossen',c:P=>areaDone(P,'kong')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Weiterbildung «Werkstatt» abgeschlossen',c:P=>areaDone(P,'werk')},
-  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
+  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
   {id:'b-mon',  s:'?',  n:'Wartungsdienst',   d:'Ein Monatsrätsel geknackt',c:P=>Object.values(P.chal.m).includes('done')},
   {id:'b-wk',   s:'#',  n:'Zahlenschloss',    d:'Eine Wochen-Challenge geknackt',c:P=>Object.values(P.chal.w).includes('done')},
   {id:'b-chal5',s:'5?', n:'Rätselprofi',      d:'Fünf Rätsel oder Challenges geknackt',c:P=>[...Object.values(P.chal.m),...Object.values(P.chal.w)].filter(v=>v==='done').length>=5},
@@ -2284,7 +2435,7 @@ function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.term?[q.a,...q.alt].
     const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.gold+=1;if(!q.rep)RD.ok++;
     $('card').className='lcd good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Klick!','Genau!','Stark!','Offen!'])+` +${g} Ruf`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
     sGood();busy=true;renderLeds();setTimeout(()=>{busy=false;nextQ()},bl?350:700)}
-  else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').textContent=`Nicht ganz. Richtig ist ${ansText(q.a)}.`;
+  else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').textContent=q.sol?`Nicht ganz. ${q.sol}.`:`Nicht ganz. Richtig ist ${ansText(q.a)}.`;
     $('hint').innerHTML=(q.term&&[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase()))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
     if(pl&&!RD.fails.includes(q.grp))RD.fails.push(q.grp);
     if(bl){busy=true;setTimeout(()=>{busy=false;nextQ()},1800)}
@@ -2347,6 +2498,31 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
    Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge. Neuer Tresor: hier beim passenden Lernziel die id eintragen. */
 const GST={s:['Im Spiel','#46f08c'],t:['Teilweise','#ffb454'],u:['Im Unterricht','#7db8f0'],o:['Noch offen','#ff7a7a']};
 const GOALS=[
+  {k:'1a',n:'Die Achsensymmetrie',z:[
+    ['t','Ich weiss, was Achsensymmetrie ist, kann achsensymmetrische Figuren erkennen und die Achsen einzeichnen.',['ks-1'],'Erkennen und Achsen zählen ja, einzeichnen nein.'],
+    ['u','Ich kenne Mittel zur Überprüfung von achsensymmetrischen Figuren und kann sie richtig benützen.',[],'Falten und Spiegel: nur kurz in der Lernkarte.'],
+    ['t','Ich kann Figuren achsensymmetrisch ergänzen oder geschickt verändern, damit sie achsensymmetrisch werden.',['ks-5'],'Nur eine fehlende Ecke ergänzen.'],
+    ['u','Ich kann achsensymmetrische Figuren herstellen und skizzieren (Tangram).',[],'Herstellen und skizzieren.']]},
+  {k:'1b',n:'Die Drehsymmetrie',z:[
+    ['t','Ich weiss, was Drehsymmetrie ist, kann drehsymmetrische Figuren erkennen und den Drehpunkt D einzeichnen.',['ks-2'],'Erkennen ja, Drehpunkt einzeichnen nein.'],
+    ['t','Ich kenne Mittel zur Überprüfung von drehsymmetrischen Figuren und kann den Drehwinkel messen.',['ks-2'],'Der Drehwinkel wird berechnet, nicht gemessen.'],
+    ['t','Ich kann Figuren drehsymmetrisch ergänzen.',['ks-6'],'Nur punktsymmetrisch (180°), eine fehlende Ecke.'],
+    ['u','Ich kann drehsymmetrische Figuren herstellen und skizzieren (Tangram).',[],'Herstellen und skizzieren.'],
+    ['t','Ich erkenne die Punktsymmetrie als Spezialfall der Drehsymmetrie und kann den Drehpunkt konstruieren.',['ks-3'],'Erkennen ja, konstruieren nein.']]},
+  {k:'1c',n:'Die Achsenspiegelung',z:[
+    ['u','Ich kann mit Lineal und Geodreieck parallel verschieben und rechte Winkel konstruieren und die zugehörigen Zeichen machen.',[],'Konstruieren.'],
+    ['s','Ich kann die Konstruktionsmerkmale der Achsenspiegelung benennen.',['ks-4']],
+    ['s','Ich kenne die Begriffe Spiegelachse oder Symmetrieachse, Bildfigur, Originalfigur, Bildpunkt, Originalpunkt, kongruent oder deckungsgleich.',['ks-4']],
+    ['s','Ich erkenne Original- und Bildfigur zusammen als achsensymmetrische Gesamtfigur.',['ks-5','ks-7']],
+    ['t','Ich kann einen Punkt oder eine Figur an der Spiegelachse spiegeln.',['ks-5'],'Im Häuschengitter, nicht mit dem Geodreieck.'],
+    ['t','Ich kann die Spiegelachse anhand von Original- und Bildfigur konstruieren.',['ks-7'],'Erkennen ja, konstruieren nein.'],
+    ['u','Ich kann die Grundkonstruktionen Mittelsenkrechte, Winkelhalbierende und Mittelparallele korrekt ausführen.',[],'Konstruieren.']]},
+  {k:'1d',n:'Die Punktspiegelung',z:[
+    ['s','Ich kann die Konstruktionsmerkmale der Punktspiegelung benennen.',['ks-4']],
+    ['s','Ich kenne die Begriffe Symmetriezentrum oder Spiegelzentrum, Bildfigur, Originalfigur, Bildpunkt, Originalpunkt, kongruent oder deckungsgleich.',['ks-4']],
+    ['s','Ich erkenne Original- und Bildfigur zusammen als punktsymmetrische Gesamtfigur.',['ks-6','ks-7']],
+    ['t','Ich kann einen Punkt oder eine Figur am Spiegelzentrum spiegeln.',['ks-6'],'Im Häuschengitter, nicht mit dem Geodreieck.'],
+    ['t','Ich kann das Spiegelzentrum anhand von Original- und Bildfigur konstruieren.',['ks-7'],'Im Häuschengitter finden ja, konstruieren nein.']]},
   {k:'2a',n:'Operationen und Potenzen',z:[
     ['s','Ich kenne alle Begriffe für die Addition, Subtraktion, Multiplikation, Division und die Potenzen.',['p-b1','p-b2','p-b3']],
     ['u','Ich kann schriftlich addieren, subtrahieren, multiplizieren und dividieren.',[],'Schriftliche Rechenwege gehören aufs Papier.'],
@@ -2493,7 +2669,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
     h+=`<details class="gk" data-gk="${G.k}"${GF.op.has(G.k)?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gnum">${num.map(([x,n])=>`<span><i style="background:${GST[x][1]}"></i>${n} ${lc(GST[x][0])}</span>`).join('')}</span></summary><div class="glist">${rows.map(({z,i})=>{let s='';if(G.sub){const t=G.sub[Object.keys(G.sub).map(Number).filter(n=>n<=i).pop()];if(t!==sub){sub=t;s=`<h4>${t}</h4>`}}
       return `${s}<div class="goal" style="--gc:${GST[z[0]][1]}"><b class="gnr">${G.k}.${i+1}</b><div><p>${esc(z[1])}</p>${z[3]?`<p class="mut gnote">${esc(z[3])}</p>`:''}${z[2].length?`<div class="ovt">${z[2].map(where).join('')}</div>`:''}</div><span class="gst">${GST[z[0]][0]}${free(z)?'<small>freiwillig</small>':''}</span></div>`}).join('')}</div></details>`});
   if(!any)h+='<p>In dieser Auswahl gibt es keine Lernziele.</p>';
-  return h+`<p class="mut noprint" style="margin-top:18px">«Im Spiel» heisst: Das Lernziel wird dort geübt. «Freiwillig» heisst: Es kommt nur in der Weiterbildung vor, nicht alle machen sie. Das Erdgeschoss der Zentrale (1×1) ist Voraussetzung und hat kein eigenes Lernziel, der Tresor «Nur Umfang» im Baubüro ist eine Ergänzung. Kapitel 1 und 5 sind weggelassen.</p>`}
+  return h+`<p class="mut noprint" style="margin-top:18px">«Im Spiel» heisst: Das Lernziel wird dort geübt. «Freiwillig» heisst: Es kommt nur in der Weiterbildung vor, nicht alle machen sie. Das Erdgeschoss der Zentrale (1×1) ist Voraussetzung und hat kein eigenes Lernziel, der Tresor «Nur Umfang» im Baubüro ist eine Ergänzung. Kapitel 5 ist weggelassen.</p>`}
 
 const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Rätsel, Ausrüstung …)</summary><ul class="ovx">
     <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>

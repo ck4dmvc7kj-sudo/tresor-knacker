@@ -25,6 +25,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 
 | Modul | öffnet sich zusammen mit |
 |---|---|
+| Symmetrie und Spiegeln (1: Achsen-, Dreh- und Punktsymmetrie, Spiegeln im Häuschengitter) | Grundlagen: 1×1 (von Anfang an offen) |
 | Teiler und Teilbarkeit (2c) | Variablen 1 |
 | ggT, kgV, Primfaktoren (2c) | Variablen 1 |
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
