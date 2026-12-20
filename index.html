@@ -1370,6 +1370,58 @@ function gGl7(){const t=R(0,4);
   if(t===3){const b=R(2,9);return S(`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${6*b} cm. Wie breit ist es (in cm)?`,b,fk(6,b),`x = Breite in cm, Länge = 2x. Umfang: x + 2x + x + 2x = 6x = ${6*b}. : 6: x = <b>${b}</b>`)}
   const x=R(5,30);return S(`Drei aufeinanderfolgende Zahlen ergeben zusammen ${3*x+3}. Wie heisst die kleinste?`,x,[],`x + (x + 1) + (x + 2) = 3x + 3 = ${3*x+3}. − 3: 3x = ${3*x}. : 3: x = <b>${x}</b>`)}
 
+/* ---------- Kapitel 9b: Volumen und Oberfläche (Baubüro, Folgeauftrag) ---------- */
+/* Körper aus Quadern: Vorderseite P (Ecken gegen den Uhrzeigersinn, y nach oben), t = Tiefe.
+   lab:[x, y, z, dx, dy, Text, dunkel] Beschriftung am Punkt (x, y) in der Tiefe z, um dx/dy Pixel verschoben */
+function extSvg(P,t,lab){const k=.4,W=Math.max(...P.map(p=>p[0])),H=Math.max(...P.map(p=>p[1])),s=Math.min(200/(W+k*t),150/(H+k*t)),x0=(340-(W+k*t)*s)/2,y0=26+(H+k*t)*s;
+  const X=(x,y,z=0)=>[x0+(x+k*z)*s,y0-(y+k*z)*s],poly=(ps,c)=>`<polygon points="${ps.map(p=>p.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${c}" stroke="#0c1015" stroke-width="2" stroke-linejoin="round"/>`;
+  const fs=[];P.forEach(([x1,y1],i)=>{const[x2,y2]=P[(i+1)%P.length],up=x2<x1,rt=y2>y1;if(up||rt)fs.push([Math.min(x1,x2),poly([X(x1,y1),X(x2,y2),X(x2,y2,t),X(x1,y1,t)],up?'#f2cf7a':'#a87a22')])});
+  fs.sort((a,b)=>a[0]-b[0]); /* von links nach rechts, die Vorderseite zuletzt: so wird richtig verdeckt */
+  const g=fs.map(f=>f[1]).join('')+poly(P.map(p=>X(...p)),'#d9a441')+lab.map(([x,y,z,dx,dy,tx,dk])=>{const p=X(x,y,z);return `<text x="${(p[0]+dx).toFixed(1)}" y="${(p[1]+dy).toFixed(1)}" text-anchor="${dx<-5?'end':dx>5?'start':'middle'}" font-size="16" fill="${dk?'#14181d':'currentColor'}">${tx}</text>`}).join('');
+  return `<svg viewBox="0 0 340 ${(y0+30).toFixed(1)}" ${SVGF} aria-hidden="true">${g}</svg>`}
+/* Netz eines Quaders a × b × c, gleiche Farbe = gleich grosse Flächen. ft = Texte in den Flächen [a·b, a·c, b·c] */
+function boxNet(a,b,c,la,lb,lc,ft){const s=Math.min(250/(2*a+2*c),190/(b+2*c)),w=(2*a+2*c)*s,x0=(340-w)/2,y0=8,h=(b+2*c)*s;
+  const F=[[c,0,a,c,1],[0,c,c,b,2],[c,c,a,b,0],[c+a,c,c,b,2],[2*c+a,c,a,b,0],[c,c+b,a,c,1]];
+  const T=(x,y,t,an='middle',sz=16)=>`<text x="${x.toFixed(1)}" y="${y.toFixed(1)}" text-anchor="${an}" font-size="${sz}" fill="currentColor">${t}</text>`;
+  return `<svg viewBox="0 0 340 ${(h+38).toFixed(1)}" ${SVGF} aria-hidden="true">${F.map(([x,y,p,q,i])=>`<rect x="${(x0+x*s).toFixed(1)}" y="${(y0+y*s).toFixed(1)}" width="${(p*s).toFixed(1)}" height="${(q*s).toFixed(1)}" fill="${WPAIR[i]}" fill-opacity=".35" stroke="currentColor" stroke-width="2.2"/>${ft?T(x0+(x+p/2)*s,y0+(y+q/2)*s+5,ft[i],'middle',14):''}`).join('')}${T(x0+(c+a/2)*s,y0+h+20,la)}${lb?T(x0+w+6,y0+(c+b/2)*s+5,lb,'start'):''}${lc?T(x0+c*s-7,y0+(c+b+c/2)*s+5,lc,'end'):''}</svg>`}
+const UV=()=>pick(['cm','dm','m']);
+const srf=(a,b,c)=>2*(a*b+a*c+b*c);
+const srfWhy=(a,b,c,u)=>`Je zwei Flächen sind gleich gross: ${a} · ${b} = ${a*b}, ${a} · ${c} = ${a*c}, ${b} · ${c} = ${b*c}. Zusammen ${a*b} + ${a*c} + ${b*c} = ${a*b+a*c+b*c}, dann mal 2: S = <b>${srf(a,b,c)} ${u}²</b>`;
+const dims=()=>{let a,b,c;do{a=R(3,8);b=R(2,6);c=R(2,6)}while(a===b&&b===c||a<b);return[a,b,c]};
+const qBox=(a,b,c,u)=>boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`);
+/* 1 Volumen */
+function volQ(){const u=UV();if(Math.random()<.3){const k=pick([2,3,4,5,6,10]);return S(`Ein Würfel hat die Kante k = ${k} ${u}. Wie gross ist das Volumen V (in ${u}³)?`,k**3,fk(k,k),`V = k · k · k = ${k} · ${k} · ${k} = ${k*k} · ${k} = <b>${fmt(k**3)} ${u}³</b>`,qBox(k,k,k,u))}
+  const[a,b,c]=dims();return S(`Wie gross ist das Volumen V dieses Quaders (in ${u}³)?`,a*b*c,fk(a,b),`V = a · b · c = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,qBox(a,b,c,u))}
+/* 2 Zusammengesetzte Körper: Stufe (zerlegen oder abziehen), Aufsatz (zerlegen), Kerbe (abziehen) */
+function kompL(W,H,w,h,t,u){const L=x=>`${x} ${u}`;return extSvg([[0,0],[W,0],[W,h],[w,h],[w,H],[0,H]],t,[[W/2,0,0,0,20,L(W)],[0,H/2,0,-8,5,L(H)],[W,h/2,t,8,5,L(h)],[w/2,H,t,0,-8,L(w)],[W,0,t/2,8,14,L(t)]])}
+function kompT(W,h,p,w,k,t,u){const L=x=>`${x} ${u}`;return extSvg([[0,0],[W,0],[W,h],[p+w,h],[p+w,h+k],[p,h+k],[p,h],[0,h]],t,[[W/2,0,0,0,20,L(W)],[W,h/2,t,8,5,L(h)],[p+w,h+k/2,t,8,2,L(k)],[p+w/2,h+k,t,0,-8,L(w)],[W,0,t/2,8,14,L(t)]])}
+function kompU(W,H,p,n,e,t,u){const L=x=>`${x} ${u}`;return extSvg([[0,0],[W,0],[W,H],[p+n,H],[p+n,H-e],[p,H-e],[p,H],[0,H]],t,[[W/2,0,0,0,20,L(W)],[0,H/2,0,-8,5,L(H)],[p+n/2,H-e,0,0,17,L(n),1],[p,H-e/2,0,-6,5,L(e),1],[W,0,t/2,8,14,L(t)]])}
+function kompQ(){const u=pick(['cm','m']),r=Math.random(),ask=`Wie gross ist das Volumen V dieses Körpers (in ${u}³)?`;
+  if(r<.4){let W,H,w,h,t,V;do{W=R(5,9);H=R(4,7);w=R(2,W-2);h=R(2,H-2);t=R(2,5);V=t*(w*H+(W-w)*h)}while(V>200);const x=w*H*t,y=(W-w)*h*t;
+    return S(ask,V,[],`Zerlegen: linker Quader ${w} · ${t} · ${H} = ${x}, rechter Quader ${W-w} · ${t} · ${h} = ${y}. ${x} + ${y} = <b>${V} ${u}³</b><br>Oder abziehen: ${W} · ${t} · ${H} − ${W-w} · ${t} · ${H-h} = ${W*t*H} − ${(W-w)*t*(H-h)} = <b>${V} ${u}³</b>`,kompL(W,H,w,h,t,u))}
+  if(r<.7){let W,h,w,k,t,p,V;do{W=R(6,10);h=R(2,3);w=R(2,W-4);p=R(1,W-w-1);k=R(2,4);t=R(2,5);V=t*(W*h+w*k)}while(V>200);
+    return S(ask,V,[],`Zerlege in zwei Quader. Unten: ${W} · ${t} · ${h} = ${W*t*h}. Oben: ${w} · ${t} · ${k} = ${w*t*k}. Zusammen ${W*t*h} + ${w*t*k} = <b>${V} ${u}³</b>`,kompT(W,h,p,w,k,t,u))}
+  let W,H,p,n,e,t,V;do{W=R(7,10);H=R(4,6);n=R(2,W-5);p=R(2,W-n-2);e=R(2,H-2);t=R(2,5);V=t*(W*H-n*e)}while(V>250);
+  return S(ask,V,[],`Ganzer Quader minus die Kerbe: ${W} · ${t} · ${H} − ${n} · ${t} · ${e} = ${W*t*H} − ${n*t*e} = <b>${V} ${u}³</b>`,kompU(W,H,p,n,e,t,u))}
+/* 3 Oberfläche am Netz */
+function netzQ(){const u=UV(),r=Math.random();
+  if(r<.3){const k=pick([2,3,4,5,6,7,8,9,10]);return S(`Das ist das Netz eines Würfels mit der Kante k = ${k} ${u}. Wie gross ist die Oberfläche S (in ${u}²)?`,6*k*k,fk(k,k),`Das Netz besteht aus 6 gleichen Quadraten: S = 6 · ${k} · ${k} = 6 · ${k*k} = <b>${6*k*k} ${u}²</b>`,boxNet(k,k,k,`${k} ${u}`))}
+  let a,b,c;do[a,b,c]=dims();while(new Set([a,b,c]).size<3);const img=boxNet(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`);
+  if(r<.5){const ok=`2 · ${a*b} + 2 · ${a*c} + 2 · ${b*c}`;return C('Welche Rechnung gibt die Oberfläche S dieses Quaders?',ok,[a*b*c===srf(a,b,c)?`${a} + ${b} + ${c}`:`${a} · ${b} · ${c}`,`${a*b} + ${a*c} + ${b*c}`,6*a*b===srf(a,b,c)?`4 · ${a*b}`:`6 · ${a*b}`],`Im Netz kommt jede Fläche zweimal vor (gleiche Farbe): ${a} · ${b} = ${a*b}, ${a} · ${c} = ${a*c}, ${b} · ${c} = ${b*c}. Also <b>${ok}</b>.`,false,img)}
+  return S(`Das ist das Netz eines Quaders. Wie gross ist die Oberfläche S (in ${u}²)?`,srf(a,b,c),[],srfWhy(a,b,c,u),img)}
+/* 4 Volumen oder Oberfläche? */
+const VOS=[['Wie viel Wasser hat in einem Aquarium Platz?',1],['Wie viel Sand braucht es, um einen Sandkasten zu füllen?',1],['Wie viel Beton braucht es für einen Sockel?',1],['Wie viel Luft ist in einem Schulzimmer?',1],['Wie viel Milch passt in eine Packung?',1],
+  ['Wie viel Papier braucht es, um ein Geschenk ganz einzupacken?',0],['Wie viel Farbe braucht es, um eine Holzkiste rundherum anzumalen?',0],['Wie viel Karton braucht es für eine geschlossene Schachtel?',0],['Wie viel Folie braucht es, um ein Paket ganz einzuwickeln?',0],['Wie viel Blech braucht es für eine geschlossene Kiste?',0]];
+function vosQ(){if(Math.random()<.35){const[q,v]=pick(VOS),a=v?'Volumen V':'Oberfläche S';return C(`${q} Was musst du berechnen?`,a,['Volumen V','Oberfläche S'],v?'Es geht um das, was innen Platz hat: <b>Volumen V</b>, zum Beispiel in m³.':'Es geht um die Flächen aussen herum: <b>Oberfläche S</b>, zum Beispiel in m².',true)}
+  const u=UV(),vol=Math.random()<.5,cube=Math.random()<.3;if(cube){const k=R(2,6);return vol?S(`Wie gross ist das Volumen V dieses Würfels (in ${u}³)?`,k**3,fk(k,k),`Volumen = innen: V = ${k} · ${k} · ${k} = <b>${k**3} ${u}³</b>`,qBox(k,k,k,u)):S(`Wie gross ist die Oberfläche S dieses Würfels (in ${u}²)?`,6*k*k,fk(k,k),`Oberfläche = aussen, 6 gleiche Quadrate: S = 6 · ${k*k} = <b>${6*k*k} ${u}²</b>`,qBox(k,k,k,u))}
+  const[a,b,c]=dims();return vol?S(`Wie gross ist das Volumen V dieses Quaders (in ${u}³)?`,a*b*c,fk(a,b),`Volumen = innen: V = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,qBox(a,b,c,u)):S(`Wie gross ist die Oberfläche S dieses Quaders (in ${u}²)?`,srf(a,b,c),[],`Oberfläche = aussen. ${srfWhy(a,b,c,u)}`,qBox(a,b,c,u))}
+/* 5 Kante aus dem Volumen: 7³, 8³ und 9³ nur selten */
+function kanteQ(){const u=UV(),k=Math.random()<.15?pick([7,8,9]):pick([2,3,4,5,6,10]),V=fmt(k**3);
+  return S(`Ein Würfel hat das Volumen V = ${V} ${u}³. Wie lang ist die Kante k (in ${u})?`,k,fk(k,k),`Welche Zahl passt bei □ · □ · □ = ${V}? ${k} · ${k} · ${k} = ${k*k} · ${k} = ${V}. Also k = <b>${k} ${u}</b>`,boxSvg(4,4,4,'k = ?','',''))}
+/* 6 Fehlende Seite aus dem Volumen */
+function seiteQ(){const u=UV(),d=[R(3,10),R(2,6),R(2,9)];if(d[0]*d[1]>60||d[0]===d[1]&&d[1]===d[2])return seiteQ();const i=R(0,2),V=d[0]*d[1]*d[2],[x,y]=d.filter((_,j)=>j!==i),N=['a','b','c'],l=d.map((v,j)=>j===i?`${N[j]} = ?`:`${v} ${u}`);
+  return S(`Der Quader hat das Volumen V = ${V} ${u}³. Wie lang ist die Seite ${N[i]} (in ${u})?`,d[i],fk(x,y),`Zuerst die zwei bekannten Seiten: ${x} · ${y} = ${x*y}. Dann ${N[i]} = V : ${x*y} = ${V} : ${x*y} = <b>${d[i]} ${u}</b>. Probe: ${d.join(' · ')} = ${V}`,boxSvg(...d,...l))}
+
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 const LK={
   tv:`<h2>Teiler und Vielfache</h2>
@@ -1569,6 +1621,42 @@ const LK={
     <div class="lex"><b>Beispiel:</b> Rechteck 8 m · 5 m mit einem Dach: Dreieck mit g = 8 m, h = 3 m<br>A = 8 · 5 + 8 · 3 : 2 = 40 + 12 = <b>52 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
     <p class="mut"><b>Achtung:</b> Die Höhe und die Trennlinie innen gehören nicht zum Umfang.</p>`,
+  o1:`<h2>Volumen von Quader und Würfel</h2>
+    <p>Das <b>Volumen V</b> sagt, wie viel <b>innen</b> Platz hat. Man misst es mit kleinen Würfeln, zum Beispiel cm³.</p>
+    <div class="lfig">${boxSvg(5,3,2,'a','b','c')}</div>
+    <div class="lex"><b>Quader: V = a · b · c</b><br>a = 5 cm, b = 3 cm, c = 2 cm<br>V = 5 · 3 · 2 = 15 · 2 = <b>30 cm³</b></div>
+    <div class="lex"><b>Würfel: V = k · k · k</b> (alle Kanten gleich lang)<br>k = 4 cm<br>V = 4 · 4 · 4 = 16 · 4 = <b>64 cm³</b></div>
+    <p class="mut"><b>Tipp:</b> Zuerst die Schicht am Boden (a · b), dann mal die Anzahl Schichten (c).</p>`,
+  o2:`<h2>Zusammengesetzte Körper</h2>
+    <p>Es gibt zwei Wege. Beide geben das gleiche Volumen.</p>
+    <div class="lfig">${kompL(6,5,2,2,3,'m')}</div>
+    <div class="lex"><b>1. Weg: zerlegen und zusammenzählen</b><br>linker Quader: 2 · 3 · 5 = 30<br>rechter Quader: 4 · 3 · 2 = 24<br>V = 30 + 24 = <b>54 m³</b></div>
+    <div class="lex"><b>2. Weg: ganzer Quader minus das fehlende Stück</b><br>ganzer Quader: 6 · 3 · 5 = 90<br>fehlendes Stück: 4 · 3 · 3 = 36<br>V = 90 − 36 = <b>54 m³</b></div>
+    <p class="mut"><b>Achtung:</b> Manche Längen musst du zuerst ausrechnen. Der rechte Quader ist 6 − 2 = 4 m breit.</p>`,
+  o3:`<h2>Oberfläche am Netz</h2>
+    <p>Die <b>Oberfläche S</b> (englisch: surface) ist die Fläche <b>aussen herum</b>. Klappt man den Körper auf, entsteht das Netz. S ist die Fläche des ganzen Netzes.</p>
+    <div class="lfig">${boxNet(5,3,2,'5 cm','3 cm','2 cm',['15','10','6'])}</div>
+    <div class="lex"><b>Quader: jede Fläche gibt es zweimal</b> (gleiche Farbe)<br>5 · 3 = 15 und 5 · 2 = 10 und 3 · 2 = 6<br>zusammen: 15 + 10 + 6 = 31<br>mal 2: S = <b>62 cm²</b></div>
+    <div class="lex"><b>Würfel: 6 gleiche Quadrate</b><br>k = 3 cm: S = 6 · 3 · 3 = 6 · 9 = <b>54 cm²</b></div>
+    <p class="mut"><b>Achtung:</b> Das mal 2 beim Quader nicht vergessen!</p>`,
+  o4:`<h2>Volumen oder Oberfläche?</h2>
+    <p><b>Volumen V = innen.</b> Was hat Platz? Füllen, zum Beispiel mit Wasser oder Sand. Einheit mit hoch 3: cm³.</p>
+    <p><b>Oberfläche S = aussen.</b> Was deckt den Körper zu? Einpacken oder anmalen. Einheit mit hoch 2: cm².</p>
+    <div class="lfig">${boxSvg(4,3,2,'4 cm','3 cm','2 cm')}</div>
+    <div class="lex"><b>V:</b> 4 · 3 · 2 = <b>24 cm³</b></div>
+    <div class="lex"><b>S:</b> 4 · 3 = 12 und 4 · 2 = 8 und 3 · 2 = 6<br>12 + 8 + 6 = 26, mal 2 = <b>52 cm²</b></div>
+    <p class="mut"><b>Tipp:</b> Schau auf die Einheit in der Frage: hoch 3 heisst Volumen, hoch 2 heisst Oberfläche.</p>`,
+  o5:`<h2>Kante aus dem Volumen</h2>
+    <p>Beim Würfel ist V = k · k · k. Ist V bekannt, suchst du die Zahl, die bei <b>□ · □ · □ = V</b> überall passt.</p>
+    <div class="lex"><b>Beispiel: V = 125 cm³</b><br>4 · 4 · 4 = 64, zu klein<br>5 · 5 · 5 = 125, passt<br>Also k = <b>5 cm</b></div>
+    <h3>Gut zu kennen</h3><p>2 · 2 · 2 = 8<br>3 · 3 · 3 = 27<br>4 · 4 · 4 = 64<br>5 · 5 · 5 = 125<br>6 · 6 · 6 = 216<br>10 · 10 · 10 = 1000</p>
+    <p class="mut"><b>Achtung:</b> Nicht durch 3 teilen! 27 : 3 = 9, aber die Kante ist 3.</p>`,
+  o6:`<h2>Fehlende Seite im Quader</h2>
+    <div class="lfig">${boxSvg(5,3,4,'5 cm','3 cm','c = ?')}</div>
+    <p>V = a · b · c. Fehlt eine Seite, rechnest du rückwärts (Umkehroperation).</p>
+    <ol><li>Multipliziere die zwei bekannten Seiten.</li><li>Teile das Volumen durch dieses Resultat.</li></ol>
+    <div class="lex"><b>Beispiel: V = 60 cm³, a = 5 cm, b = 3 cm</b><br>5 · 3 = 15<br>c = 60 : 15 = <b>4 cm</b><br>Probe: 5 · 3 · 4 = 60</div>
+    <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: 60 : 5 = 12, dann 12 : 3 = 4.</p>`,
 };
 function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
@@ -1746,6 +1834,16 @@ const AREAS=[
     {id:'gl-7',t:'Textgleichungen',              lk:LK.gl7,g:gGl7},
     {id:'gl-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('glei')},
   ]},
+  {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
+   ft:'Das Baubüro meldet sich nochmals: Jetzt geht es um ganze Räume. Prüfe, wie viel hineinpasst und wie gross die Flächen aussen herum sind.',levels:[
+    {id:'o-1',t:'Volumen: Quader und Würfel',    len:5,lk:LK.o1,g:volQ},
+    {id:'o-2',t:'Zusammengesetzte Körper',       lk:LK.o2,g:kompQ},
+    {id:'o-3',t:'Oberfläche am Netz',            lk:LK.o3,g:netzQ},
+    {id:'o-4',t:'Volumen oder Oberfläche?',      len:7,lk:LK.o4,g:vosQ},
+    {id:'o-5',t:'Würfel: Kante aus dem Volumen', len:5,lk:LK.o5,g:kanteQ},
+    {id:'o-6',t:'Quader: fehlende Seite',        lk:LK.o6,g:seiteQ},
+    {id:'o-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koer')},
+  ]},
   {id:'bruch',n:'Brüche',              after:true,pre:'BRUCH',levels:[]},
   {id:'dezi', n:'Dezimalzahlen',       after:true,pre:'DEZI', levels:[]},
 ];
@@ -1763,7 +1861,7 @@ const BUILDS=[
    t:'Im Lagerhaus wird gemessen, gewogen und umgerechnet. Wer die Einheiten im Griff hat, kommt an jeden Tresor.'},
   {id:'mus',n:'Museum',     c:'#a98bd9',d:'Negative Zahlen, Koordinaten, Rechnen mit ganzen Zahlen',areas:['ganz','koord','ganzc'],
    t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
-  {id:'arch',n:'Baubüro',c:'#e88c7d',d:'Rechtecke, Vierecke, Dreiecke',areas:['rech','vier','drei'],
+  {id:'arch',n:'Baubüro',c:'#e88c7d',d:'Rechtecke, Vierecke, Dreiecke, Körper',areas:['rech','vier','drei','koer'],
    t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'},
   {id:'juwel',n:'Juwelier', c:'#5fc9b0',d:'Brüche, Dezimalzahlen',areas:['bruch','dezi'],
    t:'Beim Juwelier zählt jedes kleine Teilchen: Brüche und Dezimalzahlen.'}];
@@ -1843,6 +1941,7 @@ const BADGES=[
   {id:'b-h4',   s:'M',  n:'Museum geprüft',   d:'Den Auftrag Museum abgeschlossen',     c:P=>bDone(P,3)},
   {id:'b-a10',  s:'ab', n:'Term-Profi',       d:'Alle Tresore bei den Termen geöffnet',c:P=>areaDone(P,'term')},
   {id:'b-h2f',  s:'B+', n:'Folgeauftrag Bank',d:'Den Folgeauftrag der Bank (Terme) abgeschlossen',c:P=>areaDone(P,'term')},
+  {id:'b-a11',  s:'V',  n:'Körper-Profi',     d:'Alle Tresore bei Volumen und Oberfläche geöffnet',c:P=>areaDone(P,'koer')},
   {id:'b-z6',   s:'=',  n:'Zertifikat Gleichungen',d:'Weiterbildung «Gleichungen» abgeschlossen',c:P=>areaDone(P,'glei')},
   {id:'b-h5',   s:'A',  n:'Pläne geprüft',    d:'Den Auftrag Baubüro abgeschlossen',c:P=>bDone(P,4)},
   {id:'b-a7',   s:'□',  n:'Flächenprofi',     d:'Alle Tresore bei den Rechtecken geöffnet',c:P=>areaDone(P,'rech')},
@@ -1879,6 +1978,7 @@ const SHOP={
      {id:'w-stetho',n:'Stethoskop',p:180,r:3,s:'<path d="M5 3v6a5 5 0 0 0 10 0V3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 14v2a4.5 4.5 0 0 0 9 0v-3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="19" cy="10.5" r="2.8"/>'},
      {id:'w-drohne',n:'Drohne',p:320,r:4,s:'<rect x="8" y="10" width="8" height="5.5" rx="2"/><path d="M8 12.5H4.5V8M16 12.5h3.5V8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M1.5 7.5h6M16.5 7.5h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
      {id:'w-meter',n:'Massband',p:160,a:'groe',s:'<rect x="2" y="6" width="12" height="12" rx="3"/><circle cx="8" cy="12" r="2.4" fill="#000" fill-opacity=".45"/><path d="M14 14h8v4h-8Z"/>'},
+     {id:'w-wuerfel',n:'Würfel',p:200,a:'koer',s:'<path d="M12 2l9 5-9 5-9-5Z"/><path d="M2.5 8.8l8.5 4.8V23l-8.5-4.9Z" opacity=".75"/><path d="M21.5 8.8L13 13.6V23l8.5-4.9Z" opacity=".5"/>'},
      {id:'w-kamera',n:'Kamera',p:220,a:'koord',s:'<rect x="2" y="8" width="13" height="9" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5Z"/><circle cx="6" cy="12.5" r="1.8" fill="#000" fill-opacity=".45"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
 };
@@ -2365,11 +2465,11 @@ const GOALS=[
     ['u','Ich kann Würfelkörper in Gedanken drehen oder kippen und ihre Endlage zeichnerisch festhalten.',[],'Zeichnen.'],
     ['u','Ich kann eine Bauanleitung für einen Körper aus Würfelvierlingen gestalten.',[],'Gestalten.']]},
   {k:'9b',n:'Volumen und Oberflächeninhalt',z:[
-    ['s','Ich kann das Volumen von Quadern und Würfeln berechnen.',['f-6']],
-    ['o','Ich kenne verschiedene Methoden zur Volumenberechnung von Körpern, die aus Quadern aufgebaut sind.',[],'Geplant als neues Stockwerk.'],
-    ['o','Ich kann den Oberflächeninhalt S von Quader und Würfel als Flächeninhalt des Netzes erkennen und berechnen.',[],'Geplant als neues Stockwerk.'],
-    ['o','Ich kann aus dem Würfelvolumen V die Kantenlänge k des Würfels berechnen.',[],'Geplant als neues Stockwerk.'],
-    ['o','Ich kann aus einem Quadervolumen und 2 Seitenlängen die dritte Seitenlänge berechnen.',[],'Geplant als neues Stockwerk.'],
+    ['s','Ich kann das Volumen von Quadern und Würfeln berechnen.',['f-6','o-1']],
+    ['s','Ich kenne verschiedene Methoden zur Volumenberechnung von Körpern, die aus Quadern aufgebaut sind.',['o-2']],
+    ['s','Ich kann den Oberflächeninhalt S von Quader und Würfel als Flächeninhalt des Netzes erkennen und berechnen.',['o-3','o-4']],
+    ['s','Ich kann aus dem Würfelvolumen V die Kantenlänge k des Würfels berechnen.',['o-5']],
+    ['s','Ich kann aus einem Quadervolumen und 2 Seitenlängen die dritte Seitenlänge berechnen.',['o-6']],
     ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Am Computer.']]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
 const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${G.k}.${i+1}`))));

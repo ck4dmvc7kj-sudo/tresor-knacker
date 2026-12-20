@@ -18,7 +18,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Lernziele abgeglichen (20.12.2026):** Die Ansicht «Lernziele» im Lehrerbereich (Abschnitt 4p) zeigt alle Lernziele mit ihrem Stand. Die frühere Erinnerung ist damit erledigt. **Bei jedem neuen oder geänderten Tresor `GOALS` nachführen** (Stand, Tresor-`id`, Bemerkung).
 
-**Als Nächstes möglich:** Kapitel 9b als neues Stockwerk (9b.2 bis 9b.5: zusammengesetzte Quader, Oberfläche S, Kante k aus V, dritte Seite; im Spiel als «Noch offen»). Vorgeschlagen, noch nicht bestellt: Abziehen mit Dreiecken (7b.9), Gleichung aufstellen (8b.1). Idee der Lehrperson: Kapitel 1 (Kongruenzabbildungen) könnte man in der Zentrale noch als Modul einfügen.
+**Stand Kapitel (20.12.2026):** Kapitel 9b ist gebaut (Abschnitt 4q), damit ist kein Lernziel mehr «Noch offen». Vorgeschlagen, noch nicht bestellt: Abziehen mit Dreiecken (7b.9), Gleichung aufstellen (8b.1). Idee der Lehrperson: Kapitel 1 (Kongruenzabbildungen) könnte man in der Zentrale noch als Modul einfügen.
 
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
@@ -195,10 +195,18 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 51 / 22 / 31 / 4, zusammen 108.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 55 / 22 / 31 / 0, zusammen 108.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
 - **Entscheide:** Prozente bleiben bei 3b (3b.6 bis 3b.8), obwohl sie in ihrer Datei ein eigener Titel sind. Begriffe Term und Variable (2b.1) weglassen. Kapitel 1 und 5 nicht in der Liste.
+
+## 4q. Kapitel 9b: Volumen und Oberfläche (20.12.2026)
+
+- Stockwerk `koer` als **Folgeauftrag im Baubüro** (3. Stock, `fol:true`, Code-Präfix `KOERPER`, `len:6`, Prüfung 10). Öffnet nach `term`. Abzeichen `b-a11`, Werkzeug «Würfel» (`w-wuerfel`).
+- Tresore `o-1` Volumen, `o-2` zusammengesetzte Körper (Stufe: zerlegen oder abziehen, Aufsatz: zerlegen, Kerbe: abziehen), `o-3` Oberfläche am Netz, `o-4` Volumen oder Oberfläche (mit Alltagsfragen), `o-5` Kante aus dem Volumen (7³, 8³, 9³ selten), `o-6` fehlende Seite. Alle mit Lernkarte (`LK.o1` bis `LK.o6`). Bezeichnungen der Lehrperson: V, S, k.
+- Figuren: `extSvg` (Körper aus Quadern), `boxNet` (Quadernetz, gleiche Farbe = gleiche Fläche), `boxSvg`.
+- **Weggelassen:** 9a (skizzieren, bauen, Bauanleitung) und Excel.
+- `koer` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 

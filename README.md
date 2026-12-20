@@ -18,6 +18,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | nach der Prüfung darunter oder mit Code |
 | Baubüro | 2. Stock | Dreiecke (7b) | nach der Prüfung darunter oder mit Code |
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a) | nach dem Baubüro oder mit Code |
+| Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b) | nach «Variablen 2: Terme» oder mit Code |
 | Juwelier | Erdgeschoss, 1. Stock | Brüche, Dezimalzahlen | Tresore folgen |
 
 **Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**
