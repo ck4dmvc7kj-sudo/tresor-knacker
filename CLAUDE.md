@@ -16,6 +16,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 7, Broschüren (berichtigt am 20.12.2026):** Die Lehrperson hat beide Broschüren zum selbstorganisierten Lernen geschickt: 7a (Rechteck, Quadrat, zusammengesetzte Figuren) und «7b Teil 1» (Parallelogramme, Dreiecke). Was sie als «Teil 2» vermisste, war 7a. Die Erinnerung ist damit erledigt. Im Ordner liegt kein «7b Teil 2»; ob es einen gibt, weiss nur sie. Die Lernkarten ersetzen ihre Tutorials, mehr Übungen braucht es nicht.
 
+**Erinnerung Lernziele abgleichen (Wunsch der Lehrperson, 20.12.2026):** Wenn alle Kapitel gebaut sind (zuletzt Kapitel 9) oder die Lehrperson sagt, das Spiel sei fertig, **von selbst daran erinnern**: alle Lernziele des Lehrmittels Mathematik 1 mit den Inhalten des Spiels vergleichen. Ergebnis als Tabelle pro Kapitel: Lernziel, Tresor/Lernkarte, Stand (abgedeckt, teilweise, fehlt, bewusst weggelassen; Gründe stehen in den Abschnitten 4a–4l). Dafür die Lernziel-Dateien aller Kapitel aus ihrem OneDrive nochmals lesen, nicht aus dem Gedächtnis arbeiten.
+
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
