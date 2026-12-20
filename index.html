@@ -148,8 +148,7 @@ button.chip:hover{color:var(--ink)}
 .stars .ic{width:19px;height:19px;fill:#323c4a}
 .stars .on{fill:var(--br)}
 .card{background:var(--pan);border-radius:18px;padding:clamp(18px,3vw,28px)}
-.blitz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:center}
-.bolt{width:min(170px,30vw);fill:var(--br);filter:drop-shadow(0 0 24px #d9a44177)}
+.blitz{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 36px;align-items:center;margin-top:24px}.rek{text-align:center}.rek p{margin:4px 0}
 .big{font-family:var(--hd);font-size:clamp(42px,8vw,66px);font-weight:700;line-height:1;color:var(--br)}
 .grid1x1{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:3px;max-width:560px;margin:8px 0 16px}
 .grid1x1 div{aspect-ratio:1;display:grid;place-items:center;border-radius:5px;font-size:clamp(11px,2.4vw,15px);font-weight:700;background:#1a2029;color:#56627a}
@@ -291,7 +290,7 @@ button.chip:hover{color:var(--ink)}
 .mbox p{font-size:18px}
 #minp{margin-bottom:16px;text-transform:uppercase;font-family:var(--hd);font-size:22px;letter-spacing:.04em}
 
-@media(max-width:760px){.hero,.tafel,.shopw{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.art{order:-1}.art .safe{width:min(62vw,260px)}.blitz{grid-template-columns:minmax(0,1fr)}.bolt{display:none}.bay{min-height:260px}}
+@media(max-width:760px){.hero,.tafel,.shopw{grid-template-columns:minmax(0,1fr)}.hero{min-height:0}.art{order:-1}.art .safe{width:min(62vw,260px)}.blitz{grid-template-columns:minmax(0,1fr)}.rek{text-align:left}.bay{min-height:260px}}
 @media(max-width:420px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr))}.pad button{min-height:58px}}
 /* Querformat (iPad, Laptop): Display links, Tasten rechts, damit alles ohne Scrollen Platz hat. Hochformat bleibt unverändert. */
 @media(orientation:landscape) and (min-width:800px) and (max-height:1000px){
@@ -323,7 +322,6 @@ button.chip:hover{color:var(--ink)}
 <symbol id="i-bar" viewBox="0 0 24 24"><path d="M6 7h12l4 11H2Z"/><path d="M8 9h8" stroke="#fff6" stroke-width="1.5"/></symbol>
 <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 4.5A2.5 2.5 0 0 1 6.5 2H20v16H6.5a1.5 1.5 0 0 0 0 3H20v1H6.5A2.5 2.5 0 0 1 4 19.5Zm4 1.5v2h8V6Z"/></symbol>
 <symbol id="i-lock" viewBox="0 0 24 24"><path d="M7 10V7a5 5 0 0 1 10 0v3h1a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1v-9a1 1 0 0 1 1-1Zm2 0h6V7a3 3 0 0 0-6 0Z"/></symbol>
-<symbol id="i-bolt" viewBox="0 0 24 24"><path d="M14 1 4 14h6l-2 9 10-13h-6Z"/></symbol>
 </svg>
 <main>
 <section id="s-prof" class="screen">
@@ -349,13 +347,11 @@ button.chip:hover{color:var(--ink)}
   <nav class="tabs" role="tablist" aria-label="Bereiche">
     <button data-act="tab" data-v="map" role="tab">Gebäude</button>
     <button data-act="tab" data-v="goals" role="tab">Lernziele</button>
-    <button data-act="tab" data-v="blitz" role="tab">Blitzrunde</button>
-    <button data-act="tab" data-v="tafel" role="tab">1×1-Tafel</button>
+    <button data-act="tab" data-v="tafel" role="tab">1×1</button>
     <button data-act="tab" data-v="badges" role="tab">Abzeichen</button>
     <button data-act="tab" data-v="shop" role="tab">Ausrüstung</button>
   </nav>
   <div id="p-map" class="panel"></div>
-  <div id="p-blitz" class="panel" hidden></div>
   <div id="p-goals" class="panel" hidden></div>
   <div id="p-tafel" class="panel" hidden></div>
   <div id="p-badges" class="panel" hidden></div>
@@ -472,10 +468,11 @@ const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 let PREV=null; /* Lehrer-Vorschau: eigenes Profil nur im Speicher, alles offen, nichts wird gespeichert */
 const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
+  if(!p.bz)n.blitz=0; /* Rekorde von früher, als die Blitzrunde noch Aufgaben aus allen Tresoren hatte */
   n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
   return n};
@@ -2330,7 +2327,7 @@ let TAB='map',BLD=null;
 function home(tab){if(tab)TAB=tab;show('s-home');applyLight(prof().eq);renderTop();
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===TAB);
   for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!=='p-'+TAB;
-  ({map:renderMap,goals:renderGoals,blitz:renderBlitz,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
+  ({map:renderMap,goals:renderGoals,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
 
 function renderProfiles(){
   $('plist').innerHTML=DB.profiles.map(p=>`<div class="pcard"><button class="pick" data-act="pick" data-v="${esc(p.id)}">${avatar(p)}<span><b>${esc(p.name)}</b><small>${titleOf(p)} · ${starCount(p)} Sterne</small></span></button><button class="x" data-act="del" data-v="${esc(p.id)}" aria-label="Profil ${esc(p.name)} löschen">×</button></div>`).join('')||'<p class="mut">Noch keine Profile. Leg unten dein eigenes an.</p>';
@@ -2368,12 +2365,12 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
 
-function renderBlitz(){const P=prof();
-  $('p-blitz').innerHTML=`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden: so viele Aufgaben wie möglich. Sie kommen aus allen Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Ruf.</p><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div>`}
+/* Blitzrunde: steht im Reiter «1×1» unter der Tafel */
+const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Ruf.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
 
 function renderTafel(){const P=prof();let h='<div class="hd">·</div>'+TEN.map(n=>`<div class="hd">${n}</div>`).join(''),cnt=[0,0,0,0];
   for(const a of TEN){h+=`<div class="hd">${a}</div>`;for(const b of TEN){const s=status(P.facts[fk(a,b)]);cnt[s]++;h+=`<div class="s${s}" title="${a} · ${b} = ${a*b}">${a*b}</div>`}}
-  $('p-tafel').innerHTML=`<div class="tafel"><div><h2>Deine 1×1-Tafel</h2><p class="mut">Hinter jeder Aufgabe im Spiel steckt eine dieser Kernaufgaben, auch bei 800 · 30 oder 7 · 48.</p><div class="grid1x1">${h}</div></div><div class="card"><div class="big">${cnt[3]}</div><p class="mut">von 100 Feldern gemeistert</p><div class="key"><span><i style="background:var(--br)"></i>Gold: gemeistert, 3-mal hintereinander richtig</span><span><i style="background:#2f5f8f"></i>Blau: im Training</span><span><i style="background:var(--bad)"></i>Rot: zuletzt falsch, noch wackelig (${cnt[1]})</span><span><i style="background:#1a2029;border:1px solid var(--line)"></i>Dunkel: noch nicht geübt</span></div><h3>Wartung</h3><p>10 Aufgaben genau zu den Feldern, die noch wackeln. So wird die Tafel am schnellsten golden.</p><button class="btn" data-act="fix">Wartung starten</button></div></div>`}
+  $('p-tafel').innerHTML=`<div class="tafel"><div><h2>Deine 1×1-Tafel</h2><p class="mut">Hinter jeder Aufgabe im Spiel steckt eine dieser Kernaufgaben, auch bei 800 · 30 oder 7 · 48.</p><div class="grid1x1">${h}</div></div><div class="card"><div class="big">${cnt[3]}</div><p class="mut">von 100 Feldern gemeistert</p><div class="key"><span><i style="background:var(--br)"></i>Gold: gemeistert, 3-mal hintereinander richtig</span><span><i style="background:#2f5f8f"></i>Blau: im Training</span><span><i style="background:var(--bad)"></i>Rot: zuletzt falsch, noch wackelig (${cnt[1]})</span><span><i style="background:#1a2029;border:1px solid var(--line)"></i>Dunkel: noch nicht geübt</span></div><h3>Wartung</h3><p>10 Aufgaben genau zu den Feldern, die noch wackeln. So wird die Tafel am schnellsten golden.</p><button class="btn" data-act="fix">Wartung starten</button></div></div>${blitzCard(P)}`}
 
 const medal=(b,on)=>`<svg class="medal" viewBox="0 0 64 72" aria-hidden="true"><path d="M16 0h12l8 24H24ZM36 0h12l-8 24H28Z" fill="${on?'#8f6620':'#323c4a'}"/><circle cx="32" cy="46" r="23" fill="${on?'#e3b53c':'#1e252f'}" stroke="${on?'#9c7417':'#323c4a'}" stroke-width="4"/><text x="32" y="53" text-anchor="middle" font-size="${b.s.length>2?15:19}" font-weight="700" font-family="Chakra Petch,sans-serif" fill="${on?'#3a2700':'#56627a'}">${b.s}</text></svg>`;
 const badgeCard=(b,on)=>`<div class="badge${on?'':' off'}">${medal(b,on)}<b>${b.n}</b><small>${b.d}</small></div>`;
@@ -2422,14 +2419,16 @@ function makeQs(g,n){const out=[];while(out.length<n)out.push(freshQ(g,out));ret
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
 function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q.grp=gi;qs.push(q)}));return qs}
-function blitzQ(prev=[]){const P=prof(),o=openLevels(P).filter(L=>!L.ex&&!L.nb),g=o.filter(L=>P.stars[L.id]),ls=g.length?g:o.slice(0,1);return freshQ(()=>pick(ls).g(),prev.slice(-15))}
+/* Nur reines 1×1 (Reihen, Geteilt, Lücken) aus geknackten Tresoren, damit der Rekord vergleichbar bleibt */
+const BLITZ=['g-r1','g-r2','g-r3','g-r4','g-r5','g-d1','g-d2','g-lu'];
+function blitzQ(prev=[]){const P=prof(),g=BLITZ.filter(id=>P.preview||P.stars[id]),ls=g.length?g:BLITZ.slice(0,1);return freshQ(()=>LV[pick(ls)].g(),prev.slice(-15))}
 function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
   if(mode==='lvl'&&LV[id]?.lk&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
   if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
-  else{RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
+  else{RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
   RD.qs.forEach((q,i)=>q.ix=i);RD.n=RD.qs.length;
   LAST={mode,id};startPlay()}
 function startPlay(){show('s-play');$('lkb').hidden=!(RD.mode==='lvl'&&LV[RD.id].lk);applyLight(prof().eq);applyPanel(prof().eq);$('ptitle').textContent=RD.title;
@@ -2505,7 +2504,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     info.btns.push([`Los: Tresor ${st.i+1}`,'level',st.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
-    info.btns.push(['Nochmal','again']);info.btns.push(['Zum Gebäude','map',null,'alt'])}
+    info.btns.push(['Nochmal','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
   else{P.repairs++;P.rounds++;info.title='Wartung abgeschlossen';info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. Schau auf deiner 1×1-Tafel, welche Felder schon golden sind.`;info.cheer=rd.ok>=7;
     info.btns.push(['Nochmals warten','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
   P.xp+=rd.xp;P.gold+=rd.gold;
@@ -2737,7 +2736,7 @@ const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (St
     <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>
     <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Nur beim 1×1 geht es der Reihe nach. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
-    <li><b>Blitzrunde:</b> 60 Sekunden mit Aufgaben aus allen geknackten Tresoren (ohne Wort- und Term-Tresore), eigener Rekord.</li>
+    <li><b>Blitzrunde:</b> 60 Sekunden reines 1×1 aus geknackten Tresoren (Reiter «1×1»), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
     <li><b>Ruf und Ruf-Stufen:</b> Ruf gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>

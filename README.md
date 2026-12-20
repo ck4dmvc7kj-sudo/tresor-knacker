@@ -38,7 +38,7 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 
 Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und die Ansicht «Lernziele»: alle Lernziele nach Kapiteln mit Stand (im Spiel, teilweise, im Unterricht, noch offen), Tresoren zum Anklicken, Filter und Druck. In der Vorschau steht bei jedem Tresor die Nummer des Lernziels. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.
 
-Dazu: Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Ruf-Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
+Dazu: Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Ruf-Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Reiter «1×1» mit Tafel, Wartung und Blitzrunde (60 Sekunden reines 1×1).
 
 ## Lehrerbereich und Codes
 

@@ -228,7 +228,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 - **Im Stockwerk sind alle Tresore sofort offen**, sobald das Stockwerk offen ist (`unlocked`). Grund: Im Unterricht wird gezielt an einem Thema gearbeitet. Ausnahmen: im 1×1 (`grund`, `seq:true`) streng der Reihe nach (Wunsch der Lehrperson), und die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. Das ersetzt die Regel «nur der Reihe nach» in Abschnitt 5.
 - `pvs` (2a) ist von Anfang an offen (`open:true`), weil das 1×1 das ganze Jahr über geübt wird und `pvs` keinen Code hat. Stockwerke öffnen sich sonst weiterhin der Reihe nach oder mit Code.
-- Markierung «Als Nächstes» pro Stockwerk (`nextIn`); der Knopf «Weiter» bleibt im zuletzt gespielten Stockwerk (`P.last`). Die Blitzrunde nimmt nur geknackte Tresore.
+- Markierung «Als Nächstes» pro Stockwerk (`nextIn`); der Knopf «Weiter» bleibt im zuletzt gespielten Stockwerk (`P.last`).
 - **Reiter «Lernziele»** (`renderGoals`): Lernziele im Wortlaut der Lehrperson (gleich wie auf dem Lernzielblatt), drei Stufen `GLV`: Noch üben (0–1 Stern), Schon gut (2), Sitzt (3). Der schwächste Tresor zählt, freiwillige nur, wenn es keine anderen gibt (`gCount`). Nicht gespielt = keine Farbe.
 - **Stufen sinken nie** (Wunsch der Lehrperson): Rückwirkend wird nicht mehr geübt, sonst sind die Lernenden nur am Üben. Keine Selbsteinschätzung, kein Prüfungs-Check (vorerst).
 - Ziele ohne Tresor kommen nicht vor. Bei teilweisen Zielen steht «Nicht im Spiel: …» (`GNOT`, Schlüssel = Nummer des Ziels). **Wird ein Ziel neu teilweise oder ganz abgedeckt, `GNOT` nachführen.**
@@ -265,7 +265,7 @@ Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwer
 - **Weglassen:** 3a Daten darstellen, Abschätzen, Beispiele nennen.
 - **Kapitel 4 (Körper) → Zusatzraum `werk`** «Werkstatt» im Lagerhaus (19.12.2026), freiwillig, `len:6`, alle `nb:true`: Würfelnetz ja/nein (`foldNet` rollt einen Würfel über das Netz; «Nein» meist ohne 2 × 2-Block), Körper erkennen mit genauem Namen nach der Grundfläche (Schrägbild oder Netz → Würfel, Quader, Dreiecksprisma, Sechseckprisma, quadratische Pyramide, Dreieckspyramide; Ablenker pro Körper in `dis`), Ecken/Kanten/Flächen zählen und Begriffe (Ecke, Kante, Grund-, Deck-, Seitenfläche) markiert, Ansichten oben/vorne/rechts (Höhenkarte 3 × 3, hinten nie tiefer als vorne, 4 Bilder A–D). **Weggelassen:** Netze skizzieren, Laschen, Würfelkörper bauen, Ansichten zeichnen, Lageveränderung.
 - **Zusatzräume** heissen seit 19.12.2026 Weiterbildungsmodule (siehe 4i).
-- **Antwortarten:** Zahl (Standard), `dec` (Punkt-Taste), `pair`/`tap` (Koordinaten), `ch` (Auswahl-Knöpfe, sofortige Prüfung, Tasten 1–4 bzw. J/N), `word` (Wortfeld, Gross/Klein egal, `alt` = weitere richtige Wörter). Wort-Tresore (`nb:true`) kommen nicht in die Blitzrunde.
+- **Antwortarten:** Zahl (Standard), `dec` (Punkt-Taste), `pair`/`tap` (Koordinaten), `ch` (Auswahl-Knöpfe, sofortige Prüfung, Tasten 1–4 bzw. J/N), `word` (Wortfeld, Gross/Klein egal, `alt` = weitere richtige Wörter). (`nb:true` hielt Tresore früher aus der Blitzrunde heraus, hat heute keine Wirkung mehr.)
 
 ## 4. Ursprünglich offene Fragen (beantwortet, siehe 4a)
 
@@ -304,7 +304,7 @@ Die fertige Einmaleins-Expedition liegt als Vorlage unter `../einmaleins-expedit
 
 **Motivation**
 - XP und Ränge, eine Währung für einen Shop, Abzeichen für Meilensteine, Serienbonus ab 5 richtigen in Folge.
-- **Blitzrunde:** 60 Sekunden, eigener Rekord.
+- **Blitzrunde:** 60 Sekunden, eigener Rekord. Seit 20.12.2026 im Reiter «1×1» unter der Tafel und nur mit reinem 1×1 aus geknackten Tresoren (`BLITZ`: Reihen, Geteilt, Lücken), damit der Rekord vergleichbar bleibt. Alte Rekorde wurden auf 0 gesetzt (`P.bz`).
 - **Tagesziel** (30 richtige) und Tage in Folge.
 - **Kaum Belohnung beim Wiederholen von 3-Sterne-Levels:** nur 1 XP pro Aufgabe, keine Währung, damit niemand leichte Levels «farmt».
 
