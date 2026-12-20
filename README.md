@@ -31,7 +31,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen |
 | Gleichungen (8b: Lösung prüfen, Umformungen, Gleichungen lösen, Textgleichungen) | Variablen 2: Terme |
 
-Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und eine Übersicht aller Gebäude, Tresore und Extras. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.
+Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und die Ansicht «Lernziele»: alle Lernziele nach Kapiteln mit Stand (im Spiel, teilweise, im Unterricht, noch offen), Tresoren zum Anklicken, Filter und Druck. In der Vorschau steht bei jedem Tresor die Nummer des Lernziels. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.
 
 Dazu: Monatsrätsel (letzte Woche jedes Monats ein vergessener Tresor) und Wochen-Challenge (Code im Lehrerbereich), Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Ruf-Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Blitzrunde, 1×1-Tafel mit Wartung.
 

@@ -89,7 +89,12 @@ button.chip:hover{color:var(--ink)}
 .st{display:inline-block;line-height:.95;border-top:1.5px solid currentColor} /* Strich über einer Strecke, z.B. AB */
 .tnav{margin-bottom:14px}
 .ovt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ovt .chip{font-size:13px;text-align:left}
-.ovb h4{margin:14px 0 6px}.ovx li{margin:4px 0}
+.ovx li{margin:4px 0}details.note summary{cursor:pointer;font-weight:600}
+.gfil{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0;align-items:center}.gfil .chip.on{border-color:var(--br);color:var(--ink);background:var(--pan2)}.gfil .chip i{width:11px;height:11px;border-radius:50%}.gpr{display:none}
+.gkt{margin:24px 0 8px}.glist{background:var(--pan);border-radius:12px;overflow:hidden}.glist h4{margin:0;padding:12px 16px 4px;color:var(--mut)}
+.goal{display:grid;grid-template-columns:48px 1fr 118px;gap:12px;padding:12px 16px;border-left:6px solid var(--gc);border-bottom:1px solid var(--line)}.goal p{margin:0}.goal .gnote{font-size:15px;margin-top:3px}.goal .ovt .chip{min-height:34px;display:inline-block}
+.gnr{font-family:var(--hd)}.gst{color:var(--gc);font-weight:600;font-size:15px;text-align:right}.gst small{display:block;color:var(--mut);font-weight:400}
+@media(max-width:640px){.goal{grid-template-columns:44px 1fr}.gst{grid-column:2;text-align:left}.gst small{display:inline;margin-left:8px}}
 .mission p{margin:4px 0 0}
 .bar{height:12px;border-radius:7px;background:var(--bg);overflow:hidden;margin:6px 0 4px}
 .blds{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;margin-bottom:14px;scrollbar-width:thin}
@@ -299,6 +304,7 @@ button.chip:hover{color:var(--ink)}
   body{background:#fff;color:#000}
   .noprint,.modal,.toast{display:none!important}
   #s-teach{max-width:none;padding:0}
+  .gpr{display:block}.glist,.goal .chip{background:#fff}.goal{break-inside:avoid;border-bottom-color:#999;padding:7px 10px}.gkt{break-after:avoid}.goal .ovt .chip{border:0;padding:0 12px 0 0;min-height:0}.goal *,.glist h4{color:#000!important}
   .clist{background:#fff}.clist th,.clist td{border-bottom:1px solid #999;color:#000}
 }
 </style>
@@ -2033,7 +2039,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk ist im Bau. Die Tresore kommen bald.</p>${open?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}`:A.after?(bOf(prevFloor(a))!==bOf(a)?`Öffnet sich, sobald du den Auftrag «${BUILDS[bOf(prevFloor(a))].n}» abgeschlossen hast.`:'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.')+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
-      return `<div class="tw"><button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${starsHtml(s)}</button>${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`;
+      return `<div class="tw"><button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${starsHtml(s)}</button>${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`;
     return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
@@ -2234,17 +2240,158 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
   $('rbtns').innerHTML=info.btns.map(([t,a,v,c])=>`<button class="btn ${c||''}" data-act="${a}"${v!=null?` data-v="${esc(v)}"`:''}>${esc(t)}</button>`).join('');
   if(info.stars>0||info.cheer){burst();setTimeout(sWin,600)}}
 
-/* ---------- Übersicht für die Lehrperson (aus AREAS und BUILDS erzeugt, darum immer aktuell) ---------- */
-function opensTxt(a){const A=AREAS[a];if(A.open||a===0)return'von Anfang an';if(A.extra)return `zusammen mit «${esc(AREAS[ai(A.with)].n)}»`;
-  return `nach der Prüfung «${esc(AREAS[prevFloor(a)].n)}»`+(A.pre?`, oder früher mit Code`:'')}
-function overviewHtml(){const lv=A=>`<div class="ovt">${A.levels.map(L=>`<button class="chip" data-act="prevlvl" data-v="${L.id}" title="In der Vorschau öffnen">${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${esc(L.t)} <span class="mut">(${L.len||A.len||10})</span>${L.lk?' · Lernkarte':''}</button>`).join('')||'<span class="mut">im Bau</span>'}</div>`;
-  const row=a=>{const A=AREAS[a];return `<tr><td>${A.extra?'Modul':floorName(a)}${A.fol?'<br><span class="mut">Folgeauftrag</span>':''}</td><td><b>${esc(A.n)}</b>${lv(A)}</td><td>${A.kap||''}</td><td>${opensTxt(a)}</td></tr>`};
-  const head='<thead><tr><th>Stockwerk</th><th>Bereich und Tresore (Anzahl Aufgaben)</th><th>Kapitel</th><th>Öffnet</th></tr></thead>';
-  let h=`<h2>Übersicht</h2><p class="mut">Ein Klick auf einen Tresor öffnet ihn in der Vorschau. Die Übersicht entsteht direkt aus dem Spiel und ist darum immer aktuell.</p>`;
-  BUILDS.forEach((B,b)=>{const fl=bAreas(b).filter(a=>!AREAS[a].extra),md=bAreas(b).filter(a=>AREAS[a].extra);
-    h+=`<div class="note ovb" style="--br:${B.c}"><h3>${b+1}. ${esc(B.n)}</h3><p class="mut">${esc(B.d)}. Titel nach Abschluss: ${esc(TITLES[b+1]||TITLES[TITLES.length-1])}.</p>
-      <table class="clist">${head}<tbody>${fl.map(row).join('')}</tbody></table>${md.length?`<h4>Weiterbildung (freiwillig, mit Zertifikat)</h4><table class="clist">${head}<tbody>${md.map(row).join('')}</tbody></table>`:''}</div>`});
-  h+=`<div class="note"><h3>Extras</h3><ul class="ovx">
+/* ---------- Lernziele der Lehrperson (Mathe 1G) und wo sie im Spiel vorkommen ----------
+   Pro Kapitel z:[Stand, Lernziel, Tresor-ids, Bemerkung]. Stand: s = im Spiel, t = teilweise, u = im Unterricht, o = noch offen.
+   Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge. Neuer Tresor: hier beim passenden Lernziel die id eintragen. */
+const GST={s:['Im Spiel','#46f08c'],t:['Teilweise','#ffb454'],u:['Im Unterricht','#7db8f0'],o:['Noch offen','#ff7a7a']};
+const GOALS=[
+  {k:'2a',n:'Operationen und Potenzen',z:[
+    ['s','Ich kenne alle Begriffe für die Addition, Subtraktion, Multiplikation, Division und die Potenzen.',['p-b1','p-b2','p-b3']],
+    ['u','Ich kann schriftlich addieren, subtrahieren, multiplizieren und dividieren.',[],'Schriftliche Rechenwege gehören aufs Papier.'],
+    ['s','Ich kann Potenzen ausrechnen.',['p-q','p-po']],
+    ['s','Ich kann Produkte aus lauter gleichen Faktoren als Potenz notieren.',['p-ps']],
+    ['s','Ich kann die Umkehroperation nützen, um gewisse Aufgaben zu lösen.',['p-um']],
+    ['u','Ich kenne den Begriff Operator und kann ihn bei Kopfrechnungen vertauschen, damit das Rechnen einfacher wird.',[],'Bewusst weggelassen.'],
+    ['t','Ich kenne die Vertauschungs- und Rechenregeln (Punkt vor Strich, Klammer zuerst) und kann sie anwenden.',['p-1','p-2','p-3','p-4','p-5'],'Das Vertauschen wird nicht geübt.'],
+    ['u','Ich kann mit Worten formulierte Rechnungen als Terme notieren.',[],'Bewusst weggelassen.']]},
+  {k:'2b',n:'Variablen 1',z:[
+    ['u','Ich kenne die beiden Begriffe Term und Variable und kann sie erklären.',[],'Bewusst weggelassen.'],
+    ['t','Ich kann für einen einfachen Sachverhalt einen Term mit einer Variablen notieren und zu einem Term einen Text schreiben.',['v-3','v-4'],'Die Lernenden wählen aus, schreiben aber nicht selbst.'],
+    ['t','Ich kann für einen einfachen Sachverhalt einen Term mit zwei Variablen notieren.',['v-5'],'Die Lernenden wählen aus, schreiben aber nicht selbst.'],
+    ['s','Ich kann in einem Term für die Variable(n) Zahlenwerte einsetzen und den Wert des Terms bestimmen.',['v-1','v-2']]]},
+  {k:'2c',n:'Teiler und Vielfache',z:[
+    ['s','Ich kann entscheiden, ob eine Zahl Teiler oder Vielfaches einer anderen Zahl ist, und verstehe die beiden Begriffe.',['t-1','t-2']],
+    ['s','Ich kann systematisch Teiler und Vielfache einer Zahl suchen und damit auch ggT und kgV von zwei Zahlen finden.',['tx-1','tx-2']],
+    ['t','Ich kann eine natürliche Zahl in ihre Primfaktoren zerlegen.',['tx-3'],'Nur der letzte Faktor wird ergänzt.'],
+    ['t','Ich kenne die Teilbarkeitsregeln für 2, 3, 4, 5, 6, 8, 9 und 10 und kann sie anwenden.',['t-3','t-4','t-5','t-7'],'Die Regel für 6 ist weggelassen.'],
+    ['s','Ich weiss, was eine Primzahl ist.',['t-8']]]},
+  {k:'3a',n:'Daten darstellen',z:[
+    ['u','Ich kann an einem Beispiel erklären, was ein Säulendiagramm, ein Säulendiagramm mit Gruppen und ein Liniendiagramm ist.',[],'Erklären.'],
+    ['u','Ich kann Daten auszählen und in einer Tabelle mit oder ohne Gruppen übersichtlich darstellen.',[],'Darstellen auf Papier.'],
+    ['u','Ich kann Daten aus einer Tabelle in einem Säulen- oder Liniendiagramm darstellen.',[],'Zeichnen.'],
+    ['t','Ich kann Aussagen aus einem Säulendiagramm herauslesen und korrekt formulieren, auch mit Brüchen (ungekürzt und gekürzt).',['z-7'],'Nur Werte ablesen und vergleichen. Formulieren und Brüche fehlen.'],
+    ['s','Ich kann Bruchteile von einem Ganzen berechnen.',['pz-4']],
+    ['t','Ich kann aus einem Liniendiagramm herauslesen und die Werte in einer Tabelle darstellen.',['z-7'],'Nur ablesen, keine Tabelle.'],
+    ['t','Ich kann Veränderungen (Zu- und Abnahme) beim Liniendiagramm feststellen und beschreiben.',['z-7'],'Unterschiede berechnen ja, beschreiben nein.']]},
+  {k:'3b',n:'Grössen und Prozente',z:[
+    ['u','Ich kann Längen, Inhalte (Hohlmasse) und Gewichte von Gegenständen abschätzen und eine geeignete Masseinheit wählen.',[],'Schätzen an echten Gegenständen.'],
+    ['u','Ich kann für wichtige Grössen (mm, cm, dm, m, ml, dl, l, g, kg, t) ein Beispiel nennen.',[],'Beispiele nennen.'],
+    ['s','Ich kann Grössen (Längen, Gewichte, Hohlmasse, Zeiten) umrechnen.',['m-c1','m-1','m-2','m-3','m-4','m-6']],
+    ['s','Ich kenne die Vorsilben und ihre Bedeutungen.',['m-5']],
+    ['s','Ich kann einfache Dreisätze lösen.',['m-7']],
+    ['t','Ich kann prozentuale Anteile von Grössen berechnen (mit Brüchen, mit Dezimalbrüchen, mit Dreisatz …).',['pz-1','pz-2'],'Der Weg über Dezimalbrüche und Dreisatz fehlt.'],
+    ['s','Ich kann Prozente in Brüche umrechnen und umgekehrt.',['pz-3']],
+    ['u','Ich kann mit dem Prozentgummiband prozentuale Anteile bestimmen.',[],'Mit dem echten Gummiband.']]},
+  {k:'3c',n:'Flächen und Volumen',z:[
+    ['u','Ich kann die Flächen und Volumen von Gegenständen abschätzen und eine geeignete Masseinheit wählen.',[],'Schätzen an echten Gegenständen.'],
+    ['s','Ich kann Volumen und Flächen umrechnen.',['f-c','f-1','f-3','f-2','gr-2']],
+    ['s','Ich kann Volumen in Hohlmasse umrechnen und umgekehrt.',['f-4']],
+    ['s','Ich kann Volumen und Flächen aus den zugehörigen Seitenlängen berechnen.',['f-5','f-6','gr-3']]]},
+  {k:'4a',n:'Geometrische Körper und ihre Netze',z:[
+    ['u','Ich kann Netze von verschiedenen Körpern durch Abrollen, Aufklappen oder mit reiner Vorstellungskraft skizzieren.',[],'Skizzieren.'],
+    ['t','Ich kann bei sechs kongruenten Quadraten entscheiden, ob es sich um ein Würfelnetz handelt oder nicht (mit Begründung).',['w-1'],'Entscheiden ja, selbst begründen nein.'],
+    ['s','Ich kann Bilder, Teilflächen oder Netze von geometrischen Körpern ihren Namen zuordnen.',['w-2']],
+    ['u','Ich kann mir beim Netz vorstellen, welche Kanten im Körper zusammenkommen, und kann Laschen einzeichnen und zählen.',[],'Einzeichnen.'],
+    ['s','Ich kenne die Begriffe Körper, Ecke, Kante, Fläche, Grundfläche, Deckfläche und Seitenfläche.',['w-3']]]},
+  {k:'4b',n:'Körper und ihre Ansichten',z:[
+    ['u','Ich kann die Lageveränderung eines Würfelkörpers beschreiben.',[],'Beschreiben.'],
+    ['u','Ich kann einen Würfelkörper in verschiedenen Lagen identifizieren.',[],'Besser mit echten Würfeln.'],
+    ['u','Ich kann die Kanten eines Würfelkörpers im Inneren der drei Ansichten markieren.',[],'Zeichnen.'],
+    ['t','Ich kann die drei Ansichten (von vorne, von rechts, von oben) eines Würfelkörpers oder Drahtwürfels skizzieren.',['w-4'],'Ansichten erkennen ja, skizzieren nein.'],
+    ['u','Ich kann einen Würfelkörper nach den drei vorgegebenen Ansichten aus Einheitswürfeln bauen.',[],'Bauen.'],
+    ['u','Ich kann einen Drahtwürfel nach den drei vorgegebenen Ansichten zeichnen.',[],'Zeichnen.']]},
+  {k:'6a',n:'Negative Zahlen',z:[
+    ['t','Ich kann mit Hilfe der Zahlengeraden erklären, wie das Resultat eines Terms vom Typ −3 − 7 bestimmt wird.',['z-1'],'Rechnen ja, selbst erklären nein.'],
+    ['s','Ich kann positive und negative Temperaturen am Thermometer ablesen und Temperaturdifferenzen bestimmen.',['z-2']],
+    ['t','Ich kann zu jeder ganzen Zahl ihre Gegenzahl angeben und erklären, was eine Gegenzahl ist.',['z-3'],'Angeben ja, selbst erklären nein.'],
+    ['s','Ich kann die grössere von zwei gegebenen ganzen Zahlen bestimmen.',['z-3']],
+    ['t','Ich kann ganze Zahlen mit einer oder zwei Eigenschaften bestimmen und auf der Zahlengeraden markieren.',['z-4'],'Bestimmen ja, markieren nein.'],
+    ['u','Ich kann ganze Zahlen der Grösse nach ordnen.',[],'Bewusst weggelassen.'],
+    ['s','Ich kann Zahlenfolgen weiterführen und das Muster erkennen.',['z-5']],
+    ['s','Ich kann Terme vom Typ −17 − (−27) oder −39 + (−11) ausrechnen und kenne den Unterschied zwischen Operationszeichen und Vorzeichen.',['z-6']],
+    ['s','Ich kann Informationen aus Säulen- oder Liniendiagrammen mit negativen Zahlen richtig herauslesen.',['z-7']]]},
+  {k:'6b',n:'Koordinaten',z:[
+    ['t','Ich kenne die Bezeichnungen beim Koordinatensystem und kann ein Koordinatensystem korrekt zeichnen.',['k-1','k-4','k-5'],'Die Bezeichnungen kommen vor, zeichnen nicht.'],
+    ['t','Ich kann Punkte aus dem Koordinatensystem herauslesen und einzeichnen (ganzzahlige und nicht ganzzahlige Koordinaten).',['k-1','k-2','k-3'],'Punkte wie (2.5 | −1) nur ablesen, nicht einzeichnen.'],
+    ['s','Ich kann an einfachen Figuren Kongruenzabbildungen im Koordinatensystem durchführen und kenne die Auswirkungen auf die Koordinaten.',['k-4','k-5','k-6','k-7']],
+    ['u','Ich kann die Koordinaten einer Figur bestimmen, die durch Terme mit einer Variablen beschrieben sind.',[],'Bewusst weggelassen.'],
+    ['u','Ich kann Distanzen in Wirklichkeit aus der Distanz auf der Karte und dem Massstab bestimmen.',[],'Mit echten Karten.'],
+    ['u','Ich kann die Koordinaten von Objekten aus Karten im Massstab 1 : 100 000 herauslesen und Punkte einzeichnen.',[],'Mit echten Karten.']]},
+  {k:'6c',n:'Grundoperationen mit ganzen Zahlen',z:[
+    ['s','Ich kann im Zahlenraum von ungefähr −1000 bis 1000 alle Grundoperationen mit ganzen Zahlen korrekt ausführen.',['z-6','z-8','z-10']],
+    ['s','Ich kann Potenzen mit ganzzahliger Basis ausrechnen.',['z-9']]]},
+  {k:'7a',n:'Umfang und Flächeninhalt von Rechtecken',z:[
+    ['s','Ich kann in einem Quadrat und Rechteck die Fläche und den Umfang berechnen und kenne die Formeln.',['r-1']],
+    ['u','Ich kenne den Unterschied zwischen einer Figur und einer Schaufigur.',[],'Gehört zum Konstruieren.'],
+    ['s','Ich kann aus dem Umfang oder Flächeninhalt und einer Seite die zweite Seite in einem Rechteck berechnen.',['r-2']],
+    ['s','Ich kann die Seite aus der Fläche eines Quadrates berechnen (Quadratzahlen von 1 bis 15).',['r-3']],
+    ['s','Ich kann in einer zusammengesetzten Figur den Flächeninhalt (Addition oder Subtraktion von Teilrechtecken) und den Umfang bestimmen.',['r-4']]]},
+  {k:'7b',n:'Vierecke und Dreiecke',z:[
+    ['s','Ich kann Dreiecke und Vierecke richtig beschriften (Ecken, Seiten, Diagonalen, Winkel, Höhen).',['q-1','d-1']],
+    ['s','Ich kenne die Eigenschaften der Vierecke (Parallelogramm, Rhombus, Drachen, Trapez, Rechteck, Quadrat, allgemeines Viereck).',['q-2']],
+    ['s','Ich kann Winkel in Vierecken berechnen.',['q-3']],
+    ['s','Ich kann den Flächeninhalt aller Parallelogramme berechnen.',['q-4','q-uf']],
+    ['s','Ich kann in einem Parallelogramm eine fehlende Grösse berechnen (Seite, zugeordnete Höhe oder Flächeninhalt).',['q-5']],
+    ['s','Ich kann Dreiecke aufgrund ihrer Eigenschaften benennen.',['d-2']],
+    ['s','Ich kann Winkel im Dreieck berechnen.',['d-3']],
+    ['s','Ich kann aus zwei gegebenen Grössen (Fläche, Grundlinie, Höhe) die jeweils dritte berechnen.',['d-4','d-5']],
+    ['t','Ich kann in einer zusammengesetzten Figur den Flächeninhalt (Addition oder Subtraktion von Teilfiguren) und den Umfang bestimmen.',['d-6'],'Mit Dreiecken nur zusammenzählen, abziehen fehlt noch.']]},
+  {k:'7c',n:'Konstruktionen von Dreiecken und Vierecken',z:[
+    ['s','Ich kann Dreiecke und Vierecke richtig beschriften (Ecken, Seiten, Diagonalen, Winkel, Höhen).',['q-1','d-1']],
+    ['u','Ich kann Dreiecke und Vierecke nach vorgegebenen Angaben konstruieren (mit Schaufigur).',[],'Konstruieren.'],
+    ['u','Ich kann Höhen im Dreieck und Viereck und den Höhenschnittpunkt im Dreieck konstruieren.',[],'Konstruieren.']]},
+  {k:'8a',n:'Terme und Termumformungen',sub:{0:'1. Teil',6:'2. Teil'},z:[
+    ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen darstellen (vom Text zum Term).',['v-3','v-5','tm-5'],'Die Lernenden wählen aus, schreiben aber nicht selbst.'],
+    ['t','Ich kann aus Zeichnungen, Termen und Variablen eine Sachsituation erzählen (vom Term zum Text).',['v-4','tm-5'],'Auswählen ja, selbst erzählen und Zeichnungen nein.'],
+    ['s','Ich kann in Terme konkrete Zahlen einfügen und berechnen.',['tm-4']],
+    ['s','Ich kenne wichtige Abmachungen beim Schreiben von Variablen und Zahlen.',['tm-1']],
+    ['s','Ich kann spezielle Sachsituationen auf zwei verschiedene Arten in Termen darstellen und verstehe den Unterschied.',['tm-6']],
+    ['t','Ich kann in einer Sachsituation eine sinnvolle Variable setzen und die Sachsituation damit korrekt beschreiben.',['tm-5'],'Die Beschreibung wird ausgewählt, nicht selbst geschrieben.'],
+    ['t','Ich kann Sachsituationen, Terme und Variablen und Zeichnungen ineinander umwandeln.',['tm-5','tm-6'],'Zeichnungen fehlen.'],
+    ['s','Ich kann in Terme konkrete Zahlen einfügen und berechnen.',['tm-4']],
+    ['s','Ich kann Terme und Sachsituationen auf zwei Arten darstellen und sie durch Ausmultiplizieren und Ausklammern ineinander verwandeln.',['tm-6','tm-7','tm-8']],
+    ['s','Ich kann algebraische Terme mit und ohne Klammern umformen und gleichwertige Terme erkennen.',['tm-2','tm-3','tm-7','tm-8']]]},
+  {k:'8b',n:'Gleichungen',z:[
+    ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen als Gleichungen darstellen.',['gl-7'],'Nur die Lösung wird verlangt, die Gleichung steht erst im Tipp.'],
+    ['u','Ich sehe bei einfachen Gleichungsauflösungen den Zusammenhang der Schritte mit der Sachsituation.',[],'Gespräch im Unterricht.'],
+    ['s','Ich kann die Lösung einer Gleichung durch Einsetzen in die Ausgangsgleichung überprüfen.',['gl-1']],
+    ['s','Ich kann zeigen, was bei einer Äquivalenzumformung gemacht wird.',['gl-2']],
+    ['s','Ich kenne ein zweckmässiges Verfahren zum Lösen von Gleichungen.',['gl-3']],
+    ['s','Ich kann lineare Gleichungen lösen (mit Klammern, mit negativen Zahlen, mit Variablen auf beiden Seiten).',['gl-3','gl-4','gl-5','gl-6']],
+    ['s','Ich kann Textgleichungen lösen.',['gl-7']]]},
+  {k:'9a',n:'Körper untersuchen und skizzieren',z:[
+    ['u','Ich kann Würfel und Würfelkörper auf Punktpapier (isometrisch) und auf Häuschenpapier korrekt skizzieren.',[],'Skizzieren.'],
+    ['u','Ich kann Würfelkörper mit Hilfe von ebenen Bauplänen oder schrittweisen Bauanleitungen herstellen.',[],'Bauen.'],
+    ['u','Ich kann Würfelkörper in Gedanken drehen oder kippen und ihre Endlage zeichnerisch festhalten.',[],'Zeichnen.'],
+    ['u','Ich kann eine Bauanleitung für einen Körper aus Würfelvierlingen gestalten.',[],'Gestalten.']]},
+  {k:'9b',n:'Volumen und Oberflächeninhalt',z:[
+    ['s','Ich kann das Volumen von Quadern und Würfeln berechnen.',['f-6']],
+    ['o','Ich kenne verschiedene Methoden zur Volumenberechnung von Körpern, die aus Quadern aufgebaut sind.',[],'Geplant als neues Stockwerk.'],
+    ['o','Ich kann den Oberflächeninhalt S von Quader und Würfel als Flächeninhalt des Netzes erkennen und berechnen.',[],'Geplant als neues Stockwerk.'],
+    ['o','Ich kann aus dem Würfelvolumen V die Kantenlänge k des Würfels berechnen.',[],'Geplant als neues Stockwerk.'],
+    ['o','Ich kann aus einem Quadervolumen und 2 Seitenlängen die dritte Seitenlänge berechnen.',[],'Geplant als neues Stockwerk.'],
+    ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Am Computer.']]}];
+/* Tresor-id → Nummern der Lernziele (für die Vorschau) */
+const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${G.k}.${i+1}`))));
+const GF={f:'all',k:'all'};
+const GFIL={all:['Alle Lernziele',()=>true],mine:['Was ich unterrichten muss',s=>s!=='s'],s:['Im Spiel',s=>s==='s'],t:['Teilweise',s=>s==='t'],u:['Im Unterricht',s=>s==='u'],o:['Noch offen',s=>s==='o']};
+function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(inK).flatMap(G=>G.z.map(z=>z[0])),cnt=f=>sts.filter(GFIL[f][1]).length;
+  const ks=[...new Set(GOALS.map(G=>G.k[0]))],btn=(act,v,on,t)=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+  const where=id=>{const L=LV[id],a=AREAS.findIndex(A=>A.levels.some(l=>l.id===id)),A=AREAS[a];
+    return `<button class="chip" data-act="prevlvl" data-v="${id}" title="In der Vorschau öffnen"><span class="mut">${esc(BUILDS[bOf(a)].n)}, ${A.extra?'Modul '+esc(A.n.split(':')[0]):floorName(a)}, Tresor ${L.i+1}:</span> ${esc(L.t)}</button>`};
+  const free=z=>z[2].length&&z[2].every(id=>AREAS.find(A=>A.levels.some(l=>l.id===id)).extra);
+  let h=`<h2>Lernziele</h2><p class="mut noprint">Wo deine Lernziele im Spiel vorkommen und was du selbst unterrichtest. Ein Klick auf einen Tresor öffnet ihn in der Vorschau.</p>
+    <p class="gpr">${GF.k==='all'?'Alle Kapitel':'Kapitel '+GF.k}, ${GFIL[GF.f][0]} (${cnt(GF.f)})</p>
+    <div class="gfil noprint" role="group" aria-label="Stand">${Object.keys(GFIL).map(f=>btn('gfil',f,GF.f===f,`${GST[f]?`<i style="background:${GST[f][1]}"></i>`:''}${GFIL[f][0]} <b>${cnt(f)}</b>`)).join('')}</div>
+    <div class="gfil noprint" role="group" aria-label="Kapitel">${btn('gkap','all',GF.k==='all','Alle Kapitel')}${ks.map(k=>btn('gkap',k,GF.k===k,'Kapitel '+k)).join('')}<button class="btn alt" data-act="print">Liste drucken</button></div>`;
+  let any=false;
+  GOALS.filter(inK).forEach(G=>{const rows=G.z.map((z,i)=>({z,i})).filter(({z})=>GFIL[GF.f][1](z[0]));if(!rows.length)return;any=true;let sub=null;
+    h+=`<h3 class="gkt">${G.k} ${esc(G.n)}</h3><div class="glist">${rows.map(({z,i})=>{let s='';if(G.sub){const t=G.sub[Object.keys(G.sub).map(Number).filter(n=>n<=i).pop()];if(t!==sub){sub=t;s=`<h4>${t}</h4>`}}
+      return `${s}<div class="goal" style="--gc:${GST[z[0]][1]}"><b class="gnr">${G.k}.${i+1}</b><div><p>${esc(z[1])}</p>${z[3]?`<p class="mut gnote">${esc(z[3])}</p>`:''}${z[2].length?`<div class="ovt">${z[2].map(where).join('')}</div>`:''}</div><span class="gst">${GST[z[0]][0]}${free(z)?'<small>freiwillig</small>':''}</span></div>`}).join('')}</div>`});
+  if(!any)h+='<p>In dieser Auswahl gibt es keine Lernziele.</p>';
+  return h+`<p class="mut noprint" style="margin-top:18px">«Im Spiel» heisst: Das Lernziel wird dort geübt. «Freiwillig» heisst: Es kommt nur in der Weiterbildung vor, nicht alle machen sie. Das Erdgeschoss der Zentrale (1×1) ist Voraussetzung und hat kein eigenes Lernziel, der Tresor «Nur Umfang» im Baubüro ist eine Ergänzung. Kapitel 1 und 5 sind weggelassen.</p>`}
+
+const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Rätsel, Ausrüstung …)</summary><ul class="ovx">
     <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>
     <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. 1 Stern öffnet den nächsten Tresor. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
@@ -2256,10 +2403,10 @@ function overviewHtml(){const lv=A=>`<div class="ovt">${A.levels.map(L=>`<button
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
     <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}.</li>
     <li><b>Abzeichen:</b> ${BADGES.length} Stück, zum Beispiel für fertige Stockwerke, Aufträge, Module und Rätsel.</li>
-  </ul></div>`;return h}
+  </ul></details>`;
 
 /* ---------- Lehrerbereich ---------- */
-let TPW=null,TCFG=null,TVIEW='codes';
+let TPW=null,TCFG=null,TVIEW='codes',TSCR=0; /* TSCR: Stelle in der Lernziel-Liste, für die Rückkehr aus der Vorschau */
 const codeAreas=()=>AREAS.filter(A=>A.pre);
 function makeCfg(pw){return{teacher:teachHash(pw),codes:Object.fromEntries(codeAreas().map(A=>[A.id,codeHash(codeOf(pw,A))]))}}
 function renderTeach(){const T=$('teach');
@@ -2269,8 +2416,8 @@ function renderTeach(){const T=$('teach');
     else T.innerHTML=`<h2>Lehrerbereich</h2><p class="mut">Hier siehst du die Freischalt-Codes für die Stockwerke.</p>
       <form class="tform" id="tf"><div><label for="tp1">Passwort</label><input id="tp1" type="password" autocomplete="current-password"></div><div class="err" id="terr"></div><button class="btn" type="submit">Anmelden</button></form>`;
     $('tp1').focus();return}
-  const nav=`<div class="row noprint tnav"><button class="btn" data-act="prevon">Vorschau öffnen</button><button class="btn ${TVIEW==='codes'?'':'alt'}" data-act="tview" data-v="codes">Codes</button><button class="btn ${TVIEW==='over'?'':'alt'}" data-act="tview" data-v="over">Übersicht</button></div>`;
-  if(TVIEW==='over'){T.innerHTML=nav+overviewHtml();return}
+  const nav=`<div class="row noprint tnav"><button class="btn" data-act="prevon">Vorschau öffnen</button><button class="btn ${TVIEW==='codes'?'':'alt'}" data-act="tview" data-v="codes">Codes</button><button class="btn ${TVIEW==='ziele'?'':'alt'}" data-act="tview" data-v="ziele">Lernziele</button></div>`;
+  if(TVIEW==='ziele'){T.innerHTML=nav+goalsHtml()+extrasHtml();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
   const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
   T.innerHTML=nav+`<h2>Freischalt-Codes</h2>
@@ -2306,7 +2453,7 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
 /* ---------- Ereignisse ---------- */
 function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id)});
   const fl=AREAS.map((A,a)=>a).filter(a=>!AREAS[a].extra&&AREAS[a].levels.length);P.monA=pick(fl);PREV=P;BLD=null;home('map')}
-function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach()}
+function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach();if(TVIEW==='ziele')scrollTo(0,TSCR);TSCR=0}
 function enter(){const P=prof();BLD=null;if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
   home('map')}
 const ACT={
@@ -2318,9 +2465,11 @@ const ACT={
   del:v=>{const p=DB.profiles.find(x=>x.id===v);if(!p)return;dlg({t:`Profil «${p.name}» mit allem Fortschritt löschen? Das kann nicht rückgängig gemacht werden.`,yes:'Löschen',danger:true,fn:()=>{DB.profiles=DB.profiles.filter(x=>x.id!==v);if(DB.cur===v)DB.cur=null;save();renderProfiles()}})},
   switch:()=>{if(PREV){endPreview();return}show('s-prof');renderProfiles()},
   prevon:()=>startPreview(),
-  prevlvl:v=>{startPreview();if(LV[v])startRound('lvl',v,true)},
+  prevlvl:v=>{TSCR=scrollY;startPreview();if(LV[v])startRound('lvl',v,true)},
   prevoff:()=>endPreview(),
   tview:v=>{TVIEW=v;renderTeach()},
+  gfil:v=>{GF.f=v;renderTeach()},
+  gkap:v=>{GF.k=v;renderTeach()},
   learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
   learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
   learnback:()=>{if(LEARN.play){show('s-play');return}home('map')},

@@ -16,7 +16,9 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 7, Broschüren (berichtigt am 20.12.2026):** Die Lehrperson hat beide Broschüren zum selbstorganisierten Lernen geschickt: 7a (Rechteck, Quadrat, zusammengesetzte Figuren) und «7b Teil 1» (Parallelogramme, Dreiecke). Was sie als «Teil 2» vermisste, war 7a. Die Erinnerung ist damit erledigt. Im Ordner liegt kein «7b Teil 2»; ob es einen gibt, weiss nur sie. Die Lernkarten ersetzen ihre Tutorials, mehr Übungen braucht es nicht.
 
-**Erinnerung Lernziele abgleichen (Wunsch der Lehrperson, 20.12.2026):** Wenn alle Kapitel gebaut sind (zuletzt Kapitel 9) oder die Lehrperson sagt, das Spiel sei fertig, **von selbst daran erinnern**: alle Lernziele des Lehrmittels Mathematik 1 mit den Inhalten des Spiels vergleichen. Ergebnis als Tabelle pro Kapitel: Lernziel, Tresor/Lernkarte, Stand (abgedeckt, teilweise, fehlt, bewusst weggelassen; Gründe stehen in den Abschnitten 4a–4l). Dafür die Lernziel-Dateien aller Kapitel aus ihrem OneDrive nochmals lesen, nicht aus dem Gedächtnis arbeiten.
+**Lernziele abgeglichen (20.12.2026):** Die Ansicht «Lernziele» im Lehrerbereich (Abschnitt 4p) zeigt alle Lernziele mit ihrem Stand. Die frühere Erinnerung ist damit erledigt. **Bei jedem neuen oder geänderten Tresor `GOALS` nachführen** (Stand, Tresor-`id`, Bemerkung).
+
+**Als Nächstes möglich:** Kapitel 9b als neues Stockwerk (9b.2 bis 9b.5: zusammengesetzte Quader, Oberfläche S, Kante k aus V, dritte Seite; im Spiel als «Noch offen»). Vorgeschlagen, noch nicht bestellt: Abziehen mit Dreiecken (7b.9), Gleichung aufstellen (8b.1). Idee der Lehrperson: Kapitel 1 (Kongruenzabbildungen) könnte man in der Zentrale noch als Modul einfügen.
 
 **Noch offen:** Brüche und Dezimalzahlen sind noch leer. Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
@@ -172,7 +174,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4n. Lehrerbereich: Vorschau, Übersicht; Lernkarten (19.12.2026)
 
 - **Vorschau** (`startPreview`, `PREV`): Nach der Anmeldung «Vorschau öffnen». Ein Profil nur im Speicher (`preview:true`): alle Gebäude, Stockwerke und Tresore offen, Monatsrätsel und Wochen-Challenge immer da. Es wird nichts gespeichert. «Vorschau beenden» oder «Profil wechseln» führt zurück in den Lehrerbereich.
-- **Übersicht** (`overviewHtml`): wird aus `AREAS`/`BUILDS` erzeugt, also immer aktuell. Pro Gebäude Stockwerke, Kapitel, «Öffnet», alle Tresore mit Anzahl Aufgaben (Klick öffnet den Tresor in der Vorschau), Module, dazu alle Extras.
+- **Übersicht:** seit 20.12.2026 ersetzt durch die Ansicht «Lernziele» (4p). Die Extras stehen dort eingeklappt am Schluss (`extrasHtml`).
 - **Lernkarten** (`lk` am Tresor, Texte in `LK`, Bildschirm `s-learn`): Beim ersten Start eines Tresors erscheint zuerst die Theorie (kurz erklärt, Schritte, durchgerechnetes Beispiel, Tipp). Während des Übens jederzeit über «Lernkarte» wieder aufrufbar. Gesehen in `P.seenL`.
 - Teiler und Vielfache ausführlich als Lernkarte im Modul «Teiler und Teilbarkeit», Tresor 1 (`t-1`); bei ggT/kgV nur eine Erinnerungszeile.
 - Sonst bisher nur im Modul ggT/kgV/Primfaktoren (`teilx`), weil die Lehrperson das nicht unterrichtet (Selbststudium). **Die Lehrperson prüft die Lernkarten**, weil sie zu ihren Begriffen passen müssen.
@@ -190,6 +192,13 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Noch geplant:** in der Zentrale ein Teil «Selbststudium», der auf diese Kapitel verweist (nicht doppelt bauen).
 - **Abschluss 1. Jahr:** zuletzt kommt noch Kapitel 9 (letztes Kapitel im Buch Mathematik 1). **2. Jahr:** vermutlich eine neue Rahmengeschichte (anderes Land, Mond o. ä.), Entscheid später.
 - Klassenübersicht (Stand aller Lernenden) bewusst nicht gebaut: ohne Server nicht möglich, mit Server heikel beim Datenschutz. Möglich wäre nur: Lernende speichern den Spielstand als Datei, die Lehrperson lädt die Dateien in eine Übersicht auf ihrem eigenen Gerät.
+
+## 4p. Lernziele im Lehrerbereich (20.12.2026)
+
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 51 / 22 / 31 / 4, zusammen 108.
+- Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
+- Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
+- **Entscheide:** Prozente bleiben bei 3b (3b.6 bis 3b.8), obwohl sie in ihrer Datei ein eigener Titel sind. Begriffe Term und Variable (2b.1) weglassen. Kapitel 1 und 5 nicht in der Liste.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
