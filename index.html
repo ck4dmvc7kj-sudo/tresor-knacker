@@ -1178,7 +1178,12 @@ function gVM(){const u=pick(['cm','m']),area=Math.random()<.5,t=Math.random(),L=
   const img=parFig(g,dx,h,s,{g:L(g),s:L(s),h:`h = ${L(h)}`}),nm=rh?'Rhombus':'Parallelogramms';
   return area?S(`Wie gross ist die Fläche dieses ${nm} (in ${u}²)?`,g*h,g<=10&&h<=10?fk(g,h):[],`Fläche = innen: A = g · h = ${g} · ${h} = <b>${g*h} ${u}²</b>. Die schräge Seite (${L(s)}) brauchst du dafür nicht.`,img)
     :S(`Wie gross ist der Umfang dieses ${nm} (in ${u})?`,2*g+2*s,rh&&s<=10?fk(4,s):[],`Umfang = aussen herum: u = ${rh?`4 · ${s}`:`2 · ${g} + 2 · ${s}`} = <b>${L(2*g+2*s)}</b>. Die Höhe (${L(h)}) brauchst du dafür nicht.`,img)}
-function gV5(){const u='cm';let g,dx,h,s;do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10);const A=g*h;
+/* Umkehrung zum Umfang: Seite aus u */
+function gV5u(){const u=pick(['cm','m']),L=x=>`${x} ${u}`,r=R(56,70)*Math.PI/180,par=(a,b)=>[[0,0],[a,0],[a+b*Math.cos(r),b*Math.sin(r)],[b*Math.cos(r),b*Math.sin(r)]];
+  if(Math.random()<.45){const s=R(3,12);return S(`Der Rhombus hat den Umfang u = ${L(4*s)}. Wie lang ist eine Seite (in ${u})?`,s,s<=10?fk(4,s):[],`Alle vier Seiten sind gleich lang: s = u : 4 = ${4*s} : 4 = <b>${L(s)}</b>`,figSvg({P:par(s,s),side:[{i:0,t:'?',hl:true}]}))}
+  let a,b;do{a=R(4,12);b=R(3,9)}while(a===b);const U=2*a+2*b;
+  return S(`Das Parallelogramm hat den Umfang u = ${L(U)}. Wie lang ist die Seite b (in ${u})?`,b,[],`Ein halber Umfang ist a + b = ${U} : 2 = ${L(a+b)}. Also b = ${a+b} − ${a} = <b>${L(b)}</b>`,figSvg({P:par(a,b),side:[{i:0,t:`a = ${L(a)}`},{i:1,t:'b = ?',hl:true}]}))}
+function gV5(){if(Math.random()<.4)return gV5u();const u='cm';let g,dx,h,s;do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10);const A=g*h;
   if(Math.random()<.5)return S(`Das Parallelogramm hat die Fläche A = ${A} ${u}². Wie gross ist die Höhe h (in ${u})?`,h,g<=10?fk(g,h):[],`A = g · h, also h = A : g = ${A} : ${g} = <b>${h} ${u}</b>`,parFig(g,dx,h,s,{g:`${g} ${u}`,s:'',h:'h = ?',hl:true}));
   return S(`Das Parallelogramm hat die Fläche A = ${A} ${u}². Wie lang ist die Grundlinie g (in ${u})?`,g,g<=10?fk(g,h):[],`A = g · h, also g = A : h = ${A} : ${h} = <b>${g} ${u}</b>`,parFig(g,dx,h,s,{g:'g = ?',s:'',h:`h = ${h} ${u}`}))}
 
@@ -1511,10 +1516,12 @@ const LK={
     <div class="lex">A = 9 · 4 = <b>36 cm²</b></div>
     <p class="mut"><b>Tipp:</b> Schau auf die Einheit. Beim Umfang steht cm oder m, bei der Fläche cm² oder m².</p>`,
   q5:`<h2>Fehlende Grösse im Parallelogramm</h2>
-    <p>Aus A = g · h folgt:</p>
-    <div class="lex"><b>h = A : g</b> &nbsp;·&nbsp; <b>g = A : h</b></div>
+    <p>Rechne rückwärts, mit der <b>Umkehroperation</b>: Aus mal wird geteilt, aus plus wird minus.</p>
+    <h3>Die Fläche ist bekannt</h3><p>Aus A = g · h folgt <b>h = A : g</b> und <b>g = A : h</b>.</p>
     <div class="lex"><b>Beispiel: A = 42 cm², g = 7 cm</b><br>h = 42 : 7 = <b>6 cm</b> (denn 7 · 6 = 42)</div>
-    <p class="mut"><b>Tipp:</b> Frag dich: 7 mal wie viel gibt 42? Das ist das 1×1 rückwärts.</p>`,
+    <h3>Der Umfang ist bekannt</h3><ol><li><b>Rhombus:</b> Alle Seiten sind gleich lang, also s = u : 4.</li><li><b>Parallelogramm:</b> Halbiere den Umfang, dann hast du a + b. Zieh die bekannte Seite ab.</li></ol>
+    <div class="lex"><b>Beispiel: u = 26 cm, a = 8 cm</b><br>a + b = 26 : 2 = 13 cm<br>b = 13 − 8 = <b>5 cm</b></div>
+    <p class="mut"><b>Tipp:</b> Mach die Probe: 2 · 8 + 2 · 5 = 26. Stimmt!</p>`,
   d1:`<h2>Dreieck beschriften</h2>
     <div class="lfig">${(()=>{const P=triP(62,58);return figSvg({P,vl:['A','B','C'],side:[{i:0,t:'c'},{i:1,t:'a'},{i:2,t:'b'}],ang:[{i:0,t:'α'},{i:1,t:'β'},{i:2,t:'γ'}],h:[P[2],footOn(P,2),'hc']})})()}</div>
     <ol><li><b>Ecken:</b> A, B, C, gegen den Uhrzeigersinn.</li><li><b>Seiten:</b> Jede Seite heisst wie die Ecke <b>gegenüber</b>, aber klein: a liegt gegenüber von A.</li><li><b>Winkel:</b> α bei A, β bei B, γ bei C.</li><li><b>Höhe:</b> h<sub>c</sub> geht von C <b>senkrecht</b> auf die Seite c. Jedes Dreieck hat drei Höhen: h<sub>a</sub>, h<sub>b</sub>, h<sub>c</sub>.</li></ol>`,
