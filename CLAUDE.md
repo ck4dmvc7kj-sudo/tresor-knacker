@@ -209,7 +209,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Tresore `o-1` Volumen, `o-2` zusammengesetzte Körper (Stufe: zerlegen oder abziehen, Aufsatz: zerlegen, Kerbe: abziehen), `o-3` Oberfläche am Netz, `o-4` Volumen oder Oberfläche (mit Alltagsfragen), `o-5` Kante aus dem Volumen (7³, 8³, 9³ selten), `o-6` fehlende Seite. Alle mit Lernkarte (`LK.o1` bis `LK.o6`). Bezeichnungen der Lehrperson: V, S, k.
 - Figuren: `extSvg` (Körper aus Quadern), `boxNet` (Quadernetz, gleiche Farbe = gleiche Fläche), `boxSvg`.
 - **Weggelassen:** 9a (skizzieren, bauen, Bauanleitung) und Excel.
-- `koer` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
+- Code für `koer` ist seit 20.12.2026 in CONFIG eingetragen.
 
 ## 4r. Kapitel 1: Symmetrie und Spiegeln (20.12.2026)
 
@@ -224,6 +224,16 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - `v-s` «Terme selbst schreiben» (Bank, Erdgeschoss, Lernkarte `LK.vs`), dazu in `tm-5` ein Teil der Terme zum Eintippen. `TW` (`eq:true`): Jede richtige Schreibweise zählt (3 · x, 3*x, 3x, x · 3), verglichen wird der Wert (`termVal`, `sameTerm`). Die strengen Abmachungen gelten nur bei `TM` ohne `eq`.
 - `k-3`: Punkte wie (2.5 | −1) auch im Gitter antippen (`gp.st:.5` = halbe Schritte).
 - `w-k` «Netz: Welche Kanten treffen sich?» in der Werkstatt (`netEdges`, `netESvg`, Lernkarte `LK.nk`).
+
+## 4t. Tresore offen, Lernziel-Übersicht für Lernende (20.12.2026)
+
+- **Im Stockwerk sind alle Tresore sofort offen**, sobald das Stockwerk offen ist (`unlocked`). Grund: Im Unterricht wird gezielt an einem Thema gearbeitet. Ausnahmen: im 1×1 (`grund`, `seq:true`) streng der Reihe nach (Wunsch der Lehrperson), und die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. Das ersetzt die Regel «nur der Reihe nach» in Abschnitt 5.
+- `pvs` (2a) ist von Anfang an offen (`open:true`), weil das 1×1 das ganze Jahr über geübt wird und `pvs` keinen Code hat. Stockwerke öffnen sich sonst weiterhin der Reihe nach oder mit Code.
+- Markierung «Als Nächstes» pro Stockwerk (`nextIn`); der Knopf «Weiter» bleibt im zuletzt gespielten Stockwerk (`P.last`). Die Blitzrunde nimmt nur geknackte Tresore.
+- **Reiter «Lernziele»** (`renderGoals`): Lernziele im Wortlaut der Lehrperson (gleich wie auf dem Lernzielblatt), drei Stufen `GLV`: Noch üben (0–1 Stern), Schon gut (2), Sitzt (3). Der schwächste Tresor zählt, freiwillige nur, wenn es keine anderen gibt (`gCount`). Nicht gespielt = keine Farbe.
+- **Stufen sinken nie** (Wunsch der Lehrperson): Rückwirkend wird nicht mehr geübt, sonst sind die Lernenden nur am Üben. Keine Selbsteinschätzung, kein Prüfungs-Check (vorerst).
+- Ziele ohne Tresor kommen nicht vor. Bei teilweisen Zielen steht «Nicht im Spiel: …» (`GNOT`, Schlüssel = Nummer des Ziels). **Wird ein Ziel neu teilweise oder ganz abgedeckt, `GNOT` nachführen.**
+- Immer nur ein Kapitel offen, gemerkt in `P.gk`. `GFROM`: Runde aus der Übersicht gestartet, danach zurück dorthin.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 

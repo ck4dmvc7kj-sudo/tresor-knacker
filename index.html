@@ -95,6 +95,11 @@ button.chip:hover{color:var(--ink)}
 .gk summary::before{content:'';width:8px;height:8px;border:solid var(--br);border-width:0 3px 3px 0;transform:rotate(-45deg);flex:none}.gk[open] summary::before{transform:rotate(45deg)}.gk[open] summary{border-bottom:1px solid var(--line)}
 .gkn{font-family:var(--hd);font-size:20px;min-width:30px}.gkt{font-weight:600;flex:1 1 auto}.gnum{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:14px;color:var(--mut)}.gnum span{display:inline-flex;gap:6px;align-items:center}.gnum i{width:10px;height:10px;border-radius:50%}.glist h4{margin:0;padding:12px 16px 4px;color:var(--mut)}
 .goal{display:grid;grid-template-columns:48px 1fr 118px;gap:12px;padding:12px 16px;border-left:6px solid var(--gc);border-bottom:1px solid var(--line)}.goal p{margin:0}.goal .gnote{font-size:15px;margin-top:3px}.goal .ovt .chip{min-height:34px;display:inline-block}
+.glk{display:flex;flex-wrap:wrap;gap:6px 22px;margin:0 0 14px;font-size:15px;color:var(--mut)}.glk span{display:inline-flex;gap:7px;align-items:center}.glk b{color:var(--ink)}.glk i{width:12px;height:12px;border-radius:50%}
+.gsum{font-size:15px;color:var(--mut);display:inline-flex;gap:6px;align-items:center}.gsum .ic{width:16px;height:16px}.gbar{display:flex;flex:0 0 130px;height:8px;border-radius:9px;overflow:hidden;background:var(--line)}.gnext{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 16px;border-bottom:1px solid var(--line);background:var(--pan2)}.gnext span{flex:1 1 220px}
+.goal.gm{grid-template-columns:1fr 92px}.gtr{display:inline-flex;gap:6px}.goal.gm .chip{display:inline-flex;color:var(--ink);min-height:44px;border-radius:12px;font-size:14px}.goal.gm .chip:disabled{opacity:.55}.gwo{display:block;font-weight:400;font-size:12px}.glb{width:44px;min-height:44px;display:grid;place-items:center;border-radius:12px;border:2px solid var(--line);background:var(--pan2);color:var(--br);cursor:pointer}.glb .ic{width:20px;height:20px}.goal.gm .stars .ic{width:15px;height:15px}
+.nxt{position:absolute;top:-9px;left:50%;transform:translateX(-50%);white-space:nowrap;background:var(--br);color:#111;font-style:normal;font-weight:700;font-size:12px;border-radius:99px;padding:1px 9px;pointer-events:none}
+@media(max-width:560px){.goal.gm{grid-template-columns:1fr}.goal.gm .gst{text-align:left;grid-row:1}.gbar{flex:1 0 100%}}
 .gnr{font-family:var(--hd)}.gst{color:var(--gc);font-weight:600;font-size:15px;text-align:right}.gst small{display:block;color:var(--mut);font-weight:400}
 @media(max-width:640px){.goal{grid-template-columns:44px 1fr}.gst{grid-column:2;text-align:left}.gst small{display:inline;margin-left:8px}}
 .mission p{margin:4px 0 0}
@@ -343,6 +348,7 @@ button.chip:hover{color:var(--ink)}
   <header class="top"><div id="me"></div><div id="stats"></div></header>
   <nav class="tabs" role="tablist" aria-label="Bereiche">
     <button data-act="tab" data-v="map" role="tab">Gebäude</button>
+    <button data-act="tab" data-v="goals" role="tab">Lernziele</button>
     <button data-act="tab" data-v="blitz" role="tab">Blitzrunde</button>
     <button data-act="tab" data-v="tafel" role="tab">1×1-Tafel</button>
     <button data-act="tab" data-v="badges" role="tab">Abzeichen</button>
@@ -350,6 +356,7 @@ button.chip:hover{color:var(--ink)}
   </nav>
   <div id="p-map" class="panel"></div>
   <div id="p-blitz" class="panel" hidden></div>
+  <div id="p-goals" class="panel" hidden></div>
   <div id="p-tafel" class="panel" hidden></div>
   <div id="p-badges" class="panel" hidden></div>
   <div id="p-shop" class="panel" hidden></div>
@@ -425,7 +432,7 @@ button.chip:hover{color:var(--ink)}
 
 /* LEHRER-KONFIGURATION: wird im Lehrerbereich erzeugt.
    Enthält nur Prüfsummen, weder das Passwort noch die Codes selbst. */
-const CONFIG={"teacher":"9a69132571bdf8eef4ab9942030502349ae83cbfa9fe6667957fe47e1bb3c9fa","codes":{"vari":"83c7bc5e0c7d1b701c9e4864b2f2aca8b42f4569b0986857b06fe2a8cce8199e","groe":"acb4da9075bf1251e5f0ea73ada621fb1804fa2e1d066237535819f198afb7e3","flvo":"6a7ed818fff8a2618c00e80ad40b1844eb25e0c2162c7362bfce977d3664898c","ganz":"bf5cc644fa805830124c620d2f9228ef6fcaa03d87ec609a52d13aebd77940f8","koord":"dd2fd4ff0b602983a2fb1e9a0ba6da72383a1d85d32390d1bc6cfc68745cc9ff","ganzc":"e625967e737784f7309724214ffc49e7d2eea28bef5e6f00cfe74b8054fe17ae","rech":"4d9eb85c634d98fc31334d9ddb95b2663294264e94b4de54a05819a5ff66be22","vier":"64e08e2f79a2dd7c06ccda041a02d2221f8551131a1bc21d24adf30d4d0850f4","drei":"e6834bca3eac497c7088ef4b5c92d72bb06f8e1c8d9c162e4a9389964b221664","term":"d9ab59cf404b798df67f9c0993806657b92a09eea3da76bc9a851f5649f196ad","bruch":"06a128561e3f380199fb2860c03226b81545062b16cc98b855a7c1cc2feee204","dezi":"1c2667b60d9c76ebee5c4a8834171c4d8cb0e8d84878ff4704f96d39a1c240a3"}};
+const CONFIG={"teacher":"9a69132571bdf8eef4ab9942030502349ae83cbfa9fe6667957fe47e1bb3c9fa","codes":{"vari":"83c7bc5e0c7d1b701c9e4864b2f2aca8b42f4569b0986857b06fe2a8cce8199e","groe":"acb4da9075bf1251e5f0ea73ada621fb1804fa2e1d066237535819f198afb7e3","flvo":"6a7ed818fff8a2618c00e80ad40b1844eb25e0c2162c7362bfce977d3664898c","ganz":"bf5cc644fa805830124c620d2f9228ef6fcaa03d87ec609a52d13aebd77940f8","koord":"dd2fd4ff0b602983a2fb1e9a0ba6da72383a1d85d32390d1bc6cfc68745cc9ff","ganzc":"e625967e737784f7309724214ffc49e7d2eea28bef5e6f00cfe74b8054fe17ae","rech":"4d9eb85c634d98fc31334d9ddb95b2663294264e94b4de54a05819a5ff66be22","vier":"64e08e2f79a2dd7c06ccda041a02d2221f8551131a1bc21d24adf30d4d0850f4","drei":"e6834bca3eac497c7088ef4b5c92d72bb06f8e1c8d9c162e4a9389964b221664","term":"d9ab59cf404b798df67f9c0993806657b92a09eea3da76bc9a851f5649f196ad","koer":"597fedf457e7912e8fad68f60a6ec5eb23d4854501b796216331c67efecaa61e"}};
 
 const KEY='tresorknacker.v1', GOAL=30;
 const $=i=>document.getElementById(i);
@@ -1873,7 +1880,7 @@ const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
    len = Anzahl Aufgaben pro Tresor in diesem Stockwerk (sonst 10).
    pre = Präfix des Freischalt-Codes: Damit öffnet die Lehrperson ein Stockwerk früher, wenn jemand unten noch nicht fertig ist. */
 const AREAS=[
-  {id:'grund',n:'Grundlagen: 1×1',open:true,levels:[
+  {id:'grund',n:'Grundlagen: 1×1',open:true,seq:true, /* seq: nur hier gehen die Tresore der Reihe nach auf */levels:[
     {id:'g-r1',t:'Reihen 1, 2, 5, 10',          g:gMul([1,2,5,10])},
     {id:'g-r2',t:'Reihen 3 und 4',              g:gMul([3,4],[2,5,10])},
     {id:'g-r3',t:'Reihen 6 und 7',              g:gMul([6,7],[2,3,4,5])},
@@ -1889,7 +1896,7 @@ const AREAS=[
     {id:'g-tr',t:'Rechentricks: 25 · 16, 99 · 7',g:gTrick},
     {id:'g-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('grund')},
   ]},
-  {id:'pvs',n:'Grundlagen: Begriffe und Rechenregeln',kap:'2a',after:true,levels:[
+  {id:'pvs',n:'Grundlagen: Begriffe und Rechenregeln',kap:'2a',open:true, /* von Anfang an offen: das 1×1 wird das ganze Jahr über geübt */levels:[
     {id:'p-b1',t:'Begriffe auswählen: Summand, Divisor …',g:gBeg1},
     {id:'p-b2',t:'Mit Begriffen rechnen',       g:gBeg2},
     {id:'p-b3',t:'Begriffe schreiben',          g:gBeg3,nb:true},
@@ -2104,10 +2111,14 @@ const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
 const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||areaOpen(P,ai(A.with)); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with) */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
-const unlocked=(P,L)=>!!P.preview||areaOpen(P,L.a)&&(L.i===0||(P.stars[L.id]||0)>=1||(P.stars[AREAS[L.a].levels[L.i-1].id]||0)>=1);
+/* Ist das Stockwerk offen, sind alle Tresore offen. Ausnahmen: im 1×1 (seq) der Reihe nach; die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. */
+const unlocked=(P,L)=>{if(P.preview)return true;if(!areaOpen(P,L.a))return false;if((P.stars[L.id]||0)>=1)return true;const A=AREAS[L.a];
+  return A.seq?L.i===0||(P.stars[A.levels[L.i-1].id]||0)>=1:!L.ex||A.levels.every(l=>l.ex||(P.stars[l.id]||0)>=1)};
+/* Nächster ungelöster Tresor im Stockwerk a, zuerst nach dem Tresor i */
+const nextIn=(P,a,i=-1)=>{const o=AREAS[a].levels.filter(L=>unlocked(P,L)&&!P.stars[L.id]);return o.find(L=>L.i>i)||o[0]};
 const starCount=P=>ALL.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 const openLevels=P=>ALL.filter(L=>unlocked(P,L));
-function curLevel(){const P=prof(),o=openLevels(P);return o.find(L=>!P.stars[L.id]&&!AREAS[L.a].extra)||o.find(L=>!P.stars[L.id])||o[o.length-1]} /* Pflicht vor freiwilligen Modulen */
+function curLevel(){const P=prof(),o=openLevels(P),la=P.last?AREAS.findIndex(A=>A.id===P.last):-1,n=la>=0&&nextIn(P,la);return n||o.find(L=>!P.stars[L.id]&&!AREAS[L.a].extra)||o.find(L=>!P.stars[L.id])||o[o.length-1]} /* zuerst dort weiter, wo zuletzt gespielt wurde, dann Pflicht vor freiwilligen Modulen */
 
 /* Einstufung: je 2 Aufgaben pro Gruppe; bestandene Gruppen von vorne öffnen ihre Tresore mit 1 Stern. */
 const HARD=[3,4,5,6,7,8,9];
@@ -2318,7 +2329,7 @@ let TAB='map',BLD=null;
 function home(tab){if(tab)TAB=tab;show('s-home');applyLight(prof().eq);renderTop();
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===TAB);
   for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!=='p-'+TAB;
-  ({map:renderMap,blitz:renderBlitz,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
+  ({map:renderMap,goals:renderGoals,blitz:renderBlitz,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
 
 function renderProfiles(){
   $('plist').innerHTML=DB.profiles.map(p=>`<div class="pcard"><button class="pick" data-act="pick" data-v="${esc(p.id)}">${avatar(p)}<span><b>${esc(p.name)}</b><small>${titleOf(p)} · ${starCount(p)} Sterne</small></span></button><button class="x" data-act="del" data-v="${esc(p.id)}" aria-label="Profil ${esc(p.name)} löschen">×</button></div>`).join('')||'<p class="mut">Noch keine Profile. Leg unten dein eigenes an.</p>';
@@ -2336,7 +2347,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   const allDone=openLevels(P).every(L=>P.stars[L.id]);
   let h=!P.placed&&!AREAS[0].levels.some(L=>P.stars[L.id])
     ?`<div class="mission place"><div><h3>Einstufung: Wo steigst du ein?</h3><p class="mut">20 kurze Aufgaben zum 1×1. Was du schon sicher kannst, wird gleich geöffnet, und du startest beim passenden Tresor.</p></div><div class="row"><button class="btn" data-act="place">Einstufung starten</button><button class="btn alt" data-act="noplace">Bei Tresor 1 beginnen</button></div></div>`
-    :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: Tresor ${cur.i+1}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
+    :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: ${cur.ex?'Prüfung':'Tresor '+(cur.i+1)}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Monatsrätsel und Wochen-Challenge stehen unten bereit. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(!h.includes('<div class="mission place"'))h+=chalCards(P);
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
@@ -2350,15 +2361,15 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk kommt in der 2. Sek dazu.</p>`;
-    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}`:A.after?(bOf(prevFloor(a))!==bOf(a)?`Öffnet sich, sobald du den Auftrag «${BUILDS[bOf(prevFloor(a))].n}» abgeschlossen hast.`:'Öffnet sich, sobald du die Abschlussprüfung im Stockwerk darunter bestanden hast.')+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
-    else body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
-      return `<div class="tw"><button class="tile${L===cur?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${starsHtml(s)}</button>${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`;
-    return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geöffnet</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
+    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
+    else{const nx=!A.extra||n?nextIn(P,a):null;body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
+      return `<div class="tw"><button class="tile${L===nx?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${un||!L.ex||A.seq?starsHtml(s):'<small class="mut">Zuerst alle Tresore knacken</small>'}</button>${L===nx?'<i class="nxt">Als Nächstes</i>':''}${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`}
+    return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
 
 function renderBlitz(){const P=prof();
-  $('p-blitz').innerHTML=`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden: so viele Aufgaben wie möglich. Sie kommen aus allen Tresoren, die du schon öffnen kannst. Jede richtige Antwort gibt 5 Ruf.</p><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div>`}
+  $('p-blitz').innerHTML=`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden: so viele Aufgaben wie möglich. Sie kommen aus allen Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Ruf.</p><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><svg class="bolt" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-bolt"/></svg></div>`}
 
 function renderTafel(){const P=prof();let h='<div class="hd">·</div>'+TEN.map(n=>`<div class="hd">${n}</div>`).join(''),cnt=[0,0,0,0];
   for(const a of TEN){h+=`<div class="hd">${a}</div>`;for(const b of TEN){const s=status(P.facts[fk(a,b)]);cnt[s]++;h+=`<div class="s${s}" title="${a} · ${b} = ${a*b}">${a*b}</div>`}}
@@ -2400,7 +2411,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   const A=AREAS[a];
   if(areaOpen(P,a)){dlg({t:`Das Stockwerk «${A.n}» ist für dich schon offen.`});return}
   P.areas.push(A.id);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
-  dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}».`+(A.levels.length?' Die Tresore gehen dort wieder der Reihe nach auf.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
+  dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}».`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
 /* ---------- Rätsel: Monatsrätsel (automatisch) und Wochen-Challenge (Code der Lehrperson) ---------- */
 const nowD=()=>new Date(); /* beim Testen ersetzbar */
@@ -2438,7 +2449,7 @@ function makeQs(g,n){const out=[];while(out.length<n)out.push(freshQ(g,out));ret
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
 function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q.grp=gi;qs.push(q)}));return qs}
-function blitzQ(prev=[]){const ls=openLevels(prof()).filter(L=>!L.ex&&!L.nb);return freshQ(()=>pick(ls).g(),prev.slice(-15))}
+function blitzQ(prev=[]){const P=prof(),o=openLevels(P).filter(L=>!L.ex&&!L.nb),g=o.filter(L=>P.stars[L.id]),ls=g.length?g:o.slice(0,1);return freshQ(()=>pick(ls).g(),prev.slice(-15))}
 function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
   if(mode==='lvl'&&LV[id]?.lk&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
@@ -2507,14 +2518,14 @@ function nextQ(){RD.i++;RD.inp='';RD.st='ask';
   renderQ()}
 function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t0=titleOf(P),a0=AREAS.map((A,a)=>areaOpen(P,a)),b0=BUILDS.map((B,b)=>bOpen(P,b)),v0=availCount(P);RD=null;
   const info={stars:null,rows:[],btns:[],badges:[],open:false};
-  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0;
-    if(s>prev)P.stars[L.id]=s;if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
+  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0,u0=new Set(openLevels(P).map(l=>l.id));
+    P.stars[L.id]=Math.max(s,prev);P.last=AREAS[L.a].id; /* 0 = gespielt, aber noch nicht geknackt */if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
     const need=Math.ceil(rd.n*.7);
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
     info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Ruf pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
-    const nx=AREAS[L.a].levels[L.i+1];
-    if(nx&&prev===0&&s>=1)info.sub+=` Neu geöffnet: ${nx.ex?'die Prüfung':'Tresor '+(nx.i+1)}.`;
-    info.btns.push(['Nochmal','again',null,'alt']);if(nx&&unlocked(P,nx))info.btns.push([`Weiter zu ${nx.ex?'Prüfung':'Tresor '+(nx.i+1)}`,'level',nx.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
+    const nx=nextIn(P,L.a,L.i),nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
+    if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die Prüfung':'Tresor '+(nw.i+1)}.`;
+    info.btns.push(['Nochmal','again',null,'alt']);if(nx&&nx!==L)info.btns.push([`Weiter zu ${nx.ex?'Prüfung':'Tresor '+(nx.i+1)}`,'level',nx.id]);if(GFROM)info.btns.push(['Zu den Lernzielen','tab','goals','alt']);else info.btns.push(['Zum Gebäude','map',null,'alt'])}
   else if(rd.mode==='place'){const pass=PLACE.findIndex((g,gi)=>rd.fails.includes(gi)||!rd.qs.some(q=>q.grp===gi)),c=pass<0?PLACE.length:pass;
     PLACE.slice(0,c).flatMap(G=>G.ids).forEach(id=>{if(!P.stars[id])P.stars[id]=1});P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
     const st=curLevel();
@@ -2731,11 +2742,37 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
   if(!any)h+='<p>In dieser Auswahl gibt es keine Lernziele.</p>';
   return h+`<p class="mut noprint" style="margin-top:18px">«Im Spiel» heisst: Das Lernziel wird dort geübt. «Freiwillig» heisst: Es kommt nur in der Weiterbildung vor, nicht alle machen sie. Das Erdgeschoss der Zentrale (1×1) ist Voraussetzung und hat kein eigenes Lernziel, der Tresor «Nur Umfang» im Baubüro ist eine Ergänzung. Kapitel 5 ist weggelassen.</p>`}
 
+/* ---------- Lernziele für die Lernenden (Reiter «Lernziele») ----------
+   Stufe aus den Sternen, der schwächste Tresor zählt. Freiwillige Tresore zählen nur, wenn das Lernziel keine anderen hat.
+   Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
+const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
+/* Was bei teilweisen Zielen im Spiel fehlt */
+const GNOT={'1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+  '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
+  '4a.2':'deine Antwort begründen','4a.4':'Laschen einzeichnen und zählen','4b.4':'die Ansichten skizzieren','6a.1':'erklären, wie du rechnest','6a.3':'erklären, was eine Gegenzahl ist','6a.5':'Zahlen auf der Zahlengeraden markieren','6b.1':'ein Koordinatensystem zeichnen',
+  '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
+let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
+const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
+const gLevel=(P,z)=>{const ids=gCount(z);if(!ids.some(id=>P.stars[id]!=null))return -1;return Math.max(0,Math.min(...ids.map(id=>P.stars[id]||0))-1)};
+function renderGoals(){const P=prof();
+  let h=`<h2>Deine Lernziele</h2><p class="mut">Klappe das Kapitel auf, an dem ihr gerade arbeitet. Du siehst, was schon sitzt und welche Tresore du noch üben kannst. Für die Prüfung brauchst du auch dein Lernzielblatt.</p>
+    <div class="glk"><span><i style="background:${GLV[0][1]}"></i><b>Noch üben</b> 0 oder 1 Stern</span><span><i style="background:${GLV[1][1]}"></i><b>Schon gut</b> 2 Sterne</span><span><i style="background:${GLV[2][1]}"></i><b>Sitzt</b> 3 Sterne</span></div>`;
+  for(const G of GOALS){const rows=G.z.map((z,i)=>({z,nr:`${G.k}.${i+1}`,l:z[2].length?gLevel(P,z):null})).filter(r=>r.z[2].length);if(!rows.length)continue;
+    const ids=uniq(rows.flatMap(r=>gCount(r.z))),shut=ids.some(id=>!areaOpen(P,LV[id].a)&&!P.preview),n=[0,1,2].map(l=>rows.filter(r=>r.l===l).length),open=P.gk===G.k;
+    const todo=ids.filter(id=>unlocked(P,LV[id])&&(P.stars[id]||0)<3).sort((a,b)=>Math.max(1,P.stars[a]||0)-Math.max(1,P.stars[b]||0))[0]; /* zuerst «Noch üben», dann «Schon gut», sonst der Reihe nach */
+    const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, Tresor ${L.i+1}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
+    h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
+      ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Als Nächstes':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
+      ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist. Mit dem Code deiner Lehrperson geht es früher.</span><button class="chip" data-act="code">Code eingeben</button></div>`:''}
+      <div class="glist">${rows.map(({z,nr,l})=>`<div class="goal gm" style="--gc:${l<0?'var(--line)':GLV[l][1]}"><div><p>${esc(z[1])}</p>${GNOT[nr]?`<p class="mut gnote">Nicht im Spiel: ${esc(GNOT[nr])}.</p>`:''}<div class="ovt">${z[2].map(chip).join('')}</div></div><span class="gst">${l<0?'':GLV[l][0]}</span></div>`).join('')}</div></details>`}
+  $('p-goals').innerHTML=h}
+const gCountAll=(G,id)=>G.z.some(z=>z[2].includes(id)&&gCount(z).includes(id));
+
 const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Rätsel, Ausrüstung …)</summary><ul class="ovx">
     <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>
-    <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. 1 Stern öffnet den nächsten Tresor. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
+    <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Nur beim 1×1 geht es der Reihe nach. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
-    <li><b>Blitzrunde:</b> 60 Sekunden mit Aufgaben aus allen offenen Tresoren (ohne Wort- und Term-Tresore), eigener Rekord.</li>
+    <li><b>Blitzrunde:</b> 60 Sekunden mit Aufgaben aus allen geknackten Tresoren (ohne Wort- und Term-Tresore), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
     <li><b>Monatsrätsel:</b> von selbst in der letzten Woche jedes Monats. Ein vergessener Tresor aus einem fertigen Stockwerk, ${MON_N} Aufgaben, Bonus ${MON_BONUS.gold} Goldbarren und ${MON_BONUS.xp} Ruf.</li>
     <li><b>Wochen-Challenge:</b> mit dem Wochen-Code (Ansicht «Codes»). ${WK_N} gemischte Aufgaben aus geknackten Tresoren, gleicher Bonus.</li>
@@ -2791,8 +2828,10 @@ $('imp').addEventListener('change',async e=>{const f=e.target.files[0];e.target.
   if(ex.length)dlg({t:`${ex.map(p=>'«'+p.name.slice(0,16)+'»').join(', ')} gibt es auf diesem Gerät schon. Mit dem Stand aus der Datei ersetzen?`,yes:'Ersetzen',fn:go,danger:true});else go()});
 
 /* Kapitel der Lernziele: merken, was aufgeklappt ist; beim Drucken alles aufklappen */
-document.addEventListener('toggle',e=>{const k=e.target.dataset?.gk;if(k&&!GF.pr)GF.op[e.target.open?'add':'delete'](k)},true);
-addEventListener('beforeprint',()=>{GF.pr=[...document.querySelectorAll('details.gk:not([open])')];GF.pr.forEach(d=>{d.open=true})});
+document.addEventListener('toggle',e=>{const k=e.target.dataset?.gk;if(k&&!GF.pr)GF.op[e.target.open?'add':'delete'](k);
+  const m=e.target.dataset?.mk;if(m&&RD===null){const P=prof();if(!P)return; /* Lernende: immer nur ein Kapitel offen, es bleibt beim nächsten Mal offen */
+    if(e.target.open){P.gk=m;document.querySelectorAll('[data-mk][open]').forEach(d=>{if(d!==e.target)d.open=false});const t=e.target.getBoundingClientRect().top;if(t<0||t>innerHeight*.75)e.target.scrollIntoView({block:'start'})}else if(P.gk===m)P.gk='';save()}},true);
+addEventListener('beforeprint',()=>{GF.pr=[...document.querySelectorAll('[data-gk]:not([open])')];GF.pr.forEach(d=>{d.open=true})});
 addEventListener('afterprint',()=>{(GF.pr||[]).forEach(d=>{d.open=false});setTimeout(()=>{GF.pr=null},50)});
 
 /* ---------- Ereignisse ---------- */
@@ -2815,16 +2854,18 @@ const ACT={
   tview:v=>{TVIEW=v;renderTeach()},
   gfil:v=>{GF.f=v;renderTeach()},
   gkap:v=>{GF.k=v;if(v!=='all')GOALS.filter(G=>G.k[0]===v).forEach(G=>GF.op.add(G.k));renderTeach()},
-  gopen:v=>document.querySelectorAll('details.gk').forEach(d=>{d.open=v==='1'}),
+  gopen:v=>document.querySelectorAll('[data-gk]').forEach(d=>{d.open=v==='1'}),
   learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
   learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
-  learnback:()=>{if(LEARN.play){show('s-play');return}home('map')},
+  learnback:()=>{if(LEARN.play){show('s-play');return}home(GFROM?'goals':'map')},
   tab:v=>home(v),
   map:()=>home('map'),
   bld:v=>{BLD=+v;home('map')},
   seenb:v=>{const P=prof();if(!P.seenB.includes(v))P.seenB.push(v);save();renderMap()},
-  level:v=>LV[v]&&startRound('lvl',v),
-  lkcard:v=>LV[v]?.lk&&showLearn(v,false),
+  level:v=>{GFROM=false;if(LV[v])startRound('lvl',v)},
+  glvl:v=>{if(LV[v]&&unlocked(prof(),LV[v])){GFROM=true;startRound('lvl',v)}},
+  glk:v=>{GFROM=true;if(LV[v]?.lk)showLearn(v,false)},
+  lkcard:v=>{GFROM=false;return LV[v]?.lk&&showLearn(v,false)},
   place:()=>startRound('place'),
   noplace:()=>{prof().placed=true;save();home('map')},
   blitz:()=>startRound('blitz'),

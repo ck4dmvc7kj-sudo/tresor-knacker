@@ -7,7 +7,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Gebäude | Stockwerk | Bereich | Freischaltung |
 |---|---|---|---|
 | Zentrale | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
-| Zentrale | 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a) | nach der Prüfung im Erdgeschoss |
+| Zentrale | 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a) | von Anfang an |
 | Bank | Erdgeschoss | Variablen 1 (Lernziele 2b) | nach der Zentrale oder mit Code |
 | Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
 | Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |
@@ -19,6 +19,10 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Baubüro | 2. Stock | Dreiecke (7b) | nach der Prüfung darunter oder mit Code |
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a) | nach dem Baubüro oder mit Code |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b) | nach «Variablen 2: Terme» oder mit Code |
+
+In einem offenen Stockwerk sind alle Tresore offen. Nur beim 1×1 geht es der Reihe nach, und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
+
+Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müssen, was schon gut geht und was sitzt, mit den passenden Tresoren und Lernkarten.
 
 **Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**
 
