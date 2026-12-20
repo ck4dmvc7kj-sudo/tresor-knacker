@@ -167,17 +167,13 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - `term` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 - Koordinaten (6b) seit 19.12.2026 `len:6`, Prüfung 10.
 
-## 4m. Monatsrätsel und Wochen-Challenge (19.12.2026)
+## 4m. Monatsrätsel und Wochen-Challenge entfernt (20.12.2026)
 
-- **Monatsrätsel** (automatisch, `monState`): in der letzten Woche jedes Monats eine Karte «Ein vergessener Tresor». 8 Aufgaben (`MON_N`) aus einem fertigen Pflicht-Stockwerk, pro Profil und Monat fest gewählt (`monFloor`). Ab 70 % geknackt; Bonus einmal pro Monat 30 Goldbarren und 100 Ruf (`MON_BONUS`). Kein Rangvergleich.
-- **Wochen-Challenge** «Zahlenschloss» (`wkState`): Die Lehrperson sieht im Lehrerbereich den Code dieser und der nächsten Woche (`weekCode`, `RAETSEL-XXXX`, wechselt jeden Montag, ISO-Woche). Der Code wird aus `CONFIG.teacher` und der Woche berechnet, braucht also **keine neue CONFIG-Zeile**. Eingelöst unter «Code eingeben»; 8 gemischte Aufgaben aus schon geknackten Tresoren, Bonus wie oben, einmal pro Woche.
-- Bewusst ein **Zeitfenster** (Woche), nicht ein einzelner Tag, damit niemand wegen Abwesenheit leer ausgeht. Bonus etwa wie zwei Tresore, damit das normale Üben wichtiger bleibt.
-- Speicher: `P.chal={m:{'2026-12':'done'},w:{'2026-W53':'open'|'done'}}`. Abzeichen `b-mon`, `b-wk`, `b-chal5`.
-- Testen mit anderem Datum: in der Testkopie `nowD` ersetzen.
+- Auf Wunsch der Lehrperson ganz entfernt (wäre zu viel): Karten, Wochen-Code im Lehrerbereich und die drei Abzeichen. Nicht wieder einbauen. Alte Spielstände werden in `normP` bereinigt; Ruf und Goldbarren bleiben.
 
 ## 4n. Lehrerbereich: Vorschau, Übersicht; Lernkarten (19.12.2026)
 
-- **Vorschau** (`startPreview`, `PREV`): Nach der Anmeldung «Vorschau öffnen». Ein Profil nur im Speicher (`preview:true`): alle Gebäude, Stockwerke und Tresore offen, Monatsrätsel und Wochen-Challenge immer da. Es wird nichts gespeichert. «Vorschau beenden» oder «Profil wechseln» führt zurück in den Lehrerbereich.
+- **Vorschau** (`startPreview`, `PREV`): Nach der Anmeldung «Vorschau öffnen». Ein Profil nur im Speicher (`preview:true`): alle Gebäude, Stockwerke und Tresore offen. Es wird nichts gespeichert. «Vorschau beenden» oder «Profil wechseln» führt zurück in den Lehrerbereich.
 - **Übersicht:** seit 20.12.2026 ersetzt durch die Ansicht «Lernziele» (4p). Die Extras stehen dort eingeklappt am Schluss (`extrasHtml`).
 - **Lernkarten** (`lk` am Tresor, Texte in `LK`, Bildschirm `s-learn`): Beim ersten Start eines Tresors erscheint zuerst die Theorie (kurz erklärt, Schritte, durchgerechnetes Beispiel, Tipp). Während des Übens jederzeit über «Lernkarte» wieder aufrufbar. Gesehen in `P.seenL`.
 - Teiler und Vielfache ausführlich als Lernkarte im Modul «Teiler und Teilbarkeit», Tresor 1 (`t-1`); bei ggT/kgV nur eine Erinnerungszeile.

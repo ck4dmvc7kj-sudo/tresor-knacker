@@ -78,7 +78,7 @@ button.chip:hover{color:var(--ink)}
 .mission{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;background:var(--pan);border-left:6px solid var(--br);border-radius:14px;padding:16px 20px;margin-bottom:18px}
 .mission>div{flex:1 1 260px}
 .mission.place{border-color:var(--lc)}
-.mission.chal{border-color:#b98cf0}
+
 .mission.prev{border-color:#e88c7d}
 #s-learn{max-width:720px}
 .learn{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px;line-height:1.5}
@@ -472,10 +472,11 @@ const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 let PREV=null; /* Lehrer-Vorschau: eigenes Profil nur im Speicher, alles offen, nichts wird gespeichert */
 const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',chal:{m:{},w:{}},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);n.chal={m:Object.assign({},p.chal?.m),w:Object.assign({},p.chal?.w)};n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
+  n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
   return n};
 
@@ -2179,9 +2180,6 @@ const BADGES=[
   {id:'b-z1',   s:'◫',  n:'Zertifikat Symmetrie',d:'Weiterbildung «Symmetrie und Spiegeln» abgeschlossen',c:P=>areaDone(P,'kong')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Weiterbildung «Werkstatt» abgeschlossen',c:P=>areaDone(P,'werk')},
   {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
-  {id:'b-mon',  s:'?',  n:'Wartungsdienst',   d:'Ein Monatsrätsel geknackt',c:P=>Object.values(P.chal.m).includes('done')},
-  {id:'b-wk',   s:'#',  n:'Zahlenschloss',    d:'Eine Wochen-Challenge geknackt',c:P=>Object.values(P.chal.w).includes('done')},
-  {id:'b-chal5',s:'5?', n:'Rätselprofi',      d:'Fünf Rätsel oder Challenges geknackt',c:P=>[...Object.values(P.chal.m),...Object.values(P.chal.w)].filter(v=>v==='done').length>=5},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
@@ -2351,8 +2349,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   let h=!P.placed&&!AREAS[0].levels.some(L=>P.stars[L.id])
     ?`<div class="mission place"><div><h3>Einstufung: Wo steigst du ein?</h3><p class="mut">20 kurze Aufgaben zum 1×1. Was du schon sicher kannst, wird gleich geöffnet, und du startest beim passenden Tresor.</p></div><div class="row"><button class="btn" data-act="place">Einstufung starten</button><button class="btn alt" data-act="noplace">Bei Tresor 1 beginnen</button></div></div>`
     :`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div><button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: ${cur.ex?'Prüfung':'Tresor '+(cur.i+1)}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button></div>`;
-  if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Monatsrätsel und Wochen-Challenge stehen unten bereit. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
-  if(!h.includes('<div class="mission place"'))h+=chalCards(P);
+  if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
@@ -2406,39 +2403,12 @@ let PEND=null;
 function readHash(){const m=location.hash.match(/^#code-([A-Za-z0-9]+)$/);if(!m)return;PEND=m[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   if(!Object.keys(CONFIG.codes).length){dlg({t:'Die Codes sind noch nicht eingerichtet. Deine Lehrperson muss das zuerst im Lehrerbereich machen.'});return}
-  const wc=weekCode(nowD());
-  if(wc&&c===normCode(wc)){const key=isoWeek(nowD());if(P.chal.w[key]==='done'){dlg({t:'Die Wochen-Challenge dieser Woche hast du schon geknackt.'});return}
-    P.chal.w[key]=P.chal.w[key]||'open';save();if(!$('s-home').hidden)home();sWin();burst();dlg({t:`Wochen-Challenge freigeschaltet! Du findest sie oben auf der Karte. Gültig bis ${dTxt(weekEnd(nowD()),true)}.`});return}
   const h=codeHash(c),a=AREAS.findIndex(A=>A.pre&&CONFIG.codes[A.id]===h);
   if(a<0){sBad();dlg({t:`Der Code «${c}» passt zu keinem Stockwerk. Prüfe die Schreibweise.`});return}
   const A=AREAS[a];
   if(areaOpen(P,a)){dlg({t:`Das Stockwerk «${A.n}» ist für dich schon offen.`});return}
   P.areas.push(A.id);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
   dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}».`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
-
-/* ---------- Rätsel: Monatsrätsel (automatisch) und Wochen-Challenge (Code der Lehrperson) ---------- */
-const nowD=()=>new Date(); /* beim Testen ersetzbar */
-const MON_N=8,WK_N=8,MON_BONUS={xp:100,gold:30},WK_BONUS={xp:100,gold:30};
-const MONTHS=['Januar','Februar','März','April','Mai','Juni','Juli','August','September','Oktober','November','Dezember'],WDAYS=['Sonntag','Montag','Dienstag','Mittwoch','Donnerstag','Freitag','Samstag'];
-const dTxt=(d,wd)=>`${wd?WDAYS[d.getDay()]+', ':''}${d.getDate()}. ${MONTHS[d.getMonth()]}`;
-function isoWeek(d){const t=new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate())),day=t.getUTCDay()||7;t.setUTCDate(t.getUTCDate()+4-day);const y=t.getUTCFullYear();return y+'-W'+String(Math.ceil(((t-Date.UTC(y,0,1))/864e5+1)/7)).padStart(2,'0')}
-const weekEnd=d=>{const e=new Date(d);e.setDate(e.getDate()+(7-(d.getDay()||7)));return e};
-const weekStart=d=>{const e=new Date(d);e.setDate(e.getDate()-((d.getDay()||7)-1));return e};
-/* Wochen-Code: aus der Prüfsumme des Lehrer-Passworts und der Kalenderwoche, darum braucht er keine eigene CONFIG-Zeile */
-function weekCode(d){if(!CONFIG.teacher)return null;const h=sha256('tk-woche|'+CONFIG.teacher+'|'+isoWeek(d));let s='';for(let i=0;i<4;i++)s+=ALPH[parseInt(h.slice(i*2,i*2+2),16)%ALPH.length];return 'RAETSEL-'+s}
-const monKey=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');
-const monLast=d=>new Date(d.getFullYear(),d.getMonth()+1,0);
-const monWin=d=>d.getDate()>monLast(d).getDate()-7; /* letzte Woche des Monats */
-/* Welches Stockwerk ist «vergessen»? Ein fertiges Stockwerk, pro Profil und Monat fest */
-function monFloor(P,key){const done=AREAS.map((A,a)=>a).filter(a=>!AREAS[a].extra&&AREAS[a].levels.length&&areaDone(P,a));if(!done.length)return null;return done[parseInt(sha256('tk-monat|'+P.id+'|'+key).slice(0,8),16)%done.length]}
-function monState(P){const d=nowD();if(P.preview)return{key:'vorschau',a:P.monA,done:false,till:monLast(d)};if(!monWin(d))return null;const key=monKey(d),a=monFloor(P,key);if(a==null)return null;return{key,a,done:P.chal.m[key]==='done',till:monLast(d)}}
-function wkState(P){const d=nowD(),key=isoWeek(d),s=P.preview?'open':P.chal.w[key];if(!s)return null;return{key,done:s==='done',till:weekEnd(d)}}
-function monQs(a){const ls=AREAS[a].levels.filter(L=>!L.ex);return makeQs(()=>pick(ls).g(),MON_N)}
-function wkQs(P){let ls=openLevels(P).filter(L=>!L.ex&&P.stars[L.id]);if(ls.length<3)ls=openLevels(P).filter(L=>!L.ex);return makeQs(()=>pick(ls).g(),WK_N)}
-function chalCards(P){let h='';const m=monState(P),w=wkState(P);
-  if(m&&!m.done)h+=`<div class="mission chal"><div><b>Monatsrätsel: Ein vergessener Tresor</b><p class="mut">Im Gebäude ${BUILDS[bOf(m.a)].n} (${floorName(m.a)}, «${esc(AREAS[m.a].n)}») wurde ein Tresor bei der Prüfung vergessen. Knacke ihn bis ${dTxt(m.till,true)}: ${MON_N} Aufgaben, Bonus ${MON_BONUS.gold} Goldbarren und ${MON_BONUS.xp} Ruf.</p></div><button class="btn" data-act="mon">Rätsel starten</button></div>`;
-  if(w&&!w.done)h+=`<div class="mission chal"><div><b>Wochen-Challenge: Zahlenschloss</b><p class="mut">${WK_N} gemischte Aufgaben aus Tresoren, die du schon geknackt hast. Gültig bis ${dTxt(w.till,true)}. Bonus ${WK_BONUS.gold} Goldbarren und ${WK_BONUS.xp} Ruf.</p></div><button class="btn" data-act="wk">Challenge starten</button></div>`;
-  return h}
 
 /* ---------- Spielrunde ---------- */
 let RD=null,LAST=null,timerI=null,busy=false;
@@ -2459,8 +2429,6 @@ function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
   if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
   else if(mode==='place'){RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
-  else if(mode==='mon'){const m=monState(prof());if(!m)return;RD.a=m.a;RD.key=m.key;RD.neg=!!AREAS[m.a].neg;RD.qs=monQs(m.a);RD.title=`Monatsrätsel: vergessener Tresor, ${fullFloor(m.a)}`}
-  else if(mode==='wk'){const w=wkState(prof());if(!w)return;RD.key=w.key;RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=wkQs(prof());RD.title='Wochen-Challenge: Zahlenschloss'}
   else{RD.neg=openLevels(prof()).some(L=>AREAS[L.a].neg);RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
   RD.qs.forEach((q,i)=>q.ix=i);RD.n=RD.qs.length;
   LAST={mode,id};startPlay()}
@@ -2535,12 +2503,6 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     info.title='Einstufung abgeschlossen';
     info.sub=`${rd.ok} von ${rd.res.filter(Boolean).length} richtig. `+(c?`Die ersten ${AREAS[0].levels.findIndex(L=>!P.stars[L.id])} Tresore sind schon mit 1 Stern geöffnet; du kannst sie jederzeit verbessern. Du startest bei Tresor ${st.i+1}: ${st.t}.`:'Du startest bei Tresor 1. So festigst du die Grundlagen von Anfang an.');
     info.btns.push([`Los: Tresor ${st.i+1}`,'level',st.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
-  else if(rd.mode==='mon'||rd.mode==='wk'){const mon=rd.mode==='mon',B=mon?MON_BONUS:WK_BONUS,ok=rd.ok>=Math.ceil(rd.n*.7),st=mon?P.chal.m:P.chal.w,first=ok&&st[rd.key]!=='done';P.rounds++;
-    if(first){st[rd.key]='done';rd.xp+=B.xp;rd.gold+=B.gold}info.open=ok;info.cheer=ok;
-    const comb=Array.from({length:4},()=>R(0,9)).join(' ');
-    info.title=ok?(mon?'Vergessener Tresor geknackt!':'Zahlenschloss geknackt!'):'Noch nicht geknackt';
-    info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(ok?`${mon?'Die Kombination war':'Die Kombination:'} ${comb}.`+(first?` Bonus: ${B.gold} Goldbarren und ${B.xp} Ruf.`:''):`Zum Knacken brauchst du ${Math.ceil(rd.n*.7)} von ${rd.n}. Du kannst es nochmals versuchen, ${mon?'bis Ende Monat':'bis Ende Woche'}.`);
-    if(!ok)info.btns.push(['Nochmal','again']);info.btns.push(['Zum Gebäude','map',null,ok?'':'alt'])}
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
     info.btns.push(['Nochmal','again']);info.btns.push(['Zum Gebäude','map',null,'alt'])}
@@ -2771,18 +2733,16 @@ function renderGoals(){const P=prof();
   $('p-goals').innerHTML=h}
 const gCountAll=(G,id)=>G.z.some(z=>z[2].includes(id)&&gCount(z).includes(id));
 
-const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Rätsel, Ausrüstung …)</summary><ul class="ovx">
+const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Blitzrunde, Ausrüstung …)</summary><ul class="ovx">
     <li><b>Einstufung:</b> beim ersten Start, 20 Aufgaben zum 1×1. Wer gut rechnet, überspringt leichte Tresore.</li>
     <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Nur beim 1×1 geht es der Reihe nach. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
     <li><b>Blitzrunde:</b> 60 Sekunden mit Aufgaben aus allen geknackten Tresoren (ohne Wort- und Term-Tresore), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
-    <li><b>Monatsrätsel:</b> von selbst in der letzten Woche jedes Monats. Ein vergessener Tresor aus einem fertigen Stockwerk, ${MON_N} Aufgaben, Bonus ${MON_BONUS.gold} Goldbarren und ${MON_BONUS.xp} Ruf.</li>
-    <li><b>Wochen-Challenge:</b> mit dem Wochen-Code (Ansicht «Codes»). ${WK_N} gemischte Aufgaben aus geknackten Tresoren, gleicher Bonus.</li>
     <li><b>Ruf und Ruf-Stufen:</b> Ruf gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
     <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}.</li>
-    <li><b>Abzeichen:</b> ${BADGES.length} Stück, zum Beispiel für fertige Stockwerke, Aufträge, Module und Rätsel.</li>
+    <li><b>Abzeichen:</b> ${BADGES.length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>
   </ul></details>`;
 
 /* ---------- Lehrerbereich ---------- */
@@ -2804,7 +2764,6 @@ function renderTeach(){const T=$('teach');
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
     <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
     <div class="row"><button class="btn" data-act="print">Codes drucken</button><button class="btn alt" data-act="tlogout">Abmelden</button></div></div>
-    ${(()=>{const d=nowD(),n=new Date(d);n.setDate(n.getDate()+7);const wc=weekCode(d);if(!wc)return'';return `<div class="note"><h3>Wochen-Challenge</h3><p>Code dieser Woche: <b class="code">${wc}</b> (gültig ${dTxt(weekStart(d))} bis ${dTxt(weekEnd(d),true)})<br>Code nächste Woche: <b class="code">${weekCode(n)}</b> (ab ${dTxt(weekStart(n),true)})</p><p class="mut">Inhalt: ${WK_N} gemischte Aufgaben aus Tresoren, die die Lernenden schon geknackt haben (Zahlenschloss). Bonus ${WK_BONUS.gold} Goldbarren und ${WK_BONUS.xp} Ruf, einmal pro Woche. Die Lernenden tippen den Code unter «Code eingeben» ein; der Code wechselt jeden Montag. Das <b>Monatsrätsel</b> kommt von selbst in der letzten Woche jedes Monats: ein vergessener Tresor aus einem fertigen Stockwerk.</p></div>`})()}
     <table class="clist"><thead><tr><th>Stockwerk</th><th>Bereich</th><th>Kapitel</th><th>Code</th></tr></thead><tbody>${rows}</tbody></table>`}
 function teachSubmit(){const p1=$('tp1').value,err=t=>{$('terr').textContent=t};
   if(!CONFIG.teacher){const p2=$('tp2').value;if(p1.length<8)return err('Das Passwort braucht mindestens 8 Zeichen.');if(p1!==p2)return err('Die beiden Passwörter sind nicht gleich.');TPW=p1;TCFG=makeCfg(p1);renderTeach();return}
@@ -2839,7 +2798,7 @@ addEventListener('afterprint',()=>{(GF.pr||[]).forEach(d=>{d.open=false});setTim
 
 /* ---------- Ereignisse ---------- */
 function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id)});
-  const fl=AREAS.map((A,a)=>a).filter(a=>!AREAS[a].extra&&AREAS[a].levels.length);P.monA=pick(fl);PREV=P;BLD=null;home('map')}
+  PREV=P;BLD=null;home('map')}
 function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach();if(TVIEW==='ziele')scrollTo(0,TSCR);TSCR=0}
 function enter(){const P=prof();BLD=null;if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
   home('map')}
@@ -2873,8 +2832,6 @@ const ACT={
   noplace:()=>{prof().placed=true;save();home('map')},
   blitz:()=>startRound('blitz'),
   fix:()=>startRound('fix'),
-  mon:()=>startRound('mon'),
-  wk:()=>startRound('wk'),
   again:()=>LAST&&startRound(LAST.mode,LAST.id),
   key:v=>key(v),
   quit:()=>dlg({t:'Runde abbrechen? Sie zählt dann nicht.',yes:'Abbrechen',no:'Weiterspielen',danger:true,fn:()=>{clearInterval(timerI);RD=null;home()}}),
