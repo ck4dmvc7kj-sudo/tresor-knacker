@@ -2038,11 +2038,17 @@ function chalCards(P){let h='';const m=monState(P),w=wkState(P);
 
 /* ---------- Spielrunde ---------- */
 let RD=null,LAST=null,timerI=null,busy=false;
-function makeQs(g,n){const out=[],seen=new Set();let t=0;while(out.length<n&&t<300){t++;const q=g();if(seen.has(q.q)&&t<250)continue;seen.add(q.q);out.push(q)}return out}
+/* Keine doppelten Aufgaben: Pro Platz werden bis zu 60 Aufgaben ausprobiert, und die mit den wenigsten Wiederholungen gewinnt.
+   Am stärksten zählt dieselbe Aufgabe samt Bild, dann gleiche Frage mit gleicher Antwort (3 · 4 gilt wie 4 · 3), zuletzt nur der gleiche Fragetext. */
+const simKey=q=>{const m=/^(\d+) · (\d+)$/.exec(q.q);return m?[+m[1],+m[2]].sort((x,y)=>x-y).join('·'):q.q+'|'+(q.ch?.includes('Ja')?q.img||'':JSON.stringify(q.a))}; /* Ja/Nein: das Bild zählt, sonst würden sich Ja und Nein durchschaubar abwechseln */
+const fullKey=q=>simKey(q)+'|'+(q.gp?JSON.stringify(q.gp):q.img||'');
+function dupScore(q,prev){const s=simKey(q),f=fullKey(q);let v=0;prev.forEach((p,i)=>{const near=i>=prev.length-2;if(fullKey(p)===f)v+=1000;if(simKey(p)===s)v+=near?200:100;if(p.q===q.q)v+=near?2:1});return v}
+function freshQ(g,prev){let best=null,bv=Infinity;for(let t=0;t<60&&bv>0;t++){const q=g(),v=dupScore(q,prev);if(v<bv){best=q;bv=v}}return best}
+function makeQs(g,n){const out=[];while(out.length<n)out.push(freshQ(g,out));return out}
 function fixQs(){const P=prof(),all=[];for(let a=2;a<=10;a++)for(let b=a;b<=10;b++){const f=P.facts[fk(a,b)];all.push([a,b,(f?f.bad*2-f.s+(f.s<3?1:0):.5)+Math.random()*.6])}
   all.sort((x,y)=>y[2]-x[2]);return all.slice(0,10).map(([a,b])=>{if(Math.random()<.5)[a,b]=[b,a];return Math.random()<.3?divQ(a,b):mulQ(a,b)}).sort(()=>Math.random()-.5)}
 function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q.grp=gi;qs.push(q)}));return qs}
-function blitzQ(){return pick(openLevels(prof()).filter(L=>!L.ex&&!L.nb)).g()}
+function blitzQ(prev=[]){const ls=openLevels(prof()).filter(L=>!L.ex&&!L.nb);return freshQ(()=>pick(ls).g(),prev.slice(-15))}
 function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
   if(mode==='lvl'&&LV[id]?.lk&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
@@ -2106,7 +2112,7 @@ function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.term?[q.a,...q.alt].
     else{RD.st='wrong';$('okb').textContent='Weiter';if(!pl&&RD.extra<5){RD.extra++;RD.qs.splice(Math.min(RD.i+4,RD.qs.length),0,{...q,rep:true})}}}
   renderStreak();save()}
 function nextQ(){RD.i++;RD.inp='';RD.st='ask';
-  if(RD.mode==='blitz'){if(Date.now()>=RD.end)return;if(RD.i>=RD.qs.length)RD.qs.push(blitzQ())}
+  if(RD.mode==='blitz'){if(Date.now()>=RD.end)return;if(RD.i>=RD.qs.length)RD.qs.push(blitzQ(RD.qs))}
   else if(RD.i>=RD.qs.length||(RD.mode==='place'&&RD.fails.length>=2&&RD.qs[RD.i].grp!==RD.qs[RD.i-1].grp)){finish();return}
   renderQ()}
 function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t0=titleOf(P),a0=AREAS.map((A,a)=>areaOpen(P,a)),b0=BUILDS.map((B,b)=>bOpen(P,b)),v0=availCount(P);RD=null;
