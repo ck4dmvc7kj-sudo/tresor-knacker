@@ -589,14 +589,20 @@ const ganzHint=(a,b,word)=>`Von <b>${fmt(a)}</b> bis <b>${fmt(b)}</b> sind es ${
 function gZG(){const a=R(-12,12),b=R(2,12),m=Math.random()<.6,r=m?a-b:a+b;if(a>=0&&r>=0)return gZG();
   return Q(`${fmt(a)} ${m?'−':'+'} ${b}`,r,[],`Starte bei ${fmt(a)} und gehe ${b} Schritte nach ${m?'links':'rechts'}. Du landest bei <b>${fmt(r)}</b>.`+nline(a,r))}
 /* 2 Temperaturen */
-function gTemp(){const t=R(0,3);
+function gTemp(){const t=R(0,4);
+  if(t===4){let a,b;do{a=R(-9,9);b=R(3,11)}while(a===0||Math.abs(a)===b);const up=a<0||Math.random()<.3,o=up?'+':'−',w=up?'−':'+',T=(x,z)=>`${fmt(x)} ${z} ${b}`,r=up?a+b:a-b;
+    return C(`Die Temperatur ist ${fmt(a)} °C und ${up?'steigt':'sinkt'} dann um ${b} Grad. Welcher Term passt?`,T(a,o),[T(a,w),T(-a,o),T(-a,w)],`Der Start ist ${fmt(a)}. Die Temperatur ${up?'steigt, also plus':'sinkt, also minus'}: <b>${T(a,o)}</b> = ${fmt(r)}.`+nline(a,r))}
   if(t===0){const v=nz(-9,9);return S('Wie viel Grad zeigt das Thermometer?',v,[],`Jeder kleine Strich ist 1 Grad, die langen Striche sind 5er-Schritte. Das Thermometer zeigt <b>${fmt(v)} °C</b>.`,thermo(v))}
   if(t===1){const a=R(-12,-1),b=a+R(6,15);if(b<=0)return gTemp();return S(`Am Morgen zeigt das Thermometer ${fmt(a)} °C, am Mittag ${b} °C. Um wie viel Grad ist es wärmer geworden?`,b-a,[],ganzHint(a,b,'Grad'))}
   if(t===2){const a=R(-5,9),d=R(4,11),r=a-d;return S(`Es ist ${fmt(a)} °C. In der Nacht wird es ${d} Grad kälter. Wie viel Grad zeigt das Thermometer dann?`,r,[],`Von ${fmt(a)} aus ${d} Grad nach unten: <b>${fmt(a)} − ${d} = ${fmt(r)}</b>.`+nline(a,r))}
   let a=R(-15,-2),b=a+R(8,13); /* Herisau liegt rund 1700 m tiefer: meist etwa 8 bis 13 Grad wärmer */
   return S(`Auf dem Säntis ist es ${fmt(a)} °C, in Herisau ${fmt(b)} °C. Wie gross ist der Unterschied?`,b-a,[],ganzHint(a,b,'Grad'))}
 /* 3 Gegenzahl und Vergleichen */
-function gGeg(){const t=R(0,2);
+function gGeg(){const t=R(0,4);
+  if(t===3){let a=nz(-30,12),b=nz(-30,12);while(a===b)b=nz(-30,12);if(Math.random()<.2)a=0;const z=a<b?'<':'>';
+    return C(`Welches Zeichen passt?  ${fmt(a)} □ ${fmt(b)}`,z,['<','>'],`${fmt(a)} liegt auf der Zahlengeraden weiter ${a<b?'links':'rechts'} als ${fmt(b)}. Darum: <b>${fmt(a)} ${esc(z)} ${fmt(b)}</b>.`+nline(null,null,[a,b]),true)}
+  if(t===4){const v=new Set([0]);while(v.size<3)v.add(R(-20,-1));while(v.size<4)v.add(R(1,15));const o=[...v].sort((x,y)=>x-y),J=l=>l.map(fmt).join(' < '),[x,y,n,q]=o; /* x < y < 0 < q */
+    return C('Welche Reihe ist richtig geordnet, von der kleinsten zur grössten Zahl?',J(o),[J([y,x,n,q]),J([n,y,x,q]),J([n,q,y,x])],`Die kleinste Zahl liegt auf der Zahlengeraden ganz links: <b>${esc(J(o))}</b>.`+nline(null,null,o))}
   if(t===0){const v=nz(-60,60);return S(`Wie heisst die Gegenzahl von ${fmt(v)}?`,-v,[],`Die Gegenzahl liegt auf der anderen Seite der Null, gleich weit weg. Gegenzahl von ${fmt(v)}: <b>${fmt(-v)}</b>.`+nline(null,null,[v,-v]))}
   let a=nz(-30,15),b=nz(-30,15);while(b===a)b=nz(-30,15);if(Math.random()<.6){a=-Math.abs(a);b=-Math.abs(b)}
   const big=t===1,r=big?Math.max(a,b):Math.min(a,b);
@@ -608,22 +614,51 @@ function gEig(){const t=R(0,2);
   const a=nz(-20,6);
   if(t===1)return S(`Welches ist die grösste ganze Zahl, die kleiner als ${fmt(a)} ist?`,a-1,[],`Gleich links von ${fmt(a)} liegt <b>${fmt(a-1)}</b>.`+nline(null,null,[a-1]))
   return S(`Welches ist die kleinste ganze Zahl, die grösser als ${fmt(a)} ist?`,a+1,[],`Gleich rechts von ${fmt(a)} liegt <b>${fmt(a+1)}</b>.`+nline(null,null,[a+1]))}
-/* 5 Zahlenfolgen, immer über den Nullpunkt: −11, −4, 3, … ; ab und zu abwechselnd: 5, 7, 4, 6, 3, … (+2, −3) */
+/* 5 Zahlenfolgen über den Nullpunkt (LZ 6, AH 3.1a–f): immer gleicher Schritt −11, −4, 3 … oder regelmässig wachsender Schritt 19, 16, 12, 7 … */
 const stp=d=>`${d>0?'+':'−'}${Math.abs(d)}`;
-function gFolge(){let f,h;
-  if(Math.random()<.75){const d=R(2,9)*sg();do{const s0=R(-40,40);f=[0,1,2,3,4].map(i=>s0+i*d)}while(!(Math.min(...f.slice(0,4))<0&&Math.max(...f.slice(0,4))>0));
-    h=`Muster: immer ${stp(d)}. Also ${fmt(f[3])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[4])}</b>.`}
-  else{let a,b;do{a=R(2,9)*sg();b=R(2,9)*-Math.sign(a)}while(Math.abs(a)===Math.abs(b));
-    do{const s0=R(-15,15);f=[s0];for(let i=0;i<6;i++)f.push(f[i]+(i%2?b:a))}while(!(Math.min(...f.slice(0,6))<0&&Math.max(...f.slice(0,6))>0));
-    h=`Muster: abwechselnd ${stp(a)} und ${stp(b)}. Der nächste Schritt ist ${stp(b)}: ${fmt(f[5])} ${b>0?'+':'−'} ${Math.abs(b)} = <b>${fmt(f[6])}</b>.`}
-  const n=f.length-1;return Q(`${f.slice(0,n).map(fmt).join(',  ')},  □`,f[n],[],h)}
-/* 6 Vorzeichen und Rechenzeichen: −17 − (−27), −39 + (−11) */
+const seqOf=(s0,ds)=>ds.reduce((f,d)=>[...f,f[f.length-1]+d],[s0]);
+const seqQ=(f,h)=>Q(`${f.slice(0,-1).map(fmt).join(',  ')},  □`,f[f.length-1],[],h);
+const seq0=f=>Math.min(...f)<0&&Math.max(...f)>0;
+function gFolge(){let f;
+  if(Math.random()<.65){const d=R(2,9)*sg();do f=seqOf(R(-40,40),[d,d,d,d]);while(!seq0(f.slice(0,4)));
+    return seqQ(f,`Muster: immer ${stp(d)}. Also ${fmt(f[3])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[4])}</b>.`)}
+  const g=sg(),d0=R(1,4),ds=[0,1,2,3].map(i=>g*(d0+i));do f=seqOf(R(-22,22),ds);while(!seq0(f));
+  return seqQ(f,`Muster: Der Schritt wird jedes Mal um 1 grösser: ${ds.map(stp).join(', ')}. Also ${fmt(f[3])} ${g>0?'+':'−'} ${d0+3} = <b>${fmt(f[4])}</b>.`)}
+/* ZA Schwierige Folgen (AH 3.1g–m): Vorzeichen wechseln, zwei Schritte im Wechsel, Schritte werden kleiner */
+function gFolgeZ(){const t=R(0,3);let f;
+  if(t===0){const g=sg(),d=R(2,6),b0=d*5+R(1,9),b=[0,1,2,3,4].map(i=>b0-i*d);f=b.map((v,i)=>i%2?-g*v:g*v); /* −14, 12, −10, 8 */
+    return seqQ(f,`Die Vorzeichen wechseln ab. Ohne Vorzeichen: ${b.join(', ')}, also immer ${d} weniger. Das nächste Vorzeichen ist ${f[4]<0?'minus':'plus'}: <b>${fmt(f[4])}</b>.`)}
+  if(t===1){const n=R(4,12);f=[n,-n,n-1,1-n,n-2,2-n];if(Math.random()<.5)f=f.map(v=>-v);
+    return seqQ(f,`Auf jede Zahl folgt ihre Gegenzahl, dann geht es mit 1 weniger weiter. Die Gegenzahl von ${fmt(f[4])} ist <b>${fmt(f[5])}</b>.`)}
+  if(t===2){let a,b;do{a=R(2,9)*sg();b=R(2,9)*-Math.sign(a)}while(Math.abs(a)===Math.abs(b));do f=seqOf(R(-15,15),[a,b,a,b,a,b]);while(!seq0(f.slice(0,6)));
+    return seqQ(f,`Muster: abwechselnd ${stp(a)} und ${stp(b)}. Der nächste Schritt ist ${stp(b)}: ${fmt(f[5])} ${b>0?'+':'−'} ${Math.abs(b)} = <b>${fmt(f[6])}</b>.`)}
+  const g=sg(),n=R(6,9),ds=[0,1,2,3,4].map(i=>(i%2?-g:g)*(n-i));do f=seqOf(R(-10,10),ds);while(!seq0(f)); /* 10, 5, 9, 6, 8 */
+  return seqQ(f,`Die Schritte wechseln zwischen plus und minus und werden jedes Mal um 1 kleiner: ${ds.map(stp).join(', ')}. Also ${fmt(f[4])} ${ds[4]>0?'+':'−'} ${Math.abs(ds[4])} = <b>${fmt(f[5])}</b>.`)}
+/* Konto-Spiel (LZ 7, TB 4): nehmen = plus, geben = minus; Gewinnschein = +1, Verlustschein = −1 */
+const signSvg=(a,o,b,w)=>{const T=[[a<0?'−':'+',0],[Math.abs(a)+' ',-1],[o+' ',1],['(',-1],[b<0?'−':'+',2],[Math.abs(b)+')',-1]];
+  return `<svg viewBox="0 0 330 64" ${SVGF} aria-hidden="true"><text x="165" y="46" text-anchor="middle" font-size="42" fill="currentColor" xml:space="preserve">${T.map(([x,i])=>i===w?`<tspan fill="#ffc83d">${x}</tspan>`:x).join('')}</text></svg>`};
+function gKonto(){const t=pick([0,0,1,1,2]),k=nz(-6,6),n=R(1,6),nimm=Math.random()<.5,gew=Math.random()<.5,z=nimm?'+':'−',v=gew?n:-n,r=nimm?k+v:k-v,B=(o,x)=>`${fmt(k)} ${o} (${x>0?'+':'−'}${n})`,ns=n===1?'Schein':'Scheine';
+  const buch=`Dein Kontostand ist ${fmt(k)}. Du ${nimm?'nimmst':'gibst'} ${n} ${gew?'Gewinn':'Verlust'}${n===1?'schein':'scheine'}${nimm?'':' ab'}.`,why=`${nimm?'Nehmen':'Geben'} heisst ${nimm?'plus':'minus'}, ${n} ${gew?'Gewinn':'Verlust'}${n===1?'schein':'scheine'} schreibt man (${v>0?'+':'−'}${n}): <b>${B(z,v)}</b>`;
+  if(t===0)return C(`${buch} Welcher Term passt genau zu dieser Buchung?`,B(z,v),[B('+',n),B('+',-n),B('−',n),B('−',-n)],why+` = ${fmt(r)}.`);
+  if(t===1)return S(`${buch} Wie gross ist dein neuer Kontostand?`,r,[],why+` = ${fmt(k)} ${r>k?'+':'−'} ${n} = <b>${fmt(r)}</b>. Der Kontostand wird ${r>k?'grösser':'kleiner'}.`+nline(k,r));
+  const a=-R(2,9),b=R(2,9)*(Math.random()<.7?-1:1),o=pick(['+','−']),w=pick([0,1,1,2]),A=w===1?'Operationszeichen':'Vorzeichen';
+  return C(`Im Term ${fmt(a)} ${o} (${stp(b)}) ist ein Zeichen gelb. Was ist es?`,A,['Vorzeichen','Operationszeichen'],w===1?'Das Zeichen steht <b>zwischen</b> zwei Zahlen und sagt, was du rechnest. Es ist ein <b>Operationszeichen</b>.':`Das Zeichen gehört <b>zur Zahl</b> ${w===2?stp(b):fmt(a)} und sagt, ob sie positiv oder negativ ist. Es ist ein <b>Vorzeichen</b>.`,true,signSvg(a,o,b,w))}
+/* ZA Fehlende Zahl (TB 5): im Protokoll oder im Term */
+const protSvg=rows=>{const X=[8,70,178,300],W=[62,108,122,112];return `<svg viewBox="0 0 420 ${rows.length*34+38}" ${SVGF} aria-hidden="true">${[['Runde','Kontostand alt','Bewegung','Kontostand neu'],...rows].map((r,i)=>r.map((c,j)=>`<rect x="${X[j]}" y="${4+i*34}" width="${W[j]}" height="34" fill="${c.includes('?')?'#ffc83d':'none'}" fill-opacity=".25" stroke="currentColor" stroke-width="1.2"/><text x="${X[j]+W[j]/2}" y="${4+i*34+22}" text-anchor="middle" font-size="${i?17:12.5}" fill="currentColor">${c}</text>`).join('')).join('')}</svg>`};
+function gFehlt(){const b=nz(-9,9),a=nz(-9,9),pl=Math.random()<.5,c=pl?a+b:a-b,o=pl?'+':'−',K=x=>x<0?`(${fmt(x)})`:x;if(Math.abs(c)>14||a>0&&b>0&&c>=0)return gFehlt();
+  const pr=`Probe: ${fmt(a)} ${o} ${K(b)} = ${fmt(c)} ✓`;
+  if(Math.random()<.45){const a0=nz(-6,6);if(a0===a)return gFehlt();const d=a-a0,w=Math.random()<.6;
+    return S(w?'Welche Zahl fehlt bei der Bewegung in Runde 2? Achte auf das Vorzeichen.':'Welcher Kontostand fehlt?',w?b:c,[],w?`Von ${fmt(a)} zu ${fmt(c)} wird der Kontostand ${c>a?'grösser':'kleiner'}, der Unterschied ist ${Math.abs(c-a)}. Vor der Klammer steht ${pl?'plus':'minus'}, also gehört in die Klammer <b>${stp(b)}</b>. ${pr}`:`${fmt(a)} ${o} (${stp(b)}) = ${fmt(a)} ${c>a?'+':'−'} ${Math.abs(c-a)} = <b>${fmt(c)}</b>.`,
+      protSvg([['1',fmt(a0),`+ (${stp(d)})`,fmt(a)],['2',fmt(a),`${o} (${w?' ? ':stp(b)})`,w?fmt(c):'?']]))}
+  if(Math.random()<.5)return Q(`${fmt(a)} ${o} □ = ${fmt(c)}`,b,[],`Von ${fmt(a)} zu ${fmt(c)} geht es ${Math.abs(c-a)} Schritte nach ${c>a?'rechts':'links'}. ${pl===c>a?`${pl?'Plus':'Minus'} eine positive Zahl passt`:`${pl?'Plus':'Minus'} eine negative Zahl passt`}: <b>${fmt(b)}</b>. ${pr}`);
+  return Q(`□ ${o} ${K(b)} = ${fmt(c)}`,a,[],`Rechne rückwärts von ${fmt(c)} aus: ${fmt(c)} ${pl?'−':'+'} ${K(b)} = <b>${fmt(a)}</b>. ${pr}`)}
+/* 6 Vorzeichen und Operationszeichen: −17 − (−27), −39 + (−11) */
 function gVZ(){const t=pick([0,0,1,1,2,3]),b=R(2,50);let a=nz(-50,50),q,r,h;if(t>1)a=-Math.abs(a);
   if(t===0){q=`${fmt(a)} − (−${b})`;r=a+b;h=`Minus eine negative Zahl heisst plus: <b>${fmt(a)} − (−${b}) = ${fmt(a)} + ${b} = ${fmt(r)}</b>`}
   else if(t===1){q=`${fmt(a)} + (−${b})`;r=a-b;h=`Plus eine negative Zahl heisst minus: <b>${fmt(a)} + (−${b}) = ${fmt(a)} − ${b} = ${fmt(r)}</b>`}
   else if(t===2){q=`${fmt(a)} − ${b}`;r=a-b;h=`Von ${fmt(a)} aus ${b} nach links: <b>${fmt(r)}</b>`}
   else{q=`${fmt(a)} + ${b}`;r=a+b;h=`Von ${fmt(a)} aus ${b} nach rechts: <b>${fmt(r)}</b>`}
-  return Q(q,r,[],h+'. Das Minus in der Klammer ist ein Vorzeichen, das Zeichen dazwischen ein Rechenzeichen.')}
+  return Q(q,r,[],h+'.'+[' Zwei gleiche Zeichen hintereinander geben plus.',' Zwei verschiedene Zeichen hintereinander geben minus.','',''][t]+nline(a,r))}
 /* 7 Diagramme mit negativen Zahlen */
 const MON=['Oktober','November','Dezember','Januar','Februar','März'];
 function chart(vals,line){const y=v=>14+(8-v)*11,X=i=>58+i*48;let g='';
@@ -1739,6 +1774,74 @@ function findQ(){if(Math.random()<.5){let T,B,z;do{z=[R(-1,1),R(-1,1)];T=triG();
 
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 const LK={
+  z1:`<h2>Rechnen an der Zahlengeraden</h2>
+    <p>Die Zahlengerade geht links von der Null weiter. Dort stehen die <b>negativen Zahlen</b>, rechts die positiven.</p>
+    <h3>So gehst du vor</h3><ol><li>Suche die erste Zahl. Dort ist dein <b>Start</b>.</li><li><b>Plus</b> heisst nach rechts, <b>minus</b> heisst nach links.</li><li>Geh so viele Schritte, wie die zweite Zahl sagt. Wo du landest, ist das Resultat.</li></ol>
+    <div class="lfig">${nline(-3,-10)}</div>
+    <div class="lex"><b>Beispiel: −3 − 7</b><br>Start bei −3, 7 Schritte nach links: <b>−10</b></div>
+    <div class="lex"><b>Beispiel: 4 − 9</b><br>Von 4 bis zur Null sind es 4 Schritte. Es bleiben noch 5: <b>−5</b></div>
+    <p class="mut"><b>Tipp:</b> Denk an einen Lift: Plus fährt nach oben, minus nach unten, 0 ist das Erdgeschoss.</p>`,
+  z2:`<h2>Temperaturen</h2>
+    <p>Temperaturen unter null sind negativ. Das Thermometer ist eine Zahlengerade.</p>
+    <div class="lfig">${thermo(-6)}</div>
+    <h3>So gehst du vor</h3><ol><li>Wo ist der <b>Start</b>?</li><li>Es wird wärmer: <b>plus</b>. Es wird kälter: <b>minus</b>.</li><li>Zeige deinen Weg: mit einer Rechnung oder mit einer Zeichnung (Start, Pfeil, Ziel).</li></ol>
+    <div class="lex"><b>Beispiel: Es ist −6 °C und wird 9 Grad wärmer</b><br>−6 + 9 = <b>3 °C</b></div>
+    <div class="lex"><b>Beispiel: Unterschied zwischen −9 °C und 3 °C</b><br>von −9 bis zur Null: 9 Grad<br>von der Null bis 3: 3 Grad<br>zusammen: <b>12 Grad</b></div>
+    <p class="mut"><b>Tipp:</b> Liegt die Null dazwischen, rechne in zwei Teilen.</p>`,
+  z3:`<h2>Gegenzahl, vergleichen, ordnen</h2>
+    <p>Die <b>Gegenzahl</b> liegt auf der anderen Seite der Null und ist <b>gleich weit</b> von der Null entfernt. Du spiegelst die Zahl an der Null.</p>
+    <div class="lfig">${nline(null,null,[-5,5])}</div>
+    <div class="lex">Die Gegenzahl von 5 ist <b>−5</b>.<br>Die Gegenzahl von −5 ist <b>5</b>.</div>
+    <h3>Welche Zahl ist grösser?</h3>
+    <p>Die Zahl weiter <b>rechts</b> auf der Zahlengeraden ist grösser. Die Spitze des Zeichens zeigt zur kleineren Zahl.</p>
+    <div class="lex">−5 &gt; −8 &nbsp; (−5 liegt weiter rechts)<br>−12 &lt; 3 &nbsp; (negativ ist kleiner als positiv)</div>
+    <h3>So ordnest du</h3><ol><li>Zuerst die negativen Zahlen. Die Zahl, die <b>am weitesten von der Null weg</b> ist, kommt zuerst.</li><li>Dann die 0.</li><li>Dann die positiven Zahlen wie gewohnt.</li></ol>
+    <div class="lex">−20 &lt; −13 &lt; −3 &lt; 0 &lt; 4</div>
+    <p class="mut"><b>Tipp:</b> Denk an Temperaturen: −20 °C ist kälter als −3 °C, also ist −20 kleiner.</p>`,
+  z4:`<h2>Zahlen mit Eigenschaften</h2>
+    <p>Gesucht sind alle ganzen Zahlen, die zu einer oder zwei Eigenschaften passen.</p>
+    <h3>So gehst du vor</h3><ol><li>Suche die Grenzen auf der Zahlengeraden.</li><li><b>Grösser als</b> heisst rechts davon, <b>kleiner als</b> heisst links davon.</li><li>Bei zwei Eigenschaften zählen nur die Zahlen, die zu <b>beiden</b> passen.</li></ol>
+    <div class="lfig">${nline(null,null,[-1,0,1,2,3,4])}</div>
+    <div class="lex"><b>Beispiel: grösser als −2 und kleiner als 5</b><br><b>−1, 0, 1, 2, 3, 4</b><br>Das sind 6 Zahlen. −2 und 5 gehören nicht dazu.</div>
+    <p class="mut"><b>Achtung:</b> Die Grenze zählt nie mit. −2 ist nicht grösser als −2. Und vergiss die 0 nicht.</p>`,
+  z5:`<h2>Zahlenfolgen</h2>
+    <p>Eine Zahlenfolge hat ein <b>Muster</b>. Das Muster sagt, wie du von einer Zahl zur nächsten kommst.</p>
+    <h3>So gehst du vor</h3><ol><li>Schreibe zwischen je zwei Zahlen den <b>Schritt</b>, zum Beispiel −6 oder +4.</li><li>Ist der Schritt immer gleich? Oder wird er regelmässig grösser?</li><li>Mach mit dem Muster weiter, auch über die Null.</li></ol>
+    <div class="lex"><b>Immer gleich:</b> 17, 11, 5, −1<br>Schritte: −6, −6, −6. Muster: <b>immer −6</b><br>Weiter: <b>−7, −13, −19</b></div>
+    <div class="lex"><b>Schritt wächst:</b> 19, 16, 12, 7<br>Schritte: −3, −4, −5. Muster: <b>jedes Mal 1 mehr weg</b><br>Weiter: <b>1, −6, −14</b></div>
+    <p class="mut"><b>Tipp:</b> Prüfe immer alle Schritte, nicht nur den ersten.</p>`,
+  zk:`<h2>Konto-Spiel: zwei Arten von Zeichen</h2>
+    <p>Ein <b>Gewinnschein</b> ist +1 wert, ein <b>Verlustschein</b> −1. <b>Nehmen</b> heisst plus, <b>geben</b> heisst minus.</p>
+    <div class="lex"><b>Kontostand 6, vier Buchungen</b><br>Du nimmst 3 Gewinnscheine: 6 + (+3) = <b>9</b><br>Du gibst 3 Verlustscheine ab: 6 − (−3) = <b>9</b><br>Du nimmst 3 Verlustscheine: 6 + (−3) = <b>3</b><br>Du gibst 3 Gewinnscheine ab: 6 − (+3) = <b>3</b></div>
+    <p>Verluste abgeben ist also gleich gut wie Gewinne nehmen.</p>
+    <h3>Vorzeichen oder Operationszeichen?</h3><ol><li>Das <b>Vorzeichen</b> gehört zur Zahl: Ist sie positiv oder negativ? Welche Art Schein?</li><li>Das <b>Operationszeichen</b> steht zwischen zwei Zahlen: Was rechnest du? Nehmen oder geben?</li></ol>
+    <div class="lfig">${signSvg(-8,'−',-5,1)}</div>
+    <p class="mut">Gelb ist hier das Operationszeichen. Die beiden anderen Minus sind Vorzeichen, sie gehören zu −8 und −5.</p>`,
+  z6:`<h2>Terme wie −17 − (−27)</h2>
+    <p>Stehen ein Operationszeichen und ein Vorzeichen hintereinander, machst du zuerst <b>ein Zeichen</b> daraus.</p>
+    <div class="lex"><b>Zwei gleiche Zeichen geben plus</b><br>+ (+4) wird <b>+ 4</b> &nbsp;&nbsp; − (−4) wird <b>+ 4</b></div>
+    <div class="lex"><b>Zwei verschiedene Zeichen geben minus</b><br>+ (−4) wird <b>− 4</b> &nbsp;&nbsp; − (+4) wird <b>− 4</b></div>
+    <h3>So gehst du vor</h3><ol><li>Schau die zwei Zeichen an der Klammer an. Mach eines daraus und lass die Klammer weg.</li><li>Rechne wie auf der Zahlengeraden: plus nach rechts, minus nach links.</li></ol>
+    <div class="lex"><b>Beispiel: −17 − (−27)</b><br>zwei gleiche Zeichen: −17 + 27<br>Start bei −17, 27 nach rechts: <b>10</b></div>
+    <div class="lex"><b>Beispiel: −39 + (−11)</b><br>zwei verschiedene Zeichen: −39 − 11<br>Start bei −39, 11 nach links: <b>−50</b></div>
+    <p class="mut"><b>Achtung:</b> Die Regel gilt nur für zwei Zeichen, die direkt hintereinander stehen. Bei −14 − 23 gibt es nichts zusammenzufassen: Du startest bei −14 und gehst weiter nach links.</p>`,
+  z7:`<h2>Diagramme mit negativen Zahlen</h2>
+    <p>Säulen oder Punkte <b>über</b> der Nulllinie sind positiv, <b>unter</b> der Nulllinie negativ.</p>
+    <div class="lfig">${chart([4,2,-2,-6,-4,2],false)}</div>
+    <h3>So gehst du vor</h3><ol><li>Lies zuerst, was das Diagramm zeigt, und schau die Zahlen am Rand an.</li><li>Geh vom Ende der Säule oder vom Punkt nach links und lies den Wert ab.</li><li>Unterschied gesucht? Zähle bis zur Null und dann weiter.</li></ol>
+    <div class="lex"><b>Beispiel: Oktober und Januar</b><br>Oktober 4 °C, Januar −6 °C<br>Unterschied: 4 + 6 = <b>10 Grad</b></div>
+    <p class="mut"><b>Tipp:</b> Die tiefste Säule ist die kleinste Zahl, auch wenn sie lang ist.</p>`,
+  zf:`<h2>Schwierige Zahlenfolgen</h2>
+    <p>Hier reicht ein einziger Schritt nicht. Suche ein zweites Muster.</p>
+    <h3>So gehst du vor</h3><ol><li>Wechseln die <b>Vorzeichen</b> ab? Dann schau die Zahlen zuerst ohne Vorzeichen an.</li><li>Sonst: Schreibe alle <b>Schritte</b> auf. Wechseln sie ab? Werden sie kleiner?</li><li>Prüfe dein Muster mit allen Zahlen, die da stehen.</li></ol>
+    <div class="lex"><b>Vorzeichen wechseln:</b> −14, 12, −10, 8<br>ohne Vorzeichen: 14, 12, 10, 8, also immer 2 weniger<br>Weiter: <b>−6, 4, −2</b></div>
+    <div class="lex"><b>Schritte wechseln:</b> 10, 5, 9, 6, 8<br>Schritte: −5, +4, −3, +2, also als Nächstes −1<br>Weiter: <b>7</b></div>
+    <p class="mut"><b>Tipp:</b> Manchmal folgt auf jede Zahl ihre Gegenzahl: 4, −4, 3, −3, 2, −2.</p>`,
+  zl:`<h2>Die fehlende Zahl finden</h2>
+    <p>Im Protokoll oder im Term fehlt eine Zahl. Du findest sie mit der Zahlengeraden oder rückwärts.</p>
+    <h3>Die zweite Zahl fehlt: −6 + □ = −10</h3><ol><li>Von −6 zu −10 geht es 4 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−4</b>.</li><li>Probe: −6 + (−4) = −6 − 4 = −10 ✓</li></ol>
+    <h3>Die erste Zahl fehlt: □ − (−5) = 3</h3><ol><li>Mach aus zwei Zeichen eines: □ + 5 = 3.</li><li>Rechne rückwärts: 3 − 5 = <b>−2</b>.</li><li>Probe: −2 − (−5) = −2 + 5 = 3 ✓</li></ol>
+    <p class="mut"><b>Tipp:</b> Mach immer die Probe. Fast alle Fehler passieren beim Vorzeichen.</p>`,
   tv:`<h2>Teiler und Vielfache</h2>
     <p><b>Teiler:</b> 3 ist ein Teiler von 12, weil 12 : 3 = 4 ohne Rest aufgeht. 5 ist kein Teiler von 12, weil 12 : 5 nicht aufgeht.</p>
     <div class="lex"><b>Alle Teiler von 12 finden</b><br>Suche Malrechnungen, die 12 ergeben: 1 · 12, 2 · 6, 3 · 4.<br>Die Teiler von 12 sind also: <b>1, 2, 3, 4, 6, 12</b>.</div>
@@ -2071,6 +2174,7 @@ function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textConte
 let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
+const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
 
 /* ---------- Stockwerke und Tresore ----------
@@ -2189,14 +2293,18 @@ const AREAS=[
     {id:'w-d',t:'ZA: Körper im Drahtwürfel',za:true,nb:true,lk:LK.wd,g:gDraht},
     {id:'w-exb',t:'Abschlussprüfung 4b, 10 Aufgaben',len:10,ex:true,kp:'4b',of:W4B,nb:true,g:exam('werk',W4B)},
   ]},
-  {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* seit 19.12.2026 getrennt: 6a hier, 6c im Stockwerk «ganzc» nach den Koordinaten */
-    {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
-    {id:'z-2', t:'Temperaturen',                 g:gTemp},
-    {id:'z-3', t:'Gegenzahl und Vergleichen',    len:6,g:gGeg},
-    {id:'z-4', t:'Zahlen mit Eigenschaften',     len:6,g:gEig},
-    {id:'z-5', t:'Zahlenfolgen über die Null',    len:6,g:gFolge},
-    {id:'z-7', t:'Diagramme',                    len:6,g:gDia},
-    {id:'z-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('ganz')},
+  {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6a), 21.12.2026: z-6 aus 6c hierher, z-k neu; ZA z-f und z-l */
+    {id:'z-1', t:'Zahlengerade: −3 − 7',         len:8,lk:LK.z1,g:gZG},
+    {id:'z-2', t:'Temperaturen',                 len:8,lk:LK.z2,g:gTemp},
+    {id:'z-3', t:'Gegenzahl, vergleichen, ordnen',len:8,lk:LK.z3,g:gGeg},
+    {id:'z-4', t:'Zahlen mit Eigenschaften',     len:6,lk:LK.z4,g:gEig},
+    {id:'z-5', t:'Zahlenfolgen',                 len:6,lk:LK.z5,g:gFolge},
+    {id:'z-k', t:'Konto-Spiel: nehmen und geben', len:8,lk:LK.zk,g:gKonto},
+    {id:'z-6', t:'Terme: −17 − (−27)',           lk:LK.z6,g:gVZ}, /* wichtigstes Lernziel, darum 10 Aufgaben */
+    {id:'z-7', t:'Diagramme',                    len:6,lk:LK.z7,g:gDia},
+    {id:'z-f', t:'ZA: Schwierige Zahlenfolgen',  za:true,len:6,lk:LK.zf,g:gFolgeZ},
+    {id:'z-l', t:'ZA: Die fehlende Zahl',        za:true,len:6,lk:LK.zl,g:gFehlt},
+    {id:'z-ex',t:'Abschlussprüfung 6a, 10 Aufgaben',len:10,ex:true,of:Z6A,g:()=>Math.random()<.25?gVZ():exam('ganz',Z6A)()}, /* Terme ausrechnen kommt öfter vor */
   ]},
   {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',len:6,levels:[
     {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  g:gKA},
@@ -2209,7 +2317,6 @@ const AREAS=[
     {id:'k-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koord')},
   ]},
   {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',after:true,pre:'PLUSMINUS',neg:true,levels:[
-    {id:'z-6', t:'Vorzeichen: −17 − (−27)',      g:gVZ},
     {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
     {id:'z-9', t:'Potenzen: (−3)², −3²',         g:gPot},
     {id:'z-10',t:'Gemischt: −3 · 40 + 250',      len:6,g:gGM},
@@ -2824,16 +2931,18 @@ const GOALS=[
     ['u','Ich kann einen Würfelkörper nach drei Ansichten bauen.',[],'Bauen.'],
     ['t','ZA: Ich kann in den Ansichten mit * markieren, wo ein Würfel versteckt sein könnte.',['w-s'],'Stelle finden ja, Ansichten selbst zeichnen nein.'],
     ['u','ZA: Ich kann Ansichten von Körpern im Drahtwürfel zeichnen und Körper aus den Ansichten in den Drahtwürfel einzeichnen.',['w-d'],'Ansichten und Körper erkennen ja, einzeichnen nein.']]},
-  {k:'6a',n:'Negative Zahlen',z:[
-    ['t','Ich kann mit Hilfe der Zahlengeraden erklären, wie das Resultat eines Terms vom Typ −3 − 7 bestimmt wird.',['z-1'],'Rechnen ja, selbst erklären nein.'],
-    ['s','Ich kann positive und negative Temperaturen am Thermometer ablesen und Temperaturdifferenzen bestimmen.',['z-2']],
-    ['t','Ich kann zu jeder ganzen Zahl ihre Gegenzahl angeben und erklären, was eine Gegenzahl ist.',['z-3'],'Angeben ja, selbst erklären nein.'],
-    ['s','Ich kann die grössere von zwei gegebenen ganzen Zahlen bestimmen.',['z-3']],
-    ['t','Ich kann ganze Zahlen mit einer oder zwei Eigenschaften bestimmen und auf der Zahlengeraden markieren.',['z-4'],'Bestimmen ja, markieren nein.'],
-    ['u','Ich kann ganze Zahlen der Grösse nach ordnen.',[],'Bewusst weggelassen.'],
-    ['s','Ich kann Zahlenfolgen weiterführen und das Muster erkennen.',['z-5']],
-    ['s','Ich kann Terme vom Typ −17 − (−27) oder −39 + (−11) ausrechnen und kenne den Unterschied zwischen Operationszeichen und Vorzeichen.',['z-6']],
-    ['s','Ich kann Informationen aus Säulen- oder Liniendiagrammen mit negativen Zahlen richtig herauslesen.',['z-7']]]},
+  {k:'6a',n:'Negative Zahlen',z:[ /* neu beschlossen am 21.12.2026, passend zum Lehrmittel */
+    ['t','Ich kann an der Zahlengeraden zeigen, wie man Terme wie −3 − 7 ausrechnet.',['z-1'],'Ausrechnen ja, selbst an der Zahlengeraden einzeichnen nein.'],
+    ['t','Ich kann Temperaturen am Thermometer ablesen und Temperaturaufgaben lösen. Meinen Lösungsweg zeige ich mit einer Rechnung oder einer Zeichnung (Thermometer oder Zahlengerade).',['z-2'],'Ablesen, lösen und Term auswählen ja, Lösungsweg selbst aufschreiben oder zeichnen nein.'],
+    ['t','Ich kann zu jeder ganzen Zahl die Gegenzahl angeben und erklären, was eine Gegenzahl ist.',['z-3'],'Angeben ja, selbst erklären nein.'],
+    ['s','Ich kann ganze Zahlen vergleichen (< oder >) und der Grösse nach ordnen.',['z-3']],
+    ['t','Ich kann ganze Zahlen mit einer oder zwei Eigenschaften aufzählen und auf der Zahlengeraden markieren.',['z-4'],'Anzahl und Grenzen bestimmen ja, aufzählen und markieren nein.'],
+    ['t','Ich kann das Muster einer Zahlenfolge beschreiben und die Folge weiterführen.',['z-5'],'Weiterführen ja, Muster selbst beschreiben nein.'],
+    ['s','Ich kann Buchungen im Konto-Spiel als Term aufschreiben und Vorzeichen und Operationszeichen unterscheiden.',['z-k']],
+    ['s','Ich kann Terme wie −17 − (−27) und −39 + (−11) ausrechnen.',['z-6']],
+    ['s','Ich kann Säulen- und Liniendiagramme mit negativen Zahlen ablesen und Unterschiede berechnen.',['z-7']],
+    ['s','ZA: Ich kann schwierige Zahlenfolgen weiterführen, bei denen Vorzeichen oder Schritte wechseln.',['z-f']],
+    ['s','ZA: Ich kann in einem Konto-Protokoll oder Term die fehlende Zahl finden, z.B. −2 + □ = −5.',['z-l']]]},
   {k:'6b',n:'Koordinaten',z:[
     ['t','Ich kenne die Bezeichnungen beim Koordinatensystem und kann ein Koordinatensystem korrekt zeichnen.',['k-1','k-4','k-5'],'Die Bezeichnungen kommen vor, zeichnen nicht.'],
     ['s','Ich kann Punkte aus dem Koordinatensystem herauslesen und einzeichnen (ganzzahlige und nicht ganzzahlige Koordinaten).',['k-1','k-2','k-3']],
@@ -2842,7 +2951,7 @@ const GOALS=[
     ['u','Ich kann Distanzen in Wirklichkeit aus der Distanz auf der Karte und dem Massstab bestimmen.',[],'Mit echten Karten.'],
     ['u','Ich kann die Koordinaten von Objekten aus Karten im Massstab 1 : 100 000 herauslesen und Punkte einzeichnen.',[],'Mit echten Karten.']]},
   {k:'6c',n:'Grundoperationen mit ganzen Zahlen',z:[
-    ['s','Ich kann im Zahlenraum von ungefähr −1000 bis 1000 alle Grundoperationen mit ganzen Zahlen korrekt ausführen.',['z-6','z-8','z-10']],
+    ['s','Ich kann im Zahlenraum von ungefähr −1000 bis 1000 alle Grundoperationen mit ganzen Zahlen korrekt ausführen.',['z-8','z-10']],
     ['s','Ich kann Potenzen mit ganzzahliger Basis ausrechnen.',['z-9']]]},
   {k:'7a',n:'Umfang und Flächeninhalt von Rechtecken',z:[
     ['s','Ich kann in einem Quadrat und Rechteck die Fläche und den Umfang berechnen und kenne die Formeln.',['r-1']],
@@ -2922,9 +3031,9 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
-  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6a.1':'erklären, wie du rechnest','6a.3':'erklären, was eine Gegenzahl ist','6a.5':'Zahlen auf der Zahlengeraden markieren','6b.1':'ein Koordinatensystem zeichnen',
+  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.1':'ein Koordinatensystem zeichnen',
   '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
