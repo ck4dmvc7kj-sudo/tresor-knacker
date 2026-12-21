@@ -273,7 +273,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle weiteren Kapitel, nichts davon umbauen:
 - **Vorgehen** (so hat es bei Kapitel 4 funktioniert, die Lehrperson will es überall gleich):
-  1. Lernziele, Lehrmittel-Aufgaben, bestehende Tresore und alte Prüfung lesen. Übersicht als Tabelle: Lernziel, Tresor, AH, TB, Prüfung. Lücken und Vorschläge zeigen, sie entscheidet.
+  1. **Zuerst prüfen, ob das Arbeitsheft Version III ist** (Wunsch der Lehrperson, 21.12.2026): «Arbeitsheft III» steht unten auf jeder Seite, auch bei den Lösungen. Bei I oder II nicht weiterarbeiten, sondern melden. Dann Lernziele, Lehrmittel-Aufgaben, bestehende Tresore und alte Prüfung lesen. Übersicht als Tabelle: Lernziel, Tresor, AH, TB, Prüfung. Lücken und Vorschläge zeigen, sie entscheidet.
   2. Punkt für Punkt, **immer zuerst die Lernziele, dann die Prüfung** (Wunsch der Lehrperson, 21.12.2026: zuerst wissen, was unterrichtet wird und wie das Ziel aussieht), erst danach Lernplan, Partnerauftrag, Tresore, Theorieblatt, Ablauf, GoodNotes. Lernziele und Prüfung dürfen angepasst werden, müssen aber vor allem **zum Lehrmittel passen**. Teilkapitel a ganz fertig, dann b. Offene Fragen gebündelt stellen. «Wenn du nicht sicher bist, frage nach.»
   3. Jedes Teilkapitel: ca. 7 Blöcke im eigenen Tempo, 3 Treffpunkte einzeln bei ihr, ein Auftrag zu zweit, Spalten Verstehen/Pflicht/Wahl und Zusatz (ZA)/Selbstcheck, Block 7 mit Abschlussprüfung im Spiel, Selbstcheck und Rückblick, danach Prüfung (45 Minuten).
   4. Im Spiel: eigener Code, Tresore in der Reihenfolge des Unterrichts mit Lernkarte, eigene Abschlussprüfung pro Teilkapitel, ZA-Tresore am Schluss.
