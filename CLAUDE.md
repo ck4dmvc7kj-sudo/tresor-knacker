@@ -258,6 +258,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Alles parallel nachführen** (Wunsch der Lehrperson): Ändern sich Lernziele oder Tresore, gleichzeitig Spiel (`GOALS`, `GNOT`) und Unterlagen (Übersicht, Lernplan, Prüfung, Theorieblatt, Ablauf, GoodNotes) anpassen.
 - `w-4` zeigt Kanten im Innern als dicke rote Linie; rund 40 % der Aufgaben haben ein falsches Bild mit richtigem Umriss, aber falscher Kante. Würfelkörper als Liste `[x, y, z]`: `bRand`, `bMove`, `bSeen` (jeder Würfel sichtbar), `bSvg`.
 - **4b ist gebaut und abgelegt** (21.12.2026): Lernplan, Partnerauftrag «Geheimbau», Theorieblatt mit Lösung, Ablauf, GoodNotes (`4b_Kapitel_neu.pdf`, `4b_Kapitel_L.pdf`), Prüfung (`4b_Prüfung_neu`, 38 Punkte, davon 8 ZA) und die Übersicht der Lernziele. Die alten 4b-Dateien sind im neuen Ordner gelöscht, die Originale (ohne das GoodNotes-PDF «4b_Total») liegen im alten Ordner «Mathe 1G». **Noch offen:** ihre Durchsicht.
+- **Aufgaben mit Bewegungen und Zählen eindeutig machen** (Rückmeldung der Lehrperson, 21.12.2026): Immer hinschreiben, ob jede Bewegung wieder beim Start beginnt oder vom letzten Bild aus weitergeht (Ketten mit Pfeilen «Start → Bild 1 → …», keine Lage zweimal). Bei Zählkörpern «Es sind keine Würfel versteckt» dazuschreiben, steiler zeichnen und beide Zählweisen zulassen (Schichten oder von vorne nach hinten). Bei jeder Übungsseite sagen, wofür sie ist.
 - **Klebelaschen nicht ins Spiel**, weil sie im Arbeitsheft geübt werden.
 
 ## 4w. Standard für jede Lerneinheit (Ordnung der Lehrperson, 21.12.2026)
