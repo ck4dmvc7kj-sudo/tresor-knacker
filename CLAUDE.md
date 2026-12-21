@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 4a und 4b sind fertig und von der Lehrperson getestet (21.12.2026): «für sehr gut befunden».** Niveau und Umsetzung sind der Massstab für alle weiteren Kapitel, siehe 4w («Vorgehen»). Beide sind noch nicht mit der Klasse durchgeführt: bei Gelegenheit zuerst nach den Erfahrungen fragen.
 
-**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **Als Nächstes Kapitel 6c Grundoperationen**, erst wenn sie es sagt, gleiches Vorgehen (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c). In `Übersicht Lernziele 6` 6c ergänzen.
+**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **In Arbeit: Kapitel 6c Grundoperationen** (siehe 4z): Lernziele und Prüfung sind als Vorschlag erstellt, die Lehrperson schaut 6b und 6c zusammen an. Erst nach ihrem Einverständnis weiter mit Lernplan, Partnerauftrag, Tresoren usw. (4w). Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c). In `Übersicht Lernziele 6` 6c ergänzen.
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
@@ -344,6 +344,24 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Erstellt und abgelegt am 21.12.2026:** `6b_Theorieblatt` und `_Lösung`, `Planung/6b_Ablauf`, `6b_Kapitel_neu.pdf`, `6b_Kapitel_L.pdf`, 6b in `Übersicht Lernziele 6`. Zusätzliche GoodNotes-Seite «Eine Karte genau ablesen» (ein Quadrat, in Zehntel geteilt).
 - **Karte in GoodNotes:** Ausschnitt 747–750 / 265–270, weil der Rest der Kartenquelle alte Prüfungspunkte trägt oder in der Prüfung vorkommt.
 - Alte 6b-Dateien am 21.12.2026 mit Einverständnis der Lehrperson gelöscht. **Noch offen:** ihre Rückmeldung zu 6b.
+
+## 4z. Kapitel 6c (Vorschlag vom 21.12.2026, noch nicht gutgeheissen)
+
+- Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (S. 132–137). Bisher zwei Lernziele, Grobkonzept 9 bis 10 Lektionen. Vorschlag Zeit: 10 Lektionen.
+- **Lernziele, Vorschlag** («Ich kann …»; `GOALS` im Spiel noch **nicht** nachgeführt):
+  1. Terme mit mehreren Plus und Minus ausrechnen, z.B. −15 + 3 − (−9). AH 5.2a, d (Wiederholung aus 6a)
+  2. Bewegungen im Saldo-Spiel als Multiplikation aufschreiben und erklären, warum der Kontostand steigt oder sinkt. TB 1, 5, AH 5.1
+  3. ganze Zahlen multiplizieren. AH 1.2, 2.1a–b
+  4. ganze Zahlen dividieren und zu einer Multiplikation die beiden Divisionen aufschreiben. TB 2, AH 2.1c–d
+  5. Potenzen mit negativer Basis ausrechnen und den Unterschied zwischen (−3)² und −3² erklären. TB 3, AH 3.1a–b
+  6. ohne auszurechnen sagen, ob ein Resultat positiv oder negativ ist. AH 3.1e
+  7. Terme mit mehreren Schritten in der richtigen Reihenfolge ausrechnen (Klammer vor Potenz vor Punkt vor Strich) und jeden Schritt aufschreiben. AH 3.1c–d, 5.2a–f
+  - ZA 8: die Zahl für x finden, z.B. −13 · x = −65. AH 2.1e–f (hat sie schon bisher als ZA geführt)
+  - ZA 9: zwei Terme ausrechnen und mit <, > oder = vergleichen. AH 5.2g
+- Kein Lernziel: Windchill und Fahrenheit (TB 4, AH 4), höchstens Wahl; war auch bisher nicht in ihrem Plan.
+- **Prüfung** `6c_Prüfung_neu` und `_Lösungen` abgelegt: 32 + 8 Punkte (Noten wie 6a und 6b), LZ 7 zählt am meisten (9). Prüfungszahlen stehen in `_werkzeuge/pr/mkp6c.py`.
+- **Tresore heute:** `z-8`, `z-9`, `z-10`, ohne Lernkarten. Es fehlen LZ 1, 2, 6 und beide ZA; Mal und Geteilt sind gemischt.
+- Alte 6c-Dateien erst löschen, wenn 6c fertig ist und sie einverstanden ist.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
