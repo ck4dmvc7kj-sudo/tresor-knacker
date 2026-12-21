@@ -303,7 +303,9 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
   - ZA 10: schwierige Zahlenfolgen weiterführen, bei denen Vorzeichen oder Schritte wechseln (AH 3.1g–m).
   - ZA 11: in einem Konto-Protokoll oder Term die fehlende Zahl finden, z.B. −2 + □ = −5 (TB 5).
 - Kein Lernziel: Diagramme zeichnen, AH 2.3 (höchstens Wahl).
-- Stand: Prüfung vorgeschlagen (Aufgaben und Punkte), Entscheid offen. Danach der Rest.
+- **LZ 8 (Terme ausrechnen) ist das wichtigste Ziel** («Das müssen sie unbedingt können!»): in der Prüfung 10 von 32 Punkten. Auch im Lernplan, im Spiel und bei der Lektionenzahl am meisten Platz geben.
+- **Prüfung** `6a_Prüfung_neu` und `6a_Prüfung_neu_Lösungen` abgelegt: eine Aufgabe pro Lernziel in gleicher Reihenfolge, 32 Punkte Grundteil und 8 ZA (4 bei 20, 5.2 bei 32, 5.5 bei 35, 6 bei 40). Rückwärtsaufgabe «Wie warm war es gestern?» weggelassen, weil sie im Lehrmittel nicht vorkommt.
+- Stand: Prüfung bei der Lehrperson zur Durchsicht. Danach Lernplan, Partnerauftrag (Konto-Spiel), Tresore und der Rest.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
