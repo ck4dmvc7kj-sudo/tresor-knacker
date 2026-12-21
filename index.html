@@ -1169,7 +1169,7 @@ function bSvg(B,cx,cy,s=30){const k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)],[w,h,d]
   return [...B].sort((a,b)=>b[2]-a[2]||a[1]-b[1]||a[0]-b[0]).map(([x,y,z])=>po([[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]],'#d9a441')+po([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#f2cf7a')+po([[x+1,y,z],[x+1,y,z+1],[x+1,y+1,z+1],[x+1,y+1,z]],'#a87a22')).join('')}
 const bTxt=(x,y,t,f=17)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f}" fill="currentColor" ${SVGF}>${t}</text>`;
 const bPfeil=(x,y)=>`<path d="M${x-17} ${y}h30m-9 -8l9 8l-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-const LKB=[[0,0,0],[1,0,0],[2,0,0],[2,1,0]],LKC=[[0,0,1],[1,0,1],[1,1,1],[1,0,0]]; /* Beispielkörper der Lernkarten */
+const LKB=[[0,0,0],[1,0,0],[2,0,0],[2,1,0]],LKC=[[0,0,0],[0,1,0],[1,1,0],[1,1,1]]; /* Beispielkörper der Lernkarten */
 function gKipp(){let B,M,ks=Object.keys(MOVE);
   do{B=bRand(R(4,5));M=Object.fromEntries(ks.map(k=>[k,bMove(B,k)]))}while(Math.max(...bSize(B))>3||!bSeen(B)||ks.some(k=>!bSeen(M[k]))||new Set([bSig(B),...ks.map(k=>bSig(M[k]))]).size<7);
   const k=pick(ks),lab=x=>`${x}: ${MOVE[x][0]}`,rot='UG'.includes(k);
