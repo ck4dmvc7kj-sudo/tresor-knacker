@@ -22,7 +22,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 
 In einem offenen Stockwerk sind alle Tresore offen. Beim 1×1 kommt zuerst die Einstufung (erste Kachel), und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
 
-Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müssen, was schon gut geht und was sitzt, mit den passenden Tresoren und Lernkarten.
+Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müssen, was schon gut geht und was sitzt, mit den passenden Tresoren und Lernkarten. Sichtbar sind nur Lernziele, deren Tresore schon offen oder begonnen sind.
 
 **Weiterbildung in der Zentrale (freiwillig, mit Zertifikat-Abzeichen):**
 

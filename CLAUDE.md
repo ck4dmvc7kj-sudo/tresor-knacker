@@ -236,6 +236,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Markierung «Als Nächstes» pro Stockwerk (`nextIn`); der Knopf «Weiter» bleibt im zuletzt gespielten Stockwerk (`P.last`).
 - **Reiter «Lernziele»** (`renderGoals`): Lernziele im Wortlaut der Lehrperson (gleich wie auf dem Lernzielblatt), drei Stufen `GLV`: Noch üben (0–1 Stern), Schon gut (2), Sitzt (3). Der schwächste Tresor zählt, freiwillige nur, wenn es keine anderen gibt (`gCount`). Nicht gespielt = keine Farbe.
 - **Stufen sinken nie** (Wunsch der Lehrperson): Rückwirkend wird nicht mehr geübt, sonst sind die Lernenden nur am Üben. Keine Selbsteinschätzung, kein Prüfungs-Check (vorerst).
+- **Nur Offenes sichtbar** (Wunsch der Lehrperson, 21.12.2026): Lernende sehen nur Lernziele, bei denen mindestens ein Tresor offen oder schon gespielt ist (`gShow`); Kapitel ohne solche Ziele fallen weg. Unten steht ein Hinweis mit «Code eingeben». Die Liste im Lehrerbereich und die Vorschau zeigen alles.
 - Ziele ohne Tresor kommen nicht vor. Bei teilweisen Zielen steht «Nicht im Spiel: …» (`GNOT`, Schlüssel = Nummer des Ziels). **Wird ein Ziel neu teilweise oder ganz abgedeckt, `GNOT` nachführen.**
 - Immer nur ein Kapitel offen, gemerkt in `P.gk`. `GFROM`: Runde aus der Übersicht gestartet, danach zurück dorthin.
 

@@ -2929,17 +2929,20 @@ const GNOT={'1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und ver�
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
 const gLevel=(P,z)=>{const ids=gCount(z);if(!ids.some(id=>P.stars[id]!=null))return -1;return Math.max(0,Math.min(...ids.map(id=>P.stars[id]||0))-1)};
-function renderGoals(){const P=prof();
+/* Lernende sehen nur Ziele, bei denen schon ein Tresor offen oder gespielt ist */
+const gShow=(P,z)=>z[2].some(id=>unlocked(P,LV[id])||P.stars[id]!=null);
+function renderGoals(){const P=prof();let more=false,any=false;
   let h=`<h2>Deine Lernziele</h2><p class="mut">Klappe das Kapitel auf, an dem ihr gerade arbeitet. Du siehst, was schon sitzt und welche Tresore du noch üben kannst. Für die Prüfung brauchst du auch dein Lernzielblatt.</p>
     <div class="glk"><span><i style="background:${GLV[0][1]}"></i><b>Noch üben</b> 0 oder 1 Stern</span><span><i style="background:${GLV[1][1]}"></i><b>Schon gut</b> 2 Sterne</span><span><i style="background:${GLV[2][1]}"></i><b>Sitzt</b> 3 Sterne</span></div>`;
-  for(const G of GOALS){const rows=G.z.map((z,i)=>({z,nr:`${G.k}.${i+1}`,l:z[2].length?gLevel(P,z):null})).filter(r=>r.z[2].length);if(!rows.length)continue;
+  for(const G of GOALS){const rows=G.z.map((z,i)=>({z,nr:`${G.k}.${i+1}`,l:z[2].length?gLevel(P,z):null})).filter(r=>r.z[2].length&&(gShow(P,r.z)||(more=true,false)));if(!rows.length)continue;any=true;
     const ids=uniq(rows.flatMap(r=>gCount(r.z))),shut=ids.some(id=>!areaOpen(P,LV[id].a)&&!P.preview),n=[0,1,2].map(l=>rows.filter(r=>r.l===l).length),open=P.gk===G.k;
     const todo=ids.filter(id=>unlocked(P,LV[id])&&(P.stars[id]||0)<3).sort((a,b)=>Math.max(1,P.stars[a]||0)-Math.max(1,P.stars[b]||0))[0]; /* zuerst «Noch üben», dann «Schon gut», sonst der Reihe nach */
     const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, ${lvN(L)}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
     h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
       ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Als Nächstes':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
-      ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist. Mit dem Code deiner Lehrperson geht es früher.</span><button class="chip" data-act="code">Code eingeben</button></div>`:''}
+      ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist.</span></div>`:''}
       <div class="glist">${rows.map(({z,nr,l})=>`<div class="goal gm" style="--gc:${l<0?'var(--line)':GLV[l][1]}"><div><p>${esc(z[1])}</p>${GNOT[nr]?`<p class="mut gnote">Nicht im Spiel: ${esc(GNOT[nr])}.</p>`:''}<div class="ovt">${z[2].map(chip).join('')}</div></div><span class="gst">${l<0?'':GLV[l][0]}</span></div>`).join('')}</div></details>`}
+  if(more)h+=`<div class="gnext"><span class="mut">${any?'Weitere Lernziele':'Deine Lernziele'} erscheinen hier, sobald die Tresore dazu offen sind. Mit dem Code deiner Lehrperson geht es früher.</span><button class="chip" data-act="code">Code eingeben</button></div>`;
   $('p-goals').innerHTML=h}
 const gCountAll=(G,id)=>G.z.some(z=>z[2].includes(id)&&gCount(z).includes(id));
 
