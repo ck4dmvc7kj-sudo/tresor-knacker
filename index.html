@@ -1124,20 +1124,71 @@ function cubesSvg(H){const s=44,k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)];let g='';
   for(let z=0;z<3;z++)for(let x=0;x<3;x++)g+=`<polygon points="${[[x,0,z],[x+1,0,z],[x+1,0,z+1],[x,0,z+1]].map(p=>P(...p).join(',')).join(' ')}" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".45" stroke-width="1.5"/>`; /* Bodenplatte 3 × 3 */
   for(let z=2;z>=0;z--)for(let y=0;y<3;y++)for(let x=0;x<3;x++)if(H[x][z]>y)
     g+=poly([[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]],'#d9a441')+poly([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#f2cf7a')+poly([[x+1,y,z],[x+1,y,z+1],[x+1,y+1,z+1],[x+1,y+1,z]],'#a87a22');
-  return `<g>${g}<text x="${s*1.5}" y="22" text-anchor="middle" font-size="15" fill="currentColor" ${SVGF}>vorne</text><text x="${s*4.3}" y="${-s*1.2}" font-size="15" fill="currentColor" ${SVGF}>rechts</text></g>`}
-const VIEW={oben:H=>[2,1,0].map(z=>[0,1,2].map(x=>H[x][z]>0)),vorne:H=>[2,1,0].map(y=>[0,1,2].map(x=>Math.max(...H[x])>y)),
-  rechts:H=>[2,1,0].map(y=>[0,1,2].map(z=>Math.max(H[0][z],H[1][z],H[2][z])>y))};
-const vSig=v=>v.flat().map(b=>b?1:0).join('');
-function viewSvg(v,x,y,l){const u=22;return `<g transform="translate(${x},${y})"><text x="${u*1.5}" y="-8" text-anchor="middle" font-size="17" fill="currentColor" ${SVGF}>${l}</text>${v.map((r,i)=>r.map((b,j)=>`<rect x="${j*u}" y="${i*u}" width="${u}" height="${u}" fill="${b?'#d9a441':'none'}" stroke="currentColor" stroke-opacity="${b?1:.25}" stroke-width="1.5"/>`).join('')).join('')}</g>`}
+  return `<g>${g}<text x="${s*1.5}" y="22" text-anchor="middle" font-size="15" fill="currentColor" ${SVGF}>vorne</text><text x="${s*4.3}" y="${-s*.3}" font-size="15" fill="currentColor" ${SVGF}>rechts</text></g>`}
+/* Ansichten als Tiefenkarte: null = leer, sonst wie weit weg das Quadrat liegt. Verschiedene Tiefe nebeneinander = Kante im Innern, dick (Lernziel 4b.5) */
+const first=(n,f)=>{for(let i=0;i<n;i++)if(f(i))return i;return null};
+const VIEW={oben:H=>[2,1,0].map(z=>[0,1,2].map(x=>H[x][z]||null)),vorne:H=>[2,1,0].map(y=>[0,1,2].map(x=>first(3,z=>H[x][z]>y))),
+  rechts:H=>[2,1,0].map(y=>[0,1,2].map(z=>first(3,i=>H[2-i][z]>y)))};
+/* Ansicht als {f: gefüllte Felder, e: dicke Kanten 'v'/'h' + Zeile + Spalte} */
+function vOf(D){const f=D.map(r=>r.map(d=>d!=null)),e=new Set();
+  D.forEach((r,i)=>r.forEach((d,j)=>{if(d==null)return;if(j<2&&r[j+1]!=null&&r[j+1]!==d)e.add('v'+i+j);if(i<2&&D[i+1][j]!=null&&D[i+1][j]!==d)e.add('h'+i+j)}));return{f,e}}
+const vSig=v=>v.f.flat().map(b=>b?1:0).join('')+[...v.e].sort().join('');
+const vFlat=v=>v.f.flat().map(b=>b?1:0).join('');
+function viewSvg(v,x,y,l){const u=22;return `<g transform="translate(${x},${y})"><text x="${u*1.5}" y="-8" text-anchor="middle" font-size="17" fill="currentColor" ${SVGF}>${l}</text>${v.f.map((r,i)=>r.map((b,j)=>`<rect x="${j*u}" y="${i*u}" width="${u}" height="${u}" fill="${b?'#f2cf7a':'none'}" stroke="${b?'#0c1015':'currentColor'}" stroke-opacity="${b?.55:.25}" stroke-width="1.2"/>`).join('')).join('')}${[...v.e].map(k=>{const i=+k[1],j=+k[2],p=k[0]==='v'?[(j+1)*u,i*u,(j+1)*u,(i+1)*u]:[j*u,(i+1)*u,(j+1)*u,(i+1)*u];return `<line x1="${p[0]}" y1="${p[1]}" x2="${p[2]}" y2="${p[3]}" stroke="#c62828" stroke-width="5" stroke-linecap="round"/>`}).join('')}</g>`}
 function gAns(){let H,n;do{H=[0,1,2].map(()=>{const c=[R(0,3),R(0,3),R(0,3)].sort((a,b)=>a-b);return c});n=H.flat().reduce((a,b)=>a+b,0)}
-    while(n<4||n>11||H.filter(c=>c[2]>0).length<2||new Set(['oben','vorne','rechts'].map(w=>vSig(VIEW[w](H)))).size<3);
-  const w=pick(['oben','vorne','rechts']),ok=VIEW[w](H),cand=[VIEW.oben(H),VIEW.vorne(H),VIEW.rechts(H),ok.map(r=>[...r].reverse()),[...ok].reverse()];
-  const opts=[ok];for(const c of shuf(cand))if(opts.length<4&&!opts.some(o=>vSig(o)===vSig(c))&&c.flat().some(Boolean))opts.push(c);
-  while(opts.length<4){const c=ok.map(r=>[...r]),i=R(0,2),j=R(0,2);c[i][j]=!c[i][j];if(c.flat().some(Boolean)&&!opts.some(o=>vSig(o)===vSig(c)))opts.push(c)}
+    while(n<4||n>11||H.filter(c=>c[2]>0).length<2||new Set(['oben','vorne','rechts'].map(w=>vFlat(vOf(VIEW[w](H))))).size<3);
+  const w=pick(['oben','vorne','rechts']),D=VIEW[w](H),ok=vOf(D),others=['oben','vorne','rechts'].filter(x=>x!==w).map(x=>vOf(VIEW[x](H)));
+  const cand=[...others,vOf(D.map(r=>[...r].reverse())),vOf([...D].reverse())],opts=[ok],add=v=>{if(opts.length<4&&v.f.flat().some(Boolean)&&!opts.some(o=>vSig(o)===vSig(v)))opts.push(v)};
+  const inner=[];ok.f.forEach((r,i)=>r.forEach((x,j)=>{if(x&&r[j+1])inner.push('v'+i+j);if(x&&ok.f[i+1]?.[j])inner.push('h'+i+j)}));
+  const kant=inner.length>1&&Math.random()<.4; /* ein falsches Bild mit dem richtigen Umriss, aber einer falschen dicken Kante */
+  if(kant){const e=new Set(ok.e),k=pick(ok.e.size?[...ok.e]:inner);e.has(k)?e.delete(k):e.add(k);add({f:ok.f,e})}
+  shuf(cand).forEach(add);
+  while(opts.length<4){const c=D.map(r=>[...r]),i=R(0,2),j=R(0,2);c[i][j]=c[i][j]==null?1:null;add(vOf(c))}
   const order=shuf([0,1,2,3]),L=['A','B','C','D'],a=L[order.indexOf(0)];
   const img=`<svg viewBox="-10 -215 380 362" style="max-width:380px" aria-hidden="true"><g transform="translate(80,0)">${cubesSvg(H)}</g>${order.map((o,i)=>viewSvg(opts[o],i*95+6,74,L[i])).join('')}</svg>`;
   const tip={oben:'Von oben siehst du jede Säule als ein Quadrat. Vorne ist unten im Bild.',vorne:'Von vorne zählt in jeder Spalte der höchste Turm, egal wie weit hinten er steht.',rechts:'Stell dich rechts neben den Körper: Dann ist vorne links und hinten rechts. In jeder Reihe zählt der höchste Turm.'}[w];
-  return C(`Welches Bild zeigt die Ansicht von ${w}?`,a,L,`${tip} Richtig ist <b>${a}</b>.`,true,img)}
+  return C(`Welches Bild zeigt die Ansicht von ${w}?`,a,L,`${tip}${kant||ok.e.size?' Dicke rote Linie: Hier liegen zwei Quadrate nicht gleich weit weg.':''} Richtig ist <b>${a}</b>.`,true,img)}
+
+/* Würfelkörper bewegen (Lernziele 4b.2 und 4b.3): Körper als Liste von Würfeln [x nach rechts, y nach oben, z nach hinten] */
+const MOVE={H:['nach hinten kippen',([x,y,z])=>[x,-z,y]],V:['nach vorne kippen',([x,y,z])=>[x,z,-y]],L:['nach links kippen',([x,y,z])=>[-y,x,z]],R:['nach rechts kippen',([x,y,z])=>[y,-x,z]],
+  U:['im Uhrzeigersinn drehen',([x,y,z])=>[z,y,-x]],G:['im Gegenuhrzeigersinn drehen',([x,y,z])=>[-z,y,x]]};
+const bNorm=B=>{const m=[0,1,2].map(i=>Math.min(...B.map(c=>c[i])));return B.map(c=>c.map((v,i)=>v-m[i])).sort((a,b)=>a[0]-b[0]||a[1]-b[1]||a[2]-b[2])};
+const bSig=B=>bNorm(B).map(c=>c.join('')).join(' ');
+const bMove=(B,m)=>bNorm(B.map(MOVE[m][1]));
+/* alle Lagen mit dem kürzesten Weg dorthin */
+function bLagen(B){const m=new Map([[bSig(B),{B:bNorm(B),w:''}]]);for(const v of m.values())for(const k in MOVE){const n=bMove(v.B,k),s=bSig(n);if(!m.has(s))m.set(s,{B:n,w:v.w+k})}return m}
+/* Sieht man von jedem Würfel genug? Sehstrahl aus dem Bild heraus: (½, ½, −1) */
+function bSeen(B){const has=new Set(B.map(c=>c.join())),t=[.2,.5,.8];
+  return B.every(([x,y,z])=>{let n=0;for(const a of t)for(const b of t)for(const p of [[x+a,y+b,z],[x+a,y+1,z+b],[x+1,y+a,z+b]]){let free=true;
+    for(let s=.02;s<4&&free;s+=.05)if(has.has([p[0]+s/2,p[1]+s/2,p[2]-s].map(Math.floor).join()))free=false;n+=free}return n>=8})}
+function bRand(n){const B=[[0,0,0]];while(B.length<n){const c=[...pick(B)];c[R(0,2)]+=pick([1,-1]);if(!B.some(b=>b.join()===c.join()))B.push(c)}return bNorm(B)}
+const bSize=B=>[0,1,2].map(i=>Math.max(...B.map(c=>c[i]))+1);
+/* zeichnet den Körper mittig um (cx, cy) */
+function bSvg(B,cx,cy,s=30){const k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)],[w,h,d]=bSize(B),ox=cx-s*(w+k*d)/2,oy=cy+s*(h+k*d)/2;
+  const po=(pts,c)=>`<polygon points="${pts.map(p=>{const[a,b]=P(...p);return (a+ox).toFixed(1)+','+(b+oy).toFixed(1)}).join(' ')}" fill="${c}" stroke="#0c1015" stroke-width="${s>24?2:1.5}" stroke-linejoin="round"/>`;
+  return [...B].sort((a,b)=>b[2]-a[2]||a[1]-b[1]||a[0]-b[0]).map(([x,y,z])=>po([[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]],'#d9a441')+po([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#f2cf7a')+po([[x+1,y,z],[x+1,y,z+1],[x+1,y+1,z+1],[x+1,y+1,z]],'#a87a22')).join('')}
+const bTxt=(x,y,t,f=17)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f}" fill="currentColor" ${SVGF}>${t}</text>`;
+const bPfeil=(x,y)=>`<path d="M${x-17} ${y}h30m-9 -8l9 8l-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
+const LKB=[[0,0,0],[1,0,0],[2,0,0],[2,1,0]],LKC=[[0,0,1],[1,0,1],[1,1,1],[1,0,0]]; /* Beispielkörper der Lernkarten */
+function gKipp(){let B,M,ks=Object.keys(MOVE);
+  do{B=bRand(R(4,5));M=Object.fromEntries(ks.map(k=>[k,bMove(B,k)]))}while(Math.max(...bSize(B))>3||!bSeen(B)||ks.some(k=>!bSeen(M[k]))||new Set([bSig(B),...ks.map(k=>bSig(M[k]))]).size<7);
+  const k=pick(ks),lab=x=>`${x}: ${MOVE[x][0]}`,rot='UG'.includes(k);
+  const why=rot?`Der Körper steht noch auf der gleichen Fläche, also wurde er <b>gedreht</b>. Von oben gesehen ${k==='U'?'im Uhrzeigersinn: Was rechts war, ist jetzt vorne':'im Gegenuhrzeigersinn: Was vorne war, ist jetzt rechts'}.`
+    :`Der Körper steht auf einer anderen Fläche, also wurde er <b>gekippt</b>. ${{H:'Was oben war, ist jetzt hinten.',V:'Was oben war, ist jetzt vorne.',L:'Was oben war, ist jetzt links.',R:'Was oben war, ist jetzt rechts.'}[k]}`;
+  if(Math.random()<.5){const near=rot?[k==='U'?'G':'U',...shuf(['H','V','L','R']).slice(0,2)]:[{H:'V',V:'H',L:'R',R:'L'}[k],...shuf(ks.filter(x=>x!==k&&x!=={H:'V',V:'H',L:'R',R:'L'}[k])).slice(0,2)];
+    return C('Wie wurde der Körper bewegt?',lab(k),near.map(lab),`${why} Richtig ist <b>${k}</b>.`,false,`<svg viewBox="0 0 330 150" style="max-width:360px" aria-hidden="true">${bSvg(B,75,75)}${bPfeil(165,75)}${bSvg(M[k],255,75)}</svg>`)}
+  const o=shuf([k,...shuf(ks.filter(x=>x!==k)).slice(0,3)]),L=['A','B','C','D'],a=L[o.indexOf(k)],vb={H:'nach hinten gekippt',V:'nach vorne gekippt',L:'nach links gekippt',R:'nach rechts gekippt',U:'im Uhrzeigersinn gedreht',G:'im Gegenuhrzeigersinn gedreht'}[k];
+  return C(`Der Körper wird ${vb} (${k}). Welches Bild stimmt?`,a,L,`${why} Richtig ist <b>${a}</b>.`,true,`<svg viewBox="0 0 400 272" style="max-width:400px" aria-hidden="true">${bSvg(B,200,68,28)}${o.map((x,i)=>bTxt(52+i*99,164,L[i])+bSvg(M[x],52+i*99,221,21.5)).join('')}</svg>`)}
+function gGleich(){const ja=Math.random()<.5;let A,Q,w,mir;
+  for(;;){A=bRand(R(4,5));if(Math.max(...bSize(A))>3||!bSeen(A))continue;const lag=bLagen(A);if(lag.size<12)continue;
+    if(ja){const c=[...lag.values()].filter(v=>v.w&&v.w.length<=2&&bSeen(v.B)&&Math.max(...bSize(v.B))<4);if(!c.length)continue;const one=c.filter(v=>v.w.length===1);({B:Q,w}=pick(one.length&&Math.random()<.5?one:c));break}
+    mir=Math.random()<.45;const M=bNorm(A.map(([x,y,z])=>[-x,y,z]));let N=M;
+    if(!mir){const i=R(0,A.length-1),rest=A.filter((_,j)=>j!==i),c=[...pick(rest)];c[R(0,2)]+=pick([1,-1]);if(rest.some(b=>b.join()===c.join()))continue;N=bNorm([...rest,c]);
+      const seen=new Set([rest[0].join()]);for(let g=1;g;){g=0;for(const b of rest)if(!seen.has(b.join())&&rest.some(r=>seen.has(r.join())&&Math.abs(r[0]-b[0])+Math.abs(r[1]-b[1])+Math.abs(r[2]-b[2])===1)){seen.add(b.join());g=1}}
+      if(seen.size<rest.length||bLagen(M).has(bSig(N)))continue}
+    if(lag.has(bSig(N)))continue;const c=[...bLagen(N).values()].filter(v=>v.w.length<=2&&bSeen(v.B)&&Math.max(...bSize(v.B))<4);if(!c.length)continue;Q=pick(c).B;break}
+  const weg=w&&[...w].map(k=>`${MOVE[k][0]} (${k})`).join(', dann '),h=ja?`<b>Ja.</b> So wird aus dem linken der rechte Körper: ${weg}.`:mir?'<b>Nein.</b> Die Körper sind <b>Spiegelbilder</b>, wie die linke und die rechte Hand. Durch Kippen und Drehen passen sie nie aufeinander.':'<b>Nein.</b> Ein Würfel sitzt an einem anderen Ort. Vergleiche, wie viele Würfel in der längsten Reihe sind und wo die anderen daran sitzen.';
+  return C('Ist das zweimal der gleiche Würfelkörper?',ja?'Ja':'Nein',['Ja','Nein'],h,true,`<svg viewBox="0 0 330 150" style="max-width:360px" aria-hidden="true">${bSvg(A,75,75)}${bSvg(Q,255,75)}</svg>`)}
 
 /* ---------- Kapitel 7: Ebene Figuren (Baubüro) ---------- */
 /* Zeichnet eine Figur. o.P: Ecken in Mathe-Koordinaten (y nach oben, Reihenfolge gegen den Uhrzeigersinn).
@@ -1844,6 +1895,23 @@ const LK={
     <h3>Vom Wort zum Zeichen</h3>
     <div class="lex">das Dreifache von x: <b>3 · x</b><br>die Hälfte von x: <b>x : 2</b><br>5 mehr als x: <b>x + 5</b><br>5 weniger als x: <b>x − 5</b></div>
     <p class="mut"><b>Achtung:</b> «5 weniger als x» ist x − 5, nicht 5 − x.<br><b>Beim Eintippen</b> darfst du 3 · x, 3*x oder kurz 3x schreiben.</p>`,
+  wb:`<h2>Kippen und drehen</h2>
+    <p>Ein Körper lässt sich auf sechs Arten bewegen. Jede Bewegung hat einen Buchstaben.</p>
+    <div class="lfig"><svg viewBox="0 0 330 105" aria-hidden="true">${bSvg(LKB,165,48)}${bTxt(165,102,'Start',14)}</svg></div>
+    <div class="lbod">${Object.keys(MOVE).map(m=>`<div><svg viewBox="0 0 110 96" aria-hidden="true">${bSvg(bMove(LKB,m),55,48,26)}</svg><b>${m}</b><br>${MOVE[m][0]}</div>`).join('')}</div>
+    <h3>So gehst du vor</h3><ol><li>Steht der Körper noch auf der <b>gleichen Fläche</b>? Dann wurde er <b>gedreht</b> (U oder G), sonst <b>gekippt</b> (H, V, L, R).</li><li><b>Gekippt:</b> Schau, wo der oberste Würfel hingekommen ist. Diese Richtung stimmt.</li><li><b>Gedreht:</b> Schau in Gedanken von oben auf den Körper. Geht es wie der Zeiger der Uhr? Dann ist es U.</li></ol>
+    <p class="mut"><b>Tipp:</b> Nimm Holzwürfel, bau den Körper nach und bewege ihn selbst.</p>`,
+  wg:`<h2>Gleicher Körper oder nicht?</h2>
+    <p>Zwei Würfelkörper sind <b>gleich</b>, wenn man den einen nur <b>kippen oder drehen</b> muss, damit er aussieht wie der andere.</p>
+    <div class="lbod">${[[LKC,'Dieser Körper …'],[bMove(LKC,'R'),'… ist <b>gleich</b> wie dieser: nach rechts gekippt.'],[bNorm(LKC.map(([x,y,z])=>[-x,y,z])),'Das ist ein <b>anderer</b>: das Spiegelbild.']].map(([b,t])=>`<div><svg viewBox="0 0 110 96" aria-hidden="true">${bSvg(b,55,48,26)}</svg>${t}</div>`).join('')}</div>
+    <h3>So gehst du vor</h3><ol><li>Suche die <b>längste Reihe</b>. Ist sie bei beiden gleich lang?</li><li>Schau, <b>wo</b> die anderen Würfel daran sitzen: am Ende oder in der Mitte?</li><li>Kippe oder drehe den ersten Körper in Gedanken, bis die Reihe gleich liegt. Passt jetzt alles?</li></ol>
+    <p class="mut"><b>Achtung Spiegelbild:</b> Linke und rechte Hand sehen fast gleich aus, passen aber nie aufeinander. Das gibt es auch bei Würfelkörpern.</p>`,
+  wa:`<h2>Ansichten</h2>
+    <p>Eine <b>Ansicht</b> zeigt den Körper genau von einer Seite, flach wie auf einem Plan.</p>
+    <div class="lfig"><svg viewBox="-10 -165 380 295" aria-hidden="true"><g transform="translate(80,0)">${cubesSvg([[1,2,2],[1,1,1],[0,0,1]])}</g>${['vorne','rechts','oben'].map((w,i)=>viewSvg(vOf(VIEW[w]([[1,2,2],[1,1,1],[0,0,1]])),25+i*125,58,'von '+w)).join('')}</svg></div>
+    <ol><li><b>Von vorne:</b> In jeder Spalte zählt der höchste Turm.</li><li><b>Von rechts:</b> Stell dich rechts neben den Körper. Vorne ist dann links, hinten ist rechts.</li><li><b>Von oben:</b> Jeder Turm ist ein Quadrat. Vorne ist unten im Bild.</li></ol>
+    <div class="lex"><b>Dicke Linien im Innern</b><br>Liegen zwei Quadrate nebeneinander, aber <b>nicht gleich weit weg</b>, ist dazwischen eine Kante. Diese Linie ist <b>dick</b> (im Spiel rot).<br>Liegen sie auf gleicher Höhe, bleibt die Linie dünn.</div>
+    <p class="mut"><b>Tipp:</b> Zeichne zuerst den Umriss, dann die dünnen Linien, am Schluss die dicken.</p>`,
   nk:`<h2>Kanten im Würfelnetz</h2>
     <p>Ein Würfel hat 12 Kanten. Beim Falten treffen immer <b>zwei Aussenkanten</b> des Netzes aufeinander und werden zu <b>einer Würfelkante</b>.</p>
     <div class="lfig">${netESvg([[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],[{i:0,d:'w',c:WG},{i:1,d:'n',c:WG},{i:1,d:'w',c:WPAIR[1]},{i:4,d:'e',c:WPAIR[1]}])}</div>
@@ -2035,12 +2103,14 @@ const AREAS=[
     {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
     {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
-  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresor 5) */
+  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresore 5 bis 7) */
     {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
     {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
     {id:'w-k',t:'Netz: Welche Kanten treffen sich?',nb:true,lk:LK.nk,g:gKanten},
-    {id:'w-4',t:'Ansichten: oben, vorne, rechts',nb:true,g:gAns},
+    {id:'w-b',t:'Kippen und drehen',nb:true,lk:LK.wb,g:gKipp},
+    {id:'w-g',t:'Gleicher Körper oder nicht?',nb:true,lk:LK.wg,g:gGleich},
+    {id:'w-4',t:'Ansichten: vorne, rechts, oben',nb:true,lk:LK.wa,g:gAns},
   ]},
   {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* seit 19.12.2026 getrennt: 6a hier, 6c im Stockwerk «ganzc» nach den Koordinaten */
     {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
@@ -2658,19 +2728,24 @@ const GOALS=[
     ['s','Ich kann Volumen und Flächen umrechnen.',['f-c','f-1','f-3','f-2','gr-2']],
     ['s','Ich kann Volumen in Hohlmasse umrechnen und umgekehrt.',['f-4']],
     ['s','Ich kann Volumen und Flächen aus den zugehörigen Seitenlängen berechnen.',['f-5','f-6','gr-3']]]},
-  {k:'4a',n:'Geometrische Körper und ihre Netze',z:[
-    ['u','Ich kann Netze von verschiedenen Körpern durch Abrollen, Aufklappen oder mit reiner Vorstellungskraft skizzieren.',[],'Skizzieren.'],
-    ['t','Ich kann bei sechs kongruenten Quadraten entscheiden, ob es sich um ein Würfelnetz handelt oder nicht (mit Begründung).',['w-1'],'Entscheiden ja, selbst begründen nein.'],
-    ['s','Ich kann Bilder, Teilflächen oder Netze von geometrischen Körpern ihren Namen zuordnen.',['w-2']],
-    ['t','Ich kann mir beim Netz vorstellen, welche Kanten im Körper zusammenkommen, und kann Laschen einzeichnen und zählen.',['w-k'],'Kanten finden ja, Laschen einzeichnen und zählen nein.'],
-    ['s','Ich kenne die Begriffe Körper, Ecke, Kante, Fläche, Grundfläche, Deckfläche und Seitenfläche.',['w-3']]]},
+  {k:'4a',n:'Körper und ihre Netze',z:[ /* Kapitel 4 am 21.12.2026 neu geplant. ZA = Zusatzanforderung */
+    ['s','Ich kann bei einem Körper Ecken, Kanten und Flächen zeigen und zählen.',['w-3']],
+    ['s','Ich kann Grund-, Deck- und Seitenflächen unterscheiden.',['w-3']],
+    ['t','Ich kann Körper genau benennen: am Bild, am Netz und an den einzelnen Flächen.',['w-2'],'Bild und Netz ja, einzelne Flächen nein.'],
+    ['t','Ich kann entscheiden, ob sechs Quadrate ein Würfelnetz ergeben, und erklären, warum nicht.',['w-1'],'Entscheiden ja, selbst erklären nein.'],
+    ['s','Ich kann im Netz zeigen, welche Kanten beim Falten zusammenkommen.',['w-k']],
+    ['u','Ich kann bestimmen, wie viele Klebelaschen ein Netz braucht, und sie einzeichnen.',[],'Im Arbeitsheft.'],
+    ['u','Ich kann ein Netz von Hand skizzieren.',[],'Skizzieren.'],
+    ['u','Ich kann ein Netz mit genauen Massen zeichnen (freiwillig).',[],'Zeichnen.']]},
   {k:'4b',n:'Körper und ihre Ansichten',z:[
-    ['u','Ich kann die Lageveränderung eines Würfelkörpers beschreiben.',[],'Beschreiben.'],
-    ['u','Ich kann einen Würfelkörper in verschiedenen Lagen identifizieren.',[],'Besser mit echten Würfeln.'],
-    ['u','Ich kann die Kanten eines Würfelkörpers im Inneren der drei Ansichten markieren.',[],'Zeichnen.'],
-    ['t','Ich kann die drei Ansichten (von vorne, von rechts, von oben) eines Würfelkörpers oder Drahtwürfels skizzieren.',['w-4'],'Ansichten erkennen ja, skizzieren nein.'],
-    ['u','Ich kann einen Würfelkörper nach den drei vorgegebenen Ansichten aus Einheitswürfeln bauen.',[],'Bauen.'],
-    ['u','Ich kann einen Drahtwürfel nach den drei vorgegebenen Ansichten zeichnen.',[],'Zeichnen.']]},
+    ['u','Ich kann einen Würfelkörper nach einem Bild bauen und die Würfel zählen.',[],'Bauen mit Holzwürfeln.'],
+    ['s','Ich kann beschreiben, wie ein Körper gekippt oder gedreht wurde (H, V, L, R, U, G).',['w-b']],
+    ['s','Ich kann einen Würfelkörper in einer anderen Lage wiedererkennen.',['w-g']],
+    ['t','Ich kann die Ansichten von vorne, von rechts und von oben skizzieren.',['w-4'],'Ansichten erkennen ja, skizzieren nein.'],
+    ['t','Ich kann in den Ansichten die Kanten im Innern dick einzeichnen.',['w-4'],'Dicke Kanten erkennen ja, einzeichnen nein.'],
+    ['u','Ich kann einen Würfelkörper nach drei Ansichten bauen.',[],'Bauen.'],
+    ['u','ZA: Ich kann in den Ansichten mit * markieren, wo ein Würfel versteckt sein könnte.',[],'Zeichnen.'],
+    ['u','ZA: Ich kann Ansichten von Körpern im Drahtwürfel zeichnen und Körper aus den Ansichten in den Drahtwürfel einzeichnen.',[],'Zeichnen.']]},
   {k:'6a',n:'Negative Zahlen',z:[
     ['t','Ich kann mit Hilfe der Zahlengeraden erklären, wie das Resultat eines Terms vom Typ −3 − 7 bestimmt wird.',['z-1'],'Rechnen ja, selbst erklären nein.'],
     ['s','Ich kann positive und negative Temperaturen am Thermometer ablesen und Temperaturdifferenzen bestimmen.',['z-2']],
@@ -2771,7 +2846,7 @@ const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']]
 /* Was bei teilweisen Zielen im Spiel fehlt */
 const GNOT={'1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
-  '4a.2':'deine Antwort begründen','4a.4':'Laschen einzeichnen und zählen','4b.4':'die Ansichten skizzieren','6a.1':'erklären, wie du rechnest','6a.3':'erklären, was eine Gegenzahl ist','6a.5':'Zahlen auf der Zahlengeraden markieren','6b.1':'ein Koordinatensystem zeichnen',
+  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','6a.1':'erklären, wie du rechnest','6a.3':'erklären, was eine Gegenzahl ist','6a.5':'Zahlen auf der Zahlengeraden markieren','6b.1':'ein Koordinatensystem zeichnen',
   '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
