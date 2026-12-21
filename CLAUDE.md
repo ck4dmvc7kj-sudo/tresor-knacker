@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 4a und 4b sind fertig und von der Lehrperson getestet (21.12.2026): «für sehr gut befunden».** Niveau und Umsetzung sind der Massstab für alle weiteren Kapitel, siehe 4w («Vorgehen»). Beide sind noch nicht mit der Klasse durchgeführt: bei Gelegenheit zuerst nach den Erfahrungen fragen.
 
-**In Arbeit: Kapitel 6b Koordinaten** (Stand 21.12.2026, 6a ist abgeschlossen, 4x). Lernziele und Prüfung sind gutgeheissen, Lernplan, Partnerauftrag und Blättchen erstellt, siehe 4y. Alles ist erstellt und abgelegt. Als Nächstes Rückmeldung der Lehrperson, danach die alten 6b-Dateien löschen (nur mit ihrem Einverständnis). Gleiches Vorgehen wie bei 4 und 6a (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Die Unterlagen liegen schon im Ordner «6 Die Welt der ganzen Zahlen»: Arbeitsheft III in `Kap 6.pdf` (gilt für 6a bis 6c, 6b = S. 124–131) mit `Kap 6_L.pdf`, Themenbuch, Arbeitsblätter, alte 6b-Dateien (GoodNotes, Prüfungen, Grobkonzept, Merkheft, Ordner «Kapitel 6b»). In `Übersicht Lernziele 6` und den Dateinamen 6b ergänzen. Die alten 6b-Dateien erst löschen, wenn 6b fertig ist und sie einverstanden ist.
+**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **Als Nächstes Kapitel 6c Grundoperationen**, erst wenn sie es sagt, gleiches Vorgehen (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c). In `Übersicht Lernziele 6` 6c ergänzen.
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
@@ -318,7 +318,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Beispiele nie aus der Prüfung oder dem Arbeitsheft nehmen:** Lernkarten, Theorieblatt, GoodNotes und Übungsblatt haben eigene Zahlen, damit nichts vorweggenommen wird (Ausnahme: Terme, die im Lernziel selbst stehen).
 - **Unterlagen:** `6a_Lernplan`, `6a_PA Konto-Spiel` (mit Protokoll, von der Lehrperson angepasst) und `_Lösung`, `6a_Übungsblatt Terme` und `_Lösung` (Teil 1 Pflicht, Teil 2 Wahl), `6a_Theorieblatt` und `_Lösung`, `Planung/6a_Ablauf` (von der Lehrperson dorthin verschoben), `Übersicht Lernziele 6` (vorerst nur 6a; 6b und 6c später ergänzen), `6a_Kapitel_neu.pdf`, `6a_Kapitel_L.pdf` (mit Lösungen zum Übungsblatt). Alte 6a-Dateien im neuen Ordner sind gelöscht; `Lernziele 6.docx` (gilt auch für 6b und 6c), `Konto Spiel.pdf` und `Begleitheft S. 72.pdf` sind geblieben.
 
-## 4y. Kapitel 6b (in Arbeit, 21.12.2026)
+## 4y. Kapitel 6b (erstellt am 21.12.2026)
 
 - Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (S. 124–131). **Zeit: 10 bis 12 Lektionen** (Entscheid der Lehrperson).
 - **Lernziele 6b, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel sind nachgeführt):
@@ -343,7 +343,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **GoodNotes-Seiten, im Lernplan genannt:** «Verschieben», «Koordinaten auf der Karte», «ZA: Welche Abbildung?», «ZA: Andere Massstäbe». Theorieblatt Teile: 1 Begriffe, 2 Koordinatensystem und Punkte, 3 Spiegeln, 4 Verschieben, 5 Massstab, 6 Karte, 7 ZA Massstäbe.
 - **Erstellt und abgelegt am 21.12.2026:** `6b_Theorieblatt` und `_Lösung`, `Planung/6b_Ablauf`, `6b_Kapitel_neu.pdf`, `6b_Kapitel_L.pdf`, 6b in `Übersicht Lernziele 6`. Zusätzliche GoodNotes-Seite «Eine Karte genau ablesen» (ein Quadrat, in Zehntel geteilt).
 - **Karte in GoodNotes:** Ausschnitt 747–750 / 265–270, weil der Rest der Kartenquelle alte Prüfungspunkte trägt oder in der Prüfung vorkommt.
-- **Noch zu tun:** Rückmeldung der Lehrperson zu 6b. Danach die alten 6b-Dateien (Ordner «Kapitel 6b», GoodNotes «Kapitel 6b_Total» und «_L», alte Prüfungen, Grobkonzept, Merkheft) zum Löschen vorschlagen.
+- Alte 6b-Dateien am 21.12.2026 mit Einverständnis der Lehrperson gelöscht. **Noch offen:** ihre Rückmeldung zu 6b.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
