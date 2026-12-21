@@ -350,7 +350,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 ## 4z. Kapitel 6c (in Arbeit, 21.12.2026)
 
 - Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (S. 132–137). Bisher zwei Lernziele, Grobkonzept 9 bis 10 Lektionen. **Zeit: 10 Lektionen** (Entscheid der Lehrperson).
-- **Lernziele, gutgeheissen am 21.12.2026** (die Prüfung schaut sie später an) («Ich kann …»; `GOALS` im Spiel noch **nicht** nachgeführt):
+- **Lernziele, gutgeheissen am 21.12.2026** (die Prüfung schaut sie später an) («Ich kann …»; `GOALS` im Spiel sind nachgeführt):
   1. Terme mit mehreren Plus und Minus ausrechnen, z.B. −15 + 3 − (−9). AH 5.2a, d (Wiederholung aus 6a)
   2. Bewegungen im Saldo-Spiel als Multiplikation aufschreiben und erklären, warum der Kontostand steigt oder sinkt. TB 1, 5, AH 5.1
   3. ganze Zahlen multiplizieren. AH 1.2, 2.1a–b
@@ -364,9 +364,9 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Prüfung** `6c_Prüfung_neu` und `_Lösungen` abgelegt: 32 + 8 Punkte (Noten wie 6a und 6b), LZ 7 zählt am meisten (9). Prüfungszahlen stehen in `_werkzeuge/pr/mkp6c.py`.
 - **Lernplan** `6c_Lernplan` (abgelegt 21.12.2026, 2 Seiten): 7 Blöcke, 9 Lektionen und eine Reserve für Block 6: 1 Plus und Minus (1), 2 Partnerauftrag Saldo-Spiel (1½), 3 Multiplizieren (1), 4 Dividieren (1), 5 Potenzen, positiv oder negativ (1½), 6 Reihenfolge (2), 7 Abschluss (1). Treffpunkte nach Block 3, nach Block 5 und in Block 6. LZ 7 ist als wichtigstes Ziel markiert.
 - **Partnerauftrag** `6c_PA Saldo-Spiel` und `_Lösung`: spielen mit Protokoll, vier Arten von Würfen, Vorzeichenregeln, rückwärts denken. Material: Arbeitsblätter S. 44–46. Dazu `6c_Lernziele` (Blättchen).
-- **Tresore, geplant** (Nummern stehen schon im Lernplan): 1 Plus und Minus (neu), 2 Saldo-Spiel (neu), 3 Mal (`z-8`, nur noch Mal), 4 Geteilt (neu), 5 Potenzen (`z-9`), 6 Positiv oder negativ (neu), 7 Reihenfolge (`z-10`, ausbauen mit Klammern und Potenzen), 8 ZA Zahl für x (neu), 9 ZA Terme vergleichen (neu), Prüfung `z-exc` aus 1 bis 7. Alle mit Lernkarte. `GOALS` und `GNOT` nachführen.
+- **Tresore, gebaut am 21.12.2026** (Stockwerk `ganzc`, Code PLUSMINUS, alle mit Lernkarte `LK.zcp` bis `LK.zct`): 1 `z-p` Mehrere Plus und Minus (`gPM`), 2 `z-s` Saldo-Spiel (`gSaldo`), 3 `z-8` Mal (`gMal`), 4 `z-d` Geteilt (`gDivZ`, auch Division zur Multiplikation wählen), 5 `z-9` Potenzen (`gPot`), 6 `z-v` Positiv oder negativ (`gPN`), 7 `z-10` Richtige Reihenfolge (`gRF`, 10 Aufgaben), 8 `z-x` ZA Zahl für x (`gXZ`), 9 `z-t` ZA Terme vergleichen (`gVT`), Prüfung `z-exc` (`Z6C`, 1 bis 7, Reihenfolge kommt öfter vor). Die Nummern stehen auch im Lernplan. `GOALS` und `GNOT` sind nachgeführt.
 - **GoodNotes-Seiten, im Lernplan genannt:** «Terme Schritt für Schritt», «ZA: Terme vergleichen». Theorieblatt Teile 1 bis 7 = Lernziele 1 bis 7.
-- **Noch zu tun:** Tresore, Theorieblatt, Ablauf, GoodNotes, 6c in der Übersicht Lernziele 6.
+- **Noch zu tun:** Theorieblatt, Ablauf, GoodNotes, 6c in der Übersicht Lernziele 6.
 - Alte 6c-Dateien erst löschen, wenn 6c fertig ist und sie einverstanden ist.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)

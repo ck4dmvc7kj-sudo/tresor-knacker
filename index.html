@@ -680,21 +680,85 @@ function gDia(){let vals,ort;
   return S(`${pre}Um wie viel Grad war es im ${MON[w]} wärmer als im ${MON[k]}?`,vals[w]-vals[k],[],ganzHint(vals[k],vals[w],'Grad'),img)}
 /* 8 Mal und geteilt mit Vorzeichen */
 const sgRule=(x,y)=>x<0===y<0?'Gleiche Vorzeichen geben plus':'Verschiedene Vorzeichen geben minus';
-function gMD(){const[a,b]=fact(CORE,CORE),z=Math.random()<.3?10:1;let x=a*sg(),y=b*z*sg();if(x>0&&y>0)x=-x;const p=x*y,k=fk(a,b);
-  if(Math.random()<.5)return Q(`${fmt(x)} · ${Pz(y)}`,p,k,`Kernaufgabe: ${a} · ${b} = ${a*b}${z>1?', eine Null anhängen':''}. ${sgRule(x,y)}: <b>${fmt(p)}</b>`);
-  return Q(`${fmt(p)} : ${Pz(x)}`,y,k,`Kernaufgabe: ${a*b} : ${a} = ${b}${z>1?', die Null kommt dazu':''}. ${sgRule(p,x)}: <b>${fmt(y)}</b>`)}
-/* 9 Potenzen mit ganzzahliger Basis */
-function gPot(){const t=R(0,3);
-  if(t===3){const b=R(2,4),r=-(b**3);return Q(`(−${b})³`,r,fk(b,b),`(−${b})³ = (−${b}) · (−${b}) · (−${b}) = ${b*b} · (−${b}) = <b>${fmt(r)}</b>. Ungerade Hochzahl: das Minus bleibt.`)}
+/* ---------- Kapitel 6c: Grundoperationen mit ganzen Zahlen (Lernplan 6c, 21.12.2026) ---------- */
+const neg1=(x,y)=>`${fmt(x)} · ${Pz(y)}`, pmZ=(o,v)=>`${o} ${Pz(v)}`, einZ=(o,v)=>((o==='+')===(v>0)?'+':'−')+' '+Math.abs(v); /* einZ: aus zwei Zeichen eines machen */
+const nbT=t=>t.replace(/ /g,'\u00a0'); /* Term im Satz nicht auf zwei Zeilen verteilen */
+/* 1 Plus und Minus mit drei Zahlen oder mit einer Klammer */
+function gPM(){const a=nz(-20,20);
+  if(Math.random()<.35){const b=R(1,20),c=R(1,20),i=pick(['+','−']),o=pick(['+','−']),v=i==='+'?-b+c:b-c;if(!v||v>0&&Math.random()<.8)return gPM();
+    const res=o==='+'?a+v:a-v,inn=`${i==='+'?fmt(-b):b} ${i} ${c}`;
+    return Q(`${fmt(a)} ${o} (${inn})`,res,[],`Zuerst die Klammer: ${inn} = ${fmt(v)}. Dann <b>${fmt(a)} ${pmZ(o,v)}${v<0?` = ${fmt(a)} ${einZ(o,v)}`:''} = ${fmt(res)}</b>`)}
+  const b=nz(-20,20),c=nz(-20,20),o=pick(['+','−']),p=pick(['+','−']);if(a>0&&b>0&&c>0||b>0&&c>0&&Math.random()<.6)return gPM();
+  const m=o==='+'?a+b:a-b,res=p==='+'?m+c:m-c,kurz=`${fmt(a)} ${einZ(o,b)} ${einZ(p,c)}`;
+  return Q(`${fmt(a)} ${pmZ(o,b)} ${pmZ(p,c)}`,res,[],`${b<0||c<0?`Mach zuerst aus zwei Zeichen eines: <b>${kurz}</b>. Dann von`:'Rechne von'} links nach rechts: ${fmt(a)} ${einZ(o,b)} = ${fmt(m)}, dann ${fmt(m)} ${einZ(p,c)} = <b>${fmt(res)}</b>`)}
+/* 2 Saldo-Spiel: nehmen = plus, geben = minus, Scheine 20 und −20 */
+function gSaldo(){const n=R(2,4),nimm=Math.random()<.5,w=Math.random()<.5?20:-20,x=nimm?n:-n,v=x*w,k=20*R(-5,5),t=pick([0,0,1,1,1,2,3]),T=(a,b)=>`${Pz(a)} · ${Pz(b)}`,wurf=(a,b)=>`${a>0?'nimm':'gib'} ${Math.abs(a)} «${fmt(b)}er»`,tu=`Du ${nimm?'nimmst':'gibst'} ${n} «${fmt(w)}er»-Scheine${nimm?'':' ab'}.`,why=`${nimm?`Nehmen heisst plus: ${n}`:`Geben heisst minus: (−${n})`}. Also <b>${T(x,w)} = ${fmt(v)}</b>`;
+  if(t===0)return C(`${tu} Welche Multiplikation passt genau dazu?`,T(x,w),[T(n,20),T(-n,20),T(n,-20),T(-n,-20)],why+'.',true);
+  if(t===1)return S(`Dein Kontostand ist ${fmt(k)}. ${tu} Wie gross ist dein neuer Kontostand?`,k+v,[],`${why}. Der Kontostand ${v>0?'steigt':'sinkt'} um ${Math.abs(v)}: ${fmt(k)} ${v>0?'+':'−'} ${Math.abs(v)} = <b>${fmt(k+v)}</b>`);
+  if(t===2)return C(`${tu} Steigt oder sinkt dein Kontostand?`,v>0?'steigt':'sinkt',['steigt','sinkt'],`${why}. ${w<0?`Ein «−20er» ist wie 20 Franken Schulden. Wer Schulden ${nimm?'nimmt, hat nachher weniger':'abgibt, hat nachher mehr'}.`:`Wer Geld ${nimm?'nimmt, hat nachher mehr':'abgibt, hat nachher weniger'}.`}`,true);
+  const m=n===4?3:n+1;return C(`Dein Kontostand ist um ${Math.abs(v)} ${v>0?'gestiegen':'gesunken'}. Welcher Wurf kann das gewesen sein?`,wurf(x,w),[wurf(-x,w),wurf(x,-w),wurf(Math.sign(x)*m,w)],`<b>${T(x,w)} = ${fmt(v)}</b>. ${v>0?'Der Kontostand steigt, wenn du «20er» nimmst oder «−20er» abgibst.':'Der Kontostand sinkt, wenn du «20er» abgibst oder «−20er» nimmst.'}`)}
+/* 3 Multiplizieren */
+function gMal(){const t=Math.random();
+  if(t<.2){const a=R(2,5),b=R(2,5),c=R(2,5),[x,y,z]=[a*sg(),b*sg(),c*sg()],n=[x,y,z].filter(v=>v<0).length,p=x*y*z;if(!n)return gMal();
+    return Q(`${Pz(x)} · ${Pz(y)} · ${Pz(z)}`,p,fk(a,b),`${a} · ${b} · ${c} = ${a*b*c}. ${n===1?'Ein Minus':n+' Minus'}: ${n%2?'ungerade Anzahl, das Resultat ist negativ':'gerade Anzahl, das Resultat ist positiv'}: <b>${fmt(p)}</b>`)}
+  if(t<.45){const a=R(11,25),b=R(2,5),[g,h]=Math.random()<.5?[a,b]:[b,a],x=g*sg(),y=h*sg(),e=a%10,z=a-e;if(x>0&&y>0||!e)return gMal();
+    return Q(neg1(x,y),x*y,b>1&&e>1?fk(b,e):[],`Ohne Vorzeichen: ${b} · ${z} + ${b} · ${e} = ${b*z} + ${b*e} = ${a*b}. ${sgRule(x,y)}: <b>${fmt(x*y)}</b>`)}
+  const[a,b]=fact(CORE,CORE),z=Math.random()<.25?10:1;let x=a*sg(),y=b*z*sg();if(x>0&&y>0)Math.random()<.5?x=-x:y=-y;
+  return Q(neg1(x,y),x*y,fk(a,b),`Kernaufgabe: ${a} · ${b} = ${a*b}${z>1?', eine Null anhängen':''}. ${sgRule(x,y)}: <b>${fmt(x*y)}</b>`)}
+/* 4 Dividieren, dazu die Umkehrung der Multiplikation */
+function gDivZ(){const t=Math.random();
+  if(t<.3){const[a,b]=fact(CORE,CORE);if(a===b)return gDivZ();let x=a*sg(),y=b*sg();if(x>0&&y>0)x=-x;const p=x*y,D=(u,v,w)=>`${fmt(u)} : ${Pz(v)} = ${fmt(w)}`;
+    return C(`Welche Division gehört zu ${nbT(`${Pz(x)} · ${Pz(y)} = ${fmt(p)}`)}?`,D(p,y,x),[D(p,y,-x),D(-p,y,x),D(p,-y,x)],`Beginne mit dem Resultat und teile durch eine der beiden Zahlen: <b>${D(p,y,x)}</b> oder ${D(p,x,y)}.`)}
+  if(t<.55){const d=R(2,7),q=R(11,19),x=d*sg(),y=q*sg(),p=x*y;if(p>0&&x>0)return gDivZ();const rest=d*q-10*d;
+    return Q(`${fmt(p)} : ${Pz(x)}`,y,[],`Ohne Vorzeichen: ${d*q} : ${d}. Zerlege: ${10*d} : ${d} = 10 und ${rest} : ${d} = ${rest/d}, zusammen ${q}. ${sgRule(p,x)}: <b>${fmt(y)}</b>`)}
+  const[a,b]=fact(CORE,CORE),z=Math.random()<.25?10:1,x=a*sg(),y=b*z*sg(),p=x*y;if(p>0&&x>0)return gDivZ();
+  return Q(`${fmt(p)} : ${Pz(x)}`,y,fk(a,b),`Kernaufgabe: ${a*b} : ${a} = ${b}${z>1?', die Null kommt dazu':''}. ${sgRule(p,x)}: <b>${fmt(y)}</b>`)}
+/* 5 Potenzen mit negativer Basis: (−3)² und −3² */
+function gPot(){const t=pick([0,0,1,1,1,2,2,3,4,4]),nk=(b,e)=>Array(e).fill(`(−${b})`).join(' · ');
+  if(t===4){const b=R(3,9),kl=Math.random()<.5,A=nk(b,2),B=`−(${b} · ${b})`;
+    return C(`Was bedeutet ${kl?`(−${b})²`:`−${b}²`}?`,kl?A:B,[A,B,`(−${b}) · 2`,`${b} · (−2)`],kl?`Die Klammer gehört zur Basis: (−${b})² = <b>${A}</b> = ${b*b}.`:`Ohne Klammer gehört das Minus nicht zur Basis: −${b}² = <b>${B}</b> = −${b*b}.`)}
+  if(t===3){const e=R(4,20),x=e%2?-1:1;return Q(`(−1)${sup(e)}`,x,[],`1 mal 1 bleibt immer 1. Der Exponent ${e} ist ${e%2?'ungerade, das Resultat ist negativ':'gerade, das Resultat ist positiv'}: <b>${fmt(x)}</b>`)}
+  if(t===2){const[b,e]=pick([[2,3],[3,3],[4,3],[5,3],[2,4],[3,4],[2,5]]),x=(-b)**e;return Q(`(−${b})${sup(e)}`,x,e===3?fk(b,b):[],`(−${b})${sup(e)} = ${nk(b,e)}. Ohne Vorzeichen: ${expand(b,e)} = ${b**e}. Der Exponent ${e} ist ${e%2?'ungerade, das Resultat ist negativ':'gerade, das Resultat ist positiv'}: <b>${fmt(x)}</b>`)}
   const b=R(2,12),k=b<=10?fk(b,b):[];
-  if(t===0)return Q(`(−${b})²`,b*b,k,`(−${b})² = (−${b}) · (−${b}). Minus mal minus gibt plus: <b>${b*b}</b>`);
-  if(t===1)return Q(`−${b}²`,-b*b,k,`Ohne Klammer wird nur die ${b} quadriert: −${b}² = −(${b} · ${b}) = <b>${fmt(-b*b)}</b>`);
-  return Q(`${b}²`,b*b,k,`${b}² = ${b} · ${b} = <b>${b*b}</b>`)}
-/* 10 Gemischt bis ±1000 mit Punkt vor Strich */
+  return t===0?Q(`(−${b})²`,b*b,k,`(−${b})² = (−${b}) · (−${b}). Minus mal minus gibt plus: <b>${b*b}</b>`):Q(`−${b}²`,-b*b,k,`Ohne Klammer wird nur die ${b} quadriert: −${b}² = −(${b} · ${b}) = <b>${fmt(-b*b)}</b>`)}
+/* 6 Positiv oder negativ, ohne auszurechnen: Minus zählen */
+function gPN(){const t=R(0,4),p1=()=>{const b=R(2,9),e=R(2,9);return[`(−${b})${sup(e)}`,e,`${`(−${b})${sup(e)}`}: ${e} Minus`]},n1=()=>{const x=R(2,9)*sg();return[Pz(x),x<0?1:0,x<0?`${fmt(x)}: 1 Minus`:'']};let T,n,h;
+  if(t===4){const b=R(2,9),e=R(2,9),q=`−${b}${sup(e)}`;return C(`Positiv oder negativ? Rechne nicht aus: ${nbT(q)}`,'negativ',['positiv','negativ'],`Ohne Klammer gehört das Minus nicht zur Basis: ${q} = −(${b}${sup(e)}). Das ist immer <b>negativ</b>, egal wie gross der Exponent ist.`,true)}
+  if(t===3){const x=R(2,9)*sg(),y=R(11,99)*x*sg();if(x>0&&y>0)return gPN();T=`${fmt(y)} : ${Pz(x)}`;n=(x<0)+(y<0);h=sgRule(y,x)}
+  else{const L=t===0?[n1(),p1()]:t===1?[p1(),p1()]:[n1(),n1(),n1()];n=L.reduce((a,l)=>a+l[1],0);if(!n)return gPN();if(L[0][0][0]==='('&&t!==1)L[0][0]=L[0][0].slice(1,-1);T=L.map(l=>l[0]).join(' · ');h=`Zähle die Minus. ${L.map(l=>l[2]).filter(Boolean).join(', ')}. Zusammen ${n}, das ist ${n%2?'ungerade':'gerade'}`}
+  const a=n%2?'negativ':'positiv';if(a==='negativ'&&Math.random()<.35)return gPN(); /* Ausgleich, weil −3⁴ immer negativ ist */
+  return C(`Positiv oder negativ? Rechne nicht aus: ${nbT(T)}`,a,['positiv','negativ'],`${h}. Das Resultat ist <b>${a}</b>.`,true)}
+/* 7 Klammer vor Potenz vor Punkt vor Strich */
+function gRF(){const t=pick([0,0,0,1,1,2,2,3,3,4,5,6]),n=(a,b)=>nz(a,b),pr=(x,y)=>`${Pz(x)} · ${Pz(y)}`,o=pick(['+','−']),op=(a,b)=>o==='+'?a+b:a-b,end=(a,b)=>`${fmt(a)} ${pmZ(o,b)}${b<0?` = ${fmt(a)} ${einZ(o,b)}`:''}`;let q,v,h,k=[];
+  if(t===0){const x=n(-9,9),y=n(-9,9),c=R(2,40);if(x>0&&y>0||Math.abs(x)<2||Math.abs(y)<2)return gRF();k=fk(Math.abs(x),Math.abs(y));
+    if(Math.random()<.5){q=`${neg1(x,y)} ${o} ${c}`;v=op(x*y,c);h=`Punkt vor Strich: ${neg1(x,y)} = ${fmt(x*y)}. Dann <b>${fmt(x*y)} ${o} ${c} = ${fmt(v)}</b>`}
+    else{const d=c*sg();q=`${fmt(d)} ${o} ${pr(x,y)}`;v=op(d,x*y);h=`Punkt vor Strich: ${pr(x,y)} = ${fmt(x*y)}. Dann <b>${end(d,x*y)} = ${fmt(v)}</b>`}}
+  else if(t===1){const[x,y,z,w]=[n(-9,9),n(-9,9),n(-9,9),n(-9,9)];if([x,y,z,w].some(u=>Math.abs(u)<2)||[x,y,z,w].filter(u=>u<0).length<2)return gRF();q=`${neg1(x,y)} ${o} ${pr(z,w)}`;v=op(x*y,z*w);h=`Zuerst beide Produkte: ${neg1(x,y)} = ${fmt(x*y)} und ${pr(z,w)} = ${fmt(z*w)}. Dann <b>${end(x*y,z*w)} = ${fmt(v)}</b>`}
+  else if(t===2){const a=n(-20,20),b=R(1,15),c=b+R(2,8),m=R(2,6),u=b-c,w=u*m;q=`${fmt(a)} ${o} (${b} − ${c}) · ${m}`;v=op(a,w);h=`Klammer zuerst: ${b} − ${c} = ${fmt(u)}. Dann Punkt: (${fmt(u)}) · ${m} = ${fmt(w)}. Dann Strich: <b>${end(a,w)} = ${fmt(v)}</b>`}
+  else if(t===3){const a=R(2,9),x=n(-6,6),y=n(-9,9),kl=Math.random()<.65;if(Math.abs(x)<2||Math.abs(y)<2)return gRF();const P=kl?a*a:-a*a,T=kl?`(−${a})²`:`−${a}²`;q=`${T} ${o} ${pr(x,y)}`;v=op(P,x*y);h=`Potenz zuerst: ${T} = ${fmt(P)}. Dann Punkt: ${pr(x,y)} = ${fmt(x*y)}. Dann Strich: <b>${end(P,x*y)} = ${fmt(v)}</b>`}
+  else if(t===4){const m=n(-9,9),c=n(-20,20);if(Math.abs(m)<2)return gRF();const p=-8*m;q=`${fmt(p)} : (−2)³ ${o} ${Pz(c)}`;v=op(m,c);h=`Potenz zuerst: (−2)³ = −8. Dann Punkt: ${fmt(p)} : (−8) = ${fmt(m)}. Dann Strich: <b>${end(m,c)} = ${fmt(v)}</b>`}
+  else if(t===5){const a=R(2,6),b=R(2,6),e=n(-6,6),x=-a*b*Math.abs(e),y=e>0?-a:a;if(Math.abs(e)<2)return gRF();q=`${fmt(x)} : ${Pz(y)} : ${b}`;v=x/y/b;h=`Nur Punktrechnungen: von links nach rechts. ${fmt(x)} : ${Pz(y)} = ${fmt(x/y)}, dann <b>${fmt(x/y)} : ${b} = ${fmt(v)}</b>`}
+  else return gGM();
+  return Q(q,v,k,h)}
+/* 7, grössere Zahlen: gemischt bis ±1000 mit Punkt vor Strich */
 function gGM(){const[a,b]=fact(CORE,CORE),z=pick([1,10,10,100]),y=b*z*sg(),x=y>0?-a:a*sg(),p=x*y,c=R(1,30)*10*sg(),k=fk(a,b);
   if(Math.abs(p+c)>1000)return gGM();
   const front=Math.random()<.5,T=`${front?fmt(x):Pz(x)} · ${Pz(y)}`,q=front?`${T} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${T}`;
   return Q(q,p+c,k,`Punkt vor Strich: zuerst <b>${T} = ${fmt(p)}</b> (${a} · ${b} = ${a*b}). Dann ${front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`} = <b>${fmt(p+c)}</b>`)}
+/* ZA 8: die Zahl für x finden */
+function gXZ(){const t=pick([0,0,1,1,2,2,3,3]),a=R(2,12)*sg(),x=R(2,12)*sg();
+  if(t===3){const b=R(1,20)*sg(),p=a*x,c=p+b;return S(`${nbT(`${fmt(a)} · x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`)}. Welche Zahl ist x?`,x,[],`Rechne rückwärts: ${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)} = ${fmt(p)}, also ${fmt(a)} · x = ${fmt(p)}. Dann ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${neg1(a,x)} ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)} ✓`)}
+  if(a>0&&x>0)return gXZ();const p=a*x;
+  if(t===0)return S(`${nbT(`${fmt(a)} · x = ${fmt(p)}`)}. Welche Zahl ist x?`,x,[],`Umkehroperation: ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${neg1(a,x)} = ${fmt(p)} ✓`);
+  if(t===1)return S(`${nbT(`${fmt(p)} : x = ${fmt(a)}`)}. Welche Zahl ist x?`,x,[],`Durch welche Zahl muss man ${fmt(p)} teilen, damit es ${fmt(a)} gibt? ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${fmt(p)} : ${Pz(x)} = ${fmt(a)} ✓`);
+  return S(`${nbT(`x : ${Pz(a)} = ${fmt(x)}`)}. Welche Zahl ist x?`,p,[],`Umkehroperation: ${neg1(x,a)} = <b>${fmt(p)}</b>. Probe: ${fmt(p)} : ${Pz(a)} = ${fmt(x)} ✓`)}
+/* ZA 9: zwei Terme ausrechnen und vergleichen */
+function gVT(){const seite=(ziel)=>{const x=R(2,9)*sg(),y=R(2,9)*sg(),t=R(0,2);let T,p,z;
+    if(t===2){const a=R(2,6),kl=Math.random()<.5;T=kl?`(−${a})²`:`−(${a}²)`;p=kl?a*a:-a*a;z=T}else{T=neg1(x,y);p=x*y;z=T}
+    const c=ziel===null?R(1,30)*sg():ziel-p;if(!c||Math.abs(c)>40||x>0&&y>0&&t!==2)return null;const f=`${c<0?'−':'+'} ${Math.abs(c)}`;return{T:`${T} ${f}`,v:p+c,h:`${z} ${f} = ${fmt(p)} ${f} = ${fmt(p+c)}`}};
+  const L=seite(null);if(!L)return gVT();const d=pick([0,0,0,1,2,3,5,-1,-2,-3,-5]),Rt=seite(L.v+d);if(!Rt||Rt.T===L.T||Rt.v===-L.v&&d)return gVT();
+  const z=L.v>Rt.v?'>':L.v<Rt.v?'<':'=';
+  return C(`Grösser, kleiner oder gleich? ${nbT(L.T)} □ ${nbT(Rt.T)}`,z,['>','<','='],`Links: ${L.h}. Rechts: ${Rt.h}. Also <b>${fmt(L.v)} ${z} ${fmt(Rt.v)}</b>.${L.v<0&&Rt.v<0&&z!=='='?' Bei negativen Zahlen ist die Zahl näher bei 0 grösser.':''}`,true)}
 /* ---------- Überwachungsraum: Koordinaten (3. Stock) ---------- */
 const GW=340,GP=22;
 /* Gitter: gp={R, pts:[{x,y,l,ok}], poly:[[x,y]..], poly2:[[x,y]..], ax:'x'|'y'|'o', nn:ohne Namen}; tap = angetippter Punkt */
@@ -1881,6 +1945,63 @@ const LK={
     <h3>Die zweite Zahl fehlt: −5 + □ = −12</h3><ol><li>Von −5 zu −12 geht es 7 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−7</b>.</li><li>Probe: −5 + (−7) = −5 − 7 = −12 ✓</li></ol>
     <h3>Die erste Zahl fehlt: □ − (−6) = 2</h3><ol><li>Mach aus zwei Zeichen eines: □ + 6 = 2.</li><li>Rechne rückwärts: 2 − 6 = <b>−4</b>.</li><li>Probe: −4 − (−6) = −4 + 6 = 2 ✓</li></ol>
     <p class="mut"><b>Tipp:</b> Mach immer die Probe. Fast alle Fehler passieren beim Vorzeichen.</p>`,
+  zcp:`<h2>Mehrere Plus und Minus</h2>
+    <p>Stehen zwei Zeichen direkt hintereinander, machst du zuerst <b>eines</b> daraus. Danach rechnest du von links nach rechts.</p>
+    <div class="lex">Zwei gleiche Zeichen geben <b>plus</b>: − (−8) wird + 8<br>Zwei verschiedene Zeichen geben <b>minus</b>: + (−8) wird − 8</div>
+    <div class="lex"><b>Beispiel: −11 + 4 − (−8)</b><br>ein Zeichen daraus machen: −11 + 4 + 8<br>von links: −11 + 4 = −7<br>weiter: −7 + 8 = <b>1</b></div>
+    <h3>Mit einer Klammer</h3><p>Rechne zuerst aus, was in der Klammer steht.</p>
+    <div class="lex"><b>Beispiel: 5 − (3 − 10)</b><br>Klammer: 3 − 10 = −7<br>5 − (−7) = 5 + 7 = <b>12</b></div>
+    <p class="mut"><b>Tipp:</b> Bei −11 + 4 stehen die Zeichen nicht hintereinander. Du startest bei −11 und gehst 4 nach rechts.</p>`,
+  zcs:`<h2>Saldo-Spiel: Bewegungen als Multiplikation</h2>
+    <p>Es gibt «20er» und «−20er». <b>Nehmen</b> heisst plus, <b>geben</b> heisst minus. Die erste Zahl sagt, wie viele Scheine du nimmst oder gibst, die zweite, welche Scheine es sind.</p>
+    <div class="lex">nimm 3 «20er»: 3 · 20 = <b>60</b>, der Kontostand steigt<br>gib 3 «20er»: (−3) · 20 = <b>−60</b>, er sinkt<br>nimm 3 «−20er»: 3 · (−20) = <b>−60</b>, er sinkt<br>gib 3 «−20er»: (−3) · (−20) = <b>60</b>, er steigt</div>
+    <h3>Warum steigt er, wenn ich «−20er» abgebe?</h3><p>Ein «−20er» ist wie 20 Franken Schulden. Wer Schulden abgibt, hat nachher mehr.</p>
+    <div class="lex"><b>Beispiel: Kontostand 40, gib 3 «−20er»</b><br>Bewegung: (−3) · (−20) = 60<br>neuer Kontostand: 40 + 60 = <b>100</b></div>`,
+  zcm:`<h2>Ganze Zahlen multiplizieren</h2>
+    <h3>So gehst du vor</h3><ol><li>Rechne zuerst <b>ohne Vorzeichen</b>.</li><li>Bestimme dann das <b>Vorzeichen</b>.</li></ol>
+    <div class="lex"><b>Gleiche Vorzeichen geben plus</b><br>4 · 6 = 24 &nbsp;&nbsp; (−4) · (−6) = 24</div>
+    <div class="lex"><b>Verschiedene Vorzeichen geben minus</b><br>4 · (−6) = −24 &nbsp;&nbsp; −4 · 6 = −24</div>
+    <div class="lex"><b>Beispiel: −13 · 4</b><br>ohne Vorzeichen: 4 · 10 + 4 · 3 = 52<br>verschiedene Vorzeichen: <b>−52</b></div>
+    <h3>Drei Zahlen</h3><p>Zähle die Minus. Gerade Anzahl: Das Resultat ist positiv. Ungerade Anzahl: Das Resultat ist negativ.</p>
+    <div class="lex"><b>Beispiel: (−2) · 5 · (−3)</b><br>2 · 5 · 3 = 30, zwei Minus: <b>30</b></div>`,
+  zcd:`<h2>Ganze Zahlen dividieren</h2>
+    <p>Für die Vorzeichen gilt die gleiche Regel wie beim Multiplizieren.</p>
+    <div class="lex">Gleiche Vorzeichen geben <b>plus</b>: −32 : (−8) = 4<br>Verschiedene Vorzeichen geben <b>minus</b>: 32 : (−8) = −4 und −32 : 8 = −4</div>
+    <h3>Dividieren ist die Umkehrung vom Multiplizieren</h3>
+    <div class="lex"><b>Zu (−8) · 4 = −32 gehören zwei Divisionen</b><br>−32 : (−8) = <b>4</b><br>−32 : 4 = <b>−8</b></div>
+    <p>Beginne mit dem Resultat und teile durch eine der beiden Zahlen. Es kommt die andere heraus.</p>
+    <p class="mut"><b>Tipp:</b> Mach die Probe mit der Multiplikation: −32 : 4 = −8, weil −8 · 4 = −32.</p>`,
+  zch:`<h2>Potenzen mit negativen Zahlen</h2>
+    <p>Die Klammer ist wichtig: Sie zeigt, ob das Minus zur <b>Basis</b> gehört.</p>
+    <div class="lex"><b>(−5)²</b>: Die Basis ist −5.<br>(−5) · (−5) = <b>25</b></div>
+    <div class="lex"><b>−5²</b>: Die Basis ist nur 5. Das Minus kommt am Schluss dazu.<br>−(5 · 5) = <b>−25</b></div>
+    <h3>Gerader oder ungerader Exponent?</h3><p>Das gilt, wenn die Basis negativ ist, also mit Klammer:</p>
+    <div class="lex"><b>gerader Exponent: positiv</b><br>(−2)⁴ = (−2) · (−2) · (−2) · (−2) = <b>16</b></div>
+    <div class="lex"><b>ungerader Exponent: negativ</b><br>(−2)³ = (−2) · (−2) · (−2) = <b>−8</b></div>
+    <p class="mut"><b>Achtung:</b> (−5)² ist nicht (−5) · 2. Der Exponent sagt, wie oft die Basis mit sich selbst multipliziert wird.</p>`,
+  zcv:`<h2>Positiv oder negativ?</h2>
+    <p>Bei Multiplikationen, Divisionen und Potenzen findest du das Vorzeichen, ohne zu rechnen: Du <b>zählst die Minus</b>.</p>
+    <div class="lex"><b>Gerade Anzahl Minus:</b> Das Resultat ist positiv.<br><b>Ungerade Anzahl Minus:</b> Das Resultat ist negativ.</div>
+    <div class="lex"><b>Beispiel: −4 · (−7)⁵</b><br>−4 hat 1 Minus, (−7)⁵ hat 5 Minus<br>zusammen 6, das ist gerade: <b>positiv</b></div>
+    <div class="lex"><b>Beispiel: (−6) · 2 · 9</b><br>1 Minus, das ist ungerade: <b>negativ</b></div>
+    <p class="mut"><b>Achtung:</b> Bei −7⁴ steht keine Klammer. Das Minus gehört nicht zur Basis und zählt nur einmal. Das Resultat ist negativ.</p>
+    <p class="mut">Die Regel gilt nicht bei plus und minus, zum Beispiel bei −4 − 7.</p>`,
+  zcr:`<h2>Die richtige Reihenfolge</h2>
+    <div class="lex"><b>1. Klammer</b><br><b>2. Potenz</b><br><b>3. Punkt</b> (mal und geteilt)<br><b>4. Strich</b> (plus und minus)</div>
+    <p>Schreibe nach jedem Schritt den ganzen Term neu auf. Was noch nicht dran ist, schreibst du ab.</p>
+    <div class="lex"><b>Beispiel: 10 − (4 − 9) · 3</b><br>Klammer: 10 − (−5) · 3<br>Punkt: 10 − (−15)<br>zwei Zeichen werden eines: 10 + 15<br>Strich: <b>25</b></div>
+    <div class="lex"><b>Beispiel: (−4)² + 6 · (−5)</b><br>Potenz: 16 + 6 · (−5)<br>Punkt: 16 + (−30)<br>Strich: 16 − 30 = <b>−14</b></div>
+    <p class="mut"><b>Tipp:</b> Stehen nur Punktrechnungen da, rechnest du von links nach rechts: −36 : (−6) : 2 = 6 : 2 = 3.</p>`,
+  zcx:`<h2>Die Zahl für x finden</h2>
+    <p>x steht für eine Zahl, die du noch nicht kennst. Du findest sie mit der <b>Umkehroperation</b>.</p>
+    <div class="lex"><b>−7 · x = 56</b><br>56 : (−7) = <b>−8</b><br>Probe: −7 · (−8) = 56 ✓</div>
+    <div class="lex"><b>x : (−4) = 9</b><br>9 · (−4) = <b>−36</b><br>Probe: −36 : (−4) = 9 ✓</div>
+    <div class="lex"><b>−60 : x = −5</b><br>Hier teilst du: −60 : (−5) = <b>12</b><br>Probe: −60 : 12 = −5 ✓</div>
+    <h3>Zwei Schritte: 4 · x + 9 = −19</h3><ol><li>Zuerst das Plus rückgängig machen: −19 − 9 = −28.</li><li>Dann 4 · x = −28, also −28 : 4 = <b>−7</b>.</li><li>Probe: 4 · (−7) + 9 = −28 + 9 = −19 ✓</li></ol>`,
+  zct:`<h2>Zwei Terme vergleichen</h2>
+    <h3>So gehst du vor</h3><ol><li>Rechne den linken Term aus. Denk an Klammer, Potenz, Punkt, Strich.</li><li>Rechne den rechten Term aus.</li><li>Vergleiche die beiden Zahlen und setze &gt;, &lt; oder = ein.</li></ol>
+    <div class="lex"><b>Beispiel: −5 · 4 + 7 □ (−3)² − 25</b><br>links: −20 + 7 = −13<br>rechts: 9 − 25 = −16<br>−13 ist grösser als −16, also <b>&gt;</b></div>
+    <p class="mut"><b>Tipp:</b> Von zwei negativen Zahlen ist die grösser, die näher bei 0 liegt. Die offene Seite vom Zeichen zeigt zur grösseren Zahl.</p>`,
   kb:`<h2>Begriffe im Koordinatensystem</h2>
     <p>Zwei Zahlengeraden stehen <b>rechtwinklig</b> aufeinander. So kannst du jeden Punkt mit zwei Zahlen genau beschreiben.</p>
     <div class="lfig">${gridSvg({pts:[{x:4,y:-3,l:'P'}]})}</div>
@@ -2282,6 +2403,7 @@ let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
+const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
 
@@ -2428,11 +2550,17 @@ const AREAS=[
     {id:'k-n', t:'ZA: Andere Massstäbe',         za:true,lk:LK.kn,g:gMstZ},
     {id:'k-ex',t:'Abschlussprüfung 6b, 10 Aufgaben',len:10,ex:true,of:K6B,g:exam('koord',K6B)},
   ]},
-  {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',after:true,pre:'PLUSMINUS',neg:true,levels:[
-    {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
-    {id:'z-9', t:'Potenzen: (−3)², −3²',         g:gPot},
-    {id:'z-10',t:'Gemischt: −3 · 40 + 250',      len:6,g:gGM},
-    {id:'z-exc',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('ganzc')},
+  {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',after:true,pre:'PLUSMINUS',neg:true,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6c), 21.12.2026: neu z-p, z-s, z-d, z-v, ZA z-x und z-t */
+    {id:'z-p', t:'Mehrere Plus und Minus',       len:8,lk:LK.zcp,g:gPM},
+    {id:'z-s', t:'Saldo-Spiel: nehmen und geben', len:8,lk:LK.zcs,g:gSaldo},
+    {id:'z-8', t:'Mal: −6 · 7',                  len:8,lk:LK.zcm,g:gMal},
+    {id:'z-d', t:'Geteilt: −42 : 7',             len:8,lk:LK.zcd,g:gDivZ},
+    {id:'z-9', t:'Potenzen: (−3)² und −3²',      len:8,lk:LK.zch,g:gPot},
+    {id:'z-v', t:'Positiv oder negativ?',        len:8,lk:LK.zcv,g:gPN},
+    {id:'z-10',t:'Richtige Reihenfolge',         lk:LK.zcr,g:gRF}, /* wichtigstes Lernziel, darum 10 Aufgaben */
+    {id:'z-x', t:'ZA: Die Zahl für x',           za:true,len:6,lk:LK.zcx,g:gXZ},
+    {id:'z-t', t:'ZA: Terme vergleichen',        za:true,len:6,lk:LK.zct,g:gVT},
+    {id:'z-exc',t:'Abschlussprüfung 6c, 10 Aufgaben',len:10,ex:true,of:Z6C,g:()=>Math.random()<.25?gRF():exam('ganzc',Z6C)()}, /* Reihenfolge kommt öfter vor */
   ]},
   {id:'rech',n:'Rechtecke: Fläche und Umfang',kap:'7a',after:true,pre:'RECHTECK',len:7,levels:[
     {id:'r-1', t:'Fläche und Umfang',            lk:LK.r1,g:gR1},
@@ -3066,9 +3194,16 @@ const GOALS=[
     ['u','Ich kann auf einer Karte 1 : 100 000 Koordinaten auf 100 m genau ablesen und Punkte einzeichnen.',[],'Mit echten Karten.'],
     ['s','ZA: Ich kann zwei Abbildungen nacheinander ausführen und erkennen, welche Abbildung gemacht wurde.',['k-w']],
     ['s','ZA: Ich kann mit anderen Massstäben und auch rückwärts rechnen (Wirklichkeit → Karte).',['k-n']]]},
-  {k:'6c',n:'Grundoperationen mit ganzen Zahlen',z:[
-    ['s','Ich kann im Zahlenraum von ungefähr −1000 bis 1000 alle Grundoperationen mit ganzen Zahlen korrekt ausführen.',['z-8','z-10']],
-    ['s','Ich kann Potenzen mit ganzzahliger Basis ausrechnen.',['z-9']]]},
+  {k:'6c',n:'Grundoperationen mit ganzen Zahlen',z:[ /* neu beschlossen am 21.12.2026, passend zum Lehrmittel */
+    ['s','Ich kann Terme mit mehreren Plus und Minus ausrechnen, z.B. −15 + 3 − (−9).',['z-p']],
+    ['t','Ich kann Bewegungen im Saldo-Spiel als Multiplikation aufschreiben und erklären, warum der Kontostand steigt oder sinkt.',['z-s'],'Multiplikation auswählen ja, selbst erklären nein.'],
+    ['s','Ich kann ganze Zahlen multiplizieren.',['z-8']],
+    ['s','Ich kann ganze Zahlen dividieren und zu einer Multiplikation die beiden Divisionen aufschreiben.',['z-d']],
+    ['t','Ich kann Potenzen mit negativer Basis ausrechnen und den Unterschied zwischen (−3)² und −3² erklären.',['z-9'],'Ausrechnen und erkennen ja, selbst erklären nein.'],
+    ['s','Ich kann ohne auszurechnen sagen, ob ein Resultat positiv oder negativ ist.',['z-v']],
+    ['t','Ich kann Terme mit mehreren Schritten in der richtigen Reihenfolge ausrechnen und jeden Schritt aufschreiben.',['z-10'],'Ausrechnen ja, die Schritte aufschreiben nein.'],
+    ['s','ZA: Ich kann die Zahl für x finden, z.B. −13 · x = −65.',['z-x']],
+    ['s','ZA: Ich kann zwei Terme ausrechnen und mit <, > oder = vergleichen.',['z-t']]]},
   {k:'7a',n:'Umfang und Flächeninhalt von Rechtecken',z:[
     ['s','Ich kann in einem Quadrat und Rechteck die Fläche und den Umfang berechnen und kenne die Formeln.',['r-1']],
     ['u','Ich kenne den Unterschied zwischen einer Figur und einer Schaufigur.',[],'Gehört zum Konstruieren.'],
@@ -3147,7 +3282,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
