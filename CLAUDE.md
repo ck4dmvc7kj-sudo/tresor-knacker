@@ -256,6 +256,14 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Ihre Fassungen gelten:** Die Lehrperson ordnet die Seiten im GoodNotes-PDF selbst um und ergänzt den Ablauf (Präparation). Vor jeder Änderung ihre aktuelle Datei lesen und Reihenfolge und Ergänzungen behalten.
 - **Klebelaschen nicht ins Spiel**, weil sie im Arbeitsheft geübt werden.
 
+## 4w. Standard für jede Lerneinheit (Ordnung der Lehrperson, 21.12.2026)
+
+Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle weiteren Kapitel, nichts davon umbauen:
+- **Ordner pro Kapitel:** `Aufträge` (Lernplan 4a, Gruppen-/Partnerauftrag), `GoodNotes/Dossier` (Kapitel 4a_neu.pdf), `GoodNotes/Lösungen` (Kapitel 4a_L.pdf), `Lehrmittel/Arbeitsblätter | Arbeitsheft | Themenbuch` (Kap 4a.pdf, Kap 4_L.pdf, TB Kap 4.pdf), `Planung/4a` (Ablauf 4a.docx), `Prüfungsunterlagen/4a`, `Theorieunterlagen` (Theorieblatt 4a.docx, Theorieblatt 4a_Lösung.docx).
+- **GoodNotes-PDF, Reihenfolge:** Lernziele, Start mit dem Tresor-Knacker (Code), Unser Plan, Lernplan (2 Seiten), dann pro Block ein Titelblatt und die Seiten, am Schluss Titelblatt «Lösungen» und Lösungen. Dazu eine eigene Datei `Kapitel …_L.pdf` für die Lernenden: die ersten fünf Seiten, Titelblatt «Lösungen», Lösungen.
+- **Ablauf:** knapp. Bei «Bereitlegen» nur Material (Theorieblätter und Lösungen nicht bei jedem Block aufzählen, Lösungen sind auf GoodNotes), «Achtung» höchstens ein kurzer Satz.
+- Kapitel kopiert die Lehrperson selbst in den Ordner. Nur dort umordnen, die alten Ordner daneben nicht anfassen.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
