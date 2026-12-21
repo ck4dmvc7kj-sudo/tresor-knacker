@@ -12,7 +12,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
 | Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |
 | Museum | Erdgeschoss | Negative Zahlen (6a: Zahlengerade, Temperaturen, vergleichen und ordnen, Eigenschaften, Zahlenfolgen, Konto-Spiel, Terme wie −17 − (−27), Diagramme; ZA: schwierige Zahlenfolgen, fehlende Zahl) | nach dem Lagerhaus oder mit Code |
-| Museum | 1. Stock | Überwachungsraum: Koordinaten (6b) | nach der Prüfung darunter oder mit Code |
+| Museum | 1. Stock | Überwachungsraum: Koordinaten (6b: Begriffe, Punkte ablesen und setzen, Spiegeln, Verschieben mit Regel, Massstab 1 : 100 000; ZA: zwei Abbildungen, andere Massstäbe) | nach der Prüfung darunter oder mit Code |
 | Museum | 2. Stock | Ganze Zahlen: Grundoperationen (6c) | nach der Prüfung darunter oder mit Code |
 | Baubüro | Erdgeschoss | Rechtecke: Fläche und Umfang (7a) | nach dem Museum oder mit Code |
 | Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | nach der Prüfung darunter oder mit Code |

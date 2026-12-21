@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 4a und 4b sind fertig und von der Lehrperson getestet (21.12.2026): «für sehr gut befunden».** Niveau und Umsetzung sind der Massstab für alle weiteren Kapitel, siehe 4w («Vorgehen»). Beide sind noch nicht mit der Klasse durchgeführt: bei Gelegenheit zuerst nach den Erfahrungen fragen.
 
-**In Arbeit: Kapitel 6b Koordinaten** (Stand 21.12.2026, 6a ist abgeschlossen, 4x). Lernziele und Prüfung sind gutgeheissen, Lernplan, Partnerauftrag und Blättchen erstellt, siehe 4y. Als Nächstes Rückmeldung zum Lernplan, dann die Tresore und der Rest. Gleiches Vorgehen wie bei 4 und 6a (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Die Unterlagen liegen schon im Ordner «6 Die Welt der ganzen Zahlen»: Arbeitsheft III in `Kap 6.pdf` (gilt für 6a bis 6c, 6b = S. 124–131) mit `Kap 6_L.pdf`, Themenbuch, Arbeitsblätter, alte 6b-Dateien (GoodNotes, Prüfungen, Grobkonzept, Merkheft, Ordner «Kapitel 6b»). Das Stockwerk `koord` gibt es im Spiel bereits, noch ohne Lernkarten. In `Übersicht Lernziele 6` und den Dateinamen 6b ergänzen. Die alten 6b-Dateien erst löschen, wenn 6b fertig ist und sie einverstanden ist.
+**In Arbeit: Kapitel 6b Koordinaten** (Stand 21.12.2026, 6a ist abgeschlossen, 4x). Lernziele und Prüfung sind gutgeheissen, Lernplan, Partnerauftrag und Blättchen erstellt, siehe 4y. Die Tresore sind gebaut. Als Nächstes Theorieblatt, Ablauf, GoodNotes und Übersicht. Gleiches Vorgehen wie bei 4 und 6a (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Die Unterlagen liegen schon im Ordner «6 Die Welt der ganzen Zahlen»: Arbeitsheft III in `Kap 6.pdf` (gilt für 6a bis 6c, 6b = S. 124–131) mit `Kap 6_L.pdf`, Themenbuch, Arbeitsblätter, alte 6b-Dateien (GoodNotes, Prüfungen, Grobkonzept, Merkheft, Ordner «Kapitel 6b»). In `Übersicht Lernziele 6` und den Dateinamen 6b ergänzen. Die alten 6b-Dateien erst löschen, wenn 6b fertig ist und sie einverstanden ist.
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
@@ -205,7 +205,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 70 / 33 / 33 / 0, zusammen 136.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Die Anzahl pro Stand zeigt die Liste selbst.
 - **Kapitel zum Auf- und Zuklappen** (Wunsch der Lehrperson, 20.12.2026): zugeklappt stehen Titel und Anzahl pro Stand. `GF.op` merkt sich, was offen ist; beim Wählen eines Kapitels und beim Drucken klappt es von selbst auf.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
@@ -321,7 +321,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 ## 4y. Kapitel 6b (in Arbeit, 21.12.2026)
 
 - Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (S. 124–131). **Zeit: 10 bis 12 Lektionen** (Entscheid der Lehrperson).
-- **Lernziele 6b, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel noch nicht nachgeführt):
+- **Lernziele 6b, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel sind nachgeführt):
   1. die Begriffe im Koordinatensystem zeigen und benennen (x-Achse, y-Achse, Ursprung oder Nullpunkt, x-Koordinate, y-Koordinate). TB 1, 2
   2. ein Koordinatensystem korrekt zeichnen. AH 3.2a (Anfang)
   3. Punkte ablesen und einzeichnen, auch solche wie (−2.5 | 1.5). TB 1–3, AH 2.1, 2.2a, 2.3a–b, 3.1c
@@ -339,9 +339,9 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Beispiele nicht aus der Prüfung:** Prüfungszahlen stehen in `_werkzeuge/pr/mkp6b.py`.
 - **Lernplan** (`6b_Lernplan`): 8 Blöcke, 11 Lektionen und eine Reserve: 1 Schiffe versenken und Begriffe (1½), 2 Koordinatensystem zeichnen, Punkte (2), 3 Spiegeln (2), 4 Verschieben (1), 5 Partnerauftrag Geheimfigur (1), 6 Massstab (1½), 7 Karte (1), 8 Abschluss (1). Treffpunkte nach Block 2, 4 und 7.
 - **Partnerauftrag** `6b_PA Geheimfigur` und `_Lösung`: Dreieck versteckt zeichnen, Koordinaten vorlesen, danach die Abbildung erraten.
-- **Tresore, geplant (noch nicht gebaut; Nummern stehen schon im Lernplan):** 1 Begriffe (neu), 2 Ablesen `k-1`, 3 Setzen `k-2`, 4 Zwischen den Linien `k-3`, 5 Spiegeln an den Achsen `k-4`, 6 Spiegeln am Ursprung `k-5`, 7 Verschieben mit Regel `k-6`, 8 Figuren abbilden `k-7`, 9 Massstab (neu; der frühere Entscheid in 4c, ihn wegzulassen, ist damit überholt, falls sie einverstanden ist), 10 ZA Zwei Abbildungen und welche Abbildung (neu), 11 ZA Andere Massstäbe (neu), Prüfung über 1 bis 9. Karten ablesen (LZ 8) bleibt draussen. Alle mit Lernkarte.
+- **Tresore, gebaut am 21.12.2026** (Stockwerk `koord`, Code KOORD, alle mit Lernkarte `LK.kb`, `LK.ko1` bis `LK.ko7`, `LK.km`, `LK.kw`, `LK.kn`; `LK.k1` bis `k7` gehören zu Kapitel 1): 1 `k-b` Begriffe (`gBeg`), 2 `k-1` Ablesen, 3 `k-2` Setzen, 4 `k-3` Zwischen den Linien, 5 `k-4` Spiegeln an den Achsen, 6 `k-5` am Ursprung, 7 `k-6` Verschieben (rund zwei Drittel mit Regel (x + 3 | y − 2), `shR`), 8 `k-7` Figuren abbilden, 9 `k-m` Massstab 1 : 100 000 (`gMst`; die Lehrperson hat zugestimmt, der frühere Entscheid in 4c ist überholt), 10 `k-w` ZA Zwei Abbildungen, Abbildung erkennen (`gAbb2`), 11 `k-n` ZA Andere Massstäbe (`gMstZ`, auch rückwärts), Prüfung `k-ex` (`K6B`, 1 bis 9). Karten ablesen (LZ 8) und Koordinatensystem zeichnen (LZ 2) bleiben auf Papier. Die Nummern stehen auch im Lernplan.
 - **GoodNotes-Seiten, im Lernplan genannt:** «Verschieben», «Koordinaten auf der Karte», «ZA: Welche Abbildung?», «ZA: Andere Massstäbe». Theorieblatt Teile: 1 Begriffe, 2 Koordinatensystem und Punkte, 3 Spiegeln, 4 Verschieben, 5 Massstab, 6 Karte, 7 ZA Massstäbe.
-- **Noch zu tun:** Tresore mit Lernkarten und Prüfung, `GOALS`/`GNOT`, Theorieblatt, Ablauf, GoodNotes, Übersicht.
+- **Noch zu tun:** Theorieblatt mit Lösung, Ablauf, GoodNotes (Dossier und Lösungen), Übersicht Lernziele 6. Danach alte 6b-Dateien zum Löschen vorschlagen.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 

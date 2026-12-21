@@ -697,14 +697,14 @@ function gGM(){const[a,b]=fact(CORE,CORE),z=pick([1,10,10,100]),y=b*z*sg(),x=y>0
   return Q(q,p+c,k,`Punkt vor Strich: zuerst <b>${T} = ${fmt(p)}</b> (${a} · ${b} = ${a*b}). Dann ${front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`} = <b>${fmt(p+c)}</b>`)}
 /* ---------- Überwachungsraum: Koordinaten (3. Stock) ---------- */
 const GW=340,GP=22;
-/* Gitter: gp={R, pts:[{x,y,l,ok}], poly:[[x,y]..], poly2:[[x,y]..], ax:'x'|'y'|'o'}; tap = angetippter Punkt */
+/* Gitter: gp={R, pts:[{x,y,l,ok}], poly:[[x,y]..], poly2:[[x,y]..], ax:'x'|'y'|'o', nn:ohne Namen}; tap = angetippter Punkt */
 function gridSvg(gp,tap,live){const m=gp.R||5,u=(GW-2*GP)/(2*m),X=x=>GP+(x+m)*u,Y=y=>GP+(m-y)*u;let g='';
   for(let i=-m;i<=m;i++){g+=`<line x1="${X(i)}" y1="${Y(-m)}" x2="${X(i)}" y2="${Y(m)}" stroke="currentColor" stroke-opacity=".16"/><line x1="${X(-m)}" y1="${Y(i)}" x2="${X(m)}" y2="${Y(i)}" stroke="currentColor" stroke-opacity=".16"/>`;
     if(i&&!gp.plain)g+=`<text x="${X(i)}" y="${Y(0)+17}" text-anchor="middle" font-size="13" fill="currentColor" fill-opacity=".85">${fmt(i)}</text><text x="${X(0)-5}" y="${Y(i)+4.5}" text-anchor="end" font-size="13" fill="currentColor" fill-opacity=".85">${fmt(i)}</text>`}
   const hx=gp.ax==='x',hy=gp.ax==='y';if(!gp.plain){
-  g+=`<line x1="${X(-m)-8}" y1="${Y(0)}" x2="${X(m)+10}" y2="${Y(0)}" stroke="${hx?'#ff9f43':'currentColor'}" stroke-width="${hx?4:2}"/><path d="M${X(m)+14} ${Y(0)}l-8-4v8Z" fill="currentColor"/><text x="${X(m)+10}" y="${Y(0)-8}" font-size="13" fill="currentColor">x</text>`;
-  g+=`<line x1="${X(0)}" y1="${Y(-m)+8}" x2="${X(0)}" y2="${Y(m)-10}" stroke="${hy?'#ff9f43':'currentColor'}" stroke-width="${hy?4:2}"/><path d="M${X(0)} ${Y(m)-14}l-4 8h8Z" fill="currentColor"/><text x="${X(0)+8}" y="${Y(m)-6}" font-size="13" fill="currentColor">y</text>`;
-  g+=`<text x="${X(0)-5}" y="${Y(0)+16}" text-anchor="end" font-size="13" fill="currentColor">0</text>`}
+  g+=`<line x1="${X(-m)-8}" y1="${Y(0)}" x2="${X(m)+10}" y2="${Y(0)}" stroke="${hx?'#ff9f43':'currentColor'}" stroke-width="${hx?4:2}"/><path d="M${X(m)+14} ${Y(0)}l-8-4v8Z" fill="currentColor"/>${gp.nn?'':`<text x="${X(m)+10}" y="${Y(0)-8}" font-size="13" fill="currentColor">x</text>`}`;
+  g+=`<line x1="${X(0)}" y1="${Y(-m)+8}" x2="${X(0)}" y2="${Y(m)-10}" stroke="${hy?'#ff9f43':'currentColor'}" stroke-width="${hy?4:2}"/><path d="M${X(0)} ${Y(m)-14}l-4 8h8Z" fill="currentColor"/>${gp.nn?'':`<text x="${X(0)+8}" y="${Y(m)-6}" font-size="13" fill="currentColor">y</text>`}`;
+  if(!gp.nn)g+=`<text x="${X(0)-5}" y="${Y(0)+16}" text-anchor="end" font-size="13" fill="currentColor">0</text>`}
   if(gp.ax==='o')g+=`<circle cx="${X(0)}" cy="${Y(0)}" r="7" fill="none" stroke="#ff9f43" stroke-width="3"/>`;
   const poly=(ps,col,dash)=>`<polygon points="${ps.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="${col}" fill-opacity=".18" stroke="${col}" stroke-width="2.5"${dash?' stroke-dasharray="6 4"':''}/>`;
   if(gp.poly)g+=poly(gp.poly,'#d9a441');if(gp.poly2)g+=poly(gp.poly2,'#46f08c',true);
@@ -722,7 +722,7 @@ function gridSvg(gp,tap,live){const m=gp.R||5,u=(GW-2*GP)/(2*m),X=x=>GP+(x+m)*u,
   for(const p of gp.pts||[]){const c=p.z?'#ff9f43':p.ok?'#46f08c':'#d9a441';g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${c}" stroke="#000" stroke-opacity=".4"/>`;if(p.l&&gp.plain)g+=txt(free(round(X(p.x),Y(p.y))),p.l,15,c);else if(p.l)g+=`<text x="${X(p.x)+8}" y="${Y(p.y)-8}" font-size="15" fill="${c}">${p.l}</text>`}
   if(tap)g+=`<circle cx="${X(tap[0])}" cy="${Y(tap[1])}" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M${X(tap[0])-14} ${Y(tap[1])}h28M${X(tap[0])} ${Y(tap[1])-14}v28" stroke="currentColor" stroke-width="2"/>`;
   return `<svg viewBox="0 0 ${GW} ${GW}" ${SVGF}${live?' data-grid="1"':''} aria-hidden="true">${g}</svg>`}
-const cp=(x,y)=>`(${fmt(x)} | ${fmt(y)})`;
+const cp=(x,y)=>`(${fmt(x)}\u00a0|\u00a0${fmt(y)})`; /* geschützte Abstände: Koordinaten nie trennen */
 const solGrid=(gp,x,y,l)=>gridSvg({...gp,pts:[...(gp.pts||[]),{x,y,l,ok:true}]});
 const rpt=(m=4)=>{let x,y;do{x=R(-m,m);y=R(-m,m)}while(!x&&!y);return[x,y]};
 const P2=(q,a,gp,h)=>({q,a,k:[],h,s:true,gp,pair:true});
@@ -744,6 +744,8 @@ const MAPS={x:{n:'an der x-Achse gespiegelt',f:([x,y])=>[x,-y],r:'x bleibt gleic
   y:{n:'an der y-Achse gespiegelt',f:([x,y])=>[-x,y],r:'y bleibt gleich, x wechselt das Vorzeichen'},
   o:{n:'am Ursprung gespiegelt',f:([x,y])=>[-x,-y],r:'x und y wechseln beide das Vorzeichen'}};
 function shiftWords(dx,dy){return[dx?`${Math.abs(dx)} nach ${dx>0?'rechts':'links'}`:'',dy?`${Math.abs(dy)} nach ${dy>0?'oben':'unten'}`:''].filter(Boolean).join(' und ')}
+/* Regel beim Verschieben: (x + 3 | y − 2) */
+const shT=(v,d)=>d?`${v} ${d<0?'−':'+'} ${Math.abs(d)}`:v,shR=(dx,dy)=>`(${shT('x',dx)} | ${shT('y',dy)})`;
 function mirrorQ(keys){const t=pick(keys),M=MAPS[t];let x,y;do[x,y]=rpt();while(t==='x'&&!y||t==='y'&&!x);const[a,b]=M.f([x,y]),gp={pts:[{x,y,l:'A'}],ax:t};
   const h=`Bei einer Spiegelung ${M.n.replace('gespiegelt','')}gilt: ${M.r}. Aus A${cp(x,y)} wird A'<b>${cp(a,b)}</b>.`;
   return Math.random()<.5?P2(`Der Sensor A${cp(x,y)} wird ${M.n}. Welche Koordinaten hat A'?`,[a,b],gp,h):TP(`Der Sensor A wird ${M.n}. Tippe dort, wo A' liegt.`,[a,b],gp,h+solGrid(gp,a,b,"A'"))}
@@ -751,12 +753,13 @@ function mirrorQ(keys){const t=pick(keys),M=MAPS[t];let x,y;do[x,y]=rpt();while(
 const gKS=()=>mirrorQ(['x','y']), gKO=()=>mirrorQ(['o']);
 /* 6 Verschieben */
 function gKV(){const[x,y]=rpt(4);let dx,dy;do{dx=R(-4,4);dy=R(-4,4)}while(!dx&&!dy||Math.abs(x+dx)>5||Math.abs(y+dy)>5);const a=x+dx,b=y+dy,gp={pts:[{x,y,l:'A'}]};
-  const h=`Nach rechts/links ändert sich x, nach oben/unten ändert sich y: x ${dx<0?'−':'+'} ${Math.abs(dx)} = ${fmt(a)}, y ${dy<0?'−':'+'} ${Math.abs(dy)} = ${fmt(b)}. Also A'<b>${cp(a,b)}</b>.`;
-  return Math.random()<.5?P2(`Der Sensor A${cp(x,y)} wird um ${shiftWords(dx,dy)} verschoben. Welche Koordinaten hat A'?`,[a,b],gp,h):TP(`Der Sensor A wird um ${shiftWords(dx,dy)} verschoben. Tippe dort, wo A' liegt.`,[a,b],gp,h+solGrid(gp,a,b,"A'"))}
+  const st=(n,v,d,e)=>d?`${n}: ${fmt(v)} ${d<0?'−':'+'} ${Math.abs(d)} = ${fmt(e)}`:`${n} bleibt ${fmt(v)}`,h=`${shiftWords(dx,dy)[0].toUpperCase()+shiftWords(dx,dy).slice(1)}. ${st('x',x,dx,a)}, ${st('y',y,dy,b)}. Also A'<b>${cp(a,b)}</b>.`;
+  const how=Math.random()<.65?`nach der Regel ${shR(dx,dy)}`:`um ${shiftWords(dx,dy)}`;
+  return Math.random()<.5?P2(`Der Sensor A${cp(x,y)} wird ${how} verschoben. Welche Koordinaten hat A'?`,[a,b],gp,h):TP(`Der Sensor A wird ${how} verschoben. Tippe dort, wo A' liegt.`,[a,b],gp,h+solGrid(gp,a,b,"A'"))}
 /* 7 Figuren abbilden */
 function gKF(){const t=pick(['x','y','o','v']);let tri,img,desc,rule;
   for(;;){const[cx,cy]=[R(-4,3),R(-4,2)];tri=[[cx,cy],[cx+R(1,3),cy+R(-2,2)],[cx+R(-2,2),cy+R(2,3)]];const[[ax,ay],[bx,by],[qx,qy]]=tri;if(Math.abs((bx-ax)*(qy-ay)-(by-ay)*(qx-ax))<2)continue;
-    if(t==='v'){const dx=R(-5,5),dy=R(-5,5);if(!dx&&!dy)continue;img=tri.map(([x,y])=>[x+dx,y+dy]);desc=`um ${shiftWords(dx,dy)} verschoben`;rule=`Jeder Punkt wird gleich verschoben: ${shiftWords(dx,dy)}`}
+    if(t==='v'){const dx=R(-5,5),dy=R(-5,5);if(!dx&&!dy)continue;img=tri.map(([x,y])=>[x+dx,y+dy]);desc=Math.random()<.5?`um ${shiftWords(dx,dy)} verschoben`:`nach der Regel ${shR(dx,dy)} verschoben`;rule=`Jeder Punkt wird gleich verschoben: ${shiftWords(dx,dy)}`}
     else{img=tri.map(MAPS[t].f);desc=MAPS[t].n;rule=MAPS[t].r}
     if([...tri,...img].every(([x,y])=>Math.abs(x)<=5&&Math.abs(y)<=5)&&(t!=='x'||tri.every(p=>p[1]))&&(t!=='y'||tri.every(p=>p[0])))break}
   const L=['A','B','C'],i=R(0,2),[a,b]=img[i],gp={pts:tri.map(([x,y],j)=>({x,y,l:L[j]})),poly:tri,ax:t==='v'?null:t};
@@ -772,6 +775,41 @@ const JN=(q,yes,h,img)=>C(q,yes?'Ja':'Nein',['Ja','Nein'],h,true,img);
 const WD=(q,a,h,alt=[])=>({q,a,k:[],h,s:true,word:true,alt});
 /* D: Zahl mit Dezimalpunkt erlaubt */
 const D=(q,a,k,h,img)=>({q,a:+a.toFixed(6),k:[].concat(k),h,dec:true,img});
+/* ---------- Kapitel 6b: Begriffe, Massstab, ZA ---------- */
+/* Begriffe im Koordinatensystem */
+const KBG=['x-Achse','y-Achse','Ursprung (Nullpunkt)','x-Koordinate','y-Koordinate'];
+function gBeg(){const t=pick([0,0,0,1,1,1,2,3,3]);
+  if(t===0){const a=pick(['x','y','o']),w=KBG['xyo'.indexOf(a)];return C('Wie heisst der orange Teil?',w,KBG.slice(0,3).concat(pick(KBG.slice(3))),{x:'Die <b>x-Achse</b> geht von links nach rechts.',y:'Die <b>y-Achse</b> geht von unten nach oben.',o:'Im <b>Ursprung</b> oder <b>Nullpunkt</b> kreuzen sich die beiden Achsen.'}[a],false,gridSvg({ax:a,nn:true}))}
+  if(t===1){let x,y;do{x=nz(-9,9);y=nz(-9,9)}while(x===y||x===-4);const f=Math.random()<.5,v=f?x:y,w=f?KBG[3]:KBG[4];return C(`Punkt P${cp(x,y)}: Wie heisst die Zahl ${fmt(v)}?`,w,[KBG[3],KBG[4],KBG[0],KBG[1]],`Zuerst steht die x-Koordinate, dann die y-Koordinate. ${fmt(v)} steht an ${f?'erster':'zweiter'} Stelle, also ist es die <b>${w}</b>.`)}
+  if(t===2)return C('Welche Koordinaten hat der Ursprung?',cp(0,0),[cp(1,1),cp(0,1),cp(1,0)],'Im Ursprung kreuzen sich die Achsen. Dort ist x = 0 und y = 0, also <b>(0 | 0)</b>.');
+  const k=pick(['x','y','n']),a=nz(-5,5),b=nz(-5,5),[x,y]=k==='x'?[a,0]:k==='y'?[0,b]:[a,b],w={x:'auf der x-Achse',y:'auf der y-Achse',n:'auf keiner Achse'}[k];
+  return C(`Wo liegt der Punkt P${cp(x,y)}?`,w,['auf der x-Achse','auf der y-Achse','auf keiner Achse','im Ursprung'],{x:'Die y-Koordinate ist 0. Der Punkt liegt weder oben noch unten, also <b>auf der x-Achse</b>.',y:'Die x-Koordinate ist 0. Der Punkt liegt weder links noch rechts, also <b>auf der y-Achse</b>.',n:'Beide Koordinaten sind nicht 0. Der Punkt liegt <b>auf keiner Achse</b>.'}[k],true)}
+/* Zahl als Antwort auf einen Satz, Komma erlaubt */
+const DS=(q,a,h)=>({q,a:+a.toFixed(6),k:[],h,s:true,dec:true});
+/* Massstab 1 : 100 000, von der Karte in die Wirklichkeit */
+function gMst(){const t=pick([0,0,1,2,2,3,3]),M='Karte 1 : 100 000. ',was=pick(['Zwei Dörfer liegen','Zwei Bahnhöfe liegen','Zwei Berggipfel liegen','Zwei Schulhäuser liegen']);
+  if(t===0){let n;do n=R(2,18);while([5,6,8].includes(n));const km=Math.random()<.65;return DS(`${M}${was} auf der Karte ${n} cm auseinander. Wie viele ${km?'Kilometer':'Meter'} sind das in Wirklichkeit?`,km?n:n*1000,`1 cm auf der Karte ist in Wirklichkeit 1 km. ${n} cm sind <b>${n} km</b>${km?'':`, also <b>${fmt(n*1000)} m</b>`}.`)}
+  if(t===1){let n;do n=R(11,98);while(n%10===0);return DS(`${M}${was} auf der Karte ${n/10} cm auseinander. Wie viele Kilometer sind das in Wirklichkeit?`,n/10,`1 cm auf der Karte ist in Wirklichkeit 1 km. ${n/10} cm sind <b>${n/10} km</b>.`)}
+  if(t===2){const n=pick([1,2,4,5,7,8,9]);return DS(`${M}Ein Weg ist auf der Karte ${n} mm lang. Wie viele Meter sind das in Wirklichkeit?`,n*100,`1 mm auf der Karte ist in Wirklichkeit 100 m. ${n} · 100 m = <b>${n*100} m</b>.`)}
+  let n;do n=pick([2,4,5,7,8,9,R(11,79)]);while(n%10===0);return DS(`${M}Ein Weg ist auf der Karte ${n} mm lang. Wie viele Kilometer sind das in Wirklichkeit?`,n/10,`${n} mm = ${n/10} cm. 1 cm auf der Karte ist in Wirklichkeit 1 km, also <b>${n/10} km</b>.`)}
+/* ZA: andere Massstäbe, auch rückwärts. m = Meter pro cm */
+const MSTB=[['10 000',100],['25 000',250],['50 000',500],['200 000',2000],['500 000',5000]];
+function gMstZ(){const[t,m]=pick(MSTB),e=m<1000?`${m} m`:`${m/1000} km`,vor=Math.random()<.5;let n=R(2,12);if(m===100)n=pick([5,10,15,20,25,30]);if(m===250)n=2*R(1,8);const km=n*m/1000;if(t==='25 000'&&n===6||t==='50 000'&&n===20)return gMstZ();
+  const e1=`Massstab 1 : ${t}: 1 cm auf der Karte sind ${t} cm in Wirklichkeit, also <b>${e}</b>. `;
+  return vor?DS(`Karte 1 : ${t}. Ein Weg ist auf der Karte ${n} cm lang. Wie viele Kilometer sind das in Wirklichkeit?`,km,`${e1}${n} · ${e} = ${m<1000?`${fmt(n*m)} m = `:''}<b>${km} km</b>.`)
+    :DS(`Karte 1 : ${t}. Ein Weg ist in Wirklichkeit ${km} km lang. Wie viele Zentimeter sind das auf der Karte?`,n,`${e1}${m<1000?`${km} km = ${fmt(n*m)} m. ${fmt(n*m)} m : ${m} m`:`${km} km : ${e}`} = <b>${n}</b>, also ${n} cm.`)}
+/* ZA: zwei Abbildungen nacheinander, Abbildung erkennen */
+const MAPN={x:'Spiegelung an der x-Achse',y:'Spiegelung an der y-Achse',o:'Spiegelung am Ursprung'};
+function gAbb2(){const t=pick([0,0,0,1,1,1,2]);
+  if(t===2){const[a,b,c]=pick([['x','y','o'],['y','x','o'],['x','o','y'],['o','x','y'],['y','o','x'],['o','y','x']]),N={x:'an der x-Achse',y:'an der y-Achse',o:'am Ursprung'},p=[2,3],p1=MAPS[a].f(p),p2=MAPS[b].f(p1);
+    return C(`Ein Dreieck wird zuerst ${N[a]} gespiegelt, danach ${N[b]}. Welche einzelne Abbildung ergibt das Gleiche?`,MAPN[c],[...Object.values(MAPN),'Verschiebung'],`Probiere es mit einem Punkt: ${cp(...p)} → ${cp(...p1)} → ${cp(...p2)}. Von ${cp(...p)} zu ${cp(...p2)}: ${MAPS[c].r}. Das ist die <b>${MAPN[c]}</b>.`,true)}
+  let dx,dy;do{dx=R(-6,6);dy=R(-6,6)}while(!dx&&!dy);const sh=([x,y])=>[x+dx,y+dy];
+  if(t===0){const m=pick(['x','y','o']),p=[nz(-7,7),nz(-7,7)],zu=Math.random()<.6,f1=zu?MAPS[m].f:sh,f2=zu?sh:MAPS[m].f,p1=f1(p),p2=f2(p1),n1=MAPS[m].n,n2=`nach der Regel ${shR(dx,dy)} verschoben`;
+    return P2(`P${cp(...p)} wird zuerst ${zu?n1:n2}, danach ${zu?n2:n1}. Welche Koordinaten hat der Punkt am Schluss?`,p2,undefined,`Mach einen Schritt nach dem anderen: ${cp(...p)} → ${cp(...p1)} → <b>${cp(...p2)}</b>. Beim Spiegeln gilt: ${MAPS[m].r}.`)}
+  const v=()=>nz(-7,7);let A,B;do{A=[v(),v()];B=[v(),v()]}while(Math.abs(A[0])===Math.abs(B[0])||Math.abs(A[1])===Math.abs(B[1])||Math.abs(A[0])===Math.abs(A[1]));
+  if(Math.random()<.6){const m=pick(['x','y','o']),f=MAPS[m].f;return C(`Aus A${cp(...A)} und B${cp(...B)} werden A'${cp(...f(A))} und B'${cp(...f(B))}. Welche Abbildung war das?`,MAPN[m],[...Object.values(MAPN),'Verschiebung'],`Vergleiche die Koordinaten: ${MAPS[m].r}. Das ist die <b>${MAPN[m]}</b>.`,true)}
+  const d=pick([2,3,4,5,6,8])*sg(),q=Math.random()<.5,g=([x,y])=>q?[x+d,y]:[x,y+d],n=Math.abs(d),w=(q?(d>0?0:1):(d>0?2:3)),D4=['rechts','links','oben','unten'].map(z=>`${n} nach ${z}`);
+  return C(`Aus A${cp(...A)} und B${cp(...B)} werden A'${cp(...g(A))} und B'${cp(...g(B))}. Um wie viel wurde verschoben?`,D4[w],D4,`Nur die ${q?'x':'y'}-Koordinaten ändern sich, und zwar immer um ${d>0?'+':'−'}${n}. Also <b>${D4[w]}</b>.`,true)}
 const SUPC='⁰¹²³⁴⁵⁶⁷⁸⁹',sup=n=>String(n).split('').map(c=>SUPC[c]).join('');
 const nf=n=>fmt(+(+n).toFixed(6));
 
@@ -1843,6 +1881,74 @@ const LK={
     <h3>Die zweite Zahl fehlt: −5 + □ = −12</h3><ol><li>Von −5 zu −12 geht es 7 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−7</b>.</li><li>Probe: −5 + (−7) = −5 − 7 = −12 ✓</li></ol>
     <h3>Die erste Zahl fehlt: □ − (−6) = 2</h3><ol><li>Mach aus zwei Zeichen eines: □ + 6 = 2.</li><li>Rechne rückwärts: 2 − 6 = <b>−4</b>.</li><li>Probe: −4 − (−6) = −4 + 6 = 2 ✓</li></ol>
     <p class="mut"><b>Tipp:</b> Mach immer die Probe. Fast alle Fehler passieren beim Vorzeichen.</p>`,
+  kb:`<h2>Begriffe im Koordinatensystem</h2>
+    <p>Zwei Zahlengeraden stehen <b>rechtwinklig</b> aufeinander. So kannst du jeden Punkt mit zwei Zahlen genau beschreiben.</p>
+    <div class="lfig">${gridSvg({pts:[{x:4,y:-3,l:'P'}]})}</div>
+    <ol><li>Die <b>x-Achse</b> geht von links nach rechts.</li><li>Die <b>y-Achse</b> geht von unten nach oben.</li><li>Im <b>Ursprung</b> oder <b>Nullpunkt</b> kreuzen sich die Achsen. Seine Koordinaten sind (0 | 0).</li></ol>
+    <div class="lex"><b>Beispiel: P (4 | −3)</b><br>4 ist die <b>x-Koordinate</b>: 4 nach rechts<br>−3 ist die <b>y-Koordinate</b>: 3 nach unten</div>
+    <p class="mut"><b>Tipp:</b> Die Achse ist die Linie, die Koordinate ist die Zahl. x kommt immer zuerst, wie im Alphabet.</p>`,
+  ko1:`<h2>Koordinaten ablesen</h2>
+    <h3>So gehst du vor</h3><ol><li>Starte beim Punkt und geh senkrecht zur <b>x-Achse</b>. Dort liest du die erste Zahl ab.</li><li>Geh vom Punkt waagrecht zur <b>y-Achse</b>. Dort liest du die zweite Zahl ab.</li><li>Schreibe beide in eine Klammer: (x | y).</li></ol>
+    <div class="lfig">${gridSvg({pts:[{x:-3,y:4,l:'A'},{x:2,y:0,l:'B'}]})}</div>
+    <div class="lex"><b>A</b> liegt 3 nach links und 4 nach oben: <b>A (−3 | 4)</b><br><b>B</b> liegt auf der x-Achse. Nach oben oder unten geht es nicht: <b>B (2 | 0)</b></div>
+    <p class="mut"><b>Achtung:</b> (−3 | 4) und (4 | −3) sind zwei verschiedene Punkte.</p>`,
+  ko2:`<h2>Punkte einzeichnen</h2>
+    <h3>So gehst du vor</h3><ol><li>Starte im <b>Ursprung</b>.</li><li>Zuerst die <b>x-Koordinate</b>: plus nach rechts, minus nach links.</li><li>Dann die <b>y-Koordinate</b>: plus nach oben, minus nach unten.</li></ol>
+    <div class="lfig">${gridSvg({pts:[{x:-2,y:-4,l:'S'}],open:[[0,0],[-2,0],[-2,-4]]})}</div>
+    <div class="lex"><b>Beispiel: S (−2 | −4)</b><br>2 nach links, dann 4 nach unten</div>
+    <p class="mut"><b>Tipp:</b> Eine 0 heisst: In diese Richtung bleibst du stehen. (0 | 4) liegt auf der y-Achse.</p>`,
+  ko3:`<h2>Punkte zwischen den Linien</h2>
+    <p>Ein Punkt muss nicht auf einer Linie liegen. In der Mitte zwischen 3 und 4 liegt <b>3.5</b>, in der Mitte zwischen −3 und −4 liegt <b>−3.5</b>.</p>
+    <div class="lfig">${gridSvg({pts:[{x:3.5,y:-2,l:'A'},{x:-1.5,y:2.5,l:'B'}]})}</div>
+    <div class="lex"><b>A (3.5 | −2)</b>: Nur x liegt zwischen zwei Linien.<br><b>B (−1.5 | 2.5)</b>: Beide Koordinaten liegen dazwischen.</div>
+    <h3>So gehst du vor</h3><ol><li>Zwischen welchen zwei Zahlen liegt der Punkt?</li><li>Bei negativen Zahlen zählst du von der Null <b>weg</b>: −1.5 liegt zwischen −1 und −2.</li></ol>
+    <p class="mut"><b>Tipp:</b> Ist 1 Einheit genau 1 cm lang, kannst du auf dem Papier mit dem Massstab messen, zum Beispiel 2.7.</p>`,
+  ko4:`<h2>Spiegeln an den Achsen</h2>
+    <p>Der Bildpunkt ist <b>gleich weit</b> von der Achse entfernt, aber auf der anderen Seite.</p>
+    <div class="lfig">${gridSvg({ax:'x',pts:[{x:-3,y:4,l:'A'},{x:-3,y:-4,l:"A'",ok:true}],seg:[[-3,4],[-3,-4]]})}</div>
+    <div class="lex"><b>An der x-Achse:</b> A (−3 | 4) wird A' (−3 | −4)<br>x bleibt gleich, <b>y wechselt das Vorzeichen</b>.</div>
+    <div class="lfig">${gridSvg({ax:'y',pts:[{x:-3,y:4,l:'A'},{x:3,y:4,l:"A'",ok:true}],seg:[[-3,4],[3,4]]})}</div>
+    <div class="lex"><b>An der y-Achse:</b> A (−3 | 4) wird A' (3 | 4)<br>y bleibt gleich, <b>x wechselt das Vorzeichen</b>.</div>
+    <p class="mut"><b>Tipp:</b> Die Koordinate, die im Namen der Achse steht, bleibt gleich. An der x-Achse bleibt x.</p>`,
+  ko5:`<h2>Spiegeln am Ursprung</h2>
+    <p>Du gehst vom Punkt gerade durch den Ursprung und auf der anderen Seite <b>gleich weit</b> weiter.</p>
+    <div class="lfig">${gridSvg({ax:'o',pts:[{x:-3,y:4,l:'A'},{x:3,y:-4,l:"A'",ok:true}],seg:[[-3,4],[3,-4]]})}</div>
+    <div class="lex">A (−3 | 4) wird A' (3 | −4)<br><b>Beide Koordinaten wechseln das Vorzeichen.</b></div>
+    <h3>Vergleich</h3><div class="lex">an der x-Achse: nur <b>y</b> wechselt<br>an der y-Achse: nur <b>x</b> wechselt<br>am Ursprung: <b>beide</b> wechseln</div>
+    <p class="mut"><b>Tipp:</b> Das Vorzeichen wechseln heisst: Du nimmst die Gegenzahl. Die 0 bleibt 0.</p>`,
+  ko6:`<h2>Verschieben mit einer Regel</h2>
+    <p>Beim Verschieben bewegen sich alle Punkte <b>gleich weit in die gleiche Richtung</b>. Die Regel sagt, was du mit x und y rechnest.</p>
+    <div class="lex"><b>Regel (x + 4 | y − 6)</b><br>x + 4: <b>4 nach rechts</b><br>y − 6: <b>6 nach unten</b></div>
+    <h3>So gehst du vor</h3><ol><li>Setze die x-Koordinate ein und rechne.</li><li>Setze die y-Koordinate ein und rechne.</li></ol>
+    <div class="lfig">${gridSvg({pts:[{x:-3,y:4,l:'A'},{x:1,y:-2,l:"A'",ok:true}],open:[[-3,4],[1,4],[1,-2]]})}</div>
+    <div class="lex"><b>Beispiel: A (−3 | 4)</b><br>x: −3 + 4 = 1<br>y: 4 − 6 = −2<br><b>A' (1 | −2)</b></div>
+    <p class="mut"><b>Tipp:</b> x bewegt nach rechts (+) oder links (−), y nach oben (+) oder unten (−). Steht nur x in der Regel, bleibt x gleich.</p>`,
+  ko7:`<h2>Ganze Figuren abbilden</h2>
+    <p>Du bildest jede <b>Ecke</b> einzeln ab und verbindest die neuen Ecken. Die Figur bleibt gleich gross.</p>
+    <div class="lfig">${gridSvg({ax:'y',poly:[[-4,3],[-1,3],[-3,-2]],poly2:[[-4,3],[-1,3],[-3,-2]].map(([x,y])=>[-x,y]),pts:[{x:-4,y:3,l:'A'},{x:-1,y:3,l:'B'},{x:-3,y:-2,l:'C'},{x:4,y:3,l:"A'",ok:true},{x:1,y:3,l:"B'",ok:true},{x:3,y:-2,l:"C'",ok:true}]})}</div>
+    <div class="lex"><b>Beispiel: Spiegelung an der y-Achse</b><br>A (−4 | 3) wird A' (4 | 3)<br>B (−1 | 3) wird B' (1 | 3)<br>C (−3 | −2) wird C' (3 | −2)</div>
+    <h3>So gehst du vor</h3><ol><li>Schreibe die Koordinaten der Ecken auf.</li><li>Wende die Regel auf jede Ecke an.</li><li>Zeichne die neuen Ecken ein und verbinde sie.</li></ol>
+    <p class="mut"><b>Kontrolle:</b> Sieht die neue Figur gleich gross aus? Wenn nicht, ist eine Ecke falsch.</p>`,
+  km:`<h2>Massstab 1 : 100 000</h2>
+    <p>1 : 100 000 heisst: In Wirklichkeit ist alles <b>100 000-mal so gross</b> wie auf der Karte.</p>
+    <div class="lex"><b>1 cm auf der Karte</b><br>1 cm · 100 000 = 100 000 cm = 1000 m = <b>1 km</b></div>
+    <div class="lex"><b>1 mm auf der Karte</b><br>ein Zehntel davon: <b>100 m</b> oder 0.1 km</div>
+    <h3>So gehst du vor</h3><ol><li>Miss die Distanz auf der Karte.</li><li>Zentimeter werden direkt zu Kilometern.</li><li>Millimeter: mal 100, dann hast du Meter.</li></ol>
+    <div class="lex"><b>Beispiel: 11 cm</b> sind in Wirklichkeit <b>11 km</b>.<br><b>Beispiel: 7 mm</b> sind 7 · 100 m = <b>700 m</b> oder 0.7 km.<br><b>Beispiel: 4.6 cm</b> sind <b>4.6 km</b>.</div>
+    <p class="mut"><b>Tipp:</b> Die Luftlinie ist die gerade Strecke zwischen zwei Orten. Der Weg auf der Strasse ist länger.</p>`,
+  kw:`<h2>Zwei Abbildungen und Abbildungen erkennen</h2>
+    <h3>Zwei Abbildungen nacheinander</h3><ol><li>Mach die erste Abbildung und schreibe den neuen Punkt auf.</li><li>Mach mit dem <b>neuen</b> Punkt weiter.</li></ol>
+    <div class="lex"><b>Beispiel: P (5 | −1)</b><br>zuerst an der x-Achse spiegeln: P' (5 | 1)<br>dann verschieben nach der Regel (x − 7 | y + 2): <b>P'' (−2 | 3)</b></div>
+    <h3>Welche Abbildung war es?</h3><div class="lex">Nur x wechselt das Vorzeichen: Spiegelung an der <b>y-Achse</b><br>Nur y wechselt das Vorzeichen: Spiegelung an der <b>x-Achse</b><br>Beide wechseln: Spiegelung am <b>Ursprung</b><br>Bei allen Punkten kommt gleich viel dazu oder weg: <b>Verschiebung</b></div>
+    <p class="mut"><b>Tipp:</b> Prüfe immer mit zwei Punkten. Bei einem einzigen Punkt passen oft mehrere Abbildungen.</p>`,
+  kn:`<h2>Andere Massstäbe</h2>
+    <p>Überlege immer zuerst, wie viel <b>1 cm auf der Karte</b> in Wirklichkeit ist. Streiche zwei Nullen, dann hast du Meter.</p>
+    <div class="lex">1 : 25 000 &nbsp; 1 cm = 250 m<br>1 : 50 000 &nbsp; 1 cm = 500 m<br>1 : 200 000 &nbsp; 1 cm = 2000 m = 2 km</div>
+    <h3>Von der Karte zur Wirklichkeit: mal</h3>
+    <div class="lex"><b>Beispiel: 1 : 50 000, 7 cm auf der Karte</b><br>7 · 500 m = 3500 m = <b>3.5 km</b></div>
+    <h3>Von der Wirklichkeit zur Karte: geteilt</h3>
+    <div class="lex"><b>Beispiel: 1 : 25 000, 2 km in Wirklichkeit</b><br>2 km = 2000 m<br>2000 m : 250 m = 8, also <b>8 cm</b></div>
+    <p class="mut"><b>Tipp:</b> Rechne beim Teilen beide Zahlen in Metern.</p>`,
   tv:`<h2>Teiler und Vielfache</h2>
     <p><b>Teiler:</b> 3 ist ein Teiler von 12, weil 12 : 3 = 4 ohne Rest aufgeht. 5 ist kein Teiler von 12, weil 12 : 5 nicht aufgeht.</p>
     <div class="lex"><b>Alle Teiler von 12 finden</b><br>Suche Malrechnungen, die 12 ergeben: 1 · 12, 2 · 6, 3 · 4.<br>Die Teiler von 12 sind also: <b>1, 2, 3, 4, 6, 12</b>.</div>
@@ -2175,6 +2281,7 @@ function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textConte
 let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
+const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
 
@@ -2307,15 +2414,19 @@ const AREAS=[
     {id:'z-l', t:'ZA: Die fehlende Zahl',        za:true,len:6,lk:LK.zl,g:gFehlt},
     {id:'z-ex',t:'Abschlussprüfung 6a, 10 Aufgaben',len:10,ex:true,of:Z6A,g:()=>Math.random()<.25?gVZ():exam('ganz',Z6A)()}, /* Terme ausrechnen kommt öfter vor */
   ]},
-  {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',len:6,levels:[
-    {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  g:gKA},
-    {id:'k-2', t:'Sensoren setzen',              g:gKE},
-    {id:'k-3', t:'Zwischen den Linien: (2.5 | −1)',g:gKH},
-    {id:'k-4', t:'Spiegeln an den Achsen',       g:gKS},
-    {id:'k-5', t:'Spiegeln am Ursprung',         g:gKO},
-    {id:'k-6', t:'Verschieben',                  g:gKV},
-    {id:'k-7', t:'Figuren abbilden',             g:gKF},
-    {id:'k-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koord')},
+  {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',len:6,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6b), 21.12.2026: neu k-b, k-m, ZA k-w und k-n */
+    {id:'k-b', t:'Begriffe im Koordinatensystem', lk:LK.kb,g:gBeg},
+    {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  lk:LK.ko1,g:gKA},
+    {id:'k-2', t:'Sensoren setzen',              lk:LK.ko2,g:gKE},
+    {id:'k-3', t:'Zwischen den Linien: (2.5 | −1)',lk:LK.ko3,g:gKH},
+    {id:'k-4', t:'Spiegeln an den Achsen',       len:8,lk:LK.ko4,g:gKS},
+    {id:'k-5', t:'Spiegeln am Ursprung',         lk:LK.ko5,g:gKO},
+    {id:'k-6', t:'Verschieben: (x + 3 | y − 2)', len:8,lk:LK.ko6,g:gKV},
+    {id:'k-7', t:'Figuren abbilden',             lk:LK.ko7,g:gKF},
+    {id:'k-m', t:'Massstab 1 : 100 000',         len:8,lk:LK.km,g:gMst},
+    {id:'k-w', t:'ZA: Zwei Abbildungen, Abbildung erkennen',za:true,lk:LK.kw,g:gAbb2},
+    {id:'k-n', t:'ZA: Andere Massstäbe',         za:true,lk:LK.kn,g:gMstZ},
+    {id:'k-ex',t:'Abschlussprüfung 6b, 10 Aufgaben',len:10,ex:true,of:K6B,g:exam('koord',K6B)},
   ]},
   {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',after:true,pre:'PLUSMINUS',neg:true,levels:[
     {id:'z-8', t:'Mal und geteilt: −6 · 7',      g:gMD},
@@ -2945,12 +3056,16 @@ const GOALS=[
     ['s','ZA: Ich kann schwierige Zahlenfolgen weiterführen, bei denen Vorzeichen oder Schritte wechseln.',['z-f']],
     ['s','ZA: Ich kann in einem Konto-Protokoll oder Term die fehlende Zahl finden, z.B. −2 + □ = −5.',['z-l']]]},
   {k:'6b',n:'Koordinaten',z:[
-    ['t','Ich kenne die Bezeichnungen beim Koordinatensystem und kann ein Koordinatensystem korrekt zeichnen.',['k-1','k-4','k-5'],'Die Bezeichnungen kommen vor, zeichnen nicht.'],
-    ['s','Ich kann Punkte aus dem Koordinatensystem herauslesen und einzeichnen (ganzzahlige und nicht ganzzahlige Koordinaten).',['k-1','k-2','k-3']],
-    ['s','Ich kann an einfachen Figuren Kongruenzabbildungen im Koordinatensystem durchführen und kenne die Auswirkungen auf die Koordinaten.',['k-4','k-5','k-6','k-7']],
-    ['u','Ich kann die Koordinaten einer Figur bestimmen, die durch Terme mit einer Variablen beschrieben sind.',[],'Bewusst weggelassen.'],
-    ['u','Ich kann Distanzen in Wirklichkeit aus der Distanz auf der Karte und dem Massstab bestimmen.',[],'Mit echten Karten.'],
-    ['u','Ich kann die Koordinaten von Objekten aus Karten im Massstab 1 : 100 000 herauslesen und Punkte einzeichnen.',[],'Mit echten Karten.']]},
+    ['s','Ich kann die Begriffe im Koordinatensystem zeigen und benennen (x-Achse, y-Achse, Ursprung oder Nullpunkt, x-Koordinate, y-Koordinate).',['k-b']],
+    ['u','Ich kann ein Koordinatensystem korrekt zeichnen.',[],'Auf Papier: AH 3.2a und Theorieblatt.'],
+    ['s','Ich kann Punkte ablesen und einzeichnen, auch solche wie (−2.5 | 1.5).',['k-1','k-2','k-3']],
+    ['t','Ich kann Figuren an der x-Achse, an der y-Achse und am Ursprung spiegeln.',['k-4','k-5','k-7'],'Einzelne Punkte und Ecken ja, die ganze Figur zeichnen nein.'],
+    ['s','Ich kann ohne Zeichnung sagen, wie sich die Koordinaten beim Spiegeln ändern.',['k-4','k-5']],
+    ['t','Ich kann Figuren nach einer Regel wie (x + 3 | y − 2) verschieben und die neuen Koordinaten angeben.',['k-6','k-7'],'Einzelne Punkte und Ecken ja, die ganze Figur zeichnen nein.'],
+    ['s','Ich kann aus der Distanz auf der Karte und dem Massstab die Distanz in Wirklichkeit berechnen.',['k-m']],
+    ['u','Ich kann auf einer Karte 1 : 100 000 Koordinaten auf 100 m genau ablesen und Punkte einzeichnen.',[],'Mit echten Karten.'],
+    ['s','ZA: Ich kann zwei Abbildungen nacheinander ausführen und erkennen, welche Abbildung gemacht wurde.',['k-w']],
+    ['s','ZA: Ich kann mit anderen Massstäben und auch rückwärts rechnen (Wirklichkeit → Karte).',['k-n']]]},
   {k:'6c',n:'Grundoperationen mit ganzen Zahlen',z:[
     ['s','Ich kann im Zahlenraum von ungefähr −1000 bis 1000 alle Grundoperationen mit ganzen Zahlen korrekt ausführen.',['z-8','z-10']],
     ['s','Ich kann Potenzen mit ganzzahliger Basis ausrechnen.',['z-9']]]},
@@ -3034,7 +3149,7 @@ const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']]
 /* Was bei teilweisen Zielen im Spiel fehlt */
 const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
-  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.1':'ein Koordinatensystem zeichnen',
+  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
