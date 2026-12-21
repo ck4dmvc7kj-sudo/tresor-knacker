@@ -272,7 +272,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle weiteren Kapitel, nichts davon umbauen:
 - **Vorgehen** (so hat es bei Kapitel 4 funktioniert, die Lehrperson will es überall gleich):
   1. Lernziele, Lehrmittel-Aufgaben, bestehende Tresore und alte Prüfung lesen. Übersicht als Tabelle: Lernziel, Tresor, AH, TB, Prüfung. Lücken und Vorschläge zeigen, sie entscheidet.
-  2. Punkt für Punkt: Lernziele, Lernplan, Partnerauftrag, Tresore, Theorieblatt, Ablauf, GoodNotes, Prüfung. Teilkapitel a ganz fertig, dann b. Offene Fragen gebündelt stellen. «Wenn du nicht sicher bist, frage nach.»
+  2. Punkt für Punkt, **immer zuerst die Lernziele, dann die Prüfung** (Wunsch der Lehrperson, 21.12.2026: zuerst wissen, was unterrichtet wird und wie das Ziel aussieht), erst danach Lernplan, Partnerauftrag, Tresore, Theorieblatt, Ablauf, GoodNotes. Lernziele und Prüfung dürfen angepasst werden, müssen aber vor allem **zum Lehrmittel passen**. Teilkapitel a ganz fertig, dann b. Offene Fragen gebündelt stellen. «Wenn du nicht sicher bist, frage nach.»
   3. Jedes Teilkapitel: ca. 7 Blöcke im eigenen Tempo, 3 Treffpunkte einzeln bei ihr, ein Auftrag zu zweit, Spalten Verstehen/Pflicht/Wahl und Zusatz (ZA)/Selbstcheck, Block 7 mit Abschlussprüfung im Spiel, Selbstcheck und Rückblick, danach Prüfung (45 Minuten).
   4. Im Spiel: eigener Code, Tresore in der Reihenfolge des Unterrichts mit Lernkarte, eigene Abschlussprüfung pro Teilkapitel, ZA-Tresore am Schluss.
   5. Jede Aufgabe muss eindeutig sein: selbst lösen und überlegen, wie man sie anders verstehen könnte. Alle Seiten als Bild anschauen, bevor sie abgelegt werden.
@@ -285,6 +285,12 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **GoodNotes-PDF, Reihenfolge:** Lernziele, Start mit dem Tresor-Knacker (Code), Unser Plan, Lernplan (2 Seiten), dann pro Block ein Titelblatt und die Seiten, am Schluss Titelblatt «Lösungen» und Lösungen. Dazu eine eigene Datei `4a_Kapitel_L.pdf` für die Lernenden: die ersten fünf Seiten, Titelblatt «Lösungen», Lösungen.
 - **Ablauf:** knapp. Bei «Bereitlegen» nur Material (Theorieblätter und Lösungen nicht bei jedem Block aufzählen, Lösungen sind auf GoodNotes), «Achtung» höchstens ein kurzer Satz.
 - Kapitel kopiert die Lehrperson selbst in den Ordner. Nur dort umordnen, die alten Ordner daneben nicht anfassen.
+
+## 4x. Kapitel 6a (begonnen am 21.12.2026)
+
+- Unterlagen gelesen (Lernziele, TB, AH, AB, alte Prüfung, GoodNotes, Grobkonzept). **Zeit: 11 bis 13 Lektionen** (Entscheid der Lehrperson), nicht 7 wie bei Kapitel 4.
+- Lücken: `z-6` (−17 − (−27)) steht im Stockwerk 6c, gehört aber zu 6a; kein Tresor von 6a hat eine Lernkarte; Tresor 2 ohne Rückwärtsaufgaben und Terme zuordnen; alte Prüfung ohne Diagramme und ohne ZA. Begriffe: «Operationszeichen» (nicht Rechenzeichen) und «Zahlengerade».
+- Stand: Lernziele vorgeschlagen, Entscheid offen. Danach die Prüfung, dann der Rest.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
