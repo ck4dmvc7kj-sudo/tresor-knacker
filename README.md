@@ -33,7 +33,7 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 | ggT, kgV, Primfaktoren (2c) | Variablen 1 |
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
 | Grundstücke: Aren und Hektaren (3c: m², a, ha, km², Grundstücke) | Flächen und Volumen |
-| Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen |
+| Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Ansichten) | Flächen und Volumen, oder mit eigenem Code |
 | Gleichungen (8b: Lösung prüfen, Umformungen, Gleichungen lösen, Textgleichungen) | Variablen 2: Terme |
 
 Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und die Ansicht «Lernziele»: alle Lernziele nach Kapiteln mit Stand (im Spiel, teilweise, im Unterricht, noch offen), Tresoren zum Anklicken, Filter und Druck. In der Vorschau steht bei jedem Tresor die Nummer des Lernziels. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.

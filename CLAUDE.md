@@ -245,10 +245,17 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - `p-po`: ca. 30 % Vergleichen > < = (`gPotV`, z.B. 9² mit 9 · 2, 2⁵ mit 5², 3 + 3 + 3 mit 3³). `p-5`: ca. 25 % mehrere oder verschachtelte Klammern (`gKlM`). `m-5`: hekto dazu, «centi» statt «zenti» (Wunsch der Lehrperson). `f-4`: auch dm³ → dl, hl ↔ dm³, m³ → hl.
 - **Bewusst nicht:** Rückwärtsrechnen bei 2b (Sack B → Sack A), 3a ganz (Brüche aus Diagrammen), verschiedene Masseinheiten in einer Aufgabe (2 m und 1.5 dm), Codes über 9, Schätzen und Einheit wählen.
 
+## 4v. Kapitel 4 neu geplant, eigener Code für die Werkstatt (21.12.2026)
+
+- Die Lehrperson plant Kapitel 4 exemplarisch von Grund auf neu (selbstorganisiert, mit Themenbuch, Arbeitsheft und Tresor-Knacker), zuerst 4a fertig, dann 4b. Je ca. 7 Lektionen, Prüfungen extra. Mischform: gemeinsamer Einstieg und Gruppenauftrag mit Klettwürfeln, dazwischen Lernplan. Jedes Kind hat ein iPad; die Klasse kennt das Spiel noch nicht.
+- **Werkstatt hat einen eigenen Code** (`pre:'WERK'` am Modul `werk`), den die Lernenden am Anfang eintippen. Sie öffnet sich weiterhin auch mit `flvo`. Der Code gilt erst, wenn die Lehrperson die neue CONFIG-Zeile geschickt hat.
+- **Neue Lernziele 4a:** 1 Ecken, Kanten, Flächen zeigen und zählen; 2 Grund-, Deck- und Seitenflächen unterscheiden; 3 Körper genau benennen (Bild, Netz, einzelne Flächen; «Dreiecksprisma», nicht «Prisma»); 4 Würfelnetz ja/nein mit Begründung; 5 Kanten, die zusammenkommen; 6 Klebelaschen zählen und einzeichnen; 7 Netz skizzieren (ganz klein halten); 8 Netz genau zeichnen (freiwillig, nicht in der Prüfung). `GOALS` erst nachführen, wenn 4a und 4b definitiv sind; dabei berichtigen: Teilflächen kommen in `w-2` nicht vor.
+- **Klebelaschen nicht ins Spiel**, weil sie im Arbeitsheft geübt werden.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
-- Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code.
+- Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code (Ausnahme: Werkstatt, siehe 4v).
 - Neu geöffnete Module: Ergebnis zeigt «Neues Weiterbildungsmodul» und den Knopf «Zur Weiterbildung», die Zentrale hat in der Leiste «Neu», das Modul ein «Neu»-Schild, bis die Zentrale angezeigt wurde (`P.seenM`).
 - Übersicht (`modStat`): In der Gebäude-Leiste steht bei der Zentrale «Erledigt · N Module offen», solange geöffnete Module nicht fertig sind; unter «Weiterbildung» stehen abgeschlossen / offen / noch gesperrt.
 - Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z5` (Grundstücke), `b-z4`, `b-z1` (Symmetrie).

@@ -2035,7 +2035,7 @@ const AREAS=[
     {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
     {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
-  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',len:6,levels:[
+  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
     {id:'w-k',t:'Netz: Welche Kanten treffen sich?',nb:true,lk:LK.nk,g:gKanten},
     {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
@@ -2164,7 +2164,7 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.find(L=>L.ex);return ls.length>0&&(ex&&(P.stars[ex.id]||0)>=1||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht, auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
-   Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with». Der Code öffnet ein Stockwerk früher. */
+   Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with», mit «pre» auch über einen eigenen Code (Werkstatt). Der Code öffnet ein Stockwerk früher. */
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
 const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||areaOpen(P,ai(A.with)); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with) */
@@ -2415,7 +2415,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk kommt in der 2. Sek dazu.</p>`;
-    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
+    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}${A.pre?' Mit dem Code deiner Lehrperson geht es früher.':''}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra&&!A.pre?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else{const nx=!A.extra||n?nextIn(P,a):null;body=`<div class="tiles">${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<div class="tw"><button class="tile${L===nx?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${un||!L.ex||A.seq?starsHtml(s):'<small class="mut">Zuerst alle Tresore knacken</small>'}</button>${L===nx?'<i class="nxt">Als Nächstes</i>':''}${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`}
     return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
@@ -2460,7 +2460,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   const h=codeHash(c),a=AREAS.findIndex(A=>A.pre&&CONFIG.codes[A.id]===h);
   if(a<0){sBad();dlg({t:`Der Code «${c}» passt zu keinem Stockwerk. Prüfe die Schreibweise.`});return}
   const A=AREAS[a];
-  if(areaOpen(P,a)){dlg({t:`Das Stockwerk «${A.n}» ist für dich schon offen.`});return}
+  if(areaOpen(P,a)){dlg({t:`${A.extra?'Das Modul':'Das Stockwerk'} «${A.n}» ist für dich schon offen.`});return}
   P.areas.push(A.id);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
   dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}».`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
