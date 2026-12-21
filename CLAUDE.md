@@ -230,7 +230,8 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4t. Tresore offen, Lernziel-Übersicht für Lernende (20.12.2026)
 
-- **Im Stockwerk sind alle Tresore sofort offen**, sobald das Stockwerk offen ist (`unlocked`). Grund: Im Unterricht wird gezielt an einem Thema gearbeitet. Ausnahmen: im 1×1 (`grund`, `seq:true`) streng der Reihe nach (Wunsch der Lehrperson), und die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. Das ersetzt die Regel «nur der Reihe nach» in Abschnitt 5.
+- **Im Stockwerk sind alle Tresore sofort offen**, sobald das Stockwerk offen ist (`unlocked`). Grund: Im Unterricht wird gezielt an einem Thema gearbeitet. Ausnahmen: im 1×1 (`grund`, `seq:true`) zuerst die Einstufung, danach alle Tresore offen (Wunsch der Lehrperson, 21.12.2026, vorher der Reihe nach), und die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. Das ersetzt die Regel «nur der Reihe nach» in Abschnitt 5.
+- **Einstufung** (`placeTile`): erste Kachel im 1×1, kein Tresor in `levels` (die Nummern bleiben). Solange `P.placed` fehlt, ist das 1×1 zu; Werkstatt, 2a und Symmetrie gehen trotzdem. Bestandene Gruppen geben weiterhin 1 Stern. Sie lässt sich wiederholen (dann nur 1 Erfahrung pro Aufgabe, keine Goldbarren). So können schnelle Lernende selbstständig an den Grundlagen arbeiten.
 - `pvs` (2a) ist von Anfang an offen (`open:true`), weil das 1×1 das ganze Jahr über geübt wird und `pvs` keinen Code hat. Stockwerke öffnen sich sonst weiterhin der Reihe nach oder mit Code.
 - Markierung «Als Nächstes» pro Stockwerk (`nextIn`); der Knopf «Weiter» bleibt im zuletzt gespielten Stockwerk (`P.last`).
 - **Reiter «Lernziele»** (`renderGoals`): Lernziele im Wortlaut der Lehrperson (gleich wie auf dem Lernzielblatt), drei Stufen `GLV`: Noch üben (0–1 Stern), Schon gut (2), Sitzt (3). Der schwächste Tresor zählt, freiwillige nur, wenn es keine anderen gibt (`gCount`). Nicht gespielt = keine Farbe.

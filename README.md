@@ -20,7 +20,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a) | nach dem Baubüro oder mit Code |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b) | nach «Variablen 2: Terme» oder mit Code |
 
-In einem offenen Stockwerk sind alle Tresore offen. Nur beim 1×1 geht es der Reihe nach, und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
+In einem offenen Stockwerk sind alle Tresore offen. Beim 1×1 kommt zuerst die Einstufung (erste Kachel), und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
 
 Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müssen, was schon gut geht und was sitzt, mit den passenden Tresoren und Lernkarten.
 
@@ -38,7 +38,7 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 
 Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und die Ansicht «Lernziele»: alle Lernziele nach Kapiteln mit Stand (im Spiel, teilweise, im Unterricht, noch offen), Tresoren zum Anklicken, Filter und Druck. In der Vorschau steht bei jedem Tresor die Nummer des Lernziels. Lernkarten mit Theorie im Baubüro (alle Tresore) und in den Modulen Teiler, ggT/kgV/Primfaktoren, Prozente, Grundstücke, Werkstatt (Körper erkennen; Ecken, Kanten, Flächen) und Gleichungen. Tresore mit Lernkarte haben auf der Karte ein Buch-Symbol, das die Lernkarte direkt öffnet.
 
-Dazu: Einstufung beim ersten Start, Sterne, Titel pro Auftrag, Erfahrung und Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Reiter «1×1» mit Tafel, Wartung und Blitzrunde (60 Sekunden reines 1×1).
+Dazu: Einstufung als erste Kachel beim 1×1, Sterne, Titel pro Auftrag, Erfahrung und Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Reiter «1×1» mit Tafel, Wartung und Blitzrunde (60 Sekunden reines 1×1).
 
 ## Lehrerbereich und Codes
 
