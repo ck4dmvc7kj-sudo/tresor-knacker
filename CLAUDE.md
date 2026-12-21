@@ -248,7 +248,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4v. Kapitel 4 neu geplant, eigener Code für die Werkstatt (21.12.2026)
 
 - Die Lehrperson plant Kapitel 4 exemplarisch von Grund auf neu (selbstorganisiert, mit Themenbuch, Arbeitsheft und Tresor-Knacker), zuerst 4a fertig, dann 4b. Je ca. 7 Lektionen, Prüfungen extra. Mischform: gemeinsamer Einstieg und Gruppenauftrag mit Klettwürfeln, dazwischen Lernplan. Jedes Kind hat ein iPad; die Klasse kennt das Spiel noch nicht.
-- **Werkstatt hat einen eigenen Code** (`pre:'WERK'` am Modul `werk`), den die Lernenden am Anfang eintippen. Sie öffnet sich weiterhin auch mit `flvo`. Der Code gilt erst, wenn die Lehrperson die neue CONFIG-Zeile geschickt hat.
+- **Werkstatt hat einen eigenen Code** (`pre:'WERK'` am Modul `werk`), den die Lernenden am Anfang eintippen. Sie öffnet sich weiterhin auch mit `flvo`. Prüfsumme seit 21.12.2026 in CONFIG.
 - **Neue Lernziele 4a:** 1 Ecken, Kanten, Flächen zeigen und zählen; 2 Grund-, Deck- und Seitenflächen unterscheiden; 3 Körper genau benennen (Bild, Netz, einzelne Flächen; «Dreiecksprisma», nicht «Prisma»); 4 Würfelnetz ja/nein mit Begründung; 5 Kanten, die zusammenkommen; 6 Klebelaschen zählen und einzeichnen; 7 Netz skizzieren (ganz klein halten); 8 Netz genau zeichnen (freiwillig, nicht in der Prüfung). `GOALS` erst nachführen, wenn 4a und 4b definitiv sind; dabei berichtigen: Teilflächen kommen in `w-2` nicht vor.
 - **Klebelaschen nicht ins Spiel**, weil sie im Arbeitsheft geübt werden.
 
