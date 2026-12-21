@@ -614,18 +614,18 @@ function gEig(){const t=R(0,2);
   const a=nz(-20,6);
   if(t===1)return S(`Welches ist die grösste ganze Zahl, die kleiner als ${fmt(a)} ist?`,a-1,[],`Gleich links von ${fmt(a)} liegt <b>${fmt(a-1)}</b>.`+nline(null,null,[a-1]))
   return S(`Welches ist die kleinste ganze Zahl, die grösser als ${fmt(a)} ist?`,a+1,[],`Gleich rechts von ${fmt(a)} liegt <b>${fmt(a+1)}</b>.`+nline(null,null,[a+1]))}
-/* 5 Zahlenfolgen über den Nullpunkt (LZ 6, AH 3.1a–f): immer gleicher Schritt −11, −4, 3 … oder regelmässig wachsender Schritt 19, 16, 12, 7 … */
+/* 5 Zahlenfolgen über den Nullpunkt (LZ 6, AH III 3.1): immer gleicher Schritt −11, −4, 3 … Andere Muster nur in der ZA (gFolgeZ) */
 const stp=d=>`${d>0?'+':'−'}${Math.abs(d)}`;
 const seqOf=(s0,ds)=>ds.reduce((f,d)=>[...f,f[f.length-1]+d],[s0]);
 const seqQ=(f,h)=>Q(`${f.slice(0,-1).map(fmt).join(',  ')},  □`,f[f.length-1],[],h);
 const seq0=f=>Math.min(...f)<0&&Math.max(...f)>0;
-function gFolge(){let f;
-  if(Math.random()<.65){const d=R(2,9)*sg();do f=seqOf(R(-40,40),[d,d,d,d]);while(!seq0(f.slice(0,4)));
-    return seqQ(f,`Muster: immer ${stp(d)}. Also ${fmt(f[3])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[4])}</b>.`)}
-  const g=sg(),d0=R(1,4),ds=[0,1,2,3].map(i=>g*(d0+i));do f=seqOf(R(-22,22),ds);while(!seq0(f));
+function gFolge(){let f;const d=R(2,9)*sg();do f=seqOf(R(-40,40),[d,d,d,d]);while(!seq0(f));
+  return seqQ(f,`Muster: immer ${stp(d)}. Also ${fmt(f[3])} ${d>0?'+':'−'} ${Math.abs(d)} = <b>${fmt(f[4])}</b>.`)}
+/* Schritt wächst regelmässig: 19, 16, 12, 7 … (nur ZA) */
+function gFolgeW(){let f;const g=sg(),d0=R(1,4),ds=[0,1,2,3].map(i=>g*(d0+i));do f=seqOf(R(-22,22),ds);while(!seq0(f));
   return seqQ(f,`Muster: Der Schritt wird jedes Mal um 1 grösser: ${ds.map(stp).join(', ')}. Also ${fmt(f[3])} ${g>0?'+':'−'} ${d0+3} = <b>${fmt(f[4])}</b>.`)}
-/* ZA Schwierige Folgen (AH 3.1g–m): Vorzeichen wechseln, zwei Schritte im Wechsel, Schritte werden kleiner */
-function gFolgeZ(){const t=R(0,3);let f;
+/* ZA Schwierige Folgen (nicht im AH III): Vorzeichen wechseln, zwei Schritte im Wechsel, Schritte werden kleiner oder grösser */
+function gFolgeZ(){const t=R(0,4);let f;if(t===4)return gFolgeW();
   if(t===0){const g=sg(),d=R(2,6),b0=d*5+R(1,9),b=[0,1,2,3,4].map(i=>b0-i*d);f=b.map((v,i)=>i%2?-g*v:g*v); /* −14, 12, −10, 8 */
     return seqQ(f,`Die Vorzeichen wechseln ab. Ohne Vorzeichen: ${b.join(', ')}, also immer ${d} weniger. Das nächste Vorzeichen ist ${f[4]<0?'minus':'plus'}: <b>${fmt(f[4])}</b>.`)}
   if(t===1){const n=R(4,12);f=[n,-n,n-1,1-n,n-2,2-n];if(Math.random()<.5)f=f.map(v=>-v);
@@ -1806,9 +1806,9 @@ const LK={
     <p class="mut"><b>Achtung:</b> Die Grenze zählt nie mit. −4 ist nicht grösser als −4. Und vergiss die 0 nicht.</p>`,
   z5:`<h2>Zahlenfolgen</h2>
     <p>Eine Zahlenfolge hat ein <b>Muster</b>. Das Muster sagt, wie du von einer Zahl zur nächsten kommst.</p>
-    <h3>So gehst du vor</h3><ol><li>Schreibe zwischen je zwei Zahlen den <b>Schritt</b>, zum Beispiel −5 oder +4.</li><li>Ist der Schritt immer gleich? Oder wird er regelmässig grösser?</li><li>Mach mit dem Muster weiter, auch über die Null.</li></ol>
-    <div class="lex"><b>Immer gleich:</b> 16, 11, 6, 1<br>Schritte: −5, −5, −5. Muster: <b>immer −5</b><br>Weiter: <b>−4, −9, −14</b></div>
-    <div class="lex"><b>Schritt wächst:</b> 18, 16, 13, 9<br>Schritte: −2, −3, −4. Muster: <b>jedes Mal 1 mehr weg</b><br>Weiter: <b>4, −2, −9</b></div>
+    <h3>So gehst du vor</h3><ol><li>Schreibe zwischen je zwei Zahlen den <b>Schritt</b>, zum Beispiel −5 oder +4.</li><li>Ist der Schritt immer gleich? Dann hast du das Muster.</li><li>Mach mit dem Muster weiter, auch über die Null.</li></ol>
+    <div class="lex"><b>Die Folge wird kleiner:</b> 16, 11, 6, 1<br>Schritte: −5, −5, −5. Muster: <b>immer −5</b><br>Weiter: <b>−4, −9, −14</b></div>
+    <div class="lex"><b>Die Folge wird grösser:</b> −22, −14, −6, 2<br>Schritte: +8, +8, +8. Muster: <b>immer +8</b><br>Weiter: <b>10, 18, 26</b></div>
     <p class="mut"><b>Tipp:</b> Prüfe immer alle Schritte, nicht nur den ersten.</p>`,
   zk:`<h2>Konto-Spiel: zwei Arten von Zeichen</h2>
     <p>Ein <b>Gewinnschein</b> ist +1 wert, ein <b>Verlustschein</b> −1. <b>Nehmen</b> heisst plus, <b>geben</b> heisst minus.</p>
@@ -1832,15 +1832,16 @@ const LK={
     <div class="lex"><b>Beispiel: Oktober und Januar</b><br>Oktober 4 °C, Januar −6 °C<br>Unterschied: 4 + 6 = <b>10 Grad</b></div>
     <p class="mut"><b>Tipp:</b> Die tiefste Säule ist die kleinste Zahl, auch wenn sie lang ist.</p>`,
   zf:`<h2>Schwierige Zahlenfolgen</h2>
-    <p>Hier reicht ein einziger Schritt nicht. Suche ein zweites Muster.</p>
-    <h3>So gehst du vor</h3><ol><li>Wechseln die <b>Vorzeichen</b> ab? Dann schau die Zahlen zuerst ohne Vorzeichen an.</li><li>Sonst: Schreibe alle <b>Schritte</b> auf. Wechseln sie ab? Werden sie kleiner?</li><li>Prüfe dein Muster mit allen Zahlen, die da stehen.</li></ol>
+    <p>Hier ist der Schritt nicht immer gleich. Suche genauer nach dem Muster.</p>
+    <h3>So gehst du vor</h3><ol><li>Wechseln die <b>Vorzeichen</b> ab? Dann schau die Zahlen zuerst ohne Vorzeichen an.</li><li>Sonst: Schreibe alle <b>Schritte</b> auf. Wechseln sie ab? Werden sie grösser oder kleiner?</li><li>Prüfe dein Muster mit allen Zahlen, die da stehen.</li></ol>
     <div class="lex"><b>Vorzeichen wechseln:</b> 18, −15, 12, −9<br>ohne Vorzeichen: 18, 15, 12, 9, also immer 3 weniger<br>Weiter: <b>6, −3</b></div>
     <div class="lex"><b>Schritte wechseln:</b> 12, 6, 11, 7, 10<br>Schritte: −6, +5, −4, +3, also als Nächstes −2<br>Weiter: <b>8</b></div>
-    <p class="mut"><b>Tipp:</b> Manchmal folgt auf jede Zahl ihre Gegenzahl: 4, −4, 3, −3, 2, −2.</p>`,
+    <div class="lex"><b>Schritt wächst:</b> 18, 16, 13, 9<br>Schritte: −2, −3, −4, also als Nächstes −5<br>Weiter: <b>4, −2, −9</b></div>
+    <p class="mut"><b>Tipp:</b> Manchmal folgt auf jede Zahl ihre Gegenzahl: 8, −8, 7, −7, 6, −6.</p>`,
   zl:`<h2>Die fehlende Zahl finden</h2>
     <p>Im Protokoll oder im Term fehlt eine Zahl. Du findest sie mit der Zahlengeraden oder rückwärts.</p>
-    <h3>Die zweite Zahl fehlt: −6 + □ = −10</h3><ol><li>Von −6 zu −10 geht es 4 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−4</b>.</li><li>Probe: −6 + (−4) = −6 − 4 = −10 ✓</li></ol>
-    <h3>Die erste Zahl fehlt: □ − (−5) = 3</h3><ol><li>Mach aus zwei Zeichen eines: □ + 5 = 3.</li><li>Rechne rückwärts: 3 − 5 = <b>−2</b>.</li><li>Probe: −2 − (−5) = −2 + 5 = 3 ✓</li></ol>
+    <h3>Die zweite Zahl fehlt: −5 + □ = −12</h3><ol><li>Von −5 zu −12 geht es 7 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−7</b>.</li><li>Probe: −5 + (−7) = −5 − 7 = −12 ✓</li></ol>
+    <h3>Die erste Zahl fehlt: □ − (−6) = 2</h3><ol><li>Mach aus zwei Zeichen eines: □ + 6 = 2.</li><li>Rechne rückwärts: 2 − 6 = <b>−4</b>.</li><li>Probe: −4 − (−6) = −4 + 6 = 2 ✓</li></ol>
     <p class="mut"><b>Tipp:</b> Mach immer die Probe. Fast alle Fehler passieren beim Vorzeichen.</p>`,
   tv:`<h2>Teiler und Vielfache</h2>
     <p><b>Teiler:</b> 3 ist ein Teiler von 12, weil 12 : 3 = 4 ohne Rest aufgeht. 5 ist kein Teiler von 12, weil 12 : 5 nicht aufgeht.</p>

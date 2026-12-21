@@ -300,18 +300,19 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
   3. zu jeder ganzen Zahl die Gegenzahl angeben und erklären, was eine Gegenzahl ist.
   4. ganze Zahlen vergleichen (< oder >) und der Grösse nach ordnen.
   5. ganze Zahlen mit einer oder zwei Eigenschaften aufzählen und auf der Zahlengeraden markieren.
-  6. das Muster einer Zahlenfolge beschreiben und die Folge weiterführen. (gleicher Schritt oder regelmässig wachsender Schritt, AH 3.1a–f)
+  6. das Muster einer Zahlenfolge beschreiben und die Folge weiterführen. (immer gleicher Schritt, TB 3 und AH 3.1; andere Muster nur ZA)
   7. Buchungen im Konto-Spiel als Term aufschreiben und Vorzeichen und Operationszeichen unterscheiden.
   8. Terme wie −17 − (−27) und −39 + (−11) ausrechnen.
   9. Säulen- und Liniendiagramme mit negativen Zahlen ablesen und Unterschiede berechnen.
-  - ZA 10: schwierige Zahlenfolgen weiterführen, bei denen Vorzeichen oder Schritte wechseln (AH 3.1g–m).
+  - ZA 10: schwierige Zahlenfolgen weiterführen, bei denen Vorzeichen oder Schritte wechseln (nicht im AH; üben mit Tresor 9 und der GoodNotes-Seite).
   - ZA 11: in einem Konto-Protokoll oder Term die fehlende Zahl finden, z.B. −2 + □ = −5 (TB 5).
 - Kein Lernziel: Diagramme zeichnen, AH 2.3 (höchstens Wahl).
 - **LZ 8 (Terme ausrechnen) ist das wichtigste Ziel** («Das müssen sie unbedingt können!»): in der Prüfung 10 von 32 Punkten. Auch im Lernplan, im Spiel und bei der Lektionenzahl am meisten Platz geben.
 - **Prüfung** `6a_Prüfung_neu` und `6a_Prüfung_neu_Lösungen` abgelegt: eine Aufgabe pro Lernziel in gleicher Reihenfolge, 32 Punkte Grundteil und 8 ZA (4 bei 20, 5.25 bei 32, 5.5 ab 34, 6 bei 40). Rückwärtsaufgabe «Wie warm war es gestern?» weggelassen, weil sie im Lehrmittel nicht vorkommt.
 - **6a ist umgesetzt und abgelegt (21.12.2026).** Die Lehrperson geht alles Schritt für Schritt durch und meldet Änderungswünsche. Noch nicht mit der Klasse durchgeführt.
 - **Lernplan:** 8 Blöcke, 12 Lektionen plus Reserve für Block 6: 1 Liftfahrten (1), 2 Temperaturen (1), 3 Gegenzahl/vergleichen/ordnen (1½), 4 Eigenschaften und Folgen (2), 5 Partnerauftrag Konto-Spiel (1½), 6 Terme ausrechnen (3), 7 Diagramme (1), 8 Abschluss (1). Treffpunkte nach Block 2, nach Block 4 und in Block 6.
-- **Tresore** (Stockwerk `ganz`, Code MINUS, alle mit Lernkarte): 1 `z-1` Zahlengerade, 2 `z-2` Temperaturen (auch Term zuordnen), 3 `z-3` Gegenzahl/vergleichen/ordnen, 4 `z-4` Eigenschaften, 5 `z-5` Folgen (gleicher oder um 1 wachsender Schritt), 6 `z-k` Konto-Spiel (`gKonto`), 7 `z-6` Terme (von 6c hierher, 10 Aufgaben), 8 `z-7` Diagramme, 9 `z-f` ZA Folgen (`gFolgeZ`), 10 `z-l` ZA fehlende Zahl (`gFehlt`), Prüfung `z-ex` (`Z6A`, Terme kommen öfter vor). Die Nummern stehen auch in Lernplan, Theorieblatt, Ablauf, Übersicht und GoodNotes.
+- **Tresore** (Stockwerk `ganz`, Code MINUS, alle mit Lernkarte): 1 `z-1` Zahlengerade, 2 `z-2` Temperaturen (auch Term zuordnen), 3 `z-3` Gegenzahl/vergleichen/ordnen, 4 `z-4` Eigenschaften, 5 `z-5` Folgen (nur gleicher Schritt), 6 `z-k` Konto-Spiel (`gKonto`), 7 `z-6` Terme (von 6c hierher, 10 Aufgaben), 8 `z-7` Diagramme, 9 `z-f` ZA Folgen (`gFolgeZ`), 10 `z-l` ZA fehlende Zahl (`gFehlt`), Prüfung `z-ex` (`Z6A`, Terme kommen öfter vor). Die Nummern stehen auch in Lernplan, Theorieblatt, Ablauf, Übersicht und GoodNotes.
+- **Arbeitsheft III** ist das Heft für Niveau G (steht unten auf jeder Seite; im neuen Ordner lag für 6a zuerst Heft I). **Bei jedem Kapitel zuerst prüfen, ob «Arbeitsheft III» auf den Seiten steht.** Kapitel 4 und 7 im Ordner sind Heft III. 6a ist seit 21.12.2026 auf Heft III umgestellt: Pflicht u.a. AH 2.7a–d, Wahl 2.7e–h, 3.1g–m, 5.2d, 5.3; Prüfung 6b hat jetzt gleichen Schritt.
 - **Beispiele nie aus der Prüfung oder dem Arbeitsheft nehmen:** Lernkarten, Theorieblatt, GoodNotes und Übungsblatt haben eigene Zahlen, damit nichts vorweggenommen wird (Ausnahme: Terme, die im Lernziel selbst stehen).
 - **Unterlagen:** `6a_Lernplan`, `6a_PA Konto-Spiel` (mit Protokoll), `6a_Übungsblatt Terme` und `_Lösung` (Teil 1 Pflicht, Teil 2 Wahl), `6a_Theorieblatt` und `_Lösung`, `Planung/6a_Ablauf` (von der Lehrperson dorthin verschoben), `Übersicht Lernziele 6` (vorerst nur 6a; 6b und 6c später ergänzen), `6a_Kapitel_neu.pdf`, `6a_Kapitel_L.pdf` (mit Lösungen zum Übungsblatt). Alte 6a-Dateien im neuen Ordner sind gelöscht; `Lernziele 6.docx` (gilt auch für 6b und 6c), `Konto Spiel.pdf` und `Begleitheft S. 72.pdf` sind geblieben.
 
