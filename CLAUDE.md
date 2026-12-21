@@ -215,7 +215,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4r. Kapitel 1: Symmetrie und Spiegeln (20.12.2026)
 
-- Freiwilliges Modul `kong` in der Zentrale (seit 21.12.2026 mit eigenem Code, `pre:'SYMM'`, wie die Werkstatt; ohne Code öffnet es mit `vari`. Wer schon begonnen hatte, behält es offen; die Lehrperson schickt die neue CONFIG-Zeile), `len:6`, Prüfung 10, Zertifikat `b-z1`. Der Knopf «Weiter» schlägt zuerst Pflichttresore vor (`curLevel`).
+- Freiwilliges Modul `kong` in der Zentrale (seit 21.12.2026 mit eigenem Code, `pre:'SYMM'`, wie die Werkstatt; ohne Code öffnet es mit `vari`. Wer schon begonnen hatte, behält es offen; Prüfsumme in CONFIG eingetragen), `len:6`, Prüfung 10, Zertifikat `b-z1`. Der Knopf «Weiter» schlägt zuerst Pflichttresore vor (`curLevel`).
 - Tresore `ks-1` bis `ks-7`, `ks-ex`, Lernkarten `LK.k1` bis `LK.k7`: Achsensymmetrie, Drehsymmetrie und Drehwinkel, Punktsymmetrie, Begriffe, an der Achse spiegeln, am Zentrum spiegeln, Achse und Zentrum finden.
 - Figuren `SYF`/`SYM`: Achsen (`axesOf`) und Drehungen (`rotOf`) werden aus den Ecken berechnet. Neue Figur = nur Ecken eintragen.
 - Spiegeln im Häuschengitter **ohne Koordinaten** (`gp.plain`), weil 6b erst später kommt. Beschriftungen suchen sich dort selbst einen freien Platz (`free`).
