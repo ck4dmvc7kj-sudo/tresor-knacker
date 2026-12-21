@@ -148,6 +148,8 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4j. Museum nach dem Unterricht: 6a, 6b, 6c (19.12.2026)
 
+*Seit 21.12.2026 gehört `z-6` zu 6a (Erdgeschoss), dazu kommen `z-k`, `z-f` und `z-l`. Aktueller Aufbau von 6a: Abschnitt 4x.*
+
 - Ganze Zahlen getrennt: Erdgeschoss `ganz` «Negative Zahlen» (6a: z-1 bis z-5, z-7 Diagramme, Prüfung `z-ex` mit 10 Aufgaben), 1. Stock `koord` (6b), 2. Stock `ganzc` «Ganze Zahlen: Grundoperationen» (6c: z-6, z-8, z-9, z-10, Prüfung `z-exc`, Code-Präfix `PLUSMINUS`, Abzeichen `b-a6`).
 - `ganzc` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 - Diagramme: 0 °C nur im Liniendiagramm (ein Balken der Höhe 0 wäre unsichtbar).
@@ -201,7 +203,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4p. Lernziele im Lehrerbereich (20.12.2026)
 
-- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 69 / 31 / 34 / 0, zusammen 134.
+- `GOALS` in `index.html`: pro Kapitel `z:[Stand, Lernziel, Tresor-ids, Bemerkung]`, Stand `s` im Spiel, `t` teilweise, `u` im Unterricht (bewusst weggelassen), `o` noch offen. Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge, nichts dazwischenschieben. Stand jetzt: 70 / 33 / 33 / 0, zusammen 136.
 - **Kapitel zum Auf- und Zuklappen** (Wunsch der Lehrperson, 20.12.2026): zugeklappt stehen Titel und Anzahl pro Stand. `GF.op` merkt sich, was offen ist; beim Wählen eines Kapitels und beim Drucken klappt es von selbst auf.
 - Anzeige `goalsHtml` mit Filtern (Stand, Kapitel; «Was ich unterrichten muss» = alles ausser «Im Spiel») und Druck. Klick auf einen Tresor öffnet die Vorschau, danach geht es an dieselbe Stelle der Liste zurück (`TSCR`). In der Vorschau steht die Lernziel-Nummer auf der Tresor-Kachel (`GOALOF`); Lernende sehen sie nicht.
 - Die Lernziele hat die Lehrperson selbst geschrieben. Quelle: «Lernziele 2, 3, 4, 6, 7, 9.docx», für 8a «Lernziele 8a.docx» (Ordner «Neu», 1. und 2. Teil), für 8b «Lernziele 8.docx».
@@ -280,18 +282,18 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Werkzeuge:** Die Skripte für Word, GoodNotes-PDF und Figuren liegen lokal in `_werkzeuge/` (Anleitung in `LIESMICH.md`). Der Ordner ist in `.gitignore` und darf nicht auf GitHub (öffentlich, Bezug zum Lehrmittel).
 - **Dateinamen** (Wunsch der Lehrperson, 21.12.2026): Das Kapitel steht immer am Anfang, `4a_Text`, z.B. `4a_Lernplan.docx`. Am Schluss nicht wiederholen. Partnerarbeit heisst `PA` (`4b_PA Geheimbau.docx`). Dateien für das ganze Kapitel (`Übersicht Lernziele 4`, `TB Kap 4`, `Kap 4_L`) behalten ihren Namen.
 - **Ordner pro Kapitel:** `Aufträge` (4a_Lernplan, 4a_PA …), `GoodNotes/Dossier` (4a_Kapitel_neu.pdf), `GoodNotes/Lösungen` (4a_Kapitel_L.pdf), `Lehrmittel/Arbeitsblätter | Arbeitsheft | Themenbuch` (4a_Kap.pdf, Kap 4_L.pdf, TB Kap 4.pdf), `Planung/4a` (4a_Ablauf.docx), `Prüfungsunterlagen/4a` (4a_Prüfung_neu, 4a_Prüfung_neu_Lösungen), `Theorieunterlagen` (4a_Theorieblatt.docx, 4a_Theorieblatt_Lösung.docx).
-- **Zusatzanforderung (ZA) selektiert** (Konzept der Lehrperson, 21.12.2026): Wer im Zeugnis eine 5.5 hat, kann nach einem Semester das Niveau wechseln. Darum braucht jede Prüfung schwierigere ZA-Aufgaben, die **für die Note zählen**. Die Punkte so verteilen, dass der fehlerlose Grundteil höchstens etwa eine 5.2 ergibt und es für eine 5.5 ZA-Punkte braucht (Beispiel 4b: 30 + 8 Punkte, 4 bei 18, 5.5 bei 33). Den Lernenden offen sagen, dass die ZA zählt. 4a bleibt ohne ZA (Entscheid der Lehrperson), nicht nochmals vorschlagen.
-- **Nur Viertelnoten** (Lehrperson, 21.12.2026): 5, 5.25, 5.5 usw., nie 5.2. In allen Prüfungen, Lösungen und Erklärungen nur Viertelnoten nennen. Wie gerundet wird, ist gefragt (noch offen); danach die Sätze zur Note in den Lösungen von 4b und 6a anpassen (dort steht noch 5.2).
-- **Alte Dateien:** Ist ein Kapitel fertig, die alten Kopien im neuen Ordner zum Löschen vorschlagen (vorher mit dem alten Ordner vergleichen und nachfragen).
+- **Zusatzanforderung (ZA) selektiert** (Konzept der Lehrperson, 21.12.2026): Wer im Zeugnis eine 5.5 hat, kann nach einem Semester das Niveau wechseln. Darum braucht jede Prüfung schwierigere ZA-Aufgaben, die **für die Note zählen**. Die Punkte so verteilen, dass der fehlerlose Grundteil höchstens eine 5.25 ergibt und es für eine 5.5 ZA-Punkte braucht (Beispiel 4b: 30 + 8 Punkte, 4 bei 18, 5.5 ab 32). Den Lernenden offen sagen, dass die ZA zählt. 4a bleibt ohne ZA (Entscheid der Lehrperson), nicht nochmals vorschlagen.
+- **Nur Viertelnoten** (Lehrperson, 21.12.2026): 5, 5.25, 5.5 usw., nie 5.2. In allen Prüfungen, Lösungen und Erklärungen nur Viertelnoten nennen. Gerundet wird vorerst **zur nächsten Viertelnote** (die Lehrperson schaut es später genauer an). Damit: 4b Grundteil 30 P. = 5.25, 5.5 ab 32 P.; 6a Grundteil 32 P. = 5.25, 5.5 ab 34 P. Es braucht also nur 2 ZA-Punkte für eine 5.5.
+- **Alte Dateien:** Ist ein Kapitel fertig, die alten Kopien im neuen Ordner zum Löschen vorschlagen und nachfragen. **Nie in anderen Ordnern suchen oder vergleichen** ohne Erlaubnis der Lehrperson (21.12.2026): nur dieses Projekt und der OneDrive-Ordner «Tresor Knacker».
 - **GoodNotes-PDF, Reihenfolge:** Lernziele, Start mit dem Tresor-Knacker (Code), Unser Plan, Lernplan (2 Seiten), dann pro Block ein Titelblatt und die Seiten, am Schluss Titelblatt «Lösungen» und Lösungen. Dazu eine eigene Datei `4a_Kapitel_L.pdf` für die Lernenden: die ersten fünf Seiten, Titelblatt «Lösungen», Lösungen.
 - **Ablauf:** knapp. Bei «Bereitlegen» nur Material (Theorieblätter und Lösungen nicht bei jedem Block aufzählen, Lösungen sind auf GoodNotes), «Achtung» höchstens ein kurzer Satz.
 - Kapitel kopiert die Lehrperson selbst in den Ordner. Nur dort umordnen, die alten Ordner daneben nicht anfassen.
 
-## 4x. Kapitel 6a (begonnen am 21.12.2026)
+## 4x. Kapitel 6a (umgesetzt am 21.12.2026)
 
 - Unterlagen gelesen (Lernziele, TB, AH, AB, alte Prüfung, GoodNotes, Grobkonzept). **Zeit: 11 bis 13 Lektionen** (Entscheid der Lehrperson), nicht 7 wie bei Kapitel 4.
-- Lücken: `z-6` (−17 − (−27)) steht im Stockwerk 6c, gehört aber zu 6a; kein Tresor von 6a hat eine Lernkarte; Tresor 2 ohne Rückwärtsaufgaben und Terme zuordnen; alte Prüfung ohne Diagramme und ohne ZA. Begriffe: «Operationszeichen» (nicht Rechenzeichen) und «Zahlengerade».
-- **Lernziele 6a, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel erst nach der Prüfung nachführen):
+- Lücken vor dem Umbau: `z-6` (−17 − (−27)) steht im Stockwerk 6c, gehört aber zu 6a; kein Tresor von 6a hat eine Lernkarte; Tresor 2 ohne Rückwärtsaufgaben und Terme zuordnen; alte Prüfung ohne Diagramme und ohne ZA. Begriffe: «Operationszeichen» (nicht Rechenzeichen) und «Zahlengerade».
+- **Lernziele 6a, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel sind nachgeführt):
   1. an der Zahlengeraden zeigen, wie man Terme wie −3 − 7 ausrechnet.
   2. Temperaturen am Thermometer ablesen und Temperaturaufgaben lösen. Meinen Lösungsweg zeige ich mit einer Rechnung oder einer Zeichnung (Thermometer oder Zahlengerade). (Zeichnung zählt gleich viel; sichtbar sein müssen Start, Pfeil in die richtige Richtung, Ziel.)
   3. zu jeder ganzen Zahl die Gegenzahl angeben und erklären, was eine Gegenzahl ist.
@@ -305,8 +307,12 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
   - ZA 11: in einem Konto-Protokoll oder Term die fehlende Zahl finden, z.B. −2 + □ = −5 (TB 5).
 - Kein Lernziel: Diagramme zeichnen, AH 2.3 (höchstens Wahl).
 - **LZ 8 (Terme ausrechnen) ist das wichtigste Ziel** («Das müssen sie unbedingt können!»): in der Prüfung 10 von 32 Punkten. Auch im Lernplan, im Spiel und bei der Lektionenzahl am meisten Platz geben.
-- **Prüfung** `6a_Prüfung_neu` und `6a_Prüfung_neu_Lösungen` abgelegt: eine Aufgabe pro Lernziel in gleicher Reihenfolge, 32 Punkte Grundteil und 8 ZA (4 bei 20, 5.2 bei 32, 5.5 bei 35, 6 bei 40). Rückwärtsaufgabe «Wie warm war es gestern?» weggelassen, weil sie im Lehrmittel nicht vorkommt.
-- Stand: Prüfung «passt im Moment so», die Lehrperson schaut sie beim Unterrichten nochmals an. Lernplan vorgeschlagen (8 Blöcke, 12 Lektionen), Entscheid offen. Danach Partnerauftrag (Konto-Spiel), Tresore und der Rest.
+- **Prüfung** `6a_Prüfung_neu` und `6a_Prüfung_neu_Lösungen` abgelegt: eine Aufgabe pro Lernziel in gleicher Reihenfolge, 32 Punkte Grundteil und 8 ZA (4 bei 20, 5.25 bei 32, 5.5 ab 34, 6 bei 40). Rückwärtsaufgabe «Wie warm war es gestern?» weggelassen, weil sie im Lehrmittel nicht vorkommt.
+- **6a ist umgesetzt und abgelegt (21.12.2026).** Die Lehrperson geht alles Schritt für Schritt durch und meldet Änderungswünsche. Noch nicht mit der Klasse durchgeführt.
+- **Lernplan:** 8 Blöcke, 12 Lektionen plus Reserve für Block 6: 1 Liftfahrten (1), 2 Temperaturen (1), 3 Gegenzahl/vergleichen/ordnen (1½), 4 Eigenschaften und Folgen (2), 5 Partnerauftrag Konto-Spiel (1½), 6 Terme ausrechnen (3), 7 Diagramme (1), 8 Abschluss (1). Treffpunkte nach Block 2, nach Block 4 und in Block 6.
+- **Tresore** (Stockwerk `ganz`, Code MINUS, alle mit Lernkarte): 1 `z-1` Zahlengerade, 2 `z-2` Temperaturen (auch Term zuordnen), 3 `z-3` Gegenzahl/vergleichen/ordnen, 4 `z-4` Eigenschaften, 5 `z-5` Folgen (gleicher oder um 1 wachsender Schritt), 6 `z-k` Konto-Spiel (`gKonto`), 7 `z-6` Terme (von 6c hierher, 10 Aufgaben), 8 `z-7` Diagramme, 9 `z-f` ZA Folgen (`gFolgeZ`), 10 `z-l` ZA fehlende Zahl (`gFehlt`), Prüfung `z-ex` (`Z6A`, Terme kommen öfter vor). Die Nummern stehen auch in Lernplan, Theorieblatt, Ablauf, Übersicht und GoodNotes.
+- **Beispiele nie aus der Prüfung oder dem Arbeitsheft nehmen:** Lernkarten, Theorieblatt, GoodNotes und Übungsblatt haben eigene Zahlen, damit nichts vorweggenommen wird (Ausnahme: Terme, die im Lernziel selbst stehen).
+- **Unterlagen:** `6a_Lernplan`, `6a_PA Konto-Spiel` (mit Protokoll), `6a_Übungsblatt Terme` und `_Lösung` (Teil 1 Pflicht, Teil 2 Wahl), `6a_Theorieblatt` und `_Lösung`, `Planung/6a/6a_Ablauf`, `Übersicht Lernziele 6` (vorerst nur 6a; 6b und 6c später ergänzen), `6a_Kapitel_neu.pdf`, `6a_Kapitel_L.pdf` (mit Lösungen zum Übungsblatt). Alte 6a-Dateien im neuen Ordner sind gelöscht; `Lernziele 6.docx` (gilt auch für 6b und 6c), `Konto Spiel.pdf` und `Begleitheft S. 72.pdf` sind geblieben.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 

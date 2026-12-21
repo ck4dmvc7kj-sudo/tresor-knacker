@@ -1783,10 +1783,10 @@ const LK={
     <p class="mut"><b>Tipp:</b> Denk an einen Lift: Plus fährt nach oben, minus nach unten, 0 ist das Erdgeschoss.</p>`,
   z2:`<h2>Temperaturen</h2>
     <p>Temperaturen unter null sind negativ. Das Thermometer ist eine Zahlengerade.</p>
-    <div class="lfig">${thermo(-6)}</div>
+    <div class="lfig">${thermo(-4)}</div>
     <h3>So gehst du vor</h3><ol><li>Wo ist der <b>Start</b>?</li><li>Es wird wärmer: <b>plus</b>. Es wird kälter: <b>minus</b>.</li><li>Zeige deinen Weg: mit einer Rechnung oder mit einer Zeichnung (Start, Pfeil, Ziel).</li></ol>
-    <div class="lex"><b>Beispiel: Es ist −6 °C und wird 9 Grad wärmer</b><br>−6 + 9 = <b>3 °C</b></div>
-    <div class="lex"><b>Beispiel: Unterschied zwischen −9 °C und 3 °C</b><br>von −9 bis zur Null: 9 Grad<br>von der Null bis 3: 3 Grad<br>zusammen: <b>12 Grad</b></div>
+    <div class="lex"><b>Beispiel: Es ist −4 °C und wird 7 Grad wärmer</b><br>−4 + 7 = <b>3 °C</b></div>
+    <div class="lex"><b>Beispiel: Unterschied zwischen −8 °C und 5 °C</b><br>von −8 bis zur Null: 8 Grad<br>von der Null bis 5: 5 Grad<br>zusammen: <b>13 Grad</b></div>
     <p class="mut"><b>Tipp:</b> Liegt die Null dazwischen, rechne in zwei Teilen.</p>`,
   z3:`<h2>Gegenzahl, vergleichen, ordnen</h2>
     <p>Die <b>Gegenzahl</b> liegt auf der anderen Seite der Null und ist <b>gleich weit</b> von der Null entfernt. Du spiegelst die Zahl an der Null.</p>
@@ -1801,19 +1801,19 @@ const LK={
   z4:`<h2>Zahlen mit Eigenschaften</h2>
     <p>Gesucht sind alle ganzen Zahlen, die zu einer oder zwei Eigenschaften passen.</p>
     <h3>So gehst du vor</h3><ol><li>Suche die Grenzen auf der Zahlengeraden.</li><li><b>Grösser als</b> heisst rechts davon, <b>kleiner als</b> heisst links davon.</li><li>Bei zwei Eigenschaften zählen nur die Zahlen, die zu <b>beiden</b> passen.</li></ol>
-    <div class="lfig">${nline(null,null,[-1,0,1,2,3,4])}</div>
-    <div class="lex"><b>Beispiel: grösser als −2 und kleiner als 5</b><br><b>−1, 0, 1, 2, 3, 4</b><br>Das sind 6 Zahlen. −2 und 5 gehören nicht dazu.</div>
-    <p class="mut"><b>Achtung:</b> Die Grenze zählt nie mit. −2 ist nicht grösser als −2. Und vergiss die 0 nicht.</p>`,
+    <div class="lfig">${nline(null,null,[-3,-2,-1,0,1,2])}</div>
+    <div class="lex"><b>Beispiel: grösser als −4 und kleiner als 3</b><br><b>−3, −2, −1, 0, 1, 2</b><br>Das sind 6 Zahlen. −4 und 3 gehören nicht dazu.</div>
+    <p class="mut"><b>Achtung:</b> Die Grenze zählt nie mit. −4 ist nicht grösser als −4. Und vergiss die 0 nicht.</p>`,
   z5:`<h2>Zahlenfolgen</h2>
     <p>Eine Zahlenfolge hat ein <b>Muster</b>. Das Muster sagt, wie du von einer Zahl zur nächsten kommst.</p>
-    <h3>So gehst du vor</h3><ol><li>Schreibe zwischen je zwei Zahlen den <b>Schritt</b>, zum Beispiel −6 oder +4.</li><li>Ist der Schritt immer gleich? Oder wird er regelmässig grösser?</li><li>Mach mit dem Muster weiter, auch über die Null.</li></ol>
-    <div class="lex"><b>Immer gleich:</b> 17, 11, 5, −1<br>Schritte: −6, −6, −6. Muster: <b>immer −6</b><br>Weiter: <b>−7, −13, −19</b></div>
-    <div class="lex"><b>Schritt wächst:</b> 19, 16, 12, 7<br>Schritte: −3, −4, −5. Muster: <b>jedes Mal 1 mehr weg</b><br>Weiter: <b>1, −6, −14</b></div>
+    <h3>So gehst du vor</h3><ol><li>Schreibe zwischen je zwei Zahlen den <b>Schritt</b>, zum Beispiel −5 oder +4.</li><li>Ist der Schritt immer gleich? Oder wird er regelmässig grösser?</li><li>Mach mit dem Muster weiter, auch über die Null.</li></ol>
+    <div class="lex"><b>Immer gleich:</b> 16, 11, 6, 1<br>Schritte: −5, −5, −5. Muster: <b>immer −5</b><br>Weiter: <b>−4, −9, −14</b></div>
+    <div class="lex"><b>Schritt wächst:</b> 18, 16, 13, 9<br>Schritte: −2, −3, −4. Muster: <b>jedes Mal 1 mehr weg</b><br>Weiter: <b>4, −2, −9</b></div>
     <p class="mut"><b>Tipp:</b> Prüfe immer alle Schritte, nicht nur den ersten.</p>`,
   zk:`<h2>Konto-Spiel: zwei Arten von Zeichen</h2>
     <p>Ein <b>Gewinnschein</b> ist +1 wert, ein <b>Verlustschein</b> −1. <b>Nehmen</b> heisst plus, <b>geben</b> heisst minus.</p>
     <div class="lex"><b>Kontostand 6, vier Buchungen</b><br>Du nimmst 3 Gewinnscheine: 6 + (+3) = <b>9</b><br>Du gibst 3 Verlustscheine ab: 6 − (−3) = <b>9</b><br>Du nimmst 3 Verlustscheine: 6 + (−3) = <b>3</b><br>Du gibst 3 Gewinnscheine ab: 6 − (+3) = <b>3</b></div>
-    <p>Verluste abgeben ist also gleich gut wie Gewinne nehmen.</p>
+    <p>Verluste abgeben ist also gleich gut wie Gewinne nehmen. Statt + (+3) schreibt man oft kurz + 3.</p>
     <h3>Vorzeichen oder Operationszeichen?</h3><ol><li>Das <b>Vorzeichen</b> gehört zur Zahl: Ist sie positiv oder negativ? Welche Art Schein?</li><li>Das <b>Operationszeichen</b> steht zwischen zwei Zahlen: Was rechnest du? Nehmen oder geben?</li></ol>
     <div class="lfig">${signSvg(-8,'−',-5,1)}</div>
     <p class="mut">Gelb ist hier das Operationszeichen. Die beiden anderen Minus sind Vorzeichen, sie gehören zu −8 und −5.</p>`,
@@ -1822,9 +1822,9 @@ const LK={
     <div class="lex"><b>Zwei gleiche Zeichen geben plus</b><br>+ (+4) wird <b>+ 4</b> &nbsp;&nbsp; − (−4) wird <b>+ 4</b></div>
     <div class="lex"><b>Zwei verschiedene Zeichen geben minus</b><br>+ (−4) wird <b>− 4</b> &nbsp;&nbsp; − (+4) wird <b>− 4</b></div>
     <h3>So gehst du vor</h3><ol><li>Schau die zwei Zeichen an der Klammer an. Mach eines daraus und lass die Klammer weg.</li><li>Rechne wie auf der Zahlengeraden: plus nach rechts, minus nach links.</li></ol>
-    <div class="lex"><b>Beispiel: −17 − (−27)</b><br>zwei gleiche Zeichen: −17 + 27<br>Start bei −17, 27 nach rechts: <b>10</b></div>
-    <div class="lex"><b>Beispiel: −39 + (−11)</b><br>zwei verschiedene Zeichen: −39 − 11<br>Start bei −39, 11 nach links: <b>−50</b></div>
-    <p class="mut"><b>Achtung:</b> Die Regel gilt nur für zwei Zeichen, die direkt hintereinander stehen. Bei −14 − 23 gibt es nichts zusammenzufassen: Du startest bei −14 und gehst weiter nach links.</p>`,
+    <div class="lex"><b>Beispiel: −12 − (−20)</b><br>zwei gleiche Zeichen: −12 + 20<br>Start bei −12, 20 nach rechts: <b>8</b></div>
+    <div class="lex"><b>Beispiel: −26 + (−9)</b><br>zwei verschiedene Zeichen: −26 − 9<br>Start bei −26, 9 nach links: <b>−35</b></div>
+    <p class="mut"><b>Achtung:</b> Die Regel gilt nur für zwei Zeichen, die direkt hintereinander stehen. Bei −12 − 25 gibt es nichts zusammenzufassen: Du startest bei −12 und gehst weiter nach links.</p>`,
   z7:`<h2>Diagramme mit negativen Zahlen</h2>
     <p>Säulen oder Punkte <b>über</b> der Nulllinie sind positiv, <b>unter</b> der Nulllinie negativ.</p>
     <div class="lfig">${chart([4,2,-2,-6,-4,2],false)}</div>
@@ -1834,8 +1834,8 @@ const LK={
   zf:`<h2>Schwierige Zahlenfolgen</h2>
     <p>Hier reicht ein einziger Schritt nicht. Suche ein zweites Muster.</p>
     <h3>So gehst du vor</h3><ol><li>Wechseln die <b>Vorzeichen</b> ab? Dann schau die Zahlen zuerst ohne Vorzeichen an.</li><li>Sonst: Schreibe alle <b>Schritte</b> auf. Wechseln sie ab? Werden sie kleiner?</li><li>Prüfe dein Muster mit allen Zahlen, die da stehen.</li></ol>
-    <div class="lex"><b>Vorzeichen wechseln:</b> −14, 12, −10, 8<br>ohne Vorzeichen: 14, 12, 10, 8, also immer 2 weniger<br>Weiter: <b>−6, 4, −2</b></div>
-    <div class="lex"><b>Schritte wechseln:</b> 10, 5, 9, 6, 8<br>Schritte: −5, +4, −3, +2, also als Nächstes −1<br>Weiter: <b>7</b></div>
+    <div class="lex"><b>Vorzeichen wechseln:</b> 18, −15, 12, −9<br>ohne Vorzeichen: 18, 15, 12, 9, also immer 3 weniger<br>Weiter: <b>6, −3</b></div>
+    <div class="lex"><b>Schritte wechseln:</b> 12, 6, 11, 7, 10<br>Schritte: −6, +5, −4, +3, also als Nächstes −2<br>Weiter: <b>8</b></div>
     <p class="mut"><b>Tipp:</b> Manchmal folgt auf jede Zahl ihre Gegenzahl: 4, −4, 3, −3, 2, −2.</p>`,
   zl:`<h2>Die fehlende Zahl finden</h2>
     <p>Im Protokoll oder im Term fehlt eine Zahl. Du findest sie mit der Zahlengeraden oder rückwärts.</p>
