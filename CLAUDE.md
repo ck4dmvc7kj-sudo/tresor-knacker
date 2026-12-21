@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 4a und 4b sind fertig und von der Lehrperson getestet (21.12.2026): «für sehr gut befunden».** Niveau und Umsetzung sind der Massstab für alle weiteren Kapitel, siehe 4w («Vorgehen»). Beide sind noch nicht mit der Klasse durchgeführt: bei Gelegenheit zuerst nach den Erfahrungen fragen.
 
-**Als Nächstes: Kapitel 6b Koordinaten** (Stand 21.12.2026, 6a ist abgeschlossen, 4x). Gleiches Vorgehen wie bei 4 und 6a (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Die Unterlagen liegen schon im Ordner «6 Die Welt der ganzen Zahlen»: Arbeitsheft III in `Kap 6.pdf` (gilt für 6a bis 6c, 6b = S. 124–131) mit `Kap 6_L.pdf`, Themenbuch, Arbeitsblätter, alte 6b-Dateien (GoodNotes, Prüfungen, Grobkonzept, Merkheft, Ordner «Kapitel 6b»). Das Stockwerk `koord` gibt es im Spiel bereits, noch ohne Lernkarten. In `Übersicht Lernziele 6` und den Dateinamen 6b ergänzen. Die alten 6b-Dateien erst löschen, wenn 6b fertig ist und sie einverstanden ist.
+**In Arbeit: Kapitel 6b Koordinaten** (Stand 21.12.2026, 6a ist abgeschlossen, 4x). Lernziele beschlossen, Prüfung erstellt, siehe 4y. Als Nächstes Rückmeldung zur Prüfung abwarten, dann Lernplan und der Rest. Gleiches Vorgehen wie bei 4 und 6a (4w): zuerst Lernziele, dann Prüfung, dann der Rest. Die Unterlagen liegen schon im Ordner «6 Die Welt der ganzen Zahlen»: Arbeitsheft III in `Kap 6.pdf` (gilt für 6a bis 6c, 6b = S. 124–131) mit `Kap 6_L.pdf`, Themenbuch, Arbeitsblätter, alte 6b-Dateien (GoodNotes, Prüfungen, Grobkonzept, Merkheft, Ordner «Kapitel 6b»). Das Stockwerk `koord` gibt es im Spiel bereits, noch ohne Lernkarten. In `Übersicht Lernziele 6` und den Dateinamen 6b ergänzen. Die alten 6b-Dateien erst löschen, wenn 6b fertig ist und sie einverstanden ist.
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
@@ -317,6 +317,26 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Arbeitsheft III** ist das Heft für Niveau G (steht unten auf jeder Seite; im neuen Ordner lag für 6a zuerst Heft I). **Bei jedem Kapitel zuerst prüfen, ob «Arbeitsheft III» auf den Seiten steht.** Kapitel 4 und 7 im Ordner sind Heft III. 6a ist seit 21.12.2026 auf Heft III umgestellt: Pflicht u.a. AH 2.7a–d, Wahl 2.7e–h, 3.1g–m, 5.2d, 5.3; Prüfung 6b hat jetzt gleichen Schritt.
 - **Beispiele nie aus der Prüfung oder dem Arbeitsheft nehmen:** Lernkarten, Theorieblatt, GoodNotes und Übungsblatt haben eigene Zahlen, damit nichts vorweggenommen wird (Ausnahme: Terme, die im Lernziel selbst stehen).
 - **Unterlagen:** `6a_Lernplan`, `6a_PA Konto-Spiel` (mit Protokoll, von der Lehrperson angepasst) und `_Lösung`, `6a_Übungsblatt Terme` und `_Lösung` (Teil 1 Pflicht, Teil 2 Wahl), `6a_Theorieblatt` und `_Lösung`, `Planung/6a_Ablauf` (von der Lehrperson dorthin verschoben), `Übersicht Lernziele 6` (vorerst nur 6a; 6b und 6c später ergänzen), `6a_Kapitel_neu.pdf`, `6a_Kapitel_L.pdf` (mit Lösungen zum Übungsblatt). Alte 6a-Dateien im neuen Ordner sind gelöscht; `Lernziele 6.docx` (gilt auch für 6b und 6c), `Konto Spiel.pdf` und `Begleitheft S. 72.pdf` sind geblieben.
+
+## 4y. Kapitel 6b (in Arbeit, 21.12.2026)
+
+- Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (S. 124–131). **Zeit: 10 bis 12 Lektionen** (Entscheid der Lehrperson).
+- **Lernziele 6b, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel noch nicht nachgeführt):
+  1. die Begriffe im Koordinatensystem zeigen und benennen (x-Achse, y-Achse, Ursprung oder Nullpunkt, x-Koordinate, y-Koordinate). TB 1, 2
+  2. ein Koordinatensystem korrekt zeichnen. AH 3.2a (Anfang)
+  3. Punkte ablesen und einzeichnen, auch solche wie (−2.5 | 1.5). TB 1–3, AH 2.1, 2.2a, 2.3a–b, 3.1c
+  4. Figuren an der x-Achse, an der y-Achse und am Ursprung spiegeln. AH 2.2b, 2.3c
+  5. ohne Zeichnung sagen, wie sich die Koordinaten beim Spiegeln ändern. TB 2b–f
+  6. Figuren nach einer Regel wie (x + 3 | y − 2) verschieben und die neuen Koordinaten angeben. AH 2.4
+  7. aus der Distanz auf der Karte und dem Massstab die Distanz in Wirklichkeit berechnen. AH 4.1, 4.2
+  8. auf einer Karte 1 : 100 000 Koordinaten auf 100 m genau ablesen und Punkte einzeichnen. TB 4, AH 4.3, 4.4
+  - ZA 9: zwei Abbildungen nacheinander ausführen und erkennen, welche Abbildung es war.
+  - ZA 10: mit anderen Massstäben und auch rückwärts rechnen (Wirklichkeit → Karte); nicht im AH.
+- Kein Lernziel: Spiegeln mit Zirkel und Geodreieck (AH 3.2), höchstens Wahl.
+- **Gewicht:** LZ 7 und 8 etwas weniger als früher (13 von 32), aber nicht zu wenig: jetzt 8 von 32, dazu ZA 10. Am meisten zählen LZ 3 bis 5.
+- **Schreibweise** überall (3 | 4), das Lehrmittel schreibt (3/4). Kartenkoordinaten wie im Lehrmittel (alt, 746 600 | 264 200), die neuen mit 2 und 1 vorne nur kurz erwähnen.
+- **Prüfung** `6b_Prüfung_neu` und `_Lösungen` abgelegt: eine Aufgabe pro Lernziel, 32 + 8 Punkte (Noten wie 6a). Kartenausschnitt 8 × 6 cm massstäblich (nur zu 100 % drucken), Koordinaten berichtigt (früher stand 640 statt 740).
+- **Noch zu tun:** Lernplan, Partnerauftrag, Tresore (Begriffe, Regel beim Verschieben, Massstab, ZA; Lernkarten und Prüfung), `GOALS`/`GNOT`, Theorieblatt, Blättchen, Ablauf, GoodNotes, Übersicht.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
