@@ -2,7 +2,11 @@
 
 Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusammen, was beim Bau der «Einmaleins-Expedition» (Weltraum-Spiel für die 4. Klasse) entschieden und gelernt wurde, und was für dieses neue Spiel schon feststeht.
 
-**Stand (18.12.2026):** Die Anfangsfragen sind beantwortet (Abschnitte 4a–4d), das Spiel ist gebaut und läuft. **Nicht nochmals alle Grundsatzfragen stellen.** Aktueller Aufbau der Stockwerke: Abschnitt 4d und README.
+**Stand (21.12.2026):** Die Anfangsfragen sind beantwortet (Abschnitte 4a–4d), das Spiel ist gebaut und läuft. **Nicht nochmals alle Grundsatzfragen stellen.** Aktueller Aufbau der Stockwerke: Abschnitt 4d und README. Alles ist committet und gepusht.
+
+**Zuletzt geändert (20./21.12.2026):** Tresore im Stockwerk alle offen, Reiter «Lernziele» für Lernende (4t); aufgeräumt: Monatsrätsel und Wochen-Challenge entfernt (4m), Tafel und Blitzrunde im Reiter «1×1», «Ruf» heisst «Erfahrung» (4h); Abgleich mit den Prüfungen 2a bis 3c (4u). Reiter jetzt: Gebäude, Lernziele, 1×1, Abzeichen, Ausrüstung.
+
+**Prüfungen abgleichen (läuft):** Die Lehrperson schickt ihre Prüfungen (Word, OneDrive, Ordner «Prüfungsunterlagen» pro Kapitel). Kapitel 2 und 3 sind erledigt (4u). Ablauf: Aufgaben den Lernzielen und Tresoren zuordnen, kleine und grosse Lücken getrennt vorschlagen, sie entscheidet, dann bauen. **Fokus bleibt Kopfrechnen**; verschiedene Masseinheiten in einer Aufgabe, Zeichnen, Schätzen und 3a bleiben draussen. Der Ordner «4_Bewertungsunterlagen» ist gesperrt und wird nicht gelesen.
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
