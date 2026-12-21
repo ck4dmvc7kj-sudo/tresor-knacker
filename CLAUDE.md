@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 4a und 4b sind fertig und von der Lehrperson getestet (21.12.2026): «für sehr gut befunden».** Niveau und Umsetzung sind der Massstab für alle weiteren Kapitel, siehe 4w («Vorgehen»). Beide sind noch nicht mit der Klasse durchgeführt: bei Gelegenheit zuerst nach den Erfahrungen fragen.
 
-**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **In Arbeit: Kapitel 6c Grundoperationen** (siehe 4z): Lernziele sind gutgeheissen, die Prüfung schaut die Lehrperson noch an. **Wunsch der Lehrperson:** zu 6a und 6b eine kleine formative Lernkontrolle mit Lösungen, gleich aufgebaut wie die Prüfung, aber kürzer; noch nicht gebaut, siehe Erinnerung unten. Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c). In `Übersicht Lernziele 6` 6c ergänzen.
+**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **Kapitel 6c Grundoperationen ist erstellt** (21.12.2026, siehe 4z): Lernziele sind gutgeheissen, die Prüfung und die übrigen Unterlagen schaut die Lehrperson noch an. **Wunsch der Lehrperson:** zu 6a und 6b eine kleine formative Lernkontrolle mit Lösungen, gleich aufgebaut wie die Prüfung, aber kürzer; noch nicht gebaut, siehe Erinnerung unten. Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c).
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
@@ -347,7 +347,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Karte in GoodNotes:** Ausschnitt 747–750 / 265–270, weil der Rest der Kartenquelle alte Prüfungspunkte trägt oder in der Prüfung vorkommt.
 - Alte 6b-Dateien am 21.12.2026 mit Einverständnis der Lehrperson gelöscht. **Noch offen:** ihre Rückmeldung zu 6b.
 
-## 4z. Kapitel 6c (in Arbeit, 21.12.2026)
+## 4z. Kapitel 6c (erstellt am 21.12.2026)
 
 - Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (S. 132–137). Bisher zwei Lernziele, Grobkonzept 9 bis 10 Lektionen. **Zeit: 10 Lektionen** (Entscheid der Lehrperson).
 - **Lernziele, gutgeheissen am 21.12.2026** (die Prüfung schaut sie später an) («Ich kann …»; `GOALS` im Spiel sind nachgeführt):
@@ -366,7 +366,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Partnerauftrag** `6c_PA Saldo-Spiel` und `_Lösung`: spielen mit Protokoll, vier Arten von Würfen, Vorzeichenregeln, rückwärts denken. Material: Arbeitsblätter S. 44–46. Dazu `6c_Lernziele` (Blättchen).
 - **Tresore, gebaut am 21.12.2026** (Stockwerk `ganzc`, Code PLUSMINUS, alle mit Lernkarte `LK.zcp` bis `LK.zct`): 1 `z-p` Mehrere Plus und Minus (`gPM`), 2 `z-s` Saldo-Spiel (`gSaldo`), 3 `z-8` Mal (`gMal`), 4 `z-d` Geteilt (`gDivZ`, auch Division zur Multiplikation wählen), 5 `z-9` Potenzen (`gPot`), 6 `z-v` Positiv oder negativ (`gPN`), 7 `z-10` Richtige Reihenfolge (`gRF`, 10 Aufgaben), 8 `z-x` ZA Zahl für x (`gXZ`), 9 `z-t` ZA Terme vergleichen (`gVT`), Prüfung `z-exc` (`Z6C`, 1 bis 7, Reihenfolge kommt öfter vor). Die Nummern stehen auch im Lernplan. `GOALS` und `GNOT` sind nachgeführt.
 - **GoodNotes-Seiten, im Lernplan genannt:** «Terme Schritt für Schritt», «ZA: Terme vergleichen». Theorieblatt Teile 1 bis 7 = Lernziele 1 bis 7.
-- **Noch zu tun:** Theorieblatt, Ablauf, GoodNotes, 6c in der Übersicht Lernziele 6.
+- **Erstellt und abgelegt am 21.12.2026:** `6c_Theorieblatt` und `_Lösung`, `Planung/6c_Ablauf`, `6c_Kapitel_neu.pdf`, `6c_Kapitel_L.pdf`, 6c in `Übersicht Lernziele 6`. **Noch offen:** ihre Rückmeldung zu 6c, auch zur Prüfung.
 - Alte 6c-Dateien erst löschen, wenn 6c fertig ist und sie einverstanden ist.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
