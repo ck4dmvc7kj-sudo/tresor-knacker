@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Kapitel 4a und 4b sind fertig und von der Lehrperson getestet (21.12.2026): «für sehr gut befunden».** Niveau und Umsetzung sind der Massstab für alle weiteren Kapitel, siehe 4w («Vorgehen»). Beide sind noch nicht mit der Klasse durchgeführt: bei Gelegenheit zuerst nach den Erfahrungen fragen.
 
-**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **In Arbeit: Kapitel 6c Grundoperationen** (siehe 4z): Lernziele sind gutgeheissen, die Prüfung schaut die Lehrperson noch an. **Wunsch der Lehrperson:** zu 6a und 6b eine kleine formative Lernkontrolle mit Lösungen, gleich aufgebaut wie die Prüfung, aber kürzer; noch nicht gebaut, Zeitpunkt offen (erst wenn die jeweilige Prüfung feststeht). Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c). In `Übersicht Lernziele 6` 6c ergänzen.
+**Kapitel 6b Koordinaten ist erstellt** (21.12.2026, siehe 4y), die alten 6b-Dateien sind gelöscht. Offen: Rückmeldung der Lehrperson. **In Arbeit: Kapitel 6c Grundoperationen** (siehe 4z): Lernziele sind gutgeheissen, die Prüfung schaut die Lehrperson noch an. **Wunsch der Lehrperson:** zu 6a und 6b eine kleine formative Lernkontrolle mit Lösungen, gleich aufgebaut wie die Prüfung, aber kürzer; noch nicht gebaut, siehe Erinnerung unten. Arbeitsheft III liegt in `Kap 6.pdf` (gilt für 6a bis 6c). In `Übersicht Lernziele 6` 6c ergänzen.
 
 **So geht es weiter:** Die Lehrperson schickt die Lernziele des nächsten Kapitels (Word-Datei aus ihrem OneDrive, die Ziele sind oft Bilder in der Datei). Ablauf:
 1. Lernziele lesen und vorschlagen, was im Spiel sinnvoll ist und was wegfällt. Grundsatz: nur was vernünftig geht und einen Mehrwert bringt (siehe 4c). Bei echten Entscheidungen kurz fragen, dann bauen.
@@ -19,6 +19,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 4. README, diese Datei und das Abzeichen/den Shop-Gegenstand zum Stockwerk ergänzen, committen.
 
 **Codes:** Seit 18.12.2026 ist die Zeile `const CONFIG=…` in `index.html` gesetzt (Passwort der Lehrperson, nur Prüfsummen). Bei einem neuen Stockwerk mit Code meldet sich die Lehrperson im Lehrerbereich an und schickt die neue CONFIG-Zeile; diese 1:1 ersetzen. Nie nach dem Passwort selbst fragen.
+
+**Erinnerung formative Lernkontrollen (Wunsch der Lehrperson, 21.12.2026):** Zu 6a, 6b und 6c soll es je eine kleine formative Lernkontrolle mit Lösungen geben, gleich aufgebaut wie die Prüfung, aber kürzer. **Erst bauen, wenn die jeweilige Prüfung fix ist:** Sie will das Kapitel zuerst unterrichten und die Prüfung selbst durchlösen, auch bei 6a und 6b. **Von selbst daran erinnern**, sobald sie erzählt, dass sie 6a, 6b oder 6c unterrichtet hat, eine Prüfung durchgelöst hat oder sie für fix erklärt. Vorschlag für den Aufbau: A4 vorne und hinten, ca. 20 Minuten, eine kurze Aufgabe pro Lernziel in der Reihenfolge der Prüfung mit anderen Zahlen, eine kurze ZA-Aufgabe, keine Note, dafür «kann ich / fast / noch nicht» mit Hinweis zum Üben, eigenes Lösungsblatt; im letzten Block nach der Abschlussprüfung im Spiel (Lernplan und Ablauf ergänzen).
 
 **Erinnerung Kapitel 8 (Wunsch der Lehrperson, 19.12.2026):** Sobald die Lehrperson im Unterricht bei Kapitel 8 ist (sie meldet sich oder erwähnt Terme/Variablen 2), **von selbst daran erinnern**, dass sie die Aufgaben anschauen und bei Bedarf Beispiele schicken kann: Tresor 5 «Variable beschreiben» (passt die Art der Beschreibung?), Tresor 6 «Zwei Wege, ein Term» (typische Sachsituationen), Tresor 8 «Ausklammern» (immer grösste Zahl? auch Variablen ausklammern?), Modul Gleichungen (Textgleichungen in ihrem Stil). Sagt sie nichts dazu, gefallen ihr die Aufgaben: nichts ändern.
 
@@ -360,7 +362,11 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
   - ZA 9: zwei Terme ausrechnen und mit <, > oder = vergleichen. AH 5.2g
 - Kein Lernziel: Windchill und Fahrenheit (TB 4, AH 4), höchstens Wahl; war auch bisher nicht in ihrem Plan.
 - **Prüfung** `6c_Prüfung_neu` und `_Lösungen` abgelegt: 32 + 8 Punkte (Noten wie 6a und 6b), LZ 7 zählt am meisten (9). Prüfungszahlen stehen in `_werkzeuge/pr/mkp6c.py`.
-- **Tresore heute:** `z-8`, `z-9`, `z-10`, ohne Lernkarten. Es fehlen LZ 1, 2, 6 und beide ZA; Mal und Geteilt sind gemischt.
+- **Lernplan** `6c_Lernplan` (abgelegt 21.12.2026, 2 Seiten): 7 Blöcke, 9 Lektionen und eine Reserve für Block 6: 1 Plus und Minus (1), 2 Partnerauftrag Saldo-Spiel (1½), 3 Multiplizieren (1), 4 Dividieren (1), 5 Potenzen, positiv oder negativ (1½), 6 Reihenfolge (2), 7 Abschluss (1). Treffpunkte nach Block 3, nach Block 5 und in Block 6. LZ 7 ist als wichtigstes Ziel markiert.
+- **Partnerauftrag** `6c_PA Saldo-Spiel` und `_Lösung`: spielen mit Protokoll, vier Arten von Würfen, Vorzeichenregeln, rückwärts denken. Material: Arbeitsblätter S. 44–46. Dazu `6c_Lernziele` (Blättchen).
+- **Tresore, geplant** (Nummern stehen schon im Lernplan): 1 Plus und Minus (neu), 2 Saldo-Spiel (neu), 3 Mal (`z-8`, nur noch Mal), 4 Geteilt (neu), 5 Potenzen (`z-9`), 6 Positiv oder negativ (neu), 7 Reihenfolge (`z-10`, ausbauen mit Klammern und Potenzen), 8 ZA Zahl für x (neu), 9 ZA Terme vergleichen (neu), Prüfung `z-exc` aus 1 bis 7. Alle mit Lernkarte. `GOALS` und `GNOT` nachführen.
+- **GoodNotes-Seiten, im Lernplan genannt:** «Terme Schritt für Schritt», «ZA: Terme vergleichen». Theorieblatt Teile 1 bis 7 = Lernziele 1 bis 7.
+- **Noch zu tun:** Tresore, Theorieblatt, Ablauf, GoodNotes, 6c in der Übersicht Lernziele 6.
 - Alte 6c-Dateien erst löschen, wenn 6c fertig ist und sie einverstanden ist.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
