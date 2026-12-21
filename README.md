@@ -28,9 +28,9 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 
 | Modul | öffnet sich zusammen mit |
 |---|---|
-| Symmetrie und Spiegeln (1: Achsen-, Dreh- und Punktsymmetrie, Spiegeln im Häuschengitter) | mit Code, sonst mit «Variablen 1» |
-| Teiler und Teilbarkeit (2c) | Variablen 1 |
-| ggT, kgV, Primfaktoren (2c) | Variablen 1 |
+| Symmetrie und Spiegeln (1: Achsen-, Dreh- und Punktsymmetrie, Spiegeln im Häuschengitter) | nur mit Code |
+| Teiler und Teilbarkeit (2c) | nur mit Code |
+| ggT, kgV, Primfaktoren (2c) | nur mit Code (gleicher Code wie «Teiler und Teilbarkeit») |
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
 | Grundstücke: Aren und Hektaren (3c: m², a, ha, km², Grundstücke) | Flächen und Volumen |
 | Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Kippen und drehen, gleicher Körper, Ansichten; ZA: versteckte Würfel, Drahtwürfel; je eine Prüfung 4a und 4b) | Flächen und Volumen, oder mit eigenem Code |

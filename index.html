@@ -427,7 +427,7 @@ button.chip:hover{color:var(--ink)}
 
 /* LEHRER-KONFIGURATION: wird im Lehrerbereich erzeugt.
    Enthält nur Prüfsummen, weder das Passwort noch die Codes selbst. */
-const CONFIG={"teacher":"9a69132571bdf8eef4ab9942030502349ae83cbfa9fe6667957fe47e1bb3c9fa","codes":{"kong":"5fd16bff8f86317a98496cfc82f6907bcd7db25c937af74f71fae12164cedfe3","vari":"83c7bc5e0c7d1b701c9e4864b2f2aca8b42f4569b0986857b06fe2a8cce8199e","groe":"acb4da9075bf1251e5f0ea73ada621fb1804fa2e1d066237535819f198afb7e3","flvo":"6a7ed818fff8a2618c00e80ad40b1844eb25e0c2162c7362bfce977d3664898c","werk":"b0fd8c2e33f93439879f4ea8a7edd4db73b9bd2837ba226db1323093ab59cc47","ganz":"bf5cc644fa805830124c620d2f9228ef6fcaa03d87ec609a52d13aebd77940f8","koord":"dd2fd4ff0b602983a2fb1e9a0ba6da72383a1d85d32390d1bc6cfc68745cc9ff","ganzc":"e625967e737784f7309724214ffc49e7d2eea28bef5e6f00cfe74b8054fe17ae","rech":"4d9eb85c634d98fc31334d9ddb95b2663294264e94b4de54a05819a5ff66be22","vier":"64e08e2f79a2dd7c06ccda041a02d2221f8551131a1bc21d24adf30d4d0850f4","drei":"e6834bca3eac497c7088ef4b5c92d72bb06f8e1c8d9c162e4a9389964b221664","term":"d9ab59cf404b798df67f9c0993806657b92a09eea3da76bc9a851f5649f196ad","koer":"597fedf457e7912e8fad68f60a6ec5eb23d4854501b796216331c67efecaa61e"}};
+const CONFIG={"teacher":"9a69132571bdf8eef4ab9942030502349ae83cbfa9fe6667957fe47e1bb3c9fa","codes":{"kong":"5fd16bff8f86317a98496cfc82f6907bcd7db25c937af74f71fae12164cedfe3","vari":"83c7bc5e0c7d1b701c9e4864b2f2aca8b42f4569b0986857b06fe2a8cce8199e","teil":"dbac2c406a9d325259be15159a24e739031cc2ab9653dd25f75d37be13b5f857","groe":"acb4da9075bf1251e5f0ea73ada621fb1804fa2e1d066237535819f198afb7e3","flvo":"6a7ed818fff8a2618c00e80ad40b1844eb25e0c2162c7362bfce977d3664898c","werk":"b0fd8c2e33f93439879f4ea8a7edd4db73b9bd2837ba226db1323093ab59cc47","ganz":"bf5cc644fa805830124c620d2f9228ef6fcaa03d87ec609a52d13aebd77940f8","koord":"dd2fd4ff0b602983a2fb1e9a0ba6da72383a1d85d32390d1bc6cfc68745cc9ff","ganzc":"e625967e737784f7309724214ffc49e7d2eea28bef5e6f00cfe74b8054fe17ae","rech":"4d9eb85c634d98fc31334d9ddb95b2663294264e94b4de54a05819a5ff66be22","vier":"64e08e2f79a2dd7c06ccda041a02d2221f8551131a1bc21d24adf30d4d0850f4","drei":"e6834bca3eac497c7088ef4b5c92d72bb06f8e1c8d9c162e4a9389964b221664","term":"d9ab59cf404b798df67f9c0993806657b92a09eea3da76bc9a851f5649f196ad","koer":"597fedf457e7912e8fad68f60a6ec5eb23d4854501b796216331c67efecaa61e"}};
 
 const KEY='tresorknacker.v1', GOAL=30;
 const $=i=>document.getElementById(i);
@@ -471,7 +471,7 @@ function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
-  if(!n.areas.includes('kong')&&Object.keys(n.stars).some(id=>id.startsWith('ks-')))n.areas=[...n.areas,'kong']; /* Symmetrie war früher ohne Code offen: bleibt offen, wenn schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
+  for(const A of AREAS)if(['kong','teil','teilx'].includes(A.id)&&!n.areas.includes(A.id)&&A.levels.some(L=>n.stars[L.id]!=null))n.areas=[...n.areas,A.id]; /* Kapitel 1 und 2c waren früher ohne Code offen: bleiben offen, wenn schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
   if(!p.bz)n.blitz=0; /* Rekorde von früher, als die Blitzrunde noch Aufgaben aus allen Tresoren hatte */
   n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
@@ -2214,7 +2214,7 @@ const AREAS=[
     {id:'p-w', t:'Worte zu Termen',             lk:LK.pw,g:gWort},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
   ]},
-  {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,with:'vari',pre:'SYMM',len:6,levels:[ /* freiwillig; öffnet mit dem Code (Kapitel 1 kommt zuerst) oder später mit «Variablen 1» */
+  {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,pre:'SYMM',len:6,levels:[ /* freiwillig; öffnet nur mit dem Code */
     {id:'ks-1',t:'Achsensymmetrie',              nb:true,lk:LK.k1,g:aSymQ},
     {id:'ks-2',t:'Drehsymmetrie und Drehwinkel', nb:true,lk:LK.k2,g:dSymQ},
     {id:'ks-3',t:'Punktsymmetrie',               nb:true,lk:LK.k3,g:pSymQ},
@@ -2233,7 +2233,7 @@ const AREAS=[
     {id:'v-s', t:'Terme selbst schreiben',      nb:true,lk:LK.vs,g:gVarS},
     {id:'v-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vari')},
   ]},
-  {id:'teil',n:'Teiler und Teilbarkeit',kap:'2c',after:true,extra:true,with:'vari',len:5,levels:[ /* seit 19.12.2026 freiwillig (Zusatzraum) */
+  {id:'teil',n:'Teiler und Teilbarkeit',kap:'2c',after:true,extra:true,pre:'TEIL',len:5,levels:[ /* freiwillig; öffnet nur mit dem Code */
     {id:'t-1', t:'Teiler und Vielfache',        lk:LK.tv,g:gTV},
     {id:'t-2', t:'Welche Zahl ist kein Teiler?',g:gTnot},
     {id:'t-3', t:'Teilbar durch 2, 5, 10',      g:gT2510},
@@ -2243,7 +2243,7 @@ const AREAS=[
     {id:'t-8', t:'Primzahlen',                  g:gPrim},
     {id:'t-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('teil')},
   ]},
-  {id:'teilx',n:'ggT, kgV, Primfaktoren',kap:'2c',after:true,extra:true,with:'vari',levels:[
+  {id:'teilx',n:'ggT, kgV, Primfaktoren',kap:'2c',after:true,extra:true,with:'teil',levels:[ /* gleicher Code wie «Teiler und Teilbarkeit» */
     {id:'tx-1',t:'Grösster gemeinsamer Teiler', lk:LK.ggt,g:gGgT},
     {id:'tx-2',t:'Kleinstes gemeinsames Vielfaches',lk:LK.kgv,g:gKgV},
     {id:'tx-3',t:'Primfaktoren: 60 = 2 · 2 · 3 · □',lk:LK.pf,g:gPF},
@@ -2419,10 +2419,10 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return ls.length>0&&(ex.length>0&&ex.every(L=>(P.stars[L.id]||0)>=1)||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht (in der Werkstatt beide), auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
-   Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with», mit «pre» auch über einen eigenen Code (Werkstatt). Der Code öffnet ein Stockwerk früher. */
+   Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with», mit «pre» auch über einen eigenen Code (Werkstatt), ohne «with» nur über den Code (Kapitel 1 und 2c). Der Code öffnet ein Stockwerk früher. */
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
-const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||areaOpen(P,ai(A.with)); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with) */
+const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||(!!A.with&&areaOpen(P,ai(A.with))); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with); ohne «with» nur mit dem Code */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
 /* Ist das Stockwerk offen, sind alle Tresore offen. Ausnahmen: im 1×1 (seq) erst nach der Einstufung (P.placed); die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. */
 const unlocked=(P,L)=>{if(P.preview)return true;if(!areaOpen(P,L.a))return false;if((P.stars[L.id]||0)>=1)return true;const A=AREAS[L.a];
@@ -2668,10 +2668,10 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
   else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
   const nm=BLD===0?newMods(P).map(A=>A.id):[];let wb=false;
   h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a);if(A.fol&&!open)return''; /* Folgeauftrag erst zeigen, wenn er offen ist */const n=A.levels.filter(L=>P.stars[L.id]).length;
-    const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
+    const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist oder einen Code deiner Lehrperson eingibst. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk kommt in der 2. Sek dazu.</p>`;
-    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}${A.pre?' Mit dem Code deiner Lehrperson geht es früher.':''}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra&&!A.pre?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
+    else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${!A.with?'Es öffnet sich mit dem Code deiner Lehrperson.':AREAS[ai(A.with)].extra?`Öffnet sich zusammen mit «${esc(AREAS[ai(A.with)].n)}».`:AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}${A.pre&&A.with?' Mit dem Code deiner Lehrperson geht es früher.':''}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra&&!A.pre?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else{const nx=!A.extra||n?nextIn(P,a):null;body=`<div class="tiles">${A.seq?placeTile(P,des):''}${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<div class="tw"><button class="tile${L===nx?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${lvN(L)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${un||!L.ex||A.seq&&!P.placed?starsHtml(s):`<small class="mut">Zuerst ${L.of?`Tresor ${LV[L.of[0]].nr} bis ${LV[L.of[L.of.length-1]].nr}`:'alle Tresore'} knacken</small>`}</button>${L===nx?'<i class="nxt">Als Nächstes</i>':''}${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`}
     return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
@@ -2718,7 +2718,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   const A=AREAS[a];
   if(areaOpen(P,a)){dlg({t:`${A.extra?'Das Modul':'Das Stockwerk'} «${A.n}» ist für dich schon offen.`});return}
   P.areas.push(A.id);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
-  dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}».`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
+  dlg({t:`Freigeschaltet: ${fullFloor(a)}, «${A.n}»${A.extra?AREAS.filter(X=>X.with===A.id).map(X=>` und «${X.n}»`).join(''):''}.`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
 /* ---------- Spielrunde ---------- */
 let RD=null,LAST=null,timerI=null,busy=false;
@@ -3049,7 +3049,7 @@ function renderGoals(){const P=prof();let more=false,any=false;
     const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, ${lvN(L)}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
     h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
       ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Als Nächstes':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
-      ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist.</span></div>`:''}
+      ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist oder einen Code deiner Lehrperson eingibst.</span></div>`:''}
       <div class="glist">${rows.map(({z,nr,l})=>`<div class="goal gm" style="--gc:${l<0?'var(--line)':GLV[l][1]}"><div><p>${esc(z[1])}</p>${GNOT[nr]?`<p class="mut gnote">Nicht im Spiel: ${esc(GNOT[nr])}.</p>`:''}<div class="ovt">${z[2].map(chip).join('')}</div></div><span class="gst">${l<0?'':GLV[l][0]}</span></div>`).join('')}</div></details>`}
   if(more)h+=`<div class="gnext"><span class="mut">${any?'Weitere Lernziele':'Deine Lernziele'} erscheinen hier, sobald die Tresore dazu offen sind. Mit dem Code deiner Lehrperson geht es früher.</span><button class="chip" data-act="code">Code eingeben</button></div>`;
   $('p-goals').innerHTML=h}
@@ -3084,7 +3084,7 @@ function renderTeach(){const T=$('teach');
   const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
   T.innerHTML=nav+`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
-    <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
+    <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Kapitel 1 und Kapitel 2c gehen nur mit dem Code auf; der Code für 2c öffnet auch «ggT, kgV, Primfaktoren». Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
     <div class="row"><button class="btn" data-act="print">Codes drucken</button><button class="btn alt" data-act="tlogout">Abmelden</button></div></div>
     <table class="clist"><thead><tr><th>Stockwerk</th><th>Bereich</th><th>Kapitel</th><th>Code</th></tr></thead><tbody>${rows}</tbody></table>`}
 function teachSubmit(){const p1=$('tp1').value,err=t=>{$('terr').textContent=t};
