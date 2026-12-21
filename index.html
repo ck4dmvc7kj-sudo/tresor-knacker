@@ -470,7 +470,8 @@ const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
 function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
+  if(!n.areas.includes('kong')&&Object.keys(n.stars).some(id=>id.startsWith('ks-')))n.areas=[...n.areas,'kong']; /* Symmetrie war früher ohne Code offen: bleibt offen, wenn schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
   if(!p.bz)n.blitz=0; /* Rekorde von früher, als die Blitzrunde noch Aufgaben aus allen Tresoren hatte */
   n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
@@ -1968,7 +1969,7 @@ const AREAS=[
     {id:'p-w', t:'Worte zu Termen',             lk:LK.pw,g:gWort},
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
   ]},
-  {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,with:'grund',len:6,levels:[ /* freiwillig, von Anfang an offen, weil Kapitel 1 zuerst unterrichtet wird */
+  {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,with:'vari',pre:'SYMM',len:6,levels:[ /* freiwillig; öffnet mit dem Code (Kapitel 1 kommt zuerst) oder später mit «Variablen 1» */
     {id:'ks-1',t:'Achsensymmetrie',              nb:true,lk:LK.k1,g:aSymQ},
     {id:'ks-2',t:'Drehsymmetrie und Drehwinkel', nb:true,lk:LK.k2,g:dSymQ},
     {id:'ks-3',t:'Punktsymmetrie',               nb:true,lk:LK.k3,g:pSymQ},

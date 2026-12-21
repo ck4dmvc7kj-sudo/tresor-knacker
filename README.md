@@ -28,7 +28,7 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 
 | Modul | öffnet sich zusammen mit |
 |---|---|
-| Symmetrie und Spiegeln (1: Achsen-, Dreh- und Punktsymmetrie, Spiegeln im Häuschengitter) | Grundlagen: 1×1 (von Anfang an offen) |
+| Symmetrie und Spiegeln (1: Achsen-, Dreh- und Punktsymmetrie, Spiegeln im Häuschengitter) | mit Code, sonst mit «Variablen 1» |
 | Teiler und Teilbarkeit (2c) | Variablen 1 |
 | ggT, kgV, Primfaktoren (2c) | Variablen 1 |
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |

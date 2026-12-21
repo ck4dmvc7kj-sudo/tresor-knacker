@@ -215,7 +215,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4r. Kapitel 1: Symmetrie und Spiegeln (20.12.2026)
 
-- Freiwilliges Modul `kong` in der Zentrale (`with:'grund'`, also von Anfang an offen, weil Kapitel 1 zuerst unterrichtet wird; kein Code), `len:6`, Prüfung 10, Zertifikat `b-z1`. Der Knopf «Weiter» schlägt zuerst Pflichttresore vor (`curLevel`).
+- Freiwilliges Modul `kong` in der Zentrale (seit 21.12.2026 mit eigenem Code, `pre:'SYMM'`, wie die Werkstatt; ohne Code öffnet es mit `vari`. Wer schon begonnen hatte, behält es offen; die Lehrperson schickt die neue CONFIG-Zeile), `len:6`, Prüfung 10, Zertifikat `b-z1`. Der Knopf «Weiter» schlägt zuerst Pflichttresore vor (`curLevel`).
 - Tresore `ks-1` bis `ks-7`, `ks-ex`, Lernkarten `LK.k1` bis `LK.k7`: Achsensymmetrie, Drehsymmetrie und Drehwinkel, Punktsymmetrie, Begriffe, an der Achse spiegeln, am Zentrum spiegeln, Achse und Zentrum finden.
 - Figuren `SYF`/`SYM`: Achsen (`axesOf`) und Drehungen (`rotOf`) werden aus den Ecken berechnet. Neue Figur = nur Ecken eintragen.
 - Spiegeln im Häuschengitter **ohne Koordinaten** (`gp.plain`), weil 6b erst später kommt. Beschriftungen suchen sich dort selbst einen freien Platz (`free`).
@@ -231,7 +231,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4t. Tresore offen, Lernziel-Übersicht für Lernende (20.12.2026)
 
 - **Im Stockwerk sind alle Tresore sofort offen**, sobald das Stockwerk offen ist (`unlocked`). Grund: Im Unterricht wird gezielt an einem Thema gearbeitet. Ausnahmen: im 1×1 (`grund`, `seq:true`) zuerst die Einstufung, danach alle Tresore offen (Wunsch der Lehrperson, 21.12.2026, vorher der Reihe nach), und die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. Das ersetzt die Regel «nur der Reihe nach» in Abschnitt 5.
-- **Einstufung** (`placeTile`): erste Kachel im 1×1, kein Tresor in `levels` (die Nummern bleiben). Solange `P.placed` fehlt, ist das 1×1 zu; Werkstatt, 2a und Symmetrie gehen trotzdem. Bestandene Gruppen geben weiterhin 1 Stern. Sie lässt sich wiederholen (dann nur 1 Erfahrung pro Aufgabe, keine Goldbarren). So können schnelle Lernende selbstständig an den Grundlagen arbeiten.
+- **Einstufung** (`placeTile`): erste Kachel im 1×1, kein Tresor in `levels` (die Nummern bleiben). Solange `P.placed` fehlt, ist das 1×1 zu; 2a und Module mit Code (Werkstatt, Symmetrie) gehen trotzdem. Bestandene Gruppen geben weiterhin 1 Stern. Sie lässt sich wiederholen (dann nur 1 Erfahrung pro Aufgabe, keine Goldbarren). So können schnelle Lernende selbstständig an den Grundlagen arbeiten.
 - `pvs` (2a) ist von Anfang an offen (`open:true`), weil das 1×1 das ganze Jahr über geübt wird und `pvs` keinen Code hat. Stockwerke öffnen sich sonst weiterhin der Reihe nach oder mit Code.
 - Markierung «Als Nächstes» pro Stockwerk (`nextIn`); der Knopf «Weiter» bleibt im zuletzt gespielten Stockwerk (`P.last`).
 - **Reiter «Lernziele»** (`renderGoals`): Lernziele im Wortlaut der Lehrperson (gleich wie auf dem Lernzielblatt), drei Stufen `GLV`: Noch üben (0–1 Stern), Schon gut (2), Sitzt (3). Der schwächste Tresor zählt, freiwillige nur, wenn es keine anderen gibt (`gCount`). Nicht gespielt = keine Farbe.
@@ -256,7 +256,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Grundstücke (`flur`, Aren/Hektaren, aus «Flächen und Volumen» ausgelagert; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
-- Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code (Ausnahme: Werkstatt, siehe 4v).
+- Ein Modul öffnet sich **zusammen mit dem Stockwerk `with`** (z.B. `proz` mit `groe`), unabhängig von seiner Position in `AREAS`. Kein Code (Ausnahmen: Werkstatt, siehe 4v, und Symmetrie, siehe 4r).
 - Neu geöffnete Module: Ergebnis zeigt «Neues Weiterbildungsmodul» und den Knopf «Zur Weiterbildung», die Zentrale hat in der Leiste «Neu», das Modul ein «Neu»-Schild, bis die Zentrale angezeigt wurde (`P.seenM`).
 - Übersicht (`modStat`): In der Gebäude-Leiste steht bei der Zentrale «Erledigt · N Module offen», solange geöffnete Module nicht fertig sind; unter «Weiterbildung» stehen abgeschlossen / offen / noch gesperrt.
 - Zertifikat-Abzeichen pro Modul: `b-teil`, `b-z2`, `b-z3`, `b-z5` (Grundstücke), `b-z4`, `b-z1` (Symmetrie).
