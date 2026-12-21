@@ -2035,11 +2035,11 @@ const AREAS=[
     {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
     {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
-  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[
+  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresor 5) */
+    {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
+    {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
     {id:'w-k',t:'Netz: Welche Kanten treffen sich?',nb:true,lk:LK.nk,g:gKanten},
-    {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
-    {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
     {id:'w-4',t:'Ansichten: oben, vorne, rechts',nb:true,g:gAns},
   ]},
   {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* seit 19.12.2026 getrennt: 6a hier, 6c im Stockwerk «ganzc» nach den Koordinaten */
