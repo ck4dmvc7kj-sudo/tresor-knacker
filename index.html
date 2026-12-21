@@ -1169,7 +1169,7 @@ function bSvg(B,cx,cy,s=30){const k=.5,P=(x,y,z)=>[s*(x+k*z),-s*(y+k*z)],[w,h,d]
   return [...B].sort((a,b)=>b[2]-a[2]||a[1]-b[1]||a[0]-b[0]).map(([x,y,z])=>po([[x,y,z],[x+1,y,z],[x+1,y+1,z],[x,y+1,z]],'#d9a441')+po([[x,y+1,z],[x+1,y+1,z],[x+1,y+1,z+1],[x,y+1,z+1]],'#f2cf7a')+po([[x+1,y,z],[x+1,y,z+1],[x+1,y+1,z+1],[x+1,y+1,z]],'#a87a22')).join('')}
 const bTxt=(x,y,t,f=17)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="${f}" fill="currentColor" ${SVGF}>${t}</text>`;
 const bPfeil=(x,y)=>`<path d="M${x-17} ${y}h30m-9 -8l9 8l-9 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>`;
-const LKB=[[0,0,0],[1,0,0],[2,0,0],[2,1,0]],LKC=[[0,0,0],[0,1,0],[1,1,0],[1,1,1]]; /* Beispielkörper der Lernkarten */
+const LKB=[[0,0,0],[1,0,0],[2,0,0],[2,1,0]],LKC=[[0,0,0],[0,1,0],[1,1,0],[1,1,1]],LKV=[[2,2,0],[0,2,0],[0,1,0]]; /* Beispielkörper der Lernkarten */
 function gKipp(){let B,M,ks=Object.keys(MOVE);
   do{B=bRand(R(4,5));M=Object.fromEntries(ks.map(k=>[k,bMove(B,k)]))}while(Math.max(...bSize(B))>3||!bSeen(B)||ks.some(k=>!bSeen(M[k]))||new Set([bSig(B),...ks.map(k=>bSig(M[k]))]).size<7);
   const k=pick(ks),lab=x=>`${x}: ${MOVE[x][0]}`,rot='UG'.includes(k);
@@ -1189,6 +1189,66 @@ function gGleich(){const ja=Math.random()<.5;let A,Q,w,mir;
     if(lag.has(bSig(N)))continue;const c=[...bLagen(N).values()].filter(v=>v.w.length<=2&&bSeen(v.B)&&Math.max(...bSize(v.B))<4);if(!c.length)continue;Q=pick(c).B;break}
   const weg=w&&[...w].map(k=>`${MOVE[k][0]} (${k})`).join(', dann '),h=ja?`<b>Ja.</b> So wird aus dem linken der rechte Körper: ${weg}.`:mir?'<b>Nein.</b> Die Körper sind <b>Spiegelbilder</b>, wie die linke und die rechte Hand. Durch Kippen und Drehen passen sie nie aufeinander.':'<b>Nein.</b> Ein Würfel sitzt an einem anderen Ort. Vergleiche, wie viele Würfel in der längsten Reihe sind und wo die anderen daran sitzen.';
   return C('Ist das zweimal der gleiche Würfelkörper?',ja?'Ja':'Nein',['Ja','Nein'],h,true,`<svg viewBox="0 0 330 150" style="max-width:360px" aria-hidden="true">${bSvg(A,75,75)}${bSvg(Q,255,75)}</svg>`)}
+
+/* ZA 4b.7: versteckte Würfel. Körper als Höhenkarte H[x][z]; Sehstrahl aus dem Bild heraus: (½, ½, −1) */
+function visN(H,[x,y,z]){let n=0;for(const a of[.1,.3,.5,.7,.9])for(const b of[.1,.3,.5,.7,.9])for(const p of[[x+a,y+b,z],[x+a,y+1,z+b],[x+1,y+a,z+b]]){let free=true;
+    for(let t=.02;free;t+=.05){const i=Math.floor(p[0]+t/2),j=Math.floor(p[1]+t/2),k=Math.floor(p[2]-t);if(k<0||i>2||j>2)break;if(H[i][k]>j)free=false}n+=free}return n} /* 0 = ganz verdeckt, 75 = ganz sichtbar */
+const hidden=(H,c)=>!visN(H,c),VMIN=12;
+/* Pro Feld: Wie viele Würfel könnten dort versteckt stehen? */
+const hidMap=H=>H.map((c,x)=>c.map((h,z)=>{let n=0;while(h+n<3&&hidden(H,[x,h+n,z]))n++;return n}));
+function starBody(min){for(;;){const H=[0,1,2].map(()=>[0,1,2].map(()=>pick([0,0,1,1,2,2,3]))),n=H.flat().reduce((a,b)=>a+b,0);
+    if(n<5||n>11||!H.some(c=>c[0])||H.some(c=>!c.some(Boolean)))continue;
+    const C0=[];H.forEach((c,x)=>c.forEach((h,z)=>{if(h)C0.push([x,z])}));const sn=[C0[0]];for(const p of sn)C0.forEach(q=>{if(!sn.includes(q)&&Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])===1)sn.push(q)});if(sn.length<C0.length)continue;
+    if(H.some((c,x)=>c.some((h,z)=>h&&visN(H,[x,h-1,z])<VMIN)))continue; /* jeder Turm ist im Bild gut zu sehen */
+    const M=hidMap(H),St=[],Em=[];let ok=true;M.forEach((c,x)=>c.forEach((m,z)=>{if(m>1||m&&H[x][z])ok=false;else if(m)St.push([x,z]);else if(!H[x][z]){if(visN(H,[x,0,z])<VMIN)ok=false;Em.push([x,z])}}));
+    if(ok&&St.length>=1&&St.length<=2&&Em.length>=min)return{H,n,St,Em}}}
+const starTxt=([x,z],t,c='currentColor')=>`<text x="${(x+.5)*22}" y="${(2-z+.5)*22+(t==='*'?10:5)}" text-anchor="middle" font-size="${t==='*'?24:15}" fill="${c}" ${SVGF}>${t}</text>`;
+const starSvg=(H,tx)=>`<svg viewBox="-10 -205 340 365" style="max-width:340px" aria-hidden="true"><g transform="translate(60,0)">${cubesSvg(H)}</g><g transform="translate(105,56) scale(1.4)">${viewSvg(vOf(VIEW.oben(H)),0,0,'von oben')}${tx}</g></svg>`;
+function gStern(){if(Math.random()<.5){let b;do b=starBody(2);while(b.St.length!==1||b.St[0].join()==='0,2'&&Math.random()<.6); /* hinten links kommt sonst zu oft */
+    const o=shuf([b.St[0],...shuf(b.Em).slice(0,3)]),L=['A','B','C','D'].slice(0,o.length),a=L[o.indexOf(b.St[0])];
+    return C('Wo könnte ein Würfel versteckt sein?',a,L,`Bei <b>${a}</b> verdecken die Türme davor das ganze Feld. Dort kommt ein Sternchen hin. Stünde auf einem anderen Feld ein Würfel, würdest du ein Stück davon sehen.`,true,starSvg(b.H,o.map((p,i)=>starTxt(p,L[i])).join('')))}
+  const{H,n,St}=starBody(0),mx=Math.random()<.6,k=St.length;
+  return S(`Wie viele Würfel hat der Körper ${mx?'höchstens':'mindestens'}?`,mx?n+k:n,[],`Sicher da sind <b>${n}</b> Würfel, das ist <b>mindestens</b>. `+(k>1?`Auf den ${k} Sternchen könnte je einer versteckt sein`:'Auf dem Sternchen könnte einer versteckt sein')+`: höchstens ${n} + ${k} = <b>${n+k}</b>.`,starSvg(H,St.map(p=>starTxt(p,'*','#ff7a70')).join('')))}
+
+/* ZA 4b.8: Körper im Drahtwürfel. Ecken im Würfel 0 bis 1 (x nach rechts, y nach oben, z nach hinten), halbe Schritte */
+const DWK=[['Dreiecksprisma',[[0,0,0],[1,0,0],[.5,0,1],[0,1,0],[1,1,0],[.5,1,1]],[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[0,2,5,3]]],
+  ['Dreiecksprisma',[[0,0,0],[1,0,0],[0,0,1],[0,1,0],[1,1,0],[0,1,1]],[[0,1,2],[3,4,5],[0,1,4,3],[1,2,5,4],[0,2,5,3]]],
+  ['Dreiecksprisma',[[0,0,0],[0,0,1],[0,1,.5],[1,0,0],[1,0,1],[1,1,.5]],[[0,1,2],[3,4,5],[0,1,4,3],[0,2,5,3],[1,2,5,4]]],
+  ['Dreiecksprisma',[[0,0,0],[0,0,1],[0,1,1],[1,0,0],[1,0,1],[1,1,1]],[[0,1,2],[3,4,5],[0,1,4,3],[0,2,5,3],[1,2,5,4]]],
+  ...[[.5,.5],[0,1],[.5,1]].map(([x,z])=>['quadratische Pyramide',[[0,0,0],[1,0,0],[1,0,1],[0,0,1],[x,1,z]],[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]]),
+  ['Dreieckspyramide',[[0,0,0],[1,0,0],[0,0,1],[0,1,0]],[[0,1,2],[0,1,3],[1,2,3],[0,2,3]]],['Dreieckspyramide',[[0,0,0],[1,0,0],[.5,0,1],[.5,1,1]],[[0,1,2],[0,1,3],[1,2,3],[0,2,3]]]];
+const DWP={vorne:[v=>[v[0],v[1]],[0,0,-1]],rechts:[v=>[v[2],v[1]],[1,0,0]],oben:[v=>[v[0],v[2]],[0,1,0]]};
+/* Kanten mit den Richtungen ihrer zwei Flächen (nach aussen) */
+function dwEdges({V,F}){const m=[0,1,2].map(i=>V.reduce((s,v)=>s+v[i],0)/V.length),E={};
+  for(const f of F){const[a,b,c]=f.map(i=>V[i]),u=b.map((v,i)=>v-a[i]),w=c.map((v,i)=>v-a[i]);let n=[u[1]*w[2]-u[2]*w[1],u[2]*w[0]-u[0]*w[2],u[0]*w[1]-u[1]*w[0]];
+    if(n.reduce((s,v,i)=>s+v*(a[i]-m[i]),0)<0)n=n.map(v=>-v);f.forEach((i,j)=>{const k=[i,f[(j+1)%f.length]].sort((p,q)=>p-q).join();(E[k]=E[k]||[]).push(n)})}
+  return Object.entries(E).map(([k,n])=>[...k.split(',').map(i=>V[i]),n])}
+/* Ansicht als Liste von Strecken; an halben Schritten geteilt, damit man Ansichten vergleichen kann */
+function dwView(b,w){const[pr,d]=DWP[w],out=new Set();
+  for(const[p,q,N]of dwEdges(b)){if(N.every(n=>n.reduce((s,v,i)=>s+v*d[i],0)<-1e-9))continue;const a=pr(p),c=pr(q),l=[c[0]-a[0],c[1]-a[1]];if(!l[0]&&!l[1])continue;
+    const st=l.every(v=>Number.isInteger(v))?2:1;for(let i=0;i<st;i++)out.add([0,1].map(j=>[a[0]+l[0]*(i+j)/st,a[1]+l[1]*(i+j)/st].join()).sort().join(' '))}
+  return[...out].sort()}
+const DWS=['vorne','rechts','oben'],dwSig=b=>DWS.map(w=>dwView(b,w).join('|')).join('/');
+/* alle Lagen: um die Senkrechte gedreht und gespiegelt */
+const DW=(()=>{const m=new Map();for(const[n,V,F]of DWK)for(let t=0;t<4;t++)for(const sp of[0,1]){let U=V.map(v=>[...v]);for(let i=0;i<t;i++)U=U.map(([x,y,z])=>[z,y,1-x]);if(sp)U=U.map(([x,y,z])=>[1-x,y,z]);const b={n,V:U,F},s=dwSig(b);if(!m.has(s))m.set(s,b)}return[...m.values()]})();
+/* Drahtwürfel mit Körper, linke untere Ecke bei (x, y), Kante u */
+function dwBody(b,x,y,u=80){const k=.45,P=v=>[x+u*(v[0]+k*v[2]),y-u*(v[1]+k*v[2])],ln=(a,c,st)=>`<line x1="${a[0].toFixed(1)}" y1="${a[1].toFixed(1)}" x2="${c[0].toFixed(1)}" y2="${c[1].toFixed(1)}" stroke-linecap="round" ${st}/>`;let g='';
+  const Q=[0,1].flatMap(i=>[0,1].flatMap(j=>[0,1].map(l=>[i,j,l])));Q.forEach((a,i)=>Q.slice(i+1).forEach(c=>{if(a.filter((v,j)=>v!==c[j]).length!==1)return;const h=[a,c].some(v=>v.join()==='0,0,1'),m=P(a.map((v,j)=>(v+c[j])/2));
+    g+=ln(P(a),P(c),`stroke="currentColor" stroke-opacity=".45" stroke-width="1.3"${h?' stroke-dasharray="4 4"':''}`)+`<circle cx="${m[0].toFixed(1)}" cy="${m[1].toFixed(1)}" r="2" fill="currentColor" fill-opacity=".5"/>`}));
+  if(b)for(const[p,q,N]of dwEdges(b)){const h=N.every(n=>n[0]*k+n[1]*k-n[2]<1e-9);g+=ln(P(p),P(q),`stroke="${WG}" stroke-width="${h?2:4}"${h?' stroke-dasharray="5 5"':''}`)}
+  return g}
+const dwFlat=(v,x,y,u=60)=>`<rect x="${x}" y="${y}" width="${u}" height="${u}" fill="none" stroke="currentColor" stroke-opacity=".4" stroke-width="1.3"/>${[[.5,0],[.5,1],[0,.5],[1,.5],[.5,.5]].map(p=>`<circle cx="${x+p[0]*u}" cy="${y+p[1]*u}" r="1.8" fill="currentColor" fill-opacity=".5"/>`).join('')}${v.map(s=>{const[[a,b],[c,d]]=s.split(' ').map(p=>p.split(',').map(Number));return `<line x1="${x+a*u}" y1="${y+u-b*u}" x2="${x+c*u}" y2="${y+u-d*u}" stroke="${WG}" stroke-width="4" stroke-linecap="round"/>`}).join('')}`;
+const dwDrei=(b,x,y,d=100)=>DWS.map((w,i)=>bTxt(x+i*d+30,y-9,'von '+w,14)+dwFlat(dwView(b,w),x+i*d,y)).join('');
+const DWT={vorne:'Von vorne siehst du Breite und Höhe, die Tiefe fällt weg.',rechts:'Von rechts ist vorne links und hinten rechts.',oben:'Von oben ist vorne unten im Bild.'};
+function gDraht(){const b=pick(DW),t=Math.random(),L=['A','B','C','D'];
+  if(t<.4){const w=pick(DWS),ok=dwView(b,w),o=[ok],add=v=>{if(o.length<4&&!o.some(x=>x.join()===v.join()))o.push(v)};
+    shuf([...DWS.filter(x=>x!==w).map(x=>dwView(b,x)),...shuf(DW).slice(0,4).map(c=>dwView(c,w))]).forEach(add);while(o.length<4)add(dwView(pick(DW),pick(DWS)));
+    const r=shuf([0,1,2,3]),a=L[r.indexOf(0)];
+    return C(`Welches Bild zeigt die Ansicht von ${w}?`,a,L,`${DWT[w]} Suche zuerst, wo die Ecken hinkommen. Richtig ist <b>${a}</b>.`,true,`<svg viewBox="0 0 360 250" style="max-width:380px" aria-hidden="true">${dwBody(b,115,142,90)}${r.map((i,j)=>bTxt(44+j*90,172,L[j])+dwFlat(o[i],14+j*90,180)).join('')}</svg>`)}
+  if(t<.75){const o=[b],sg=[dwSig(b)],add=c=>{const s=dwSig(c);if(o.length<4&&!sg.includes(s)){sg.push(s);o.push(c)}};shuf(DW.filter(c=>c.n===b.n)).slice(0,3).forEach((c,i)=>{if(i<2)add(c)});shuf(DW).forEach(add);
+    const r=shuf([0,1,2,3]),a=L[r.indexOf(0)];
+    return C('Welcher Körper passt zu diesen drei Ansichten?',a,L,`Prüfe jede Ansicht einzeln und streiche, was nicht passt. Richtig ist <b>${a}</b>, ${/Pyr|pyr/.test(b.n)?'eine':'ein'} ${b.n}.`,true,`<svg viewBox="0 0 400 225" style="max-width:420px" aria-hidden="true">${dwDrei(b,70,24)}${r.map((i,j)=>bTxt(45+j*98,118,L[j])+dwBody(o[i],10+j*98,212,58)).join('')}</svg>`)}
+  const nm=capF(b.n);return C('Wie heisst der Körper mit diesen Ansichten genau?',nm,['Dreiecksprisma','Quadratische Pyramide','Dreieckspyramide','Quader'],`Es ist <b>${b.n}</b>. So sieht der Körper im Drahtwürfel aus:<br><svg viewBox="0 0 150 140" style="max-width:150px" aria-hidden="true">${dwBody(b,12,130,82)}</svg>`,false,`<svg viewBox="0 0 330 100" style="max-width:360px" aria-hidden="true">${dwDrei(b,35,26)}</svg>`)}
 
 /* ---------- Kapitel 7: Ebene Figuren (Baubüro) ---------- */
 /* Zeichnet eine Figur. o.P: Ecken in Mathe-Koordinaten (y nach oben, Reihenfolge gegen den Uhrzeigersinn).
@@ -1912,6 +1972,18 @@ const LK={
     <ol><li><b>Von vorne:</b> In jeder Spalte zählt der höchste Turm.</li><li><b>Von rechts:</b> Stell dich rechts neben den Körper. Vorne ist dann links, hinten ist rechts.</li><li><b>Von oben:</b> Jeder Turm ist ein Quadrat. Vorne ist unten im Bild.</li></ol>
     <div class="lex"><b>Dicke Linien im Innern</b><br>Liegen zwei Quadrate nebeneinander, aber <b>nicht gleich weit weg</b>, ist dazwischen eine Kante. Diese Linie ist <b>dick</b> (im Spiel rot).<br>Liegen sie auf gleicher Höhe, bleibt die Linie dünn.</div>
     <p class="mut"><b>Tipp:</b> Zeichne zuerst den Umriss, dann die dünnen Linien, am Schluss die dicken.</p>`,
+  wv:`<h2>Versteckte Würfel</h2>
+    <p>Ein Bild zeigt nicht immer alles. Hinter hohen Türmen könnte noch ein Würfel stehen, den man nicht sieht. In der Ansicht von oben kommt dort ein <b>Sternchen *</b> hin.</p>
+    <div class="lfig">${starSvg(LKV,starTxt([0,2],'*','#ff7a70'))}</div>
+    <h3>So gehst du vor</h3><ol><li>Suche in der Ansicht von oben die <b>leeren Felder</b>.</li><li>Stell dir auf jedem leeren Feld einen Würfel vor. Würdest du ein Stück davon sehen? Dann ist das Feld sicher leer.</li><li>Verdecken ihn die Türme davor ganz? Dann kommt ein Sternchen hin.</li></ol>
+    <div class="lex"><b>Mindestens und höchstens</b><br>Sicher da sind 7 Würfel: <b>mindestens 7</b>.<br>Mit einem versteckten Würfel sind es <b>höchstens 8</b>.</div>
+    <p class="mut"><b>Tipp:</b> Bau den Körper nach, stell hinten einen Würfel dazu und schau von vorne rechts oben darauf.</p>`,
+  wd:`<h2>Körper im Drahtwürfel</h2>
+    <p>Der Körper steckt in einem Würfel aus Draht. Seine Ecken liegen auf den Ecken des Würfels oder in der <b>Mitte einer Kante oder Fläche</b>.</p>
+    <div class="lfig"><svg viewBox="0 0 330 245" aria-hidden="true">${dwBody(DW[0],105,130,85)}${dwDrei(DW[0],35,170)}</svg></div>
+    <h3>Vom Körper zur Ansicht</h3><ol><li>Schau genau von einer Seite. Wo liegen die Ecken in diesem Quadrat?</li><li>Verbinde die Ecken. Kanten, die man von dort nicht sieht, lässt du weg.</li></ol>
+    <h3>Von den Ansichten zum Körper</h3><ol><li>Beginne mit der Ansicht <b>von oben</b>: Sie zeigt den Grundriss.</li><li>Suche mit den anderen zwei Ansichten, wie hoch jede Ecke liegt.</li><li>Verbinde die Ecken und benenne den Körper genau.</li></ol>
+    <p class="mut"><b>Achtung:</b> Von rechts gesehen ist vorne links. Von oben gesehen ist vorne unten.</p>`,
   nk:`<h2>Kanten im Würfelnetz</h2>
     <p>Ein Würfel hat 12 Kanten. Beim Falten treffen immer <b>zwei Aussenkanten</b> des Netzes aufeinander und werden zu <b>einer Würfelkante</b>.</p>
     <div class="lfig">${netESvg([[1,0],[0,1],[1,1],[2,1],[3,1],[1,2]],[{i:0,d:'w',c:WG},{i:1,d:'n',c:WG},{i:1,d:'w',c:WPAIR[1]},{i:4,d:'e',c:WPAIR[1]}])}</div>
@@ -1998,7 +2070,8 @@ const LK={
 function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
 
-const exam=id=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>!L.ex)).g();
+const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
+const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
 
 /* ---------- Stockwerke und Tresore ----------
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
@@ -2103,14 +2176,18 @@ const AREAS=[
     {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
     {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
-  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresore 5 bis 7) */
+  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresore 5 bis 7, ZA: 8 und 9). of = so viele Tresore braucht es für die Prüfung; za = für die Prüfung nicht nötig */
     {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
     {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
     {id:'w-k',t:'Netz: Welche Kanten treffen sich?',nb:true,lk:LK.nk,g:gKanten},
+    {id:'w-exa',t:'Abschlussprüfung 4a, 10 Aufgaben',len:10,ex:true,kp:'4a',of:W4A,nb:true,g:exam('werk',W4A)},
     {id:'w-b',t:'Kippen und drehen',nb:true,lk:LK.wb,g:gKipp},
     {id:'w-g',t:'Gleicher Körper oder nicht?',nb:true,lk:LK.wg,g:gGleich},
     {id:'w-4',t:'Ansichten: vorne, rechts, oben',nb:true,lk:LK.wa,g:gAns},
+    {id:'w-s',t:'ZA: Versteckte Würfel',za:true,nb:true,lk:LK.wv,g:gStern},
+    {id:'w-d',t:'ZA: Körper im Drahtwürfel',za:true,nb:true,lk:LK.wd,g:gDraht},
+    {id:'w-exb',t:'Abschlussprüfung 4b, 10 Aufgaben',len:10,ex:true,kp:'4b',of:W4B,nb:true,g:exam('werk',W4B)},
   ]},
   {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* seit 19.12.2026 getrennt: 6a hier, 6c im Stockwerk «ganzc» nach den Koordinaten */
     {id:'z-1', t:'Zahlengerade: −3 − 7',         g:gZG},
@@ -2197,7 +2274,8 @@ const AREAS=[
     {id:'o-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koer')},
   ]},
 ];
-const LV={};AREAS.forEach((A,a)=>A.levels.forEach((L,i)=>{L.a=a;L.i=i;LV[L.id]=L}));
+const LV={};AREAS.forEach((A,a)=>{let n=0;A.levels.forEach((L,i)=>{L.a=a;L.i=i;L.nr=L.ex?0:++n;LV[L.id]=L})}); /* nr = Nummer des Tresors, Prüfungen zählen nicht */
+const lvN=L=>L.ex?'Prüfung'+(L.kp?' '+L.kp:''):'Tresor '+L.nr;
 const ALL=AREAS.flatMap(A=>A.levels);
 const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
 /* Gebäude = Aufträge der Firma. Jedes Gebäude fasst Stockwerke zusammen (feste ids in AREAS).
@@ -2232,7 +2310,7 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<path d="M40 30a20 20 0 0 1 40 0Z" fill="${c}"/><rect x="58" y="4" width="4" height="8" fill="${c}"/><rect x="28" y="30" width="64" height="6" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${32+k*13}" y="38" width="5" height="34" fill="${c}"/>`).join('')}<rect x="24" y="72" width="72" height="10" fill="${c}"/>`,
   `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`][b]||'';
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
-const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.find(L=>L.ex);return ls.length>0&&(ex&&(P.stars[ex.id]||0)>=1||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht, auch wenn später ein Tresor dazukommt */
+const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return ls.length>0&&(ex.length>0&&ex.every(L=>(P.stars[L.id]||0)>=1)||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht (in der Werkstatt beide), auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with», mit «pre» auch über einen eigenen Code (Werkstatt). Der Code öffnet ein Stockwerk früher. */
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
@@ -2241,9 +2319,9 @@ const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
 /* Ist das Stockwerk offen, sind alle Tresore offen. Ausnahmen: im 1×1 (seq) erst nach der Einstufung (P.placed); die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. */
 const unlocked=(P,L)=>{if(P.preview)return true;if(!areaOpen(P,L.a))return false;if((P.stars[L.id]||0)>=1)return true;const A=AREAS[L.a];
-  return(!A.seq||P.placed)&&(!L.ex||A.levels.every(l=>l.ex||(P.stars[l.id]||0)>=1))};
+  return(!A.seq||P.placed)&&(!L.ex||A.levels.every(l=>l.ex||(L.of&&!L.of.includes(l.id))||(P.stars[l.id]||0)>=1))};
 /* Nächster ungelöster Tresor im Stockwerk a, zuerst nach dem Tresor i */
-const nextIn=(P,a,i=-1)=>{const o=AREAS[a].levels.filter(L=>unlocked(P,L)&&!P.stars[L.id]);return o.find(L=>L.i>i)||o[0]};
+const nextIn=(P,a,i=-1)=>{const o=AREAS[a].levels.filter(L=>unlocked(P,L)&&!P.stars[L.id]);const p=o.filter(L=>!L.za);return p.find(L=>L.i>i)||p[0]||o.find(L=>L.i>i)||o[0]}; /* ZA erst, wenn sonst alles fertig ist */
 const starCount=P=>ALL.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 const openLevels=P=>ALL.filter(L=>unlocked(P,L));
 function curLevel(){const P=prof(),o=openLevels(P),la=P.last?AREAS.findIndex(A=>A.id===P.last):-1,n=la>=0&&nextIn(P,la);return n||o.find(L=>!P.stars[L.id]&&!AREAS[L.a].extra)||o.find(L=>!P.stars[L.id])||o[o.length-1]} /* zuerst dort weiter, wo zuletzt gespielt wurde, dann Pflicht vor freiwilligen Modulen */
@@ -2302,7 +2380,7 @@ const BADGES=[
   {id:'b-z3',   s:'%',  n:'Zertifikat Prozent',d:'Weiterbildung «Prozente» abgeschlossen',c:P=>areaDone(P,'proz')},
   {id:'b-z5',   s:'ha', n:'Zertifikat Grundstücke',d:'Weiterbildung «Grundstücke» abgeschlossen',c:P=>areaDone(P,'flur')},
   {id:'b-z1',   s:'◫',  n:'Zertifikat Symmetrie',d:'Weiterbildung «Symmetrie und Spiegeln» abgeschlossen',c:P=>areaDone(P,'kong')},
-  {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Weiterbildung «Werkstatt» abgeschlossen',c:P=>areaDone(P,'werk')},
+  {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Beide Prüfungen in der «Werkstatt» bestanden',c:P=>areaDone(P,'werk')},
   {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
@@ -2473,7 +2551,7 @@ const placeTile=(P,des)=>`<div class="tw"><button class="tile${P.placed?'':' cur
 function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.daily.n:0,des=item('d',P.eq.d).b;
   const allDone=openLevels(P).every(L=>P.stars[L.id]);
   const toPlace=!P.placed&&!(P.last&&AREAS[cur.a].id===P.last&&!P.stars[cur.id]); /* wer schon in einem anderen Stockwerk arbeitet, macht dort weiter */
-  let h=`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div>${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: ${cur.ex?'Prüfung':'Tresor '+(cur.i+1)}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button>`}</div>`;
+  let h=`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div>${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: ${lvN(cur)}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button>`}</div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
@@ -2488,7 +2566,7 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk kommt in der 2. Sek dazu.</p>`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}${A.pre?' Mit dem Code deiner Lehrperson geht es früher.':''}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra&&!A.pre?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
     else{const nx=!A.extra||n?nextIn(P,a):null;body=`<div class="tiles">${A.seq?placeTile(P,des):''}${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
-      return `<div class="tw"><button class="tile${L===nx?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${L.ex?'Prüfung':'Tresor '+(L.i+1)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${un||!L.ex||A.seq&&!P.placed?starsHtml(s):'<small class="mut">Zuerst alle Tresore knacken</small>'}</button>${L===nx?'<i class="nxt">Als Nächstes</i>':''}${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`}
+      return `<div class="tw"><button class="tile${L===nx?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${lvN(L)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${un||!L.ex||A.seq&&!P.placed?starsHtml(s):`<small class="mut">Zuerst ${L.of?`Tresor ${LV[L.of[0]].nr} bis ${LV[L.of[L.of.length-1]].nr}`:'alle Tresore'} knacken</small>`}</button>${L===nx?'<i class="nxt">Als Nächstes</i>':''}${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`}
     return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
@@ -2553,7 +2631,7 @@ function blitzQ(prev=[]){const P=prof(),g=BLITZ.filter(id=>P.preview||P.stars[id
 function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
   if(mode==='lvl'&&LV[id]?.lk&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
-  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${L.ex?'Prüfung':'Tresor '+(L.i+1)}: ${L.t}`}
+  if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${lvN(L)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
   else if(mode==='place'){RD.done=prof().placed;RD.qs=placeQs();RD.title='Einstufung: 20 Aufgaben'}
   else{RD.qs=[blitzQ()];RD.title='Blitzrunde';RD.end=Date.now()+60000}
@@ -2622,8 +2700,8 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
     info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Erfahrung pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
     const nx=nextIn(P,L.a,L.i),nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
-    if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die Prüfung':'Tresor '+(nw.i+1)}.`;
-    info.btns.push(['Nochmal','again',null,'alt']);if(nx&&nx!==L)info.btns.push([`Weiter zu ${nx.ex?'Prüfung':'Tresor '+(nx.i+1)}`,'level',nx.id]);if(GFROM)info.btns.push(['Zu den Lernzielen','tab','goals','alt']);else info.btns.push(['Zum Gebäude','map',null,'alt'])}
+    if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die ':''}${lvN(nw)}.`;
+    info.btns.push(['Nochmal','again',null,'alt']);if(nx&&nx!==L)info.btns.push([`Weiter zu ${lvN(nx)}`,'level',nx.id]);if(GFROM)info.btns.push(['Zu den Lernzielen','tab','goals','alt']);else info.btns.push(['Zum Gebäude','map',null,'alt'])}
   else if(rd.mode==='place'){const pass=PLACE.findIndex((g,gi)=>rd.fails.includes(gi)||!rd.qs.some(q=>q.grp===gi)),c=pass<0?PLACE.length:pass;
     PLACE.slice(0,c).flatMap(G=>G.ids).forEach(id=>{if(!P.stars[id])P.stars[id]=1});P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
     const st=nextIn(P,0)||curLevel();
@@ -2744,8 +2822,8 @@ const GOALS=[
     ['t','Ich kann die Ansichten von vorne, von rechts und von oben skizzieren.',['w-4'],'Ansichten erkennen ja, skizzieren nein.'],
     ['t','Ich kann in den Ansichten die Kanten im Innern dick einzeichnen.',['w-4'],'Dicke Kanten erkennen ja, einzeichnen nein.'],
     ['u','Ich kann einen Würfelkörper nach drei Ansichten bauen.',[],'Bauen.'],
-    ['u','ZA: Ich kann in den Ansichten mit * markieren, wo ein Würfel versteckt sein könnte.',[],'Zeichnen.'],
-    ['u','ZA: Ich kann Ansichten von Körpern im Drahtwürfel zeichnen und Körper aus den Ansichten in den Drahtwürfel einzeichnen.',[],'Zeichnen.']]},
+    ['t','ZA: Ich kann in den Ansichten mit * markieren, wo ein Würfel versteckt sein könnte.',['w-s'],'Stelle finden ja, Ansichten selbst zeichnen nein.'],
+    ['u','ZA: Ich kann Ansichten von Körpern im Drahtwürfel zeichnen und Körper aus den Ansichten in den Drahtwürfel einzeichnen.',['w-d'],'Ansichten und Körper erkennen ja, einzeichnen nein.']]},
   {k:'6a',n:'Negative Zahlen',z:[
     ['t','Ich kann mit Hilfe der Zahlengeraden erklären, wie das Resultat eines Terms vom Typ −3 − 7 bestimmt wird.',['z-1'],'Rechnen ja, selbst erklären nein.'],
     ['s','Ich kann positive und negative Temperaturen am Thermometer ablesen und Temperaturdifferenzen bestimmen.',['z-2']],
@@ -2824,7 +2902,7 @@ const GFIL={all:['Alle Lernziele',()=>true],mine:['Was ich unterrichten muss',s=
 function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(inK).flatMap(G=>G.z.map(z=>z[0])),cnt=f=>sts.filter(GFIL[f][1]).length;
   const ks=[...new Set(GOALS.map(G=>G.k[0]))],btn=(act,v,on,t)=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
   const where=id=>{const L=LV[id],a=AREAS.findIndex(A=>A.levels.some(l=>l.id===id)),A=AREAS[a];
-    return `<button class="chip" data-act="prevlvl" data-v="${id}" title="In der Vorschau öffnen"><span class="mut">${esc(BUILDS[bOf(a)].n)}, ${A.extra?'Modul '+esc(A.n.split(':')[0]):floorName(a)}, Tresor ${L.i+1}:</span> ${esc(L.t)}</button>`};
+    return `<button class="chip" data-act="prevlvl" data-v="${id}" title="In der Vorschau öffnen"><span class="mut">${esc(BUILDS[bOf(a)].n)}, ${A.extra?'Modul '+esc(A.n.split(':')[0]):floorName(a)}, ${lvN(L)}:</span> ${esc(L.t)}</button>`};
   const free=z=>z[2].length&&z[2].every(id=>AREAS.find(A=>A.levels.some(l=>l.id===id)).extra);
   let h=`<h2>Lernziele</h2><p class="mut noprint">Wo deine Lernziele im Spiel vorkommen und was du selbst unterrichtest. Ein Klick auf einen Tresor öffnet ihn in der Vorschau.</p>
     <p class="gpr">${GF.k==='all'?'Alle Kapitel':'Kapitel '+GF.k}, ${GFIL[GF.f][0]} (${cnt(GF.f)})</p>
@@ -2846,7 +2924,7 @@ const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']]
 /* Was bei teilweisen Zielen im Spiel fehlt */
 const GNOT={'1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
-  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','6a.1':'erklären, wie du rechnest','6a.3':'erklären, was eine Gegenzahl ist','6a.5':'Zahlen auf der Zahlengeraden markieren','6b.1':'ein Koordinatensystem zeichnen',
+  '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6a.1':'erklären, wie du rechnest','6a.3':'erklären, was eine Gegenzahl ist','6a.5':'Zahlen auf der Zahlengeraden markieren','6b.1':'ein Koordinatensystem zeichnen',
   '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
@@ -2857,7 +2935,7 @@ function renderGoals(){const P=prof();
   for(const G of GOALS){const rows=G.z.map((z,i)=>({z,nr:`${G.k}.${i+1}`,l:z[2].length?gLevel(P,z):null})).filter(r=>r.z[2].length);if(!rows.length)continue;
     const ids=uniq(rows.flatMap(r=>gCount(r.z))),shut=ids.some(id=>!areaOpen(P,LV[id].a)&&!P.preview),n=[0,1,2].map(l=>rows.filter(r=>r.l===l).length),open=P.gk===G.k;
     const todo=ids.filter(id=>unlocked(P,LV[id])&&(P.stars[id]||0)<3).sort((a,b)=>Math.max(1,P.stars[a]||0)-Math.max(1,P.stars[b]||0))[0]; /* zuerst «Noch üben», dann «Schon gut», sonst der Reihe nach */
-    const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, Tresor ${L.i+1}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
+    const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, ${lvN(L)}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
     h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
       ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Als Nächstes':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
       ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist. Mit dem Code deiner Lehrperson geht es früher.</span><button class="chip" data-act="code">Code eingeben</button></div>`:''}
