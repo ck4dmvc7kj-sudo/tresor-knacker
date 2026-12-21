@@ -290,7 +290,20 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 
 - Unterlagen gelesen (Lernziele, TB, AH, AB, alte Prüfung, GoodNotes, Grobkonzept). **Zeit: 11 bis 13 Lektionen** (Entscheid der Lehrperson), nicht 7 wie bei Kapitel 4.
 - Lücken: `z-6` (−17 − (−27)) steht im Stockwerk 6c, gehört aber zu 6a; kein Tresor von 6a hat eine Lernkarte; Tresor 2 ohne Rückwärtsaufgaben und Terme zuordnen; alte Prüfung ohne Diagramme und ohne ZA. Begriffe: «Operationszeichen» (nicht Rechenzeichen) und «Zahlengerade».
-- Stand: Lernziele vorgeschlagen, Entscheid offen. Danach die Prüfung, dann der Rest.
+- **Lernziele 6a, beschlossen am 21.12.2026** («Ich kann …»; `GOALS` im Spiel erst nach der Prüfung nachführen):
+  1. an der Zahlengeraden zeigen, wie man Terme wie −3 − 7 ausrechnet.
+  2. Temperaturen am Thermometer ablesen und Temperaturaufgaben lösen. Meinen Lösungsweg zeige ich mit einer Rechnung oder einer Zeichnung (Thermometer oder Zahlengerade). (Zeichnung zählt gleich viel; sichtbar sein müssen Start, Pfeil in die richtige Richtung, Ziel.)
+  3. zu jeder ganzen Zahl die Gegenzahl angeben und erklären, was eine Gegenzahl ist.
+  4. ganze Zahlen vergleichen (< oder >) und der Grösse nach ordnen.
+  5. ganze Zahlen mit einer oder zwei Eigenschaften aufzählen und auf der Zahlengeraden markieren.
+  6. das Muster einer Zahlenfolge beschreiben und die Folge weiterführen. (gleicher Schritt oder regelmässig wachsender Schritt, AH 3.1a–f)
+  7. Buchungen im Konto-Spiel als Term aufschreiben und Vorzeichen und Operationszeichen unterscheiden.
+  8. Terme wie −17 − (−27) und −39 + (−11) ausrechnen.
+  9. Säulen- und Liniendiagramme mit negativen Zahlen ablesen und Unterschiede berechnen.
+  - ZA 10: schwierige Zahlenfolgen weiterführen, bei denen Vorzeichen oder Schritte wechseln (AH 3.1g–m).
+  - ZA 11: in einem Konto-Protokoll oder Term die fehlende Zahl finden, z.B. −2 + □ = −5 (TB 5).
+- Kein Lernziel: Diagramme zeichnen, AH 2.3 (höchstens Wahl).
+- Stand: Prüfung vorgeschlagen (Aufgaben und Punkte), Entscheid offen. Danach der Rest.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
