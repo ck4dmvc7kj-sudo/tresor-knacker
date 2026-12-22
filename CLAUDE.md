@@ -11,7 +11,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
 | **8a, 8b** | **als Nächstes** (die Klasse macht 8 vor 7) | alles; im Ordner liegt noch nichts zu Kapitel 8 |
-| 7a, 7b (7c) | nur ihre alten Unterlagen | nach Kapitel 8, mit neuem Konzept |
+| 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | Durchsicht durch die Lehrperson, noch nicht durchgeführt |
 
 **Zuerst lesen:** 4w (Standard für jede Lerneinheit), 4x bis 4z (Kapitel 6 als neuste Vorlage mit allen Rückmeldungen), `_werkzeuge/LIESMICH.md` (Skripte und Kontrolle vor dem Ablegen). Dann die fertigen Dateien von 6c im OneDrive öffnen: So sollen die Unterlagen aussehen.
 
@@ -22,7 +22,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 - `term` öffnet sich heute erst nach dem Baubüro (Kapitel 7) oder mit Code. Weil die Klasse 8 vor 7 macht und 7 nicht für alle ist, der Lehrperson eine neue Reihenfolge vorschlagen. Betroffen: Reihenfolge in `AREAS`, Folgeauftrag `koer` (9b, öffnet nach `term`), Titel und Abzeichen vom Baubüro.
 - Ihr offener Wunsch zu den Aufgaben steht unten bei «Erinnerung Kapitel 8»: beim Start von selbst ansprechen.
 
-**Kapitel 7, Idee der Lehrperson (22.12.2026), noch nicht besprochen:** Kapitel 7 ist für die Lernenden, die umgestuft werden (Niveauwechsel), und wird **in Selbstarbeit** gelöst. Sie will dabei mehr Verantwortung abgeben und die Theorie allenfalls nicht mehr als vorgedrucktes Blatt zum Ausfüllen geben. Wie genau, wird gemeinsam angeschaut: nicht vorher bauen, sondern Fragen und Vorschläge bringen (z.B. Merkblatt selbst gestalten aus den Lernkarten). Der Standard aus 4w gilt dort also nur teilweise. Sie hat schon Unterlagen zum selbstorganisierten Lernen im Ordner `7 Ebene Figuren/Selbstorganisiert`.
+**Kapitel 7:** Konzept beschlossen und Unterlagen erstellt, siehe 4aa. Als Nächstes folgt Kapitel 8.
 
 **Zuletzt geändert (20./21.12.2026):** Tresore im Stockwerk alle offen, Reiter «Lernziele» für Lernende (4t); aufgeräumt: Monatsrätsel und Wochen-Challenge entfernt (4m), Tafel und Blitzrunde im Reiter «1×1», «Ruf» heisst «Erfahrung» (4h); Abgleich mit den Prüfungen 2a bis 3c (4u). Reiter jetzt: Gebäude, Lernziele, 1×1, Abzeichen, Ausrüstung.
 
@@ -403,7 +403,8 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Lernplan** `Niveauwechsel/Aufträge/7_Lernplan` (erstellt am 22.12.2026, noch nicht durchgesehen): 3 Seiten, 10 Blöcke, 10 Lektionen: Teil 1 Rechtecke (Block 1 und 2, 2 L), Teil 2 Parallelogramme (3 bis 5, 3½ L), Teil 3 Dreiecke (6 bis 9, 3½ L), Block 10 Abschluss (1 L). Treffpunkt nach jedem Teil. Keine ZA. LZ 4 ist das wichtigste Ziel (Vorschlag).
 - **Theorieblatt** `Niveauwechsel/Theorieunterlagen/7_Theorieblatt` und `_Lösung` (erstellt am 22.12.2026, noch nicht durchgesehen): 5 Seiten, Teile 1 bis 9 = Lernziele 1 bis 9, Teil 8 mit Anleitung zum Konstruieren, am Schluss «Alles auf einen Blick». Zahlen daraus nicht im Übungsblatt wiederholen (stehen in `_werkzeuge/pr/t7.py`).
 - **Übungsblatt** `Niveauwechsel/Aufträge/7_Übungsblatt` und `_Lösung` (erstellt am 22.12.2026, noch nicht durchgesehen): 3 Seiten, eine pro Teil: 1 Parallelogramm (Block 4), 2 fehlende Seite oder Höhe (Block 5), 3 Dreieck (Block 9).
-- **Noch offen:** Lernziel-Blättchen `7_Lernziele`; GoodNotes-Dossier und Ablauf nur, wenn die Lehrperson sie für 1 bis 2 Personen will (fragen).
+- **Lernziel-Blättchen** `Niveauwechsel/Theorieunterlagen/7_Lernziele` (zweimal auf einer A4-Seite, Wortlaut aus dem Lernplan).
+- **Noch offen:** Rückmeldungen der Lehrperson zu allen Unterlagen; `GOALS` im Spiel nachführen; GoodNotes-Dossier und Ablauf nur, wenn die Lehrperson sie für 1 bis 2 Personen will (fragen).
 - **Möglichkeit für die 2. Sek** (Lehrperson, 22.12.2026): Falls das Projekt nicht passt oder sie andere Schwerpunkte setzt, könnte sie diese Unterlagen auch mit der ganzen Klasse brauchen. Dann nur den Abschluss (Standortgespräch) und die Lektionenzahl anpassen. Noch kein Entscheid.
 - **Im Spiel** sind «Zusammengesetzte Figuren» (`r-4`, `d-6`) Wahl: `za:true`, für die Prüfungen `r-ex` und `d-ex` nicht nötig und dort nicht mehr abgefragt.
 - **Roter Faden:** Jede Figur lässt sich auf ein Rechteck zurückführen; von Anfang an Grundlinie mal Höhe, auch beim Rechteck. Umfang und Fläche immer nebeneinander.
