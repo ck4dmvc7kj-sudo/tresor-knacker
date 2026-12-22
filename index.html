@@ -85,6 +85,7 @@ button.chip:hover{color:var(--ink)}
 .lbod{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-items:end;margin:12px 0;text-align:center;font-size:14px}.lbod svg{max-width:120px!important;width:100%;height:auto;display:block;margin:0 auto 4px}
 .lfig{margin:10px 0;text-align:center}.lfig svg{max-width:360px!important;width:100%;height:auto}
 .lex{background:color-mix(in srgb,var(--lc) 10%,transparent);border-left:4px solid var(--lc);border-radius:8px;padding:10px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
+.uu{display:block;margin:6px 0 2px;font-variant-numeric:tabular-nums;line-height:1.55}
 .st{display:inline-block;line-height:.95;border-top:1.5px solid currentColor} /* Strich über einer Strecke, z.B. AB */
 .tnav{margin-bottom:14px}
 .ovt{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.ovt .chip{font-size:13px;text-align:left}
@@ -506,6 +507,9 @@ function hintMul(a,b){
 
 /* ---------- Aufgaben-Generatoren ---------- */
 const Q=(q,a,k,h)=>({q,a,k:[].concat(k),h});
+/* Lösungsweg untereinander: auf jeder Zeile der ganze Term, nie einzelne Teilrechnungen (Wunsch der Lehrperson, 22.12.2026). UNA setzt «A = », «u = » … davor */
+const UNT=(...z)=>{const l=z.filter(x=>x||x===0).map(String).filter((x,i,a)=>x!==a[i-1]);return `<span class="uu">${l.map((x,i)=>i===l.length-1?`<b>${x}</b>`:x).join('<br>')}</span>`};
+const UNA=(n,...z)=>UNT(...z.map(x=>`${n} = ${x}`));
 const mulQ=(a,b)=>Q(`${a} · ${b}`,a*b,fk(a,b),hintMul(a,b));
 const divQ=(a,b)=>Q(`${a*b} : ${a}`,b,fk(a,b),`Umkehraufgabe: ${a} · ${b} = ${a*b}, also ${a*b} : ${a} = ${b}`);
 const gMul=(rows,old)=>()=>{const[a,b]=fact(old&&Math.random()<.25?old:rows);return mulQ(a,b)};
@@ -540,34 +544,34 @@ function gTrick(){const t=R(0,3);
 /* Punkt vor Strich */
 function term(div){const[a,b]=fact(CORE,CORE,!div);return div?{s:`${a*b} : ${a}`,v:b,k:fk(a,b)}:{s:`${a} · ${b}`,v:a*b,k:fk(a,b)}}
 const gP1=div=>()=>{const T=term(div&&Math.random()<.6),c=R(2,30),f=R(0,3);let q,v,h;
-  if(f===0){q=`${T.s} + ${c}`;v=T.v+c;h=`${T.v} + ${c} = ${v}`}
-  else if(f===1){q=`${c} + ${T.s}`;v=c+T.v;h=`${c} + ${T.v} = ${v}`}
-  else if(f===2&&T.v>c){q=`${T.s} − ${c}`;v=T.v-c;h=`${T.v} − ${c} = ${v}`}
-  else{const n=T.v+R(1,25);q=`${n} − ${T.s}`;v=n-T.v;h=`${n} − ${T.v} = ${v}`}
-  return Q(q,v,T.k,`Punkt vor Strich: zuerst <b>${T.s} = ${T.v}</b>. Dann ${h}`)};
+  if(f===0){q=`${T.s} + ${c}`;v=T.v+c;h=`${T.v} + ${c}`}
+  else if(f===1){q=`${c} + ${T.s}`;v=c+T.v;h=`${c} + ${T.v}`}
+  else if(f===2&&T.v>c){q=`${T.s} − ${c}`;v=T.v-c;h=`${T.v} − ${c}`}
+  else{const n=T.v+R(1,25);q=`${n} − ${T.s}`;v=n-T.v;h=`${n} − ${T.v}`}
+  return Q(q,v,T.k,`Punkt vor Strich: zuerst ${T.s}.${UNT(q,h,v)}`)};
 function gP2(){let A=term(Math.random()<.4),B=term(Math.random()<.4);const plus=Math.random()<.55;if(!plus&&A.v<B.v)[A,B]=[B,A];
   const v=plus?A.v+B.v:A.v-B.v,op=plus?'+':'−';
-  return Q(`${A.s} ${op} ${B.s}`,v,[A.k,B.k],`Punkt vor Strich: zuerst <b>${A.s} = ${A.v}</b> und <b>${B.s} = ${B.v}</b>. Dann ${A.v} ${op} ${B.v} = ${v}`)}
+  return Q(`${A.s} ${op} ${B.s}`,v,[A.k,B.k],`Punkt vor Strich: zuerst ${A.s} und ${B.s}.${UNT(`${A.s} ${op} ${B.s}`,`${A.v} ${op} ${B.v}`,v)}`)}
 function gPH(){const[a,b]=fact(CORE,CORE),p=a*b*10,T=`${a} · ${b*10}`,t=R(0,2);let q,v,h;
-  if(t===0){const n=R(1,9)*10+R(0,2)*100;q=`${n} + ${T}`;v=n+p;h=`${n} + ${p} = ${v}`}
-  else if(t===1){const n=R(1,6)*50;q=`${T} + ${n}`;v=p+n;h=`${p} + ${n} = ${v}`}
-  else{const n=Math.ceil((p+10)/100)*100+R(0,3)*100;q=`${n} − ${T}`;v=n-p;h=`${n} − ${p} = ${v}`}
-  return Q(q,v,fk(a,b),`Punkt vor Strich: zuerst <b>${T} = ${p}</b> (${a} · ${b} = ${a*b}, eine Null anhängen). Dann ${h}`)}
+  if(t===0){const n=R(1,9)*10+R(0,2)*100;q=`${n} + ${T}`;v=n+p;h=`${n} + ${p}`}
+  else if(t===1){const n=R(1,6)*50;q=`${T} + ${n}`;v=p+n;h=`${p} + ${n}`}
+  else{const n=Math.ceil((p+10)/100)*100+R(0,3)*100;q=`${n} − ${T}`;v=n-p;h=`${n} − ${p}`}
+  return Q(q,v,fk(a,b),`Punkt vor Strich: zuerst ${T} (${a} · ${b} = ${a*b}, eine Null anhängen).${UNT(q,h,v)}`)}
 /* Mehrere oder verschachtelte Klammern, wie in der Prüfung 2a, aber im Kopf lösbar */
 function gKlM(){const t=R(0,2);
   if(t===0){const s1=R(2,9),s2=R(2,9),a=R(1,s1-1),b=s1-a,d=R(1,9),c=s2+d;
-    return Q(`(${a} + ${b}) · (${c} − ${d})`,s1*s2,fk(s1,s2),`Zuerst beide Klammern: ${a} + ${b} = ${s1} und ${c} − ${d} = ${s2}. Dann <b>${s1} · ${s2} = ${s1*s2}</b>`)}
+    return Q(`(${a} + ${b}) · (${c} − ${d})`,s1*s2,fk(s1,s2),`Zuerst beide Klammern, dann mal.${UNT(`(${a} + ${b}) · (${c} − ${d})`,`${s1} · ${s2}`,s1*s2)}`)}
   if(t===1){const c=R(2,9),q=R(3,9),p=c*q,b=R(1,9),a=c+b,g=R(2,q-1),e=R(1,g-1),f=g-e;
-    return Q(`${p} : (${a} − ${b}) − (${e} + ${f})`,q-g,fk(c,q),`Zuerst die Klammern: ${a} − ${b} = ${c} und ${e} + ${f} = ${g}. Dann Punkt vor Strich: ${p} : ${c} = ${q}, also <b>${q} − ${g} = ${q-g}</b>`)}
+    return Q(`${p} : (${a} − ${b}) − (${e} + ${f})`,q-g,fk(c,q),`Zuerst die Klammern, dann Punkt vor Strich.${UNT(`${p} : (${a} − ${b}) − (${e} + ${f})`,`${p} : ${c} − ${g}`,`${q} − ${g}`,q-g)}`)}
   const c=R(2,4),a=R(2,5),b=R(2,5),d=R(1,9),v=a*b+d;
-  return Q(`${c} · (${a} · ${b} + ${d})`,c*v,fk(a,b),`In der Klammer gilt auch Punkt vor Strich: ${a} · ${b} = ${a*b}, dann + ${d} = ${v}. Zum Schluss <b>${c} · ${v} = ${c*v}</b>`)}
+  return Q(`${c} · (${a} · ${b} + ${d})`,c*v,fk(a,b),`Zuerst die Klammer. Auch dort gilt Punkt vor Strich.${UNT(`${c} · (${a} · ${b} + ${d})`,`${c} · (${a*b} + ${d})`,`${c} · ${v}`,c*v)}`)}
 function gKl(){if(Math.random()<.25)return gKlM();const t=R(0,2);
   if(t<2){const[s,c]=fact(CORE,CORE,false);let a,b,inner,op;
     if(t===0){a=R(1,s-1);b=s-a;op='+'}else{b=R(1,9);a=s+b;op='−'}
     inner=`(${a} ${op} ${b})`;
-    return Q(Math.random()<.5?`${inner} · ${c}`:`${c} · ${inner}`,s*c,fk(s,c),`Klammern zuerst: <b>${a} ${op} ${b} = ${s}</b>. Dann ${s} · ${c} = ${s*c}`)}
+    const vo=Math.random()<.5;return Q(vo?`${inner} · ${c}`:`${c} · ${inner}`,s*c,fk(s,c),`Klammern zuerst.${UNT(vo?`${inner} · ${c}`:`${c} · ${inner}`,vo?`${s} · ${c}`:`${c} · ${s}`,s*c)}`)}
   const[c,s]=fact(CORE,CORE,false),p=c*s,a=R(1,p-1),b=p-a;
-  return Q(`(${a} + ${b}) : ${c}`,s,fk(c,s),`Klammern zuerst: <b>${a} + ${b} = ${p}</b>. Dann ${p} : ${c} = ${s}`)}
+  return Q(`(${a} + ${b}) : ${c}`,s,fk(c,s),`Klammern zuerst.${UNT(`(${a} + ${b}) : ${c}`,`${p} : ${c}`,s)}`)}
 /* ---------- Ganze Zahlen (2. Stock) ---------- */
 const S=(q,a,k,h,img)=>({q,a,k:[].concat(k),h,s:true,img});
 const sg=()=>Math.random()<.5?-1:1;
@@ -638,9 +642,9 @@ function gFolgeZ(){const t=R(0,4);let f;if(t===4)return gFolgeW();
 const signSvg=(a,o,b,w)=>{const T=[[a<0?'−':'+',0],[Math.abs(a)+' ',-1],[o+' ',1],['(',-1],[b<0?'−':'+',2],[Math.abs(b)+')',-1]];
   return `<svg viewBox="0 0 330 64" ${SVGF} aria-hidden="true"><text x="165" y="46" text-anchor="middle" font-size="42" fill="currentColor" xml:space="preserve">${T.map(([x,i])=>i===w?`<tspan fill="#ffc83d">${x}</tspan>`:x).join('')}</text></svg>`};
 function gKonto(){const t=pick([0,0,1,1,2]),k=nz(-6,6),n=R(1,6),nimm=Math.random()<.5,gew=Math.random()<.5,z=nimm?'+':'−',v=gew?n:-n,r=nimm?k+v:k-v,B=(o,x)=>`${fmt(k)} ${o} (${x>0?'+':'−'}${n})`,ns=n===1?'Schein':'Scheine';
-  const buch=`Dein Kontostand ist ${fmt(k)}. Du ${nimm?'nimmst':'gibst'} ${n} ${gew?'Gewinn':'Verlust'}${n===1?'schein':'scheine'}${nimm?'':' ab'}.`,why=`${nimm?'Nehmen':'Geben'} heisst ${nimm?'plus':'minus'}, ${n} ${gew?'Gewinn':'Verlust'}${n===1?'schein':'scheine'} schreibt man (${v>0?'+':'−'}${n}): <b>${B(z,v)}</b>`;
-  if(t===0)return C(`${buch} Welcher Term passt genau zu dieser Buchung?`,B(z,v),[B('+',n),B('+',-n),B('−',n),B('−',-n)],why+` = ${fmt(r)}.`);
-  if(t===1)return S(`${buch} Wie gross ist dein neuer Kontostand?`,r,[],why+` = ${fmt(k)} ${r>k?'+':'−'} ${n} = <b>${fmt(r)}</b>. Der Kontostand wird ${r>k?'grösser':'kleiner'}.`+nline(k,r));
+  const buch=`Dein Kontostand ist ${fmt(k)}. Du ${nimm?'nimmst':'gibst'} ${n} ${gew?'Gewinn':'Verlust'}${n===1?'schein':'scheine'}${nimm?'':' ab'}.`,why=`${nimm?'Nehmen':'Geben'} heisst ${nimm?'plus':'minus'}, ${n} ${gew?'Gewinn':'Verlust'}${n===1?'schein':'scheine'} schreibt man (${v>0?'+':'−'}${n})`;
+  if(t===0)return C(`${buch} Welcher Term passt genau zu dieser Buchung?`,B(z,v),[B('+',n),B('+',-n),B('−',n),B('−',-n)],why+`: <b>${B(z,v)}</b>`);
+  if(t===1)return S(`${buch} Wie gross ist dein neuer Kontostand?`,r,[],why+`.${UNT(B(z,v),`${fmt(k)} ${r>k?'+':'−'} ${n}`,fmt(r))}Der Kontostand wird ${r>k?'grösser':'kleiner'}.`+nline(k,r));
   const a=-R(2,9),b=R(2,9)*(Math.random()<.7?-1:1),o=pick(['+','−']),w=pick([0,1,1,2]),A=w===1?'Operationszeichen':'Vorzeichen';
   return C(`Im Term ${fmt(a)} ${o} (${stp(b)}) ist ein Zeichen gelb. Was ist es?`,A,['Vorzeichen','Operationszeichen'],w===1?'Das Zeichen steht <b>zwischen</b> zwei Zahlen und sagt, was du rechnest. Es ist ein <b>Operationszeichen</b>.':`Das Zeichen gehört <b>zur Zahl</b> ${w===2?stp(b):fmt(a)} und sagt, ob sie positiv oder negativ ist. Es ist ein <b>Vorzeichen</b>.`,true,signSvg(a,o,b,w))}
 /* ZA Fehlende Zahl (TB 5): im Protokoll oder im Term */
@@ -648,17 +652,17 @@ const protSvg=rows=>{const X=[8,70,178,300],W=[62,108,122,112];return `<svg view
 function gFehlt(){const b=nz(-9,9),a=nz(-9,9),pl=Math.random()<.5,c=pl?a+b:a-b,o=pl?'+':'−',K=x=>x<0?`(${fmt(x)})`:x;if(Math.abs(c)>14||a>0&&b>0&&c>=0)return gFehlt();
   const pr=`Probe: ${fmt(a)} ${o} ${K(b)} = ${fmt(c)} ✓`;
   if(Math.random()<.45){const a0=nz(-6,6);if(a0===a)return gFehlt();const d=a-a0,w=Math.random()<.6;
-    return S(w?'Welche Zahl fehlt bei der Bewegung in Runde 2? Achte auf das Vorzeichen.':'Welcher Kontostand fehlt?',w?b:c,[],w?`Von ${fmt(a)} zu ${fmt(c)} wird der Kontostand ${c>a?'grösser':'kleiner'}, der Unterschied ist ${Math.abs(c-a)}. Vor der Klammer steht ${pl?'plus':'minus'}, also gehört in die Klammer <b>${stp(b)}</b>. ${pr}`:`${fmt(a)} ${o} (${stp(b)}) = ${fmt(a)} ${c>a?'+':'−'} ${Math.abs(c-a)} = <b>${fmt(c)}</b>.`,
+    return S(w?'Welche Zahl fehlt bei der Bewegung in Runde 2? Achte auf das Vorzeichen.':'Welcher Kontostand fehlt?',w?b:c,[],w?`Von ${fmt(a)} zu ${fmt(c)} wird der Kontostand ${c>a?'grösser':'kleiner'}, der Unterschied ist ${Math.abs(c-a)}. Vor der Klammer steht ${pl?'plus':'minus'}, also gehört in die Klammer <b>${stp(b)}</b>. ${pr}`:UNT(`${fmt(a)} ${o} (${stp(b)})`,`${fmt(a)} ${c>a?'+':'−'} ${Math.abs(c-a)}`,fmt(c)),
       protSvg([['1',fmt(a0),`+ (${stp(d)})`,fmt(a)],['2',fmt(a),`${o} (${w?' ? ':stp(b)})`,w?fmt(c):'?']]))}
   if(Math.random()<.5)return Q(`${fmt(a)} ${o} □ = ${fmt(c)}`,b,[],`Von ${fmt(a)} zu ${fmt(c)} geht es ${Math.abs(c-a)} Schritte nach ${c>a?'rechts':'links'}. ${pl===c>a?`${pl?'Plus':'Minus'} eine positive Zahl passt`:`${pl?'Plus':'Minus'} eine negative Zahl passt`}: <b>${fmt(b)}</b>. ${pr}`);
-  return Q(`□ ${o} ${K(b)} = ${fmt(c)}`,a,[],`Rechne rückwärts von ${fmt(c)} aus: ${fmt(c)} ${pl?'−':'+'} ${K(b)} = <b>${fmt(a)}</b>. ${pr}`)}
+  return Q(`□ ${o} ${K(b)} = ${fmt(c)}`,a,[],`Rechne rückwärts.${UNT(`□ ${o} ${K(b)} = ${fmt(c)}`,`□ = ${fmt(c)} ${pl?'−':'+'} ${K(b)}`,b<0&&`□ = ${fmt(c)} ${pl?'+':'−'} ${-b}`,`□ = ${fmt(a)}`)}${pr}`)}
 /* 6 Vorzeichen und Operationszeichen: −17 − (−27), −39 + (−11) */
 function gVZ(){const t=pick([0,0,1,1,2,3]),b=R(2,50);let a=nz(-50,50),q,r,h;if(t>1)a=-Math.abs(a);
-  if(t===0){q=`${fmt(a)} − (−${b})`;r=a+b;h=`Minus eine negative Zahl heisst plus: <b>${fmt(a)} − (−${b}) = ${fmt(a)} + ${b} = ${fmt(r)}</b>`}
-  else if(t===1){q=`${fmt(a)} + (−${b})`;r=a-b;h=`Plus eine negative Zahl heisst minus: <b>${fmt(a)} + (−${b}) = ${fmt(a)} − ${b} = ${fmt(r)}</b>`}
+  if(t===0){q=`${fmt(a)} − (−${b})`;r=a+b;h=`Zwei gleiche Zeichen hintereinander geben plus.${UNT(q,`${fmt(a)} + ${b}`,fmt(r))}`}
+  else if(t===1){q=`${fmt(a)} + (−${b})`;r=a-b;h=`Zwei verschiedene Zeichen hintereinander geben minus.${UNT(q,`${fmt(a)} − ${b}`,fmt(r))}`}
   else if(t===2){q=`${fmt(a)} − ${b}`;r=a-b;h=`Von ${fmt(a)} aus ${b} nach links: <b>${fmt(r)}</b>`}
   else{q=`${fmt(a)} + ${b}`;r=a+b;h=`Von ${fmt(a)} aus ${b} nach rechts: <b>${fmt(r)}</b>`}
-  return Q(q,r,[],h+'.'+[' Zwei gleiche Zeichen hintereinander geben plus.',' Zwei verschiedene Zeichen hintereinander geben minus.','',''][t]+nline(a,r))}
+  return Q(q,r,[],h+(t>1?'.':'')+nline(a,r))}
 /* 7 Diagramme mit negativen Zahlen */
 const MON=['Oktober','November','Dezember','Januar','Februar','März'];
 function chart(vals,line){const y=v=>14+(8-v)*11,X=i=>58+i*48;let g='';
@@ -687,10 +691,10 @@ const nbT=t=>t.replace(/ /g,'\u00a0'); /* Term im Satz nicht auf zwei Zeilen ver
 function gPM(){const a=nz(-20,20);
   if(Math.random()<.35){const b=R(1,20),c=R(1,20),i=pick(['+','−']),o=pick(['+','−']),v=i==='+'?-b+c:b-c;if(!v||v>0&&Math.random()<.8)return gPM();
     const res=o==='+'?a+v:a-v,inn=`${i==='+'?fmt(-b):b} ${i} ${c}`;
-    return Q(`${fmt(a)} ${o} (${inn})`,res,[],`Zuerst die Klammer: ${inn} = ${fmt(v)}. Dann <b>${fmt(a)} ${pmZ(o,v)}${v<0?` = ${fmt(a)} ${einZ(o,v)}`:''} = ${fmt(res)}</b>`)}
+    return Q(`${fmt(a)} ${o} (${inn})`,res,[],`Zuerst die Klammer${v<0?', dann aus zwei Zeichen eines machen':''}.${UNT(`${fmt(a)} ${o} (${inn})`,`${fmt(a)} ${pmZ(o,v)}`,`${fmt(a)} ${einZ(o,v)}`,fmt(res))}`)}
   const b=nz(-20,20),c=nz(-20,20),o=pick(['+','−']),p=pick(['+','−']);if(a>0&&b>0&&c>0||b>0&&c>0&&Math.random()<.6)return gPM();
   const m=o==='+'?a+b:a-b,res=p==='+'?m+c:m-c,kurz=`${fmt(a)} ${einZ(o,b)} ${einZ(p,c)}`;
-  return Q(`${fmt(a)} ${pmZ(o,b)} ${pmZ(p,c)}`,res,[],`${b<0||c<0?`Mach zuerst aus zwei Zeichen eines: <b>${kurz}</b>. Dann von`:'Rechne von'} links nach rechts: ${fmt(a)} ${einZ(o,b)} = ${fmt(m)}, dann ${fmt(m)} ${einZ(p,c)} = <b>${fmt(res)}</b>`)}
+  return Q(`${fmt(a)} ${pmZ(o,b)} ${pmZ(p,c)}`,res,[],`${b<0||c<0?'Mach zuerst aus zwei Zeichen eines. Dann rechne von':'Rechne von'} links nach rechts.${UNT(`${fmt(a)} ${pmZ(o,b)} ${pmZ(p,c)}`,kurz,`${fmt(m)} ${einZ(p,c)}`,fmt(res))}`)}
 /* 2 Saldo-Spiel: nehmen = plus, geben = minus, Scheine 20 und −20 */
 function gSaldo(){const n=R(2,4),nimm=Math.random()<.5,w=Math.random()<.5?20:-20,x=nimm?n:-n,v=x*w,k=20*R(-5,5),t=pick([0,0,1,1,1,2,3]),T=(a,b)=>`${Pz(a)} · ${Pz(b)}`,wurf=(a,b)=>`${a>0?'nimm':'gib'} ${Math.abs(a)} «${fmt(b)}er»`,tu=`Du ${nimm?'nimmst':'gibst'} ${n} «${fmt(w)}er»-Scheine${nimm?'':' ab'}.`,why=`${nimm?`Nehmen heisst plus: ${n}`:`Geben heisst minus: (−${n})`}. Also <b>${T(x,w)} = ${fmt(v)}</b>`;
   if(t===0)return C(`${tu} Welche Multiplikation passt genau dazu?`,T(x,w),[T(n,20),T(-n,20),T(n,-20),T(-n,-20)],why+'.',true);
@@ -729,25 +733,25 @@ function gPN(){const t=R(0,4),p1=()=>{const b=R(2,9),e=R(2,9);return[`(−${b})$
   const a=n%2?'negativ':'positiv';if(a==='negativ'&&Math.random()<.35)return gPN(); /* Ausgleich, weil −3⁴ immer negativ ist */
   return C(`Positiv oder negativ? Rechne nicht aus: ${nbT(T)}`,a,['positiv','negativ'],`${h}. Das Resultat ist <b>${a}</b>.`,true)}
 /* 7 Klammer vor Potenz vor Punkt vor Strich */
-function gRF(){const t=pick([0,0,0,1,1,2,2,3,3,4,5,6]),n=(a,b)=>nz(a,b),pr=(x,y)=>`${Pz(x)} · ${Pz(y)}`,o=pick(['+','−']),op=(a,b)=>o==='+'?a+b:a-b,end=(a,b)=>`${fmt(a)} ${pmZ(o,b)}${b<0?` = ${fmt(a)} ${einZ(o,b)}`:''}`;let q,v,h,k=[];
+function gRF(){const t=pick([0,0,0,1,1,2,2,3,3,4,5,6]),n=(a,b)=>nz(a,b),pr=(x,y)=>`${Pz(x)} · ${Pz(y)}`,o=pick(['+','−']),op=(a,b)=>o==='+'?a+b:a-b,/* E: letzte Strichrechnung, wenn nötig mit Zwischenzeile (aus zwei Zeichen eines) und Resultat */ E=(a,b)=>[`${fmt(a)} ${pmZ(o,b)}`,`${fmt(a)} ${einZ(o,b)}`,fmt(op(a,b))];let q,v,h,k=[];
   if(t===0){const x=n(-9,9),y=n(-9,9),c=R(2,40);if(x>0&&y>0||Math.abs(x)<2||Math.abs(y)<2)return gRF();k=fk(Math.abs(x),Math.abs(y));
-    if(Math.random()<.5){q=`${neg1(x,y)} ${o} ${c}`;v=op(x*y,c);h=`Punkt vor Strich: ${neg1(x,y)} = ${fmt(x*y)}. Dann <b>${fmt(x*y)} ${o} ${c} = ${fmt(v)}</b>`}
-    else{const d=c*sg();q=`${fmt(d)} ${o} ${pr(x,y)}`;v=op(d,x*y);h=`Punkt vor Strich: ${pr(x,y)} = ${fmt(x*y)}. Dann <b>${end(d,x*y)} = ${fmt(v)}</b>`}}
-  else if(t===1){const[x,y,z,w]=[n(-9,9),n(-9,9),n(-9,9),n(-9,9)];if([x,y,z,w].some(u=>Math.abs(u)<2)||[x,y,z,w].filter(u=>u<0).length<2)return gRF();q=`${neg1(x,y)} ${o} ${pr(z,w)}`;v=op(x*y,z*w);h=`Zuerst beide Produkte: ${neg1(x,y)} = ${fmt(x*y)} und ${pr(z,w)} = ${fmt(z*w)}. Dann <b>${end(x*y,z*w)} = ${fmt(v)}</b>`}
-  else if(t===2){const a=n(-20,20),b=R(1,15),c=b+R(2,8),m=R(2,6),u=b-c,w=u*m;q=`${fmt(a)} ${o} (${b} − ${c}) · ${m}`;v=op(a,w);h=`Klammer zuerst: ${b} − ${c} = ${fmt(u)}. Dann Punkt: (${fmt(u)}) · ${m} = ${fmt(w)}. Dann Strich: <b>${end(a,w)} = ${fmt(v)}</b>`}
-  else if(t===3){const a=R(2,9),x=n(-6,6),y=n(-9,9),kl=Math.random()<.65;if(Math.abs(x)<2||Math.abs(y)<2)return gRF();const P=kl?a*a:-a*a,T=kl?`(−${a})²`:`−${a}²`;q=`${T} ${o} ${pr(x,y)}`;v=op(P,x*y);h=`Potenz zuerst: ${T} = ${fmt(P)}. Dann Punkt: ${pr(x,y)} = ${fmt(x*y)}. Dann Strich: <b>${end(P,x*y)} = ${fmt(v)}</b>`}
-  else if(t===4){const m=n(-9,9),c=n(-20,20);if(Math.abs(m)<2)return gRF();const p=-8*m;q=`${fmt(p)} : (−2)³ ${o} ${Pz(c)}`;v=op(m,c);h=`Potenz zuerst: (−2)³ = −8. Dann Punkt: ${fmt(p)} : (−8) = ${fmt(m)}. Dann Strich: <b>${end(m,c)} = ${fmt(v)}</b>`}
-  else if(t===5){const a=R(2,6),b=R(2,6),e=n(-6,6),x=-a*b*Math.abs(e),y=e>0?-a:a;if(Math.abs(e)<2)return gRF();q=`${fmt(x)} : ${Pz(y)} : ${b}`;v=x/y/b;h=`Nur Punktrechnungen: von links nach rechts. ${fmt(x)} : ${Pz(y)} = ${fmt(x/y)}, dann <b>${fmt(x/y)} : ${b} = ${fmt(v)}</b>`}
+    if(Math.random()<.5){q=`${neg1(x,y)} ${o} ${c}`;v=op(x*y,c);h=`Punkt vor Strich.${UNT(q,...E(x*y,c))}`}
+    else{const d=c*sg();q=`${fmt(d)} ${o} ${pr(x,y)}`;v=op(d,x*y);h=`Punkt vor Strich.${UNT(q,...E(d,x*y))}`}}
+  else if(t===1){const[x,y,z,w]=[n(-9,9),n(-9,9),n(-9,9),n(-9,9)];if([x,y,z,w].some(u=>Math.abs(u)<2)||[x,y,z,w].filter(u=>u<0).length<2)return gRF();q=`${neg1(x,y)} ${o} ${pr(z,w)}`;v=op(x*y,z*w);h=`Zuerst beide Multiplikationen, dann Strich.${UNT(q,...E(x*y,z*w))}`}
+  else if(t===2){const a=n(-20,20),b=R(1,15),c=b+R(2,8),m=R(2,6),u=b-c,w=u*m;q=`${fmt(a)} ${o} (${b} − ${c}) · ${m}`;v=op(a,w);h=`Zuerst die Klammer, dann Punkt, dann Strich.${UNT(q,`${fmt(a)} ${o} (${fmt(u)}) · ${m}`,...E(a,w))}`}
+  else if(t===3){const a=R(2,9),x=n(-6,6),y=n(-9,9),kl=Math.random()<.65;if(Math.abs(x)<2||Math.abs(y)<2)return gRF();const P=kl?a*a:-a*a,T=kl?`(−${a})²`:`−${a}²`;q=`${T} ${o} ${pr(x,y)}`;v=op(P,x*y);h=`Zuerst die Potenz, dann Punkt, dann Strich.${UNT(q,`${fmt(P)} ${o} ${pr(x,y)}`,...E(P,x*y))}`}
+  else if(t===4){const m=n(-9,9),c=n(-20,20);if(Math.abs(m)<2)return gRF();const p=-8*m;q=`${fmt(p)} : (−2)³ ${o} ${Pz(c)}`;v=op(m,c);h=`Zuerst die Potenz, dann Punkt, dann Strich.${UNT(q,`${fmt(p)} : (−8) ${o} ${Pz(c)}`,...E(m,c))}`}
+  else if(t===5){const a=R(2,6),b=R(2,6),e=n(-6,6),x=-a*b*Math.abs(e),y=e>0?-a:a;if(Math.abs(e)<2)return gRF();q=`${fmt(x)} : ${Pz(y)} : ${b}`;v=x/y/b;h=`Nur Punktrechnungen: von links nach rechts.${UNT(q,`${fmt(x/y)} : ${b}`,fmt(v))}`}
   else return gGM();
   return Q(q,v,k,h)}
 /* 7, grössere Zahlen: gemischt bis ±1000 mit Punkt vor Strich */
 function gGM(){const[a,b]=fact(CORE,CORE),z=pick([1,10,10,100]),y=b*z*sg(),x=y>0?-a:a*sg(),p=x*y,c=R(1,30)*10*sg(),k=fk(a,b);
   if(Math.abs(p+c)>1000)return gGM();
   const front=Math.random()<.5,T=`${front?fmt(x):Pz(x)} · ${Pz(y)}`,q=front?`${T} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${T}`;
-  return Q(q,p+c,k,`Punkt vor Strich: zuerst <b>${T} = ${fmt(p)}</b> (${a} · ${b} = ${a*b}). Dann ${front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`} = <b>${fmt(p+c)}</b>`)}
+  return Q(q,p+c,k,`Punkt vor Strich. Kernaufgabe: ${a} · ${b} = ${a*b}.${UNT(q,front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`,front?null:`${fmt(c)} ${einZ('+',p)}`,fmt(p+c))}`)}
 /* ZA 8: die Zahl für x finden */
 function gXZ(){const t=pick([0,0,1,1,2,2,3,3]),a=R(2,12)*sg(),x=R(2,12)*sg();
-  if(t===3){const b=R(1,20)*sg(),p=a*x,c=p+b;return S(`${nbT(`${fmt(a)} · x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`)}. Welche Zahl ist x?`,x,[],`Rechne rückwärts: ${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)} = ${fmt(p)}, also ${fmt(a)} · x = ${fmt(p)}. Dann ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${neg1(a,x)} ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)} ✓`)}
+  if(t===3){const b=R(1,20)*sg(),p=a*x,c=p+b;return S(`${nbT(`${fmt(a)} · x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`)}. Welche Zahl ist x?`,x,[],`Rechne rückwärts.${UNT(`${fmt(a)} · x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`,`${fmt(a)} · x = ${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)}`,`${fmt(a)} · x = ${fmt(p)}`,`x = ${fmt(p)} : ${Pz(a)}`,`x = ${fmt(x)}`)}Probe: ${neg1(a,x)} ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)} ✓`)}
   if(a>0&&x>0)return gXZ();const p=a*x;
   if(t===0)return S(`${nbT(`${fmt(a)} · x = ${fmt(p)}`)}. Welche Zahl ist x?`,x,[],`Umkehroperation: ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${neg1(a,x)} = ${fmt(p)} ✓`);
   if(t===1)return S(`${nbT(`${fmt(p)} : x = ${fmt(a)}`)}. Welche Zahl ist x?`,x,[],`Durch welche Zahl muss man ${fmt(p)} teilen, damit es ${fmt(a)} gibt? ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${fmt(p)} : ${Pz(x)} = ${fmt(a)} ✓`);
@@ -755,10 +759,10 @@ function gXZ(){const t=pick([0,0,1,1,2,2,3,3]),a=R(2,12)*sg(),x=R(2,12)*sg();
 /* ZA 9: zwei Terme ausrechnen und vergleichen */
 function gVT(){const seite=(ziel)=>{const x=R(2,9)*sg(),y=R(2,9)*sg(),t=R(0,2);let T,p,z;
     if(t===2){const a=R(2,6),kl=Math.random()<.5;T=kl?`(−${a})²`:`−(${a}²)`;p=kl?a*a:-a*a;z=T}else{T=neg1(x,y);p=x*y;z=T}
-    const c=ziel===null?R(1,30)*sg():ziel-p;if(!c||Math.abs(c)>40||x>0&&y>0&&t!==2)return null;const f=`${c<0?'−':'+'} ${Math.abs(c)}`;return{T:`${T} ${f}`,v:p+c,h:`${z} ${f} = ${fmt(p)} ${f} = ${fmt(p+c)}`}};
+    const c=ziel===null?R(1,30)*sg():ziel-p;if(!c||Math.abs(c)>40||x>0&&y>0&&t!==2)return null;const f=`${c<0?'−':'+'} ${Math.abs(c)}`;return{T:`${T} ${f}`,v:p+c,h:UNT(`${z} ${f}`,`${fmt(p)} ${f}`,fmt(p+c))}};
   const L=seite(null);if(!L)return gVT();const d=pick([0,0,0,1,2,3,5,-1,-2,-3,-5]),Rt=seite(L.v+d);if(!Rt||Rt.T===L.T||Rt.v===-L.v&&d)return gVT();
   const z=L.v>Rt.v?'>':L.v<Rt.v?'<':'=';
-  return C(`Grösser, kleiner oder gleich? ${nbT(L.T)} □ ${nbT(Rt.T)}`,z,['>','<','='],`Links: ${L.h}. Rechts: ${Rt.h}. Also <b>${fmt(L.v)} ${z} ${fmt(Rt.v)}</b>.${L.v<0&&Rt.v<0&&z!=='='?' Bei negativen Zahlen ist die Zahl näher bei 0 grösser.':''}`,true)}
+  return C(`Grösser, kleiner oder gleich? ${nbT(L.T)} □ ${nbT(Rt.T)}`,z,['>','<','='],`Links:${L.h}Rechts:${Rt.h}Also <b>${fmt(L.v)} ${z} ${fmt(Rt.v)}</b>.${L.v<0&&Rt.v<0&&z!=='='?' Bei negativen Zahlen ist die Zahl näher bei 0 grösser.':''}`,true)}
 /* ---------- Überwachungsraum: Koordinaten (3. Stock) ---------- */
 const GW=340,GP=22;
 /* Gitter: gp={R, pts:[{x,y,l,ok}], poly:[[x,y]..], poly2:[[x,y]..], ax:'x'|'y'|'o', nn:ohne Namen}; tap = angetippter Punkt */
@@ -976,18 +980,18 @@ function gPotS(){const b=R(2,9),e=R(3,5);
 
 /* ---------- Variablen 1 (Lernziele 2b) ---------- */
 const VX=[
-  [(x,a,b)=>`${a} · x + ${b}`,(x,a,b)=>a*x+b,(x,a,b)=>`${a} · ${x} + ${b} = ${a*x} + ${b}`],
-  [(x,a,b)=>`${a} · x − ${b}`,(x,a,b)=>a*x-b,(x,a,b)=>`${a} · ${x} − ${b} = ${a*x} − ${b}`],
-  [(x,a,b)=>`(x + ${b}) · ${a}`,(x,a,b)=>(x+b)*a,(x,a,b)=>`(${x} + ${b}) · ${a} = ${x+b} · ${a}`],
-  [(x,a,b)=>`x · x + ${b}`,(x,a,b)=>x*x+b,(x,a,b)=>`${x} · ${x} + ${b} = ${x*x} + ${b}`],
-  [(x,a,b)=>`${b*a} − ${a} · x`,(x,a,b)=>b*a-a*x,(x,a,b)=>`${b*a} − ${a} · ${x} = ${b*a} − ${a*x}`]];
+  [(x,a,b)=>`${a} · x + ${b}`,(x,a,b)=>a*x+b,(x,a,b)=>`${a} · ${x} + ${b}|${a*x} + ${b}`],
+  [(x,a,b)=>`${a} · x − ${b}`,(x,a,b)=>a*x-b,(x,a,b)=>`${a} · ${x} − ${b}|${a*x} − ${b}`],
+  [(x,a,b)=>`(x + ${b}) · ${a}`,(x,a,b)=>(x+b)*a,(x,a,b)=>`(${x} + ${b}) · ${a}|${x+b} · ${a}`],
+  [(x,a,b)=>`x · x + ${b}`,(x,a,b)=>x*x+b,(x,a,b)=>`${x} · ${x} + ${b}|${x*x} + ${b}`],
+  [(x,a,b)=>`${b*a} − ${a} · x`,(x,a,b)=>b*a-a*x,(x,a,b)=>`${b*a} − ${a} · ${x}|${b*a} − ${a*x}`]];
 function gVar1(){const x=R(2,9),a=R(2,9),b=R(2,12),i=R(0,4),T=VX[i];if(i===4&&x>b)return gVar1();if(i===1&&a*x<=b)return gVar1();
-  const v=T[1](x,a,b);return S(`Berechne ${T[0](x,a,b)} für x = ${x}.`,v,i===3?fk(x,x):i===2?[]:fk(a,x),`Setze ${x} für x ein. Punkt vor Strich: ${T[2](x,a,b)} = <b>${v}</b>`)}
+  const v=T[1](x,a,b);return S(`Berechne ${T[0](x,a,b)} für x = ${x}.`,v,i===3?fk(x,x):i===2?[]:fk(a,x),`Setze ${x} für x ein. ${i===2?'Zuerst die Klammer.':'Punkt vor Strich.'}${UNT(T[0](x,a,b),...T[2](x,a,b).split('|'),v)}`)}
 function gVar2(){const a=R(2,9),b=R(2,9),t=R(0,3);
   if(t===0)return S(`Berechne a · b für a = ${a} und b = ${b}.`,a*b,fk(a,b),`${a} · ${b} = <b>${a*b}</b>`);
-  if(t===1){const p=R(2,5),q=R(2,5);return S(`Berechne ${p} · a + ${q} · b für a = ${a} und b = ${b}.`,p*a+q*b,[],`${p} · ${a} + ${q} · ${b} = ${p*a} + ${q*b} = <b>${p*a+q*b}</b>`)}
-  if(t===2){const c=R(1,5);return S(`Berechne a · (b + ${c}) für a = ${a} und b = ${b}.`,a*(b+c),b+c<=10?fk(a,b+c):[],`Klammer zuerst: ${a} · (${b} + ${c}) = ${a} · ${b+c} = <b>${a*(b+c)}</b>`)}
-  const c=R(2,6);return S(`Berechne 2 · a + 2 · b für a = ${a} und b = ${b}.`,2*a+2*b,[],`2 · ${a} + 2 · ${b} = ${2*a} + ${2*b} = <b>${2*a+2*b}</b>`)}
+  if(t===1){const p=R(2,5),q=R(2,5);return S(`Berechne ${p} · a + ${q} · b für a = ${a} und b = ${b}.`,p*a+q*b,[],`Einsetzen, dann Punkt vor Strich.${UNT(`${p} · a + ${q} · b`,`${p} · ${a} + ${q} · ${b}`,`${p*a} + ${q*b}`,p*a+q*b)}`)}
+  if(t===2){const c=R(1,5);return S(`Berechne a · (b + ${c}) für a = ${a} und b = ${b}.`,a*(b+c),b+c<=10?fk(a,b+c):[],`Einsetzen, dann zuerst die Klammer.${UNT(`a · (b + ${c})`,`${a} · (${b} + ${c})`,`${a} · ${b+c}`,a*(b+c))}`)}
+  const c=R(2,6);return S(`Berechne 2 · a + 2 · b für a = ${a} und b = ${b}.`,2*a+2*b,[],`Einsetzen, dann Punkt vor Strich.${UNT('2 · a + 2 · b',`2 · ${a} + 2 · ${b}`,`${2*a} + ${2*b}`,2*a+2*b)}`)}
 const varL=()=>{const n=R(3,9),m=R(11,25),t=R(0,5);
   return[
     [`Ein Kinoeintritt kostet ${m} Fr. Wie viel kosten x Eintritte?`,`${m} · x`,[`${m} + x`,`x : ${m}`,`x − ${m}`]],
@@ -1147,7 +1151,7 @@ const BRP=[['½',50],['¼',25],['¾',75],['⅕',20],['⅒',10],['⅖',40]];
 function gPzB(){const[b,p]=pick(BRP);if(Math.random()<.5)return S(`Wie viele Prozent sind ${b}?`,p,[],`${b} = ${p} von 100 = <b>${p} %</b>`);
   return C(`Welcher Bruch ist ${p} %?`,b,BRP.map(x=>x[0]),`${p} % = ${p} von 100 = <b>${b}</b>`)}
 function gBT(){const[z,n]=pick([[1,2],[1,3],[1,4],[3,4],[2,3],[1,5],[2,5],[3,5]]),e=R(2,9),g=e*n;
-  return S(`Wie viel sind ${z}/${n} von ${g}?`,e*z,fk(n,e),`${g} : ${n} = ${e} (ein ${n===2?'Halb':n===3?'Drittel':n===4?'Viertel':'Fünftel'}), dann mal ${z}: <b>${e*z}</b>`)}
+  return S(`Wie viel sind ${z}/${n} von ${g}?`,e*z,fk(n,e),`Durch ${n} teilen gibt ${n===2?'die Hälfte':n===3?'ein Drittel':n===4?'ein Viertel':'ein Fünftel'}${z>1?`, dann mal ${z}`:''}.${z>1?UNT(`${g} : ${n} · ${z}`,`${e} · ${z}`,e*z):UNT(`${g} : ${n}`,e)}`)}
 
 /* ---------- Flächen und Volumen (Lernziele 3c) ---------- */
 const gFl=()=>conv(UN.fl,1e6), gFla=()=>conv(UN.fla,1e4), gFla1=()=>conv(UN.fla.slice(0,3),1e4), gVol=()=>conv(UN.vol,1e9); /* bis mm³ ↔ m³ und m³ ↔ km³ (Code 9) */
@@ -1171,9 +1175,9 @@ function boxSvg(a,b,c,la,lb,lc){const s=Math.min(170/(a+b*.5),110/(c+b*.5)),W=a*
   return `<svg viewBox="0 0 340 ${y+H+36}" ${SVGF} aria-hidden="true"><path d="M${x} ${y}h${W}v${H}h${-W}Z" ${st}/><path d="M${x} ${y}l${D} ${-D}h${W}l${-D} ${D}Z" ${st}/><path d="M${x+W} ${y}l${D} ${-D}v${H}l${-D} ${D}Z" ${st}/>
   <text x="${x+W/2}" y="${y+H+24}" text-anchor="middle" font-size="16" fill="currentColor">${la}</text><text x="${x+W+D/2+8}" y="${y+H-D/2+16}" font-size="16" fill="currentColor">${lb}</text><text x="${x-8}" y="${y+H/2+5}" text-anchor="end" font-size="16" fill="currentColor">${lc}</text></svg>`}
 function gQuader(){const u=pick(['cm','m','dm']);
-  if(Math.random()<.3){const s=R(2,6);return S(`Ein Würfel hat die Kante ${s} ${u}. Wie gross ist das Volumen in ${u}³?`,s**3,fk(s,s),`Volumen = ${s} · ${s} · ${s} = ${s*s} · ${s} = <b>${s**3} ${u}³</b>`,boxSvg(s,s,s,`${s} ${u}`,`${s} ${u}`,`${s} ${u}`))}
+  if(Math.random()<.3){const s=R(2,6);return S(`Ein Würfel hat die Kante ${s} ${u}. Wie gross ist das Volumen in ${u}³?`,s**3,fk(s,s),UNA('Volumen',`${s} · ${s} · ${s}`,`${s*s} · ${s}`,`${s**3} ${u}³`),boxSvg(s,s,s,`${s} ${u}`,`${s} ${u}`,`${s} ${u}`))}
   const a=R(2,10),b=R(2,6),c=R(2,5);
-  return S(`Wie gross ist das Volumen des Quaders in ${u}³?`,a*b*c,fk(a,b),`Volumen = Länge · Breite · Höhe = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`))}
+  return S(`Wie gross ist das Volumen des Quaders in ${u}³?`,a*b*c,fk(a,b),UNA('Volumen','Länge · Breite · Höhe',`${a} · ${b} · ${c}`,`${a*b} · ${c}`,`${a*b*c} ${u}³`),boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`))}
 /* Grundstück: Seiten in Zehnern (→ Aren) oder Hundertern (→ Hektaren), Kern im 1×1 */
 function gPlot(){const ha=Math.random()<.4,z=ha?100:10,[a,b]=[R(2,9),R(2,9)].sort((x,y)=>y-x),A=a*z,B=b*z,m2=A*B,r=a*b,u=ha?'ha':'a';
   return S(`Ein Grundstück ist ${A} m lang und ${B} m breit. Wie gross ist es in ${u}?`,r,fk(a,b),
@@ -1442,28 +1446,28 @@ const dg=x=>`${x}°`;
 function gR1(){const sq=Math.random()<.3,u=pick(['cm','m']);let a,b;if(sq){a=b=R(3,12)}else{const[x,y]=fact(CORE,CORE);a=Math.max(x,y);b=Math.min(x,y);if(a===b)return gR1()}
   const img=figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:sq?[{i:0,t:`${a} ${u}`}]:[{i:0,t:`${a} ${u}`},{i:1,t:`${b} ${u}`}]}),nm=sq?'Quadrats':'Rechtecks';
   if(Math.random()<.5)return S(`Wie gross ist die Fläche A dieses ${nm} (in ${u}²)?`,a*b,a<=10?fk(a,b):[],sq?`A = s · s = ${a} · ${a} = <b>${a*a} ${u}²</b>`:`A = a · b = ${a} · ${b} = <b>${a*b} ${u}²</b>`,img);
-  return S(`Wie gross ist der Umfang u dieses ${nm} (in ${u})?`,2*a+2*b,[],sq?`u = 4 · s = 4 · ${a} = <b>${4*a} ${u}</b>`:`u = 2 · a + 2 · b = 2 · ${a} + 2 · ${b} = ${2*a} + ${2*b} = <b>${2*a+2*b} ${u}</b>`,img)}
+  return S(`Wie gross ist der Umfang u dieses ${nm} (in ${u})?`,2*a+2*b,[],sq?UNA('u','4 · s',`4 · ${a}`,`${4*a} ${u}`):UNA('u','2 · a + 2 · b',`2 · ${a} + 2 · ${b}`,`${2*a} + ${2*b}`,`${2*a+2*b} ${u}`),img)}
 function gR2(){const[x,y]=fact(CORE,CORE),a=Math.max(x,y),b=Math.min(x,y);if(a===b)return gR2();const u=pick(['cm','m']);
   const img=figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:[{i:0,t:`${a} ${u}`},{i:1,t:'?',hl:true}]});
   if(Math.random()<.55)return S(`Das Rechteck hat die Fläche A = ${a*b} ${u}². Wie lang ist die Seite b (in ${u})?`,b,fk(a,b),`A = a · b, also b = A : a = ${a*b} : ${a} = <b>${b} ${u}</b>`,img);
-  const U=2*a+2*b;return S(`Das Rechteck hat den Umfang u = ${U} ${u}. Wie lang ist die Seite b (in ${u})?`,b,[],`Ein halber Umfang ist a + b = ${U} : 2 = ${U/2} ${u}. Also b = ${U/2} − ${a} = <b>${b} ${u}</b>`,img)}
+  const U=2*a+2*b;return S(`Das Rechteck hat den Umfang u = ${U} ${u}. Wie lang ist die Seite b (in ${u})?`,b,[],`Der halbe Umfang ist a + b. Davon ziehst du a ab.${UNA('b',`${U} : 2 − ${a}`,`${U/2} − ${a}`,`${b} ${u}`)}`,img)}
 function gR3(){const s=R(2,15),u=pick(['cm','m']),t=R(0,4),img=figSvg({P:[[0,0],[s,0],[s,s],[0,s]],side:[{i:0,t:'?',hl:true}]});
   if(t<=2)return S(`Ein Quadrat hat die Fläche ${s*s} ${u}². Wie lang ist eine Seite (in ${u})?`,s,s<=10?fk(s,s):[],`Gesucht ist die Zahl, die mit sich selbst multipliziert ${s*s} ergibt: ${s} · ${s} = ${s*s}. Die Seite ist <b>${s} ${u}</b> lang.`,img);
   if(t===3)return S(`Ein Quadrat hat den Umfang ${4*s} ${u}. Wie lang ist eine Seite (in ${u})?`,s,s<=10?fk(4,s):[],`Ein Quadrat hat 4 gleich lange Seiten: ${4*s} : 4 = <b>${s} ${u}</b>`,img);
-  const q=R(2,10);return S(`Ein Quadrat hat den Umfang ${4*q} ${u}. Wie gross ist seine Fläche (in ${u}²)?`,q*q,fk(q,q),`Seite = ${4*q} : 4 = ${q} ${u}. Fläche = ${q} · ${q} = <b>${q*q} ${u}²</b>`,figSvg({P:[[0,0],[q,0],[q,q],[0,q]],side:[{i:0,t:'?'}]}))}
+  const q=R(2,10);return S(`Ein Quadrat hat den Umfang ${4*q} ${u}. Wie gross ist seine Fläche (in ${u}²)?`,q*q,fk(q,q),`Zuerst die Seite, dann die Fläche.<br>s = ${4*q} : 4 = ${q} ${u}<br>A = ${q} · ${q} = <b>${q*q} ${u}²</b>`,figSvg({P:[[0,0],[q,0],[q,q],[0,q]],side:[{i:0,t:'?'}]}))}
 function gR4(){const u=pick(['cm','m']),W=R(7,12),H=R(5,10),area=Math.random()<.6,k=Math.random();
   if(k<.35){const a=R(3,5),h=R(3,5),w=R(3,W-3),p=R(1,W-w-1),P=[[0,0],[W,0],[W,a],[p+w,a],[p+w,a+h],[p,a+h],[p,a],[0,a]]; /* aufgesetztes Rechteck: Zerlegen ist der natürliche Weg */
     const img=figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:1,t:`${a} ${u}`},{i:3,t:`${h} ${u}`},{i:4,t:`${w} ${u}`}]});
-    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*a+w*h,[],`Zerlege in zwei Rechtecke, unten und oben: ${W} · ${a} + ${w} · ${h} = ${W*a} + ${w*h} = <b>${W*a+w*h} ${u}²</b>`,img);
-    return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*(a+h),[],`Schiebe die Stufenkanten nach aussen: Der Umfang ist gleich wie beim Rechteck ${W} ${u} mal ${a+h} ${u} (${a} + ${h} = ${a+h}). u = 2 · ${W} + 2 · ${a+h} = <b>${2*W+2*(a+h)} ${u}</b>`,img)}
+    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*a+w*h,[],`Zerlege in zwei Rechtecke, unten und oben.${UNA('A',`${W} · ${a} + ${w} · ${h}`,`${W*a} + ${w*h}`,`${W*a+w*h} ${u}²`)}`,img);
+    return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*(a+h),[],`Schiebe die Stufenkanten nach aussen: Der Umfang ist gleich wie beim Rechteck ${W} ${u} mal ${a+h} ${u} (${a} + ${h} = ${a+h}).${UNA('u',`2 · ${W} + 2 · ${a+h}`,`${2*W} + ${2*(a+h)}`,`${2*W+2*(a+h)} ${u}`)}`,img)}
   if(k<.7){const w=R(3,W-3),h=R(3,H-2),P=[[0,0],[W,0],[W,H-h],[W-w,H-h],[W-w,H],[0,H]];
     const img=figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:5,t:`${H} ${u}`},{i:2,t:`${w} ${u}`},{i:3,t:`${h} ${u}`,f:.72}]});
-    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H-w*h,[],`Ganzes Rechteck minus die fehlende Ecke: ${W} · ${H} − ${w} · ${h} = ${W*H} − ${w*h} = <b>${W*H-w*h} ${u}²</b><br>Oder zerlegen: ${W} · ${H-h} + ${W-w} · ${h} = ${W*(H-h)} + ${(W-w)*h} = ${W*H-w*h} ${u}²`,img);
-    return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*H,[],`Schiebe die zwei Stufenkanten nach aussen: Der Umfang ist gleich wie beim ganzen Rechteck. u = 2 · ${W} + 2 · ${H} = <b>${2*W+2*H} ${u}</b>`,img)}
+    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H-w*h,[],`Ganzes Rechteck minus die fehlende Ecke:${UNA('A',`${W} · ${H} − ${w} · ${h}`,`${W*H} − ${w*h}`,`${W*H-w*h} ${u}²`)}Oder zerlegen:${UNA('A',`${W} · ${H-h} + ${W-w} · ${h}`,`${W*(H-h)} + ${(W-w)*h}`,`${W*H-w*h} ${u}²`)}`,img);
+    return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*H,[],`Schiebe die zwei Stufenkanten nach aussen: Der Umfang ist gleich wie beim ganzen Rechteck.${UNA('u',`2 · ${W} + 2 · ${H}`,`${2*W} + ${2*H}`,`${2*W+2*H} ${u}`)}`,img)}
   const n=R(3,W-4),d=R(3,H-2),p=R(1,W-n-1),P=[[0,0],[W,0],[W,H],[p+n,H],[p+n,H-d],[p,H-d],[p,H],[0,H]];
   const img=figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:7,t:`${H} ${u}`},{i:4,t:`${n} ${u}`},{i:3,t:`${d} ${u}`,f:.28}]});
-  if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H-n*d,[],`Ganzes Rechteck minus den Ausschnitt: ${W} · ${H} − ${n} · ${d} = ${W*H} − ${n*d} = <b>${W*H-n*d} ${u}²</b>`,img);
-  return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*H+2*d,[],`Wie beim ganzen Rechteck: 2 · ${W} + 2 · ${H} = ${2*W+2*H}. Dazu kommen die zwei Seiten des Ausschnitts: 2 · ${d} = ${2*d}. u = <b>${2*W+2*H+2*d} ${u}</b>`,img)}
+  if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H-n*d,[],`Ganzes Rechteck minus den Ausschnitt.${UNA('A',`${W} · ${H} − ${n} · ${d}`,`${W*H} − ${n*d}`,`${W*H-n*d} ${u}²`)}`,img);
+  return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,2*W+2*H+2*d,[],`Wie beim ganzen Rechteck, dazu kommen die zwei Seiten des Ausschnitts (2 · ${d}).${UNA('u',`2 · ${W} + 2 · ${H} + 2 · ${d}`,`${2*W} + ${2*H} + ${2*d}`,`${2*W+2*H+2*d} ${u}`)}`,img)}
 
 /* 7b Vierecke */
 const VNAMES=['Quadrat','Rechteck','Rhombus','Rhomboid', /* Parallelogramm ist der Oberbegriff (Quadrat, Rechteck, Rhombus, Rhomboid), Wunsch der Lehrperson 19.12.2026 */
@@ -1517,7 +1521,7 @@ function gV3(){const r=Math.random(),t=r<.1?2:r<.55?0:1,vl=['A','B','C','D'],G=[
       figSvg({P,vl,ang:[{i:0,t:dg(a)},{i,t:'?',hl:true}]}))}
   let a,c,b;do{a=R(6,12)*10;c=R(4,9)*10;b=(360-a-c)/2}while(b<60||b>140);
   const w=1.8,p=w/Math.tan(a*Math.PI/360),L=p+w/Math.tan(c*Math.PI/360),P=[[0,0],[p,-w],[L,0],[p,w]];
-  return S(`Das ist ein Drachen. Wie gross ist der Winkel β (in °)?`,b,[],`Im Drachen sind β und δ gleich gross. Zusammen sind sie 360° − ${dg(a)} − ${dg(c)} = ${dg(2*b)}, also β = ${dg(2*b)} : 2 = <b>${dg(b)}</b>`,
+  return S(`Das ist ein Drachen. Wie gross ist der Winkel β (in °)?`,b,[],`Im Drachen sind β und δ gleich gross: Zieh α und γ von 360° ab und halbiere.${UNA('β',`(360° − ${dg(a)} − ${dg(c)}) : 2`,`${dg(2*b)} : 2`,dg(b))}`,
     figSvg({P,vl,ang:[{i:0,t:dg(a)},{i:2,t:dg(c)},{i:1,t:'?',hl:true}],dg:[[0,2,'']]}))}
 const PTRI=[[3,4,5],[4,3,5],[6,8,10],[8,6,10],[5,12,13],[9,12,15],[12,9,15]];
 function parFig(g,dx,h,s,lab){const P=[[0,0],[g,0],[g+dx,h],[dx,h]];return figSvg({P,side:[{i:0,t:lab.g},{i:3,t:lab.s}],h:[[dx,h],[dx,0],lab.h,lab.hl]})}
@@ -1536,20 +1540,20 @@ function gVU(){const t=Math.random(),u=pick(['cm','m']),L=x=>`${x} ${u}`;
   if(t<.5){const s=R(3,12),sq=t<.28,P=sq?[[0,0],[s,0],[s,s],[0,s]]:[[0,0],[s,0],[s+s*Math.cos(r),s*Math.sin(r)],[s*Math.cos(r),s*Math.sin(r)]];
     return S(`Wie gross ist der Umfang dieses ${sq?'Quadrats':'Rhombus'} (in ${u})?`,4*s,s<=10?fk(4,s):[],`${sq?'Im Quadrat':'Im Rhombus'} sind alle vier Seiten gleich lang: u = 4 · ${s} = <b>${L(4*s)}</b>`,figSvg({P,side:[{i:0,t:L(s)}]}))}
   let a,b;do{a=R(4,12);b=R(3,9)}while(a===b);const re=t<.6,P=re?[[0,0],[a,0],[a,b],[0,b]]:[[0,0],[a,0],[a+b*Math.cos(r),b*Math.sin(r)],[b*Math.cos(r),b*Math.sin(r)]];
-  return S(`Wie gross ist der Umfang dieses ${re?'Rechtecks':'Parallelogramms'} (in ${u})?`,2*a+2*b,[],`Gegenüberliegende Seiten sind gleich lang: u = 2 · ${a} + 2 · ${b} = ${2*a} + ${2*b} = <b>${L(2*a+2*b)}</b>`,figSvg({P,side:[{i:0,t:L(a)},{i:1,t:L(b)}]}))}
+  return S(`Wie gross ist der Umfang dieses ${re?'Rechtecks':'Parallelogramms'} (in ${u})?`,2*a+2*b,[],`Gegenüberliegende Seiten sind gleich lang.${UNA('u',`2 · ${a} + 2 · ${b}`,`${2*a} + ${2*b}`,L(2*a+2*b))}`,figSvg({P,side:[{i:0,t:L(a)},{i:1,t:L(b)}]}))}
 /* Umfang und Fläche gemischt: Grundlinie, schräge Seite und Höhe sind angegeben, man muss die richtigen auswählen */
 function gVM(){const u=pick(['cm','m']),area=Math.random()<.5,t=Math.random(),L=x=>`${x} ${u}`;
   if(t<.2){let a,b;do{a=R(4,10);b=R(3,9)}while(a<=b);const img=figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:[{i:0,t:L(a)},{i:1,t:L(b)}]});
-    return area?S(`Wie gross ist die Fläche dieses Rechtecks (in ${u}²)?`,a*b,fk(a,b),`Fläche = innen: A = ${a} · ${b} = <b>${a*b} ${u}²</b>`,img):S(`Wie gross ist der Umfang dieses Rechtecks (in ${u})?`,2*a+2*b,[],`Umfang = aussen herum: u = 2 · ${a} + 2 · ${b} = <b>${L(2*a+2*b)}</b>`,img)}
+    return area?S(`Wie gross ist die Fläche dieses Rechtecks (in ${u}²)?`,a*b,fk(a,b),`Fläche = innen: A = ${a} · ${b} = <b>${a*b} ${u}²</b>`,img):S(`Wie gross ist der Umfang dieses Rechtecks (in ${u})?`,2*a+2*b,[],`Umfang = aussen herum.${UNA('u',`2 · ${a} + 2 · ${b}`,`${2*a} + ${2*b}`,L(2*a+2*b))}`,img)}
   let g,dx,h,s;const rh=t<.45;if(rh){[dx,h,s]=pick(PTRI.filter(p=>p[2]<=10));g=s}else{do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10||g===s)}
   const img=parFig(g,dx,h,s,{g:L(g),s:L(s),h:`h = ${L(h)}`}),nm=rh?'Rhombus':'Parallelogramms';
   return area?S(`Wie gross ist die Fläche dieses ${nm} (in ${u}²)?`,g*h,g<=10&&h<=10?fk(g,h):[],`Fläche = innen: A = g · h = ${g} · ${h} = <b>${g*h} ${u}²</b>. Die schräge Seite (${L(s)}) brauchst du dafür nicht.`,img)
-    :S(`Wie gross ist der Umfang dieses ${nm} (in ${u})?`,2*g+2*s,rh&&s<=10?fk(4,s):[],`Umfang = aussen herum: u = ${rh?`4 · ${s}`:`2 · ${g} + 2 · ${s}`} = <b>${L(2*g+2*s)}</b>. Die Höhe (${L(h)}) brauchst du dafür nicht.`,img)}
+    :S(`Wie gross ist der Umfang dieses ${nm} (in ${u})?`,2*g+2*s,rh&&s<=10?fk(4,s):[],`Umfang = aussen herum.${rh?UNA('u',`4 · ${s}`,L(4*s)):UNA('u',`2 · ${g} + 2 · ${s}`,`${2*g} + ${2*s}`,L(2*g+2*s))}Die Höhe (${L(h)}) brauchst du dafür nicht.`,img)}
 /* Umkehrung zum Umfang: Seite aus u */
 function gV5u(){const u=pick(['cm','m']),L=x=>`${x} ${u}`,r=R(56,70)*Math.PI/180,par=(a,b)=>[[0,0],[a,0],[a+b*Math.cos(r),b*Math.sin(r)],[b*Math.cos(r),b*Math.sin(r)]];
   if(Math.random()<.45){const s=R(3,12);return S(`Der Rhombus hat den Umfang u = ${L(4*s)}. Wie lang ist eine Seite (in ${u})?`,s,s<=10?fk(4,s):[],`Alle vier Seiten sind gleich lang: s = u : 4 = ${4*s} : 4 = <b>${L(s)}</b>`,figSvg({P:par(s,s),side:[{i:0,t:'?',hl:true}]}))}
   let a,b;do{a=R(4,12);b=R(3,9)}while(a===b);const U=2*a+2*b;
-  return S(`Das Parallelogramm hat den Umfang u = ${L(U)}. Wie lang ist die Seite b (in ${u})?`,b,[],`Ein halber Umfang ist a + b = ${U} : 2 = ${L(a+b)}. Also b = ${a+b} − ${a} = <b>${L(b)}</b>`,figSvg({P:par(a,b),side:[{i:0,t:`a = ${L(a)}`},{i:1,t:'b = ?',hl:true}]}))}
+  return S(`Das Parallelogramm hat den Umfang u = ${L(U)}. Wie lang ist die Seite b (in ${u})?`,b,[],`Der halbe Umfang ist a + b. Davon ziehst du a ab.${UNA('b',`${U} : 2 − ${a}`,`${a+b} − ${a}`,L(b))}`,figSvg({P:par(a,b),side:[{i:0,t:`a = ${L(a)}`},{i:1,t:'b = ?',hl:true}]}))}
 function gV5(){if(Math.random()<.4)return gV5u();const u='cm';let g,dx,h,s;do{[dx,h,s]=pick(PTRI);g=R(4,12)}while(dx>g||h>10);const A=g*h;
   if(Math.random()<.5)return S(`Das Parallelogramm hat die Fläche A = ${A} ${u}². Wie gross ist die Höhe h (in ${u})?`,h,g<=10?fk(g,h):[],`A = g · h, also h = A : g = ${A} : ${g} = <b>${h} ${u}</b>`,parFig(g,dx,h,s,{g:`${g} ${u}`,s:'',h:'h = ?',hl:true}));
   return S(`Das Parallelogramm hat die Fläche A = ${A} ${u}². Wie lang ist die Grundlinie g (in ${u})?`,g,g<=10?fk(g,h):[],`A = g · h, also g = A : h = ${A} : ${h} = <b>${g} ${u}</b>`,parFig(g,dx,h,s,{g:'g = ?',s:'',h:`h = ${h} ${u}`}))}
@@ -1576,7 +1580,7 @@ function gD3(){const t=R(0,2),vl=['A','B','C'],G=['α','β','γ'];
   if(t===0){let a,b;do{a=R(5,16)*5;b=R(5,16)*5}while(a+b>150);const c=180-a-b,w=[a,b,c],i=R(0,2),giv=w.filter((x,j)=>j!==i);
     return S(`Wie gross ist der Winkel ${G[i]} (in °)?`,w[i],[],`Im Dreieck geben alle Winkel zusammen 180°. ${G[i]} = 180° − ${giv.map(dg).join(' − ')} = <b>${dg(w[i])}</b>`,figSvg({P:triP(a,b),vl,ang:w.map((x,j)=>({i:j,t:j===i?'?':dg(x),hl:j===i,ra:x===90&&j!==i}))}))}
   if(t===1){const c=R(4,14)*10,a=(180-c)/2,P=triP(a,a),base=Math.random()<.5;
-    if(base)return S(`Das Dreieck ist gleichschenklig (a = b). Wie gross ist der Winkel α (in °)?`,a,[],`Im gleichschenkligen Dreieck sind die Basiswinkel gleich gross: α = β. 180° − ${dg(c)} = ${dg(180-c)}, geteilt durch 2: <b>${dg(a)}</b>`,figSvg({P,vl,ang:[{i:0,t:'?',hl:true},{i:2,t:dg(c)}]}));
+    if(base)return S(`Das Dreieck ist gleichschenklig (a = b). Wie gross ist der Winkel α (in °)?`,a,[],`Im gleichschenkligen Dreieck sind die Basiswinkel gleich gross: α = β.${UNA('α',`(180° − ${dg(c)}) : 2`,`${dg(180-c)} : 2`,dg(a))}`,figSvg({P,vl,ang:[{i:0,t:'?',hl:true},{i:2,t:dg(c)}]}));
     return S(`Das Dreieck ist gleichschenklig (a = b). Wie gross ist der Winkel γ (in °)?`,c,[],`Die Basiswinkel sind gleich gross: α = β = ${dg(a)}. γ = 180° − ${dg(a)} − ${dg(a)} = <b>${dg(c)}</b>`,figSvg({P,vl,ang:[{i:0,t:dg(a)},{i:2,t:'?',hl:true}]}))}
   const a=R(5,13)*5,b=90-a,P=triP(a,b);
   return S(`Das Dreieck ist rechtwinklig. Wie gross ist der Winkel β (in °)?`,b,[],`γ = 90°. Die beiden anderen Winkel geben zusammen 90°: β = 90° − ${dg(a)} = <b>${dg(b)}</b>`,figSvg({P,vl,ang:[{i:0,t:dg(a)},{i:1,t:'?',hl:true},{i:2,ra:true}]}))}
@@ -1585,10 +1589,10 @@ function triFig(g,h,p,lab){const P=[[0,0],[g,0],[p,h]];
   if(p===0)return figSvg({P,side:[{i:0,t:lab.g},{i:2,t:lab.h,hl:lab.hl}],ang:[{i:0,ra:true}]});
   return figSvg({P,side:[{i:0,t:lab.g}],h:[[p,h],[p,0],lab.h,lab.hl]})}
 function gD4(){let g,h;do{g=R(3,12);h=R(3,10)}while(g*h%2);const p=Math.random()<.25?0:+(g*(.25+Math.random()*.5)).toFixed(2),u='cm';
-  return S(`Wie gross ist die Fläche dieses Dreiecks (in ${u}²)?`,g*h/2,g<=10?fk(g,h):[],`A = g · h : 2 = ${g} · ${h} : 2 = ${g*h} : 2 = <b>${g*h/2} ${u}²</b>. Ein Dreieck ist ein halbes Parallelogramm.`,triFig(g,h,p,{g:`g = ${g} ${u}`,h:`h = ${h} ${u}`}))}
+  return S(`Wie gross ist die Fläche dieses Dreiecks (in ${u}²)?`,g*h/2,g<=10?fk(g,h):[],`Ein Dreieck ist ein halbes Parallelogramm.${UNA('A','g · h : 2',`${g} · ${h} : 2`,`${g*h} : 2`,`${g*h/2} ${u}²`)}`,triFig(g,h,p,{g:`g = ${g} ${u}`,h:`h = ${h} ${u}`}))}
 function gD5(){let g,h;do{g=R(3,12);h=R(3,10)}while(g*h%2);const A=g*h/2,p=+(g*(.25+Math.random()*.5)).toFixed(2),u='cm';
-  if(Math.random()<.5)return S(`Das Dreieck hat die Fläche A = ${A} ${u}². Wie gross ist die Höhe h (in ${u})?`,h,g<=10?fk(g,h):[],`A = g · h : 2, also h = A · 2 : g = ${A} · 2 : ${g} = ${2*A} : ${g} = <b>${h} ${u}</b>`,triFig(g,h,p,{g:`g = ${g} ${u}`,h:'h = ?',hl:true}));
-  return S(`Das Dreieck hat die Fläche A = ${A} ${u}². Wie lang ist die Grundlinie g (in ${u})?`,g,g<=10?fk(g,h):[],`A = g · h : 2, also g = A · 2 : h = ${A} · 2 : ${h} = ${2*A} : ${h} = <b>${g} ${u}</b>`,triFig(g,h,p,{g:'g = ?',h:`h = ${h} ${u}`}))}
+  if(Math.random()<.5)return S(`Das Dreieck hat die Fläche A = ${A} ${u}². Wie gross ist die Höhe h (in ${u})?`,h,g<=10?fk(g,h):[],`A = g · h : 2, also rückwärts:${UNA('h','A · 2 : g',`${A} · 2 : ${g}`,`${2*A} : ${g}`,`${h} ${u}`)}`,triFig(g,h,p,{g:`g = ${g} ${u}`,h:'h = ?',hl:true}));
+  return S(`Das Dreieck hat die Fläche A = ${A} ${u}². Wie lang ist die Grundlinie g (in ${u})?`,g,g<=10?fk(g,h):[],`A = g · h : 2, also rückwärts:${UNA('g','A · 2 : h',`${A} · 2 : ${h}`,`${2*A} : ${h}`,`${g} ${u}`)}`,triFig(g,h,p,{g:'g = ?',h:`h = ${h} ${u}`}))}
 /* Abziehen: Rechteck mit schräg abgeschnittener Ecke oder mit dreieckiger Kerbe */
 function cutFig(W,H,a,b,sl,u){const z=Math.min(260/W,180/H),P=[[0,0],[W,0],[W,H-b],[W-a,H],[0,H]]; /* a, b = Seiten der fehlenden Ecke, sl = schräge Seite */
   return figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:2,t:sl?`${sl} ${u}`:''},{i:4,t:`${H} ${u}`}],ln:[[[W-a,H],[W,H]],[[W,H],[W,H-b]]],tx:[[W-a/2,H+14/z,`${a} ${u}`],[W+22/z,H-b/2,`${b} ${u}`]]})}
@@ -1596,19 +1600,19 @@ function kerbFig(W,H,p,hb,r,sl,u){const z=Math.min(260/W,180/H),P=[[0,0],[W,0],[
   return figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:1,t:`${H} ${u}`},...(sl?[{i:4,t:''}]:[])],h:[[p+hb,H-r],[p+hb,H],`${r} ${u}`],ln:[[[p,H],[p+2*hb,H]]],tx:[[p+hb,H+14/z,`${2*hb} ${u}`],...(sl?[[p+hb*.5-19/z,H-r*.5-12/z,`${sl} ${u}`]]:[])]})}
 function gD6b(){const u='m',area=Math.random()<.65;
   if(Math.random()<.5){const[a,b,c]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),W=a+R(2,5),H=b+R(2,4),A=W*H-a*b/2,U=W+(H-b)+c+(W-a)+H,img=cutFig(W,H,a,b,area?0:c,u);
-    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,A,[],`Ganzes Rechteck minus die fehlende Ecke (Dreieck): ${W} · ${H} − ${a} · ${b} : 2 = ${W*H} − ${a*b/2} = <b>${A} ${u}²</b>`,img);
+    if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,A,[],`Ganzes Rechteck minus die fehlende Ecke (Dreieck).${UNA('A',`${W} · ${H} − ${a} · ${b} : 2`,`${W*H} − ${a*b/2}`,`${A} ${u}²`)}`,img);
     return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,U,[],`Nur die Seiten aussen herum: unten ${W}, rechts ${H} − ${b} = ${H-b}, schräg ${c}, oben ${W} − ${a} = ${W-a}, links ${H}. ${W} + ${H-b} + ${c} + ${W-a} + ${H} = <b>${U} ${u}</b>. Die gestrichelten Linien gehören nicht dazu.`,img)}
   const[hb,r,c]=pick([[3,4,5],[4,3,5]]),W=2*hb+R(3,5),H=r+R(2,5),p=R(2,W-2*hb-1),A=W*H-hb*r,U=W+2*H+(W-2*hb)+2*c,img=kerbFig(W,H,p,hb,r,area?0:c,u);
-  if(area)return S(`Aus dem Rechteck ist ein Dreieck ausgeschnitten. Wie gross ist die Fläche der Figur (in ${u}²)?`,A,[],`Rechteck minus Dreieck: ${W} · ${H} − ${2*hb} · ${r} : 2 = ${W*H} − ${hb*r} = <b>${A} ${u}²</b>`,img);
-  return S(`Aus dem Rechteck ist ein Dreieck ausgeschnitten. Die zwei schrägen Seiten sind je ${c} ${u} lang. Wie gross ist der Umfang (in ${u})?`,U,[],`Unten ${W}, zwei Seiten je ${H}, oben ${W} − ${2*hb} = ${W-2*hb}, zwei schräge Seiten je ${c}: ${W} + 2 · ${H} + ${W-2*hb} + 2 · ${c} = <b>${U} ${u}</b>`,img)}
+  if(area)return S(`Aus dem Rechteck ist ein Dreieck ausgeschnitten. Wie gross ist die Fläche der Figur (in ${u}²)?`,A,[],`Rechteck minus Dreieck.${UNA('A',`${W} · ${H} − ${2*hb} · ${r} : 2`,`${W*H} − ${hb*r}`,`${A} ${u}²`)}`,img);
+  return S(`Aus dem Rechteck ist ein Dreieck ausgeschnitten. Die zwei schrägen Seiten sind je ${c} ${u} lang. Wie gross ist der Umfang (in ${u})?`,U,[],`Unten ${W}, zwei Seiten je ${H}, oben ${W} − ${2*hb} = ${W-2*hb}, zwei schräge Seiten je ${c}.${UNA('u',`${W} + 2 · ${H} + ${W-2*hb} + 2 · ${c}`,`${W} + ${2*H} + ${W-2*hb} + ${2*c}`,`${U} ${u}`)}`,img)}
 function gD6(){if(Math.random()<.5)return gD6b();const u='m',area=Math.random()<.6;
   if(Math.random()<.55){const[hb,r,s]=pick([[4,3,5],[3,4,5],[6,8,10],[8,6,10]]),W=2*hb,H=R(3,8),P=[[0,0],[W,0],[W,H],[hb,H+r],[0,H]];
     const img=figSvg({P,side:[{i:0,t:`${W} ${u}`},{i:1,t:`${H} ${u}`},{i:2,t:`${s} ${u}`}],h:[[hb,H+r],[hb,H],`${r} ${u}`],ln:[[[0,H],[W,H]]]});
-    if(area)return S(`Grundriss eines Tresorraums mit Spitze. Wie gross ist die Fläche (in ${u}²)?`,W*H+W*r/2,[],`Rechteck plus Dreieck: ${W} · ${H} + ${W} · ${r} : 2 = ${W*H} + ${W*r/2} = <b>${W*H+W*r/2} ${u}²</b>`,img);
+    if(area)return S(`Grundriss eines Tresorraums mit Spitze. Wie gross ist die Fläche (in ${u}²)?`,W*H+W*r/2,[],`Rechteck plus Dreieck.${UNA('A',`${W} · ${H} + ${W} · ${r} : 2`,`${W*H} + ${W*r/2}`,`${W*H+W*r/2} ${u}²`)}`,img);
     return S(`Grundriss eines Tresorraums mit Spitze. Wie gross ist der Umfang (in ${u})?`,W+2*H+2*s,[],`Rundherum: unten ${W}, zwei Wände je ${H}, zwei schräge Seiten je ${s}: ${W} + 2 · ${H} + 2 · ${s} = <b>${W+2*H+2*s} ${u}</b>. Die Höhe (${r} ${u}) gehört nicht zum Umfang.`,img)}
   const[dx,H,s]=pick([[3,4,5],[4,3,5],[6,8,10],[8,6,10]]),W=R(4,9),P=[[0,0],[W+dx,0],[W,H],[0,H]];
   const img=figSvg({P,side:[{i:0,t:`${W+dx} ${u}`},{i:1,t:`${s} ${u}`},{i:2,t:`${W} ${u}`},{i:3,t:`${H} ${u}`}],ln:[[[W,H],[W,0]]]});
-  if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H+dx*H/2,[],`Rechteck plus Dreieck: ${W} · ${H} + ${dx} · ${H} : 2 = ${W*H} + ${dx*H/2} = <b>${W*H+dx*H/2} ${u}²</b>`,img);
+  if(area)return S(`Wie gross ist die Fläche dieser Figur (in ${u}²)?`,W*H+dx*H/2,[],`Rechteck plus Dreieck.${UNA('A',`${W} · ${H} + ${dx} · ${H} : 2`,`${W*H} + ${dx*H/2}`,`${W*H+dx*H/2} ${u}²`)}`,img);
   return S(`Wie gross ist der Umfang dieser Figur (in ${u})?`,W+dx+s+W+H,[],`Alle Seiten zusammen: ${W+dx} + ${s} + ${W} + ${H} = <b>${W+dx+s+W+H} ${u}</b>`,img)}
 
 /* ---------- Kapitel 8a: Terme (Bank, Folgeauftrag) ---------- */
@@ -1620,7 +1624,7 @@ function canonFac(f){let out='',d=0,st=-1;for(let i=0;i<f.length;i++){const ch=f
   if(ch==='('){if(d===0)st=i;d++;continue}if(ch===')'){d--;if(d===0)out+='('+canonSum(f.slice(st+1,i))+')';continue}if(d===0)out+=ch}return out}
 const canonT=s=>canonSum(String(s).replace(/\s+/g,'').replace(/[-–—]/g,'−').replace(/\*/g,'·'));
 const TM=(q,a,h,alt=[])=>({q,a,k:[],h,s:true,word:true,term:true,alt});
-const mono=(c,v)=>c===1?v:c===-1?'−'+v:c+v; /* 1x → x */
+const mono=(c,v)=>!v?String(c).replace('-','−'):c===1?v:c===-1?'−'+v:c+v; /* 1x → x */
 const sumT=ts=>ts.filter(([c])=>c!==0).map(([c,v],i)=>i===0?mono(c,v):(c<0?' − ':' + ')+mono(Math.abs(c),v)).join('');
 const srt=vs=>[...vs].sort().join('');
 const ABM='Abmachungen: Den Malpunkt vor Variablen und Klammern lässt man weg. Zuerst die Zahl, dann die Variablen nach dem Alphabet. Den Faktor 1 schreibt man nicht.';
@@ -1642,9 +1646,9 @@ function gTm2(){const t=R(0,3),v=pick(['a','b','x','y','m']);
     return TM(`Fasse zusammen: ${sumT([[a,v],[b,v],[-c,v]])}`,mono(r,v),`Gleiche Variable, also die Zahlen davor zusammenrechnen: ${a} + ${b} − ${c} = ${r}. Ergebnis: <b>${mono(r,v)}</b>${a===1||b===1||c===1?` (${v} heisst 1${v})`:''}`)}
   if(t===1){const[p,q]=pick([['a','b'],['x','y'],['m','n']]);let a,b,c,d;do{a=R(1,9);b=R(1,9);c=R(1,9);d=R(0,6)}while(b-d<1);
     const ts=shuf([[a,p],[b,q],[c,p]]).concat(d?[[-d,q]]:[]),r=sumT([[a+c,p],[b-d,q]]);
-    return TM(`Fasse zusammen: ${sumT(ts)}`,r,`Nur Gleiches zusammenfassen: ${p}: ${a} + ${c} = ${a+c}; ${q}: ${b}${d?` − ${d}`:''} = ${b-d}. Ergebnis: <b>${r}</b>`)}
+    return TM(`Fasse zusammen: ${sumT(ts)}`,r,`Zuerst ordnen, dann nur Gleiches zusammenfassen.${UNT(sumT(ts),sumT([[a,p],[c,p],[b,q],[-d,q]]),r)}`)}
   if(t===2){let a,b,c,d;do{a=R(2,9);b=R(2,9);c=R(2,20);d=R(1,9)}while(c-d<1);const r=sumT([[a+b,v],[c-d,'']]);
-    return TM(`Fasse zusammen: ${sumT(shuf([[a,v],[c,'']]).concat([[b,v],[-d,'']]))}`,r,`Variablen und Zahlen getrennt: ${a}${v} + ${b}${v} = ${a+b}${v}; ${c} − ${d} = ${c-d}. Ergebnis: <b>${r}</b>`)}
+    const T=sumT(shuf([[a,v],[c,'']]).concat([[b,v],[-d,'']]));return TM(`Fasse zusammen: ${T}`,r,`Zuerst ordnen: die Variablen zusammen, die Zahlen zusammen.${UNT(T,sumT([[a,v],[b,v],[c,''],[-d,'']]),r)}`)}
   const n=R(3,6);return TM(`Fasse zusammen: ${Array(n).fill(v).join(' + ')}`,`${n}${v}`,`${n} Mal ${v}: <b>${n}${v}</b>`)}
 function gTm3(){const t=R(0,4),[n,m]=fact(CORE,CORE),v=pick(['a','b','x','y']);
   if(t===0)return TM(`Vereinfache: ${n} · ${m}${v}`,`${n*m}${v}`,`Zahlen multiplizieren: ${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`);
@@ -1653,12 +1657,12 @@ function gTm3(){const t=R(0,4),[n,m]=fact(CORE,CORE),v=pick(['a','b','x','y']);
   if(t===3)return TM(`Vereinfache: ${n} · ${v} · ${m}`,`${n*m}${v}`,`${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`);
   return TM(`Vereinfache: ${n}${v} · ${m}`,`${n*m}${v}`,`${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`)}
 function gTm4(){const t=R(0,5);
-  if(t===0){const n=R(2,9),m=R(1,8),x=R(1,10-m);return S(`Berechne ${n}(x + ${m}) für x = ${x}.`,n*(x+m),fk(n,x+m),`Zuerst die Klammer: ${x} + ${m} = ${x+m}. Dann ${n} · ${x+m} = <b>${n*(x+m)}</b>`)}
-  if(t===1){const n=R(2,9),m=R(1,8),x=R(m+1,m+9);return S(`Berechne ${n}(x − ${m}) für x = ${x}.`,n*(x-m),fk(n,x-m),`Zuerst die Klammer: ${x} − ${m} = ${x-m}. Dann ${n} · ${x-m} = <b>${n*(x-m)}</b>`)}
-  if(t===2){const a=R(2,9),b=R(2,9),x=R(2,9),y=R(2,9);return S(`Berechne ${a}x + ${b}y für x = ${x} und y = ${y}.`,a*x+b*y,[fk(a,x),fk(b,y)],`${a}x heisst ${a} · x: ${a} · ${x} + ${b} · ${y} = ${a*x} + ${b*y} = <b>${a*x+b*y}</b>`)}
-  if(t===3){const x=R(2,9),y=R(2,9),c=R(2,20);return S(`Berechne xy + ${c} für x = ${x} und y = ${y}.`,x*y+c,fk(x,y),`xy heisst x · y: ${x} · ${y} + ${c} = ${x*y} + ${c} = <b>${x*y+c}</b>`)}
-  if(t===4){const n=R(2,5),a=R(2,5),b=R(2,5);return S(`Berechne ${n}ab für a = ${a} und b = ${b}.`,n*a*b,[fk(n,a)],`${n}ab heisst ${n} · a · b: ${n} · ${a} · ${b} = <b>${n*a*b}</b>`)}
-  const n=R(2,6),m=R(1,5),k=R(2,5),x=R(2,8);return S(`Berechne ${n}(x + ${m}) − ${k}x für x = ${x}.`,n*(x+m)-k*x,[fk(n,x+m),fk(k,x)],`Klammer zuerst: ${n} · ${x+m} = ${n*(x+m)}. Dann ${k} · ${x} = ${k*x}. ${n*(x+m)} − ${k*x} = <b>${n*(x+m)-k*x}</b>`)}
+  if(t===0){const n=R(2,9),m=R(1,8),x=R(1,10-m);return S(`Berechne ${n}(x + ${m}) für x = ${x}.`,n*(x+m),fk(n,x+m),`Einsetzen, dann zuerst die Klammer.${UNT(`${n}(x + ${m})`,`${n} · (${x} + ${m})`,`${n} · ${x+m}`,n*(x+m))}`)}
+  if(t===1){const n=R(2,9),m=R(1,8),x=R(m+1,m+9);return S(`Berechne ${n}(x − ${m}) für x = ${x}.`,n*(x-m),fk(n,x-m),`Einsetzen, dann zuerst die Klammer.${UNT(`${n}(x − ${m})`,`${n} · (${x} − ${m})`,`${n} · ${x-m}`,n*(x-m))}`)}
+  if(t===2){const a=R(2,9),b=R(2,9),x=R(2,9),y=R(2,9);return S(`Berechne ${a}x + ${b}y für x = ${x} und y = ${y}.`,a*x+b*y,[fk(a,x),fk(b,y)],`${a}x heisst ${a} · x.${UNT(`${a}x + ${b}y`,`${a} · ${x} + ${b} · ${y}`,`${a*x} + ${b*y}`,a*x+b*y)}`)}
+  if(t===3){const x=R(2,9),y=R(2,9),c=R(2,20);return S(`Berechne xy + ${c} für x = ${x} und y = ${y}.`,x*y+c,fk(x,y),`xy heisst x · y.${UNT(`xy + ${c}`,`${x} · ${y} + ${c}`,`${x*y} + ${c}`,x*y+c)}`)}
+  if(t===4){const n=R(2,5),a=R(2,5),b=R(2,5);return S(`Berechne ${n}ab für a = ${a} und b = ${b}.`,n*a*b,[fk(n,a)],`${n}ab heisst ${n} · a · b.${UNT(`${n}ab`,`${n} · ${a} · ${b}`,`${n*a} · ${b}`,n*a*b)}`)}
+  const n=R(2,6),m=R(1,5),k=R(2,5),x=R(2,8);return S(`Berechne ${n}(x + ${m}) − ${k}x für x = ${x}.`,n*(x+m)-k*x,[fk(n,x+m),fk(k,x)],`Einsetzen, dann Klammer vor Punkt vor Strich.${UNT(`${n}(x + ${m}) − ${k}x`,`${n} · (${x} + ${m}) − ${k} · ${x}`,`${n} · ${x+m} − ${k} · ${x}`,`${n*(x+m)} − ${k*x}`,n*(x+m)-k*x)}`)}
 /* Sachsituationen: c Situation ohne Variable, v Bedeutung von x, vw falsche Bedeutungen, t Term, m was der Term beschreibt, mw falsche Bedeutungen, tw falsche Terme */
 const SIT=[
   ()=>{const n=R(4,9),m=R(5,15);return{c:`Ein Velo kostet pro Stunde ${n} Fr. Miete und einmal ${m} Fr. Grundgebühr.`,v:'Anzahl Stunden',vw:['Preis pro Stunde in Fr.','Grundgebühr in Fr.','Mietpreis in Fr.'],t:`${n}x + ${m}`,m:'Mietpreis in Fr.',mw:['Anzahl Stunden','Preis pro Stunde in Fr.','Grundgebühr in Fr.'],tw:[`${m}x + ${n}`,`${n} + ${m} + x`,`${n}(x + ${m})`]}},
@@ -1690,11 +1694,11 @@ function gTm6(){const n=R(3,9),m=R(2,9),[txt,per,all]=pick(TWO)(n,m),A=`${n}(x +
   if(t===2)return C(`${txt} Welcher Term rechnet zuerst aus: ${per}?`,A,[B,`${n}x + ${m}`,`x + ${n*m}`],`<b>${A}</b>: In der Klammer steht ${per}, das nimmt man ${n}-mal.`);
   return C(`${txt} Welcher Term passt?`,pick([A,B]),W,`Passend sind ${A} und ${B}. Sie sind gleichwertig.`)}
 function gTm7(){const t=R(0,4),[n,m]=fact(CORE,[2,3,4,5,6,7,8,9]),v=pick(['a','x','y']);
-  if(t===0)return TM(`Multipliziere aus: ${n}(${v} + ${m})`,`${n}${v} + ${n*m}`,`Jeden Summanden in der Klammer mal ${n}: ${n} · ${v} + ${n} · ${m} = <b>${n}${v} + ${n*m}</b>`);
-  if(t===1)return TM(`Multipliziere aus: ${n}(${v} − ${m})`,`${n}${v} − ${n*m}`,`Jeden Summanden mal ${n}: ${n} · ${v} − ${n} · ${m} = <b>${n}${v} − ${n*m}</b>`);
-  if(t===2){const k=R(2,5);return TM(`Multipliziere aus: ${n}(${k}${v} + ${m})`,`${n*k}${v} + ${n*m}`,`${n} · ${k}${v} = ${n*k}${v} und ${n} · ${m} = ${n*m}. Ergebnis: <b>${n*k}${v} + ${n*m}</b>`)}
-  if(t===3){const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${n}(${p} + ${q})`,`${n}${p} + ${n}${q}`,`${n} · ${p} + ${n} · ${q} = <b>${n}${p} + ${n}${q}</b>`)}
-  const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${p}(${q} + ${m})`,`${p}${q} + ${m}${p}`,`${p} · ${q} + ${p} · ${m} = <b>${p}${q} + ${m}${p}</b> (Zahl vor die Variable)`)}
+  if(t===0)return TM(`Multipliziere aus: ${n}(${v} + ${m})`,`${n}${v} + ${n*m}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${v} + ${m})`,`${n} · ${v} + ${n} · ${m}`,`${n}${v} + ${n*m}`)}`);
+  if(t===1)return TM(`Multipliziere aus: ${n}(${v} − ${m})`,`${n}${v} − ${n*m}`,`Jede Zahl und jede Variable in der Klammer mal ${n}.${UNT(`${n}(${v} − ${m})`,`${n} · ${v} − ${n} · ${m}`,`${n}${v} − ${n*m}`)}`);
+  if(t===2){const k=R(2,5);return TM(`Multipliziere aus: ${n}(${k}${v} + ${m})`,`${n*k}${v} + ${n*m}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${k}${v} + ${m})`,`${n} · ${k}${v} + ${n} · ${m}`,`${n*k}${v} + ${n*m}`)}`)}
+  if(t===3){const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${n}(${p} + ${q})`,`${n}${p} + ${n}${q}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${p} + ${q})`,`${n} · ${p} + ${n} · ${q}`,`${n}${p} + ${n}${q}`)}`)}
+  const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${p}(${q} + ${m})`,`${p}${q} + ${m}${p}`,`Jeden Summanden in der Klammer mal ${p}. Die Zahl kommt vor die Variable.${UNT(`${p}(${q} + ${m})`,`${p} · ${q} + ${p} · ${m}`,`${p}${q} + ${m}${p}`)}`)}
 function gTm8(){const t=R(0,4),v=pick(['a','x','y']);
   if(t<=1){let n,k,m;do{n=R(2,9);k=R(1,5);m=R(1,9)}while(gcd(k,m)!==1);const neg=t===1,inn=`${mono(k,v)} ${neg?'−':'+'} ${m}`,T=`${n*k}${v} ${neg?'−':'+'} ${n*m}`;
     return TM(`Klammere aus (grösste Zahl vor die Klammer): ${T}`,`${n}(${inn})`,`${n*k} und ${n*m} sind beide in der ${n}er-Reihe: ${n*k} = ${n} · ${k}, ${n*m} = ${n} · ${m}. Also <b>${n}(${inn})</b>`)}
@@ -1705,9 +1709,10 @@ function gTm8(){const t=R(0,4),v=pick(['a','x','y']);
   return JN(`Sind ${A} und ${B} gleichwertig?`,ok,ok?`<b>Ja</b>: ${n} · ${v} + ${n} · ${m} = ${n}${v} + ${n*m}.`:`<b>Nein</b>: Man muss jeden Summanden mit ${n} multiplizieren: ${A} = ${n}${v} + ${n*m}.`)}
 
 /* ---------- Kapitel 8b: Gleichungen (Weiterbildungsmodul) ---------- */
+const GL=(g,s)=>`${g} &nbsp;&nbsp;| ${s}`; /* Zeile einer Gleichung mit dem Schritt hinter dem Strich */
 const sgn=n=>n<0?'−'+(-n):String(n),pm=n=>n<0?` − ${-n}`:` + ${n}`;
 function gGl1(){const a=R(2,9),x=R(2,10),b=R(1,20),c=a*x+b,ok=Math.random()<.5,x0=ok?x:x+pick([-2,-1,1,2]),v=a*x0+b;
-  return JN(`Ist x = ${x0} eine Lösung von ${a}x + ${b} = ${c}?`,ok,`Einsetzen: ${a} · ${x0} + ${b} = ${a*x0} + ${b} = ${v}. ${ok?`Das gibt ${c}: <b>Ja</b>.`:`${v} ist nicht ${c}: <b>Nein</b>.`}`,null)}
+  return JN(`Ist x = ${x0} eine Lösung von ${a}x + ${b} = ${c}?`,ok,`Einsetzen:${UNT(`${a}x + ${b}`,`${a} · ${x0} + ${b}`,`${a*x0} + ${b}`,v)}${ok?`Das gibt ${c}: <b>Ja</b>.`:`${v} ist nicht ${c}: <b>Nein</b>.`}`,null)}
 function gGl2(){const t=R(0,4),a=R(2,9),x=R(2,10),b=R(2,20);
   if(t===0)return C(`${a}x + ${b} = ${a*x+b} ⟶ ${a}x = ${a*x}. Was wurde auf beiden Seiten gemacht?`,`− ${b}`,[`+ ${b}`,`: ${a}`,`· ${a}`],`Das + ${b} verschwindet links, also wurde auf beiden Seiten <b>− ${b}</b> gerechnet: ${a*x+b} − ${b} = ${a*x}.`);
   if(t===1)return C(`${a}x = ${a*x} ⟶ x = ${x}. Was wurde auf beiden Seiten gemacht?`,`: ${a}`,[`− ${a}`,`· ${a}`,`+ ${a}`],`Aus ${a}x wird x, also <b>: ${a}</b> auf beiden Seiten: ${a*x} : ${a} = ${x}.`);
@@ -1715,28 +1720,28 @@ function gGl2(){const t=R(0,4),a=R(2,9),x=R(2,10),b=R(2,20);
   if(t===3)return C(`x : ${a} = ${x} ⟶ x = ${a*x}. Was wurde auf beiden Seiten gemacht?`,`· ${a}`,[`: ${a}`,`+ ${a}`,`− ${a}`],`Aus x : ${a} wird x, also <b>· ${a}</b> auf beiden Seiten: ${x} · ${a} = ${a*x}.`);
   const c=R(1,a-1);return C(`${a}x = ${mono(c,'x')} + ${(a-c)*x} ⟶ ${mono(a-c,'x')} = ${(a-c)*x}. Was wurde auf beiden Seiten gemacht?`,`− ${mono(c,'x')}`,[`− ${c}`,`: ${a}`,`+ ${mono(c,'x')}`],`Rechts verschwindet ${mono(c,'x')}, also <b>− ${mono(c,'x')}</b> auf beiden Seiten.`)}
 function gGl3(){const t=R(0,2),a=R(2,9),x=R(2,10),b=R(2,Math.min(20,a*x-1));
-  if(t===0)return S(`Löse: ${a}x + ${b} = ${a*x+b}`,x,fk(a,x),`− ${b}: ${a}x = ${a*x}. Dann : ${a}: x = <b>${x}</b>. Probe: ${a} · ${x} + ${b} = ${a*x+b}`);
-  if(t===1)return S(`Löse: ${a}x − ${b} = ${a*x-b}`,x,fk(a,x),`+ ${b}: ${a}x = ${a*x}. Dann : ${a}: x = <b>${x}</b>. Probe: ${a} · ${x} − ${b} = ${a*x-b}`);
-  return S(`Löse: x : ${a} + ${b} = ${x+b}`,a*x,fk(a,x),`− ${b}: x : ${a} = ${x}. Dann · ${a}: x = <b>${a*x}</b>`)}
+  if(t===0)return S(`Löse: ${a}x + ${b} = ${a*x+b}`,x,fk(a,x),`${UNT(GL(`${a}x + ${b} = ${a*x+b}`,`− ${b}`),GL(`${a}x = ${a*x}`,`: ${a}`),`x = ${x}`)}Probe: ${a} · ${x} + ${b} = ${a*x+b}`);
+  if(t===1)return S(`Löse: ${a}x − ${b} = ${a*x-b}`,x,fk(a,x),`${UNT(GL(`${a}x − ${b} = ${a*x-b}`,`+ ${b}`),GL(`${a}x = ${a*x}`,`: ${a}`),`x = ${x}`)}Probe: ${a} · ${x} − ${b} = ${a*x-b}`);
+  return S(`Löse: x : ${a} + ${b} = ${x+b}`,a*x,fk(a,x),UNT(GL(`x : ${a} + ${b} = ${x+b}`,`− ${b}`),GL(`x : ${a} = ${x}`,`· ${a}`),`x = ${a*x}`))}
 function gGl4(){const a=R(2,9),x=R(1,9),b=R(1,8),neg=Math.random()<.4&&x>b,y=neg?x-b:x+b,c=a*y,T=`${a}(x ${neg?'−':'+'} ${b})`;
-  return S(`Löse: ${T} = ${c}`,x,fk(a,y),`: ${a}: x ${neg?'−':'+'} ${b} = ${y}. Dann ${neg?'+':'−'} ${b}: x = <b>${x}</b>. Oder zuerst ausmultiplizieren: ${a}x ${neg?'−':'+'} ${a*b} = ${c}.`)}
+  return S(`Löse: ${T} = ${c}`,x,fk(a,y),`${UNT(GL(`${T} = ${c}`,`: ${a}`),GL(`x ${neg?'−':'+'} ${b} = ${y}`,`${neg?'+':'−'} ${b}`),`x = ${x}`)}Oder zuerst ausmultiplizieren: ${a}x ${neg?'−':'+'} ${a*b} = ${c}.`)}
 function gGl5(){const a=R(2,9),x=-R(1,9),t=R(0,1); /* ohne −ax (Wunsch der Lehrperson, 19.12.2026) */
-  if(t===0){const b=R(a+1,40);let c=a*x+b;return S(`Löse: ${a}x + ${b} = ${sgn(c)}`,x,fk(a,-x),`− ${b}: ${a}x = ${sgn(c)} − ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
-  const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),`+ ${b}: ${a}x = ${sgn(c)} + ${b} = ${sgn(a*x)}. Dann : ${a}: x = <b>${sgn(x)}</b>`)}
+  if(t===0){const b=R(a+1,40);let c=a*x+b;return S(`Löse: ${a}x + ${b} = ${sgn(c)}`,x,fk(a,-x),UNT(GL(`${a}x + ${b} = ${sgn(c)}`,`− ${b}`),GL(`${a}x = ${sgn(a*x)}`,`: ${a}`),`x = ${sgn(x)}`))}
+  const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),UNT(GL(`${a}x − ${b} = ${sgn(c)}`,`+ ${b}`),GL(`${a}x = ${sgn(a*x)}`,`: ${a}`),`x = ${sgn(x)}`))}
 function gGl6(){const c=R(1,6),a=c+R(2,7),x=R(1,9),b=R(1,15),d=(a-c)*x+b;
-  return S(`Löse: ${a}x + ${b} = ${mono(c,'x')} + ${d}`,x,fk(a-c,x),`− ${mono(c,'x')}: ${mono(a-c,'x')} + ${b} = ${d}. − ${b}: ${mono(a-c,'x')} = ${d-b}.${a-c>1?` : ${a-c}:`:''} x = <b>${x}</b>`)}
+  return S(`Löse: ${a}x + ${b} = ${mono(c,'x')} + ${d}`,x,fk(a-c,x),UNT(GL(`${a}x + ${b} = ${mono(c,'x')} + ${d}`,`− ${mono(c,'x')}`),GL(`${mono(a-c,'x')} + ${b} = ${d}`,`− ${b}`),GL(`${mono(a-c,'x')} = ${d-b}`,`: ${a-c}`),`x = ${x}`))}
 /* Textgleichungen: T Text, F Frage, X was x ist, x Lösung, G passende Gleichung, W falsche Gleichungen, L Lösungsweg.
    Entweder die passende Gleichung auswählen oder die Aufgabe ganz lösen */
 const TXG=[
-  ()=>{const a=R(2,9),b=R(2,20),x=R(2,12),c=a*x+b;return{T:`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${c}.`,F:'Welche Zahl habe ich gedacht?',X:'die gedachte Zahl',x,k:fk(a,x),G:`${a}x + ${b} = ${c}`,W:[`${a}(x + ${b}) = ${c}`,`${b}x + ${a} = ${c}`,`${a}x − ${b} = ${c}`],L:`− ${b}: ${a}x = ${a*x}. : ${a}: x = <b>${x}</b>`,E:`Zuerst mal ${a}, dann plus ${b}`}},
-  ()=>{const n=R(3,8),x=R(2,5),m=R(2,6),c=n*x+m;return{T:`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${c} Fr.`,F:'Wie viel kostet ein Heft (in Fr.)?',X:'Preis eines Hefts in Fr.',x,k:fk(n,x),G:`${n}x + ${m} = ${c}`,W:[`${n}(x + ${m}) = ${c}`,`${m}x + ${n} = ${c}`,`${n}x − ${m} = ${c}`],L:`− ${m}: ${n}x = ${n*x}. : ${n}: x = <b>${x}</b>`,E:`${n} Hefte kosten ${n}x, dazu einmal der Stift`}},
-  ()=>{const g=R(5,15),h=R(3,6),x=R(4,9),c=h*x+g;return{T:`Ein Velo kostet pro Stunde gleich viel Miete und einmal ${g} Fr. Grundgebühr. Für ${h} Stunden bezahlt man ${c} Fr.`,F:'Wie viel kostet eine Stunde (in Fr.)?',X:'Preis pro Stunde in Fr.',x,k:fk(h,x),G:`${h}x + ${g} = ${c}`,W:[`${h}(x + ${g}) = ${c}`,`${g}x + ${h} = ${c}`,`${h}x − ${g} = ${c}`],L:`− ${g}: ${h}x = ${h*x}. : ${h}: x = <b>${x}</b>`,E:`${h} Stunden kosten ${h}x, dazu einmal die Grundgebühr`}},
-  ()=>{const b=pick([2,4,5,6,7,8,9]),c=6*b;return{T:`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${c} cm.`,F:'Wie breit ist es (in cm)?',X:'Breite in cm',x:b,k:fk(6,b),G:`x + 2x + x + 2x = ${c}`,W:[`x + 2x = ${c}`,`x · 2x = ${c}`,`x + 2 + x + 2 = ${c}`],L:`Zusammengefasst: 6x = ${c}. : 6: x = <b>${b}</b>`,E:'Die Länge ist 2x, und der Umfang besteht aus allen vier Seiten'}},
-  ()=>{const x=R(5,30),c=3*x+3;return{T:`Drei aufeinanderfolgende Zahlen ergeben zusammen ${c}.`,F:'Wie heisst die kleinste?',X:'die kleinste Zahl',x,k:[],G:`x + (x + 1) + (x + 2) = ${c}`,W:[`x + 2x + 3x = ${c}`,`x + x + x = ${c}`,`x + 1 + 2 = ${c}`],L:`Zusammengefasst: 3x + 3 = ${c}. − 3: 3x = ${3*x}. : 3: x = <b>${x}</b>`,E:'Die nächste Zahl ist um 1 grösser, die übernächste um 2'}},
-  ()=>{const x=R(8,16),d=R(2,6),c=2*x+d;return{T:`Mia ist ${d} Jahre älter als Noah. Zusammen sind sie ${c} Jahre alt.`,F:'Wie alt ist Noah?',X:'Alter von Noah in Jahren',x,k:fk(2,x),G:`x + (x + ${d}) = ${c}`,W:[`x + ${d} = ${c}`,`x + ${d}x = ${c}`,`x + (x − ${d}) = ${c}`],L:`Zusammengefasst: 2x + ${d} = ${c}. − ${d}: 2x = ${2*x}. : 2: x = <b>${x}</b>`,E:`Noah ist x, Mia ist x + ${d} Jahre alt`}}];
+  ()=>{const a=R(2,9),b=R(2,20),x=R(2,12),c=a*x+b;return{T:`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${c}.`,F:'Welche Zahl habe ich gedacht?',X:'die gedachte Zahl',x,k:fk(a,x),G:`${a}x + ${b} = ${c}`,W:[`${a}(x + ${b}) = ${c}`,`${b}x + ${a} = ${c}`,`${a}x − ${b} = ${c}`],L:[GL(`${a}x + ${b} = ${c}`,`− ${b}`),GL(`${a}x = ${a*x}`,`: ${a}`),`x = ${x}`],E:`Zuerst mal ${a}, dann plus ${b}`}},
+  ()=>{const n=R(3,8),x=R(2,5),m=R(2,6),c=n*x+m;return{T:`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${c} Fr.`,F:'Wie viel kostet ein Heft (in Fr.)?',X:'Preis eines Hefts in Fr.',x,k:fk(n,x),G:`${n}x + ${m} = ${c}`,W:[`${n}(x + ${m}) = ${c}`,`${m}x + ${n} = ${c}`,`${n}x − ${m} = ${c}`],L:[GL(`${n}x + ${m} = ${c}`,`− ${m}`),GL(`${n}x = ${n*x}`,`: ${n}`),`x = ${x}`],E:`${n} Hefte kosten ${n}x, dazu einmal der Stift`}},
+  ()=>{const g=R(5,15),h=R(3,6),x=R(4,9),c=h*x+g;return{T:`Ein Velo kostet pro Stunde gleich viel Miete und einmal ${g} Fr. Grundgebühr. Für ${h} Stunden bezahlt man ${c} Fr.`,F:'Wie viel kostet eine Stunde (in Fr.)?',X:'Preis pro Stunde in Fr.',x,k:fk(h,x),G:`${h}x + ${g} = ${c}`,W:[`${h}(x + ${g}) = ${c}`,`${g}x + ${h} = ${c}`,`${h}x − ${g} = ${c}`],L:[GL(`${h}x + ${g} = ${c}`,`− ${g}`),GL(`${h}x = ${h*x}`,`: ${h}`),`x = ${x}`],E:`${h} Stunden kosten ${h}x, dazu einmal die Grundgebühr`}},
+  ()=>{const b=pick([2,4,5,6,7,8,9]),c=6*b;return{T:`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${c} cm.`,F:'Wie breit ist es (in cm)?',X:'Breite in cm',x:b,k:fk(6,b),G:`x + 2x + x + 2x = ${c}`,W:[`x + 2x = ${c}`,`x · 2x = ${c}`,`x + 2 + x + 2 = ${c}`],L:[`x + 2x + x + 2x = ${c}`,GL(`6x = ${c}`,': 6'),`x = ${b}`],E:'Die Länge ist 2x, und der Umfang besteht aus allen vier Seiten'}},
+  ()=>{const x=R(5,30),c=3*x+3;return{T:`Drei aufeinanderfolgende Zahlen ergeben zusammen ${c}.`,F:'Wie heisst die kleinste?',X:'die kleinste Zahl',x,k:[],G:`x + (x + 1) + (x + 2) = ${c}`,W:[`x + 2x + 3x = ${c}`,`x + x + x = ${c}`,`x + 1 + 2 = ${c}`],L:[`x + (x + 1) + (x + 2) = ${c}`,GL(`3x + 3 = ${c}`,'− 3'),GL(`3x = ${3*x}`,': 3'),`x = ${x}`],E:'Die nächste Zahl ist um 1 grösser, die übernächste um 2'}},
+  ()=>{const x=R(8,16),d=R(2,6),c=2*x+d;return{T:`Mia ist ${d} Jahre älter als Noah. Zusammen sind sie ${c} Jahre alt.`,F:'Wie alt ist Noah?',X:'Alter von Noah in Jahren',x,k:fk(2,x),G:`x + (x + ${d}) = ${c}`,W:[`x + ${d} = ${c}`,`x + ${d}x = ${c}`,`x + (x − ${d}) = ${c}`],L:[`x + (x + ${d}) = ${c}`,GL(`2x + ${d} = ${c}`,`− ${d}`),GL(`2x = ${2*x}`,': 2'),`x = ${x}`],E:`Noah ist x, Mia ist x + ${d} Jahre alt`}}];
 function gGl7(){const A=pick(TXG)();
   if(Math.random()<.5)return C(`${A.T} x\u00a0=\u00a0${A.X}${A.X.endsWith('.')?'':'.'} Welche Gleichung passt?`,A.G,A.W,`${A.E}: <b>${A.G}</b>`);
-  return S(`${A.T} ${A.F}`,A.x,A.k,`x = ${A.X}${A.X.endsWith('.')?'':'.'} Gleichung: ${A.G}. ${A.L}`)}
+  return S(`${A.T} ${A.F}`,A.x,A.k,`x = ${A.X}${A.X.endsWith('.')?'':'.'} Gleichung:${UNT(...A.L)}`)}
 
 /* ---------- Kapitel 9b: Volumen und Oberfläche (Baubüro, Folgeauftrag) ---------- */
 /* Körper aus Quadern: Vorderseite P (Ecken gegen den Uhrzeigersinn, y nach oben), t = Tiefe.
@@ -1754,26 +1759,26 @@ function boxNet(a,b,c,la,lb,lc,ft){const s=Math.min(250/(2*a+2*c),190/(b+2*c)),w
   return `<svg viewBox="0 0 340 ${(h+38).toFixed(1)}" ${SVGF} aria-hidden="true">${F.map(([x,y,p,q,i])=>`<rect x="${(x0+x*s).toFixed(1)}" y="${(y0+y*s).toFixed(1)}" width="${(p*s).toFixed(1)}" height="${(q*s).toFixed(1)}" fill="${WPAIR[i]}" fill-opacity=".35" stroke="currentColor" stroke-width="2.2"/>${ft?T(x0+(x+p/2)*s,y0+(y+q/2)*s+5,ft[i],'middle',14):''}`).join('')}${T(x0+(c+a/2)*s,y0+h+20,la)}${lb?T(x0+w+6,y0+(c+b/2)*s+5,lb,'start'):''}${lc?T(x0+c*s-7,y0+(c+b+c/2)*s+5,lc,'end'):''}</svg>`}
 const UV=()=>pick(['cm','dm','m']);
 const srf=(a,b,c)=>2*(a*b+a*c+b*c);
-const srfWhy=(a,b,c,u)=>`Je zwei Flächen sind gleich gross: ${a} · ${b} = ${a*b}, ${a} · ${c} = ${a*c}, ${b} · ${c} = ${b*c}. Zusammen ${a*b} + ${a*c} + ${b*c} = ${a*b+a*c+b*c}, dann mal 2: S = <b>${srf(a,b,c)} ${u}²</b>`;
+const srfWhy=(a,b,c,u)=>`Je zwei Flächen sind gleich gross: ${a} · ${b} = ${a*b}, ${a} · ${c} = ${a*c}, ${b} · ${c} = ${b*c}.${UNA('S',`(${a*b} + ${a*c} + ${b*c}) · 2`,`${a*b+a*c+b*c} · 2`,`${srf(a,b,c)} ${u}²`)}`;
 const dims=()=>{let a,b,c;do{a=R(3,8);b=R(2,6);c=R(2,6)}while(a===b&&b===c||a<b);return[a,b,c]};
 const qBox=(a,b,c,u)=>boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`);
 /* 1 Volumen */
-function volQ(){const u=UV();if(Math.random()<.3){const k=pick([2,3,4,5,6,10]);return S(`Ein Würfel hat die Kante k = ${k} ${u}. Wie gross ist das Volumen V (in ${u}³)?`,k**3,fk(k,k),`V = k · k · k = ${k} · ${k} · ${k} = ${k*k} · ${k} = <b>${fmt(k**3)} ${u}³</b>`,qBox(k,k,k,u))}
-  const[a,b,c]=dims();return S(`Wie gross ist das Volumen V dieses Quaders (in ${u}³)?`,a*b*c,fk(a,b),`V = a · b · c = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,qBox(a,b,c,u))}
+function volQ(){const u=UV();if(Math.random()<.3){const k=pick([2,3,4,5,6,10]);return S(`Ein Würfel hat die Kante k = ${k} ${u}. Wie gross ist das Volumen V (in ${u}³)?`,k**3,fk(k,k),UNA('V','k · k · k',`${k} · ${k} · ${k}`,`${k*k} · ${k}`,`${fmt(k**3)} ${u}³`),qBox(k,k,k,u))}
+  const[a,b,c]=dims();return S(`Wie gross ist das Volumen V dieses Quaders (in ${u}³)?`,a*b*c,fk(a,b),UNA('V','a · b · c',`${a} · ${b} · ${c}`,`${a*b} · ${c}`,`${a*b*c} ${u}³`),qBox(a,b,c,u))}
 /* 2 Zusammengesetzte Körper: Stufe (zerlegen oder abziehen), Aufsatz (zerlegen), Kerbe (abziehen) */
 function kompL(W,H,w,h,t,u){const L=x=>`${x} ${u}`;return extSvg([[0,0],[W,0],[W,h],[w,h],[w,H],[0,H]],t,[[W/2,0,0,0,20,L(W)],[0,H/2,0,-8,5,L(H)],[W,h/2,t,8,5,L(h)],[w/2,H,t,0,-8,L(w)],[W,0,t/2,8,14,L(t)]])}
 function kompT(W,h,p,w,k,t,u){const L=x=>`${x} ${u}`;return extSvg([[0,0],[W,0],[W,h],[p+w,h],[p+w,h+k],[p,h+k],[p,h],[0,h]],t,[[W/2,0,0,0,20,L(W)],[W,h/2,t,8,5,L(h)],[p+w,h+k/2,t,8,2,L(k)],[p+w/2,h+k,t,0,-8,L(w)],[W,0,t/2,8,14,L(t)]])}
 function kompU(W,H,p,n,e,t,u){const L=x=>`${x} ${u}`;return extSvg([[0,0],[W,0],[W,H],[p+n,H],[p+n,H-e],[p,H-e],[p,H],[0,H]],t,[[W/2,0,0,0,20,L(W)],[0,H/2,0,-8,5,L(H)],[p+n/2,H-e,0,0,17,L(n),1],[p,H-e/2,0,-6,5,L(e),1],[W,0,t/2,8,14,L(t)]])}
 function kompQ(){const u=pick(['cm','m']),r=Math.random(),ask=`Wie gross ist das Volumen V dieses Körpers (in ${u}³)?`;
   if(r<.4){let W,H,w,h,t,V;do{W=R(5,9);H=R(4,7);w=R(2,W-2);h=R(2,H-2);t=R(2,5);V=t*(w*H+(W-w)*h)}while(V>200);const x=w*H*t,y=(W-w)*h*t;
-    return S(ask,V,[],`Zerlegen: linker Quader ${w} · ${t} · ${H} = ${x}, rechter Quader ${W-w} · ${t} · ${h} = ${y}. ${x} + ${y} = <b>${V} ${u}³</b><br>Oder abziehen: ${W} · ${t} · ${H} − ${W-w} · ${t} · ${H-h} = ${W*t*H} − ${(W-w)*t*(H-h)} = <b>${V} ${u}³</b>`,kompL(W,H,w,h,t,u))}
+    return S(ask,V,[],`Zerlegen, linker Quader plus rechter Quader:${UNA('V',`${w} · ${t} · ${H} + ${W-w} · ${t} · ${h}`,`${x} + ${y}`,`${V} ${u}³`)}Oder abziehen:${UNA('V',`${W} · ${t} · ${H} − ${W-w} · ${t} · ${H-h}`,`${W*t*H} − ${(W-w)*t*(H-h)}`,`${V} ${u}³`)}`,kompL(W,H,w,h,t,u))}
   if(r<.7){let W,h,w,k,t,p,V;do{W=R(6,10);h=R(2,3);w=R(2,W-4);p=R(1,W-w-1);k=R(2,4);t=R(2,5);V=t*(W*h+w*k)}while(V>200);
-    return S(ask,V,[],`Zerlege in zwei Quader. Unten: ${W} · ${t} · ${h} = ${W*t*h}. Oben: ${w} · ${t} · ${k} = ${w*t*k}. Zusammen ${W*t*h} + ${w*t*k} = <b>${V} ${u}³</b>`,kompT(W,h,p,w,k,t,u))}
+    return S(ask,V,[],`Zerlege in zwei Quader, unten plus oben.${UNA('V',`${W} · ${t} · ${h} + ${w} · ${t} · ${k}`,`${W*t*h} + ${w*t*k}`,`${V} ${u}³`)}`,kompT(W,h,p,w,k,t,u))}
   let W,H,p,n,e,t,V;do{W=R(7,10);H=R(4,6);n=R(2,W-5);p=R(2,W-n-2);e=R(2,H-2);t=R(2,5);V=t*(W*H-n*e)}while(V>250);
-  return S(ask,V,[],`Ganzer Quader minus die Kerbe: ${W} · ${t} · ${H} − ${n} · ${t} · ${e} = ${W*t*H} − ${n*t*e} = <b>${V} ${u}³</b>`,kompU(W,H,p,n,e,t,u))}
+  return S(ask,V,[],`Ganzer Quader minus die Kerbe.${UNA('V',`${W} · ${t} · ${H} − ${n} · ${t} · ${e}`,`${W*t*H} − ${n*t*e}`,`${V} ${u}³`)}`,kompU(W,H,p,n,e,t,u))}
 /* 3 Oberfläche am Netz */
 function netzQ(){const u=UV(),r=Math.random();
-  if(r<.3){const k=pick([2,3,4,5,6,7,8,9,10]);return S(`Das ist das Netz eines Würfels mit der Kante k = ${k} ${u}. Wie gross ist die Oberfläche S (in ${u}²)?`,6*k*k,fk(k,k),`Das Netz besteht aus 6 gleichen Quadraten: S = 6 · ${k} · ${k} = 6 · ${k*k} = <b>${6*k*k} ${u}²</b>`,boxNet(k,k,k,`${k} ${u}`))}
+  if(r<.3){const k=pick([2,3,4,5,6,7,8,9,10]);return S(`Das ist das Netz eines Würfels mit der Kante k = ${k} ${u}. Wie gross ist die Oberfläche S (in ${u}²)?`,6*k*k,fk(k,k),`Das Netz besteht aus 6 gleichen Quadraten.${UNA('S',`6 · ${k} · ${k}`,`6 · ${k*k}`,`${6*k*k} ${u}²`)}`,boxNet(k,k,k,`${k} ${u}`))}
   let a,b,c;do[a,b,c]=dims();while(new Set([a,b,c]).size<3);const img=boxNet(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`);
   if(r<.5){const ok=`2 · ${a*b} + 2 · ${a*c} + 2 · ${b*c}`;return C('Welche Rechnung gibt die Oberfläche S dieses Quaders?',ok,[a*b*c===srf(a,b,c)?`${a} + ${b} + ${c}`:`${a} · ${b} · ${c}`,`${a*b} + ${a*c} + ${b*c}`,6*a*b===srf(a,b,c)?`4 · ${a*b}`:`6 · ${a*b}`],`Im Netz kommt jede Fläche zweimal vor (gleiche Farbe): ${a} · ${b} = ${a*b}, ${a} · ${c} = ${a*c}, ${b} · ${c} = ${b*c}. Also <b>${ok}</b>.`,false,img)}
   return S(`Das ist das Netz eines Quaders. Wie gross ist die Oberfläche S (in ${u}²)?`,srf(a,b,c),[],srfWhy(a,b,c,u),img)}
@@ -1782,13 +1787,13 @@ const VOS=[['Wie viel Wasser hat in einem Aquarium Platz?',1],['Wie viel Sand br
   ['Wie viel Papier braucht es, um ein Geschenk ganz einzupacken?',0],['Wie viel Farbe braucht es, um eine Holzkiste rundherum anzumalen?',0],['Wie viel Karton braucht es für eine geschlossene Schachtel?',0],['Wie viel Folie braucht es, um ein Paket ganz einzuwickeln?',0],['Wie viel Blech braucht es für eine geschlossene Kiste?',0]];
 function vosQ(){if(Math.random()<.35){const[q,v]=pick(VOS),a=v?'Volumen V':'Oberfläche S';return C(`${q} Was musst du berechnen?`,a,['Volumen V','Oberfläche S'],v?'Es geht um das, was innen Platz hat: <b>Volumen V</b>, zum Beispiel in m³.':'Es geht um die Flächen aussen herum: <b>Oberfläche S</b>, zum Beispiel in m².',true)}
   const u=UV(),vol=Math.random()<.5,cube=Math.random()<.3;if(cube){const k=R(2,6);return vol?S(`Wie gross ist das Volumen V dieses Würfels (in ${u}³)?`,k**3,fk(k,k),`Volumen = innen: V = ${k} · ${k} · ${k} = <b>${k**3} ${u}³</b>`,qBox(k,k,k,u)):S(`Wie gross ist die Oberfläche S dieses Würfels (in ${u}²)?`,6*k*k,fk(k,k),`Oberfläche = aussen, 6 gleiche Quadrate: S = 6 · ${k*k} = <b>${6*k*k} ${u}²</b>`,qBox(k,k,k,u))}
-  const[a,b,c]=dims();return vol?S(`Wie gross ist das Volumen V dieses Quaders (in ${u}³)?`,a*b*c,fk(a,b),`Volumen = innen: V = ${a} · ${b} · ${c} = ${a*b} · ${c} = <b>${a*b*c} ${u}³</b>`,qBox(a,b,c,u)):S(`Wie gross ist die Oberfläche S dieses Quaders (in ${u}²)?`,srf(a,b,c),[],`Oberfläche = aussen. ${srfWhy(a,b,c,u)}`,qBox(a,b,c,u))}
+  const[a,b,c]=dims();return vol?S(`Wie gross ist das Volumen V dieses Quaders (in ${u}³)?`,a*b*c,fk(a,b),`Volumen = innen.${UNA('V',`${a} · ${b} · ${c}`,`${a*b} · ${c}`,`${a*b*c} ${u}³`)}`,qBox(a,b,c,u)):S(`Wie gross ist die Oberfläche S dieses Quaders (in ${u}²)?`,srf(a,b,c),[],`Oberfläche = aussen. ${srfWhy(a,b,c,u)}`,qBox(a,b,c,u))}
 /* 5 Kante aus dem Volumen: 7³, 8³ und 9³ nur selten */
 function kanteQ(){const u=UV(),k=Math.random()<.15?pick([7,8,9]):pick([2,3,4,5,6,10]),V=fmt(k**3);
   return S(`Ein Würfel hat das Volumen V = ${V} ${u}³. Wie lang ist die Kante k (in ${u})?`,k,fk(k,k),`Welche Zahl passt bei □ · □ · □ = ${V}? ${k} · ${k} · ${k} = ${k*k} · ${k} = ${V}. Also k = <b>${k} ${u}</b>`,boxSvg(4,4,4,'k = ?','',''))}
 /* 6 Fehlende Seite aus dem Volumen */
 function seiteQ(){const u=UV(),d=[R(3,10),R(2,6),R(2,9)];if(d[0]*d[1]>60||d[0]===d[1]&&d[1]===d[2])return seiteQ();const i=R(0,2),V=d[0]*d[1]*d[2],[x,y]=d.filter((_,j)=>j!==i),N=['a','b','c'],l=d.map((v,j)=>j===i?`${N[j]} = ?`:`${v} ${u}`);
-  return S(`Der Quader hat das Volumen V = ${V} ${u}³. Wie lang ist die Seite ${N[i]} (in ${u})?`,d[i],fk(x,y),`Zuerst die zwei bekannten Seiten: ${x} · ${y} = ${x*y}. Dann ${N[i]} = V : ${x*y} = ${V} : ${x*y} = <b>${d[i]} ${u}</b>. Probe: ${d.join(' · ')} = ${V}`,boxSvg(...d,...l))}
+  return S(`Der Quader hat das Volumen V = ${V} ${u}³. Wie lang ist die Seite ${N[i]} (in ${u})?`,d[i],fk(x,y),`Multipliziere zuerst die zwei bekannten Seiten.${UNT(`${d.map((v,j)=>j===i?N[j]:v).join(' · ')} = ${V}`,`${x*y} · ${N[i]} = ${V}`,`${N[i]} = ${V} : ${x*y}`,`${N[i]} = ${d[i]} ${u}`)}Probe: ${d.join(' · ')} = ${V}`,boxSvg(...d,...l))}
 
 /* ---------- Kapitel 1: Kongruenzabbildungen (Weiterbildungsmodul) ---------- */
 const DEG=Math.PI/180,ring=(n,f)=>Array.from({length:n},(_,i)=>f(i)).flat(),pol=(r,w)=>[r*Math.cos(w*DEG),r*Math.sin(w*DEG)];
@@ -1947,15 +1952,15 @@ const LK={
     <p class="mut"><b>Tipp:</b> Manchmal folgt auf jede Zahl ihre Gegenzahl: 8, −8, 7, −7, 6, −6.</p>`,
   zl:`<h2>Die fehlende Zahl finden</h2>
     <p>Im Protokoll oder im Term fehlt eine Zahl. Du findest sie mit der Zahlengeraden oder rückwärts.</p>
-    <h3>Die zweite Zahl fehlt: −5 + □ = −12</h3><ol><li>Von −5 zu −12 geht es 7 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−7</b>.</li><li>Probe: −5 + (−7) = −5 − 7 = −12 ✓</li></ol>
-    <h3>Die erste Zahl fehlt: □ − (−6) = 2</h3><ol><li>Mach aus zwei Zeichen eines: □ + 6 = 2.</li><li>Rechne rückwärts: 2 − 6 = <b>−4</b>.</li><li>Probe: −4 − (−6) = −4 + 6 = 2 ✓</li></ol>
+    <h3>Die zweite Zahl fehlt: −5 + □ = −12</h3><ol><li>Von −5 zu −12 geht es 7 Schritte nach links.</li><li>Es steht schon ein Plus. Damit es nach links geht, muss die Zahl negativ sein: <b>−7</b>.</li><li>Probe: −5 + (−7) = −12 ✓</li></ol>
+    <h3>Die erste Zahl fehlt: □ − (−6) = 2</h3><ol><li>Mach aus zwei Zeichen eines: □ + 6 = 2.</li><li>Rechne rückwärts: 2 − 6 = <b>−4</b>.</li><li>Probe: −4 − (−6) = 2 ✓</li></ol>
     <p class="mut"><b>Tipp:</b> Mach immer die Probe. Fast alle Fehler passieren beim Vorzeichen.</p>`,
   zcp:`<h2>Mehrere Plus und Minus</h2>
-    <p>Stehen zwei Zeichen direkt hintereinander, machst du zuerst <b>eines</b> daraus. Danach rechnest du von links nach rechts.</p>
+    <p>Stehen zwei Zeichen direkt hintereinander, machst du zuerst <b>eines</b> daraus. Danach rechnest du von links nach rechts. Schreibe die Schritte <b>untereinander</b> und auf jede Zeile den ganzen Term.</p>
     <div class="lex">Zwei gleiche Zeichen geben <b>plus</b>: − (−8) wird + 8<br>Zwei verschiedene Zeichen geben <b>minus</b>: + (−8) wird − 8</div>
-    <div class="lex"><b>Beispiel: −11 + 4 − (−8)</b><br>ein Zeichen daraus machen: −11 + 4 + 8<br>von links: −11 + 4 = −7<br>weiter: −7 + 8 = <b>1</b></div>
+    <div class="lex"><b>Beispiel: −11 + 4 − (−8)</b><br>ein Zeichen daraus machen: −11 + 4 + 8<br>von links rechnen: −7 + 8<br>weiter: <b>1</b></div>
     <h3>Mit einer Klammer</h3><p>Rechne zuerst aus, was in der Klammer steht.</p>
-    <div class="lex"><b>Beispiel: 5 − (3 − 10)</b><br>Klammer: 3 − 10 = −7<br>5 − (−7) = 5 + 7 = <b>12</b></div>
+    <div class="lex"><b>Beispiel: 5 − (3 − 10)</b><br>Klammer: 5 − (−7)<br>ein Zeichen daraus machen: 5 + 7<br>weiter: <b>12</b></div>
     <p class="mut"><b>Tipp:</b> Bei −11 + 4 stehen die Zeichen nicht hintereinander. Du startest bei −11 und gehst 4 nach rechts.</p>`,
   zcs:`<h2>Saldo-Spiel: Bewegungen als Multiplikation</h2>
     <p>Es gibt «20er» und «−20er». <b>Nehmen</b> heisst plus, <b>geben</b> heisst minus. Die erste Zahl sagt, wie viele Scheine du nimmst oder gibst, die zweite, welche Scheine es sind.</p>
@@ -1994,18 +1999,21 @@ const LK={
   zcr:`<h2>Die richtige Reihenfolge</h2>
     <div class="lex"><b>1. Klammer</b><br><b>2. Potenz</b><br><b>3. Punkt</b> (mal und geteilt)<br><b>4. Strich</b> (plus und minus)</div>
     <p>Schreibe nach jedem Schritt den ganzen Term neu auf. Was noch nicht dran ist, schreibst du ab.</p>
-    <div class="lex"><b>Beispiel: 10 − (4 − 9) · 3</b><br>Klammer: 10 − (−5) · 3<br>Punkt: 10 − (−15)<br>zwei Zeichen werden eines: 10 + 15<br>Strich: <b>25</b></div>
-    <div class="lex"><b>Beispiel: (−4)² + 6 · (−5)</b><br>Potenz: 16 + 6 · (−5)<br>Punkt: 16 + (−30)<br>Strich: 16 − 30 = <b>−14</b></div>
-    <p class="mut"><b>Tipp:</b> Stehen nur Punktrechnungen da, rechnest du von links nach rechts: −36 : (−6) : 2 = 6 : 2 = 3.</p>`,
+    <div class="lex"><b>Beispiel: 10 − (4 − 9) · 3</b><br>Klammer: 10 − (−5) · 3<br>Punkt: 10 − (−15)<br>ein Zeichen daraus machen: 10 + 15<br>Strich: <b>25</b></div>
+    <div class="lex"><b>Beispiel: (−4)² + 6 · (−5)</b><br>Potenz: 16 + 6 · (−5)<br>Punkt: 16 + (−30)<br>ein Zeichen daraus machen: 16 − 30<br>Strich: <b>−14</b></div>
+    <div class="lex"><b>Nur Punktrechnungen: von links nach rechts</b><br>−36 : (−6) : 2<br>6 : 2<br><b>3</b></div>`,
   zcx:`<h2>Die Zahl für x finden</h2>
     <p>x steht für eine Zahl, die du noch nicht kennst. Du findest sie mit der <b>Umkehroperation</b>.</p>
     <div class="lex"><b>−7 · x = 56</b><br>56 : (−7) = <b>−8</b><br>Probe: −7 · (−8) = 56 ✓</div>
     <div class="lex"><b>x : (−4) = 9</b><br>9 · (−4) = <b>−36</b><br>Probe: −36 : (−4) = 9 ✓</div>
     <div class="lex"><b>−60 : x = −5</b><br>Hier teilst du: −60 : (−5) = <b>12</b><br>Probe: −60 : 12 = −5 ✓</div>
-    <h3>Zwei Schritte: 4 · x + 9 = −19</h3><ol><li>Zuerst das Plus rückgängig machen: −19 − 9 = −28.</li><li>Dann 4 · x = −28, also −28 : 4 = <b>−7</b>.</li><li>Probe: 4 · (−7) + 9 = −28 + 9 = −19 ✓</li></ol>`,
+    <h3>Zwei Schritte</h3><p>Mach zuerst das Plus oder Minus rückgängig, dann das Mal.</p>
+    <div class="lex"><b>4 · x + 9 = −19</b><br>4 · x = −19 − 9<br>4 · x = −28<br>x = −28 : 4<br>x = <b>−7</b><br>Probe: 4 · (−7) + 9 = −19 ✓</div>`,
   zct:`<h2>Zwei Terme vergleichen</h2>
     <h3>So gehst du vor</h3><ol><li>Rechne den linken Term aus. Denk an Klammer, Potenz, Punkt, Strich.</li><li>Rechne den rechten Term aus.</li><li>Vergleiche die beiden Zahlen und setze &gt;, &lt; oder = ein.</li></ol>
-    <div class="lex"><b>Beispiel: −5 · 4 + 7 □ (−3)² − 25</b><br>links: −20 + 7 = −13<br>rechts: 9 − 25 = −16<br>−13 ist grösser als −16, also <b>&gt;</b></div>
+    <div class="lex"><b>Beispiel: −5 · 4 + 7 □ (−3)² − 25</b><br>−13 ist grösser als −16, also <b>&gt;</b></div>
+    <div class="lex"><b>Links</b><br>−5 · 4 + 7<br>−20 + 7<br><b>−13</b></div>
+    <div class="lex"><b>Rechts</b><br>(−3)² − 25<br>9 − 25<br><b>−16</b></div>
     <p class="mut"><b>Tipp:</b> Von zwei negativen Zahlen ist die grösser, die näher bei 0 liegt. Die offene Seite vom Zeichen zeigt zur grösseren Zahl.</p>`,
   kb:`<h2>Begriffe im Koordinatensystem</h2>
     <p>Zwei Zahlengeraden stehen <b>rechtwinklig</b> aufeinander. So kannst du jeden Punkt mit zwei Zahlen genau beschreiben.</p>
@@ -2122,7 +2130,7 @@ const LK={
   bt:`<h2>Bruchteile: ¾ von 48</h2>
     <p>Die <b>untere Zahl</b> sagt, in wie viele gleiche Teile du teilst. Die <b>obere Zahl</b> sagt, wie viele Teile du nimmst.</p>
     <h3>So gehst du vor</h3><ol><li>Teile durch die untere Zahl. So erhältst du einen Teil.</li><li>Rechne mal die obere Zahl.</li></ol>
-    <div class="lex"><b>Beispiel: ¾ von 48</b><br>48 : 4 = 12 (ein Viertel)<br>12 · 3 = <b>36</b></div>
+    <div class="lex"><b>Beispiel: ¾ von 48</b><br>48 : 4 · 3<br>12 · 3 &nbsp; (12 ist ein Viertel)<br><b>36</b></div>
     <p class="mut"><b>Tipp:</b> Steht oben eine 1, bist du nach dem ersten Schritt fertig: ⅓ von 27 = 27 : 3 = 9.</p>`,
   ar:`<h2>Aren und Hektaren</h2>
     <p>Für Grundstücke, Felder und Wälder braucht man grössere Flächenmasse:</p>
@@ -2151,7 +2159,8 @@ const LK={
     <p>Eine <b>Gleichung</b> ist wie eine <b>Waage im Gleichgewicht</b>: Links und rechts ist gleich viel.</p>
     <p>Die <b>Lösung</b> ist die Zahl für x, bei der beide Seiten gleich sind.</p>
     <h3>So prüfst du eine Lösung</h3><ol><li>Setze die Zahl für x ein.</li><li>Rechne die linke Seite aus.</li><li>Ist das Ergebnis gleich wie rechts? Dann ist es eine Lösung.</li></ol>
-    <div class="lex"><b>Beispiel: 3x + 2 = 14</b><br>x = 4: 3 · 4 + 2 = 12 + 2 = 14 ✓ <b>Lösung</b><br>x = 5: 3 · 5 + 2 = 15 + 2 = 17 ✗ keine Lösung</div>`,
+    <div class="lex"><b>Beispiel: 3x + 2 = 14</b><br>Ist x = 4 eine Lösung?<br>3 · 4 + 2<br>12 + 2<br>14 ✓ <b>Lösung</b></div>
+    <div class="lex">Ist x = 5 eine Lösung?<br>3 · 5 + 2<br>15 + 2<br>17 ✗ <b>keine Lösung</b></div>`,
   gl2:`<h2>Auf beiden Seiten das Gleiche</h2>
     <p>Bei einer Waage darfst du auf beiden Seiten das Gleiche wegnehmen oder dazutun. Sie bleibt im Gleichgewicht. Genauso bei einer Gleichung.</p>
     <p>Mit der <b>Umkehroperation</b> machst du eine Zahl weg:</p>
@@ -2161,7 +2170,7 @@ const LK={
   gl3:`<h2>Gleichungen lösen</h2>
     <p>Ziel: x steht am Schluss allein auf einer Seite.</p>
     <h3>So gehst du vor</h3><ol><li>Mach Plus und Minus weg (Umkehroperation).</li><li>Mach Mal und Geteilt weg.</li><li>Mach die Probe: Lösung in die Gleichung einsetzen.</li></ol>
-    <div class="lex"><b>Beispiel</b><br>3x + 5 = 26 &nbsp;&nbsp;| − 5<br>3x = 21 &nbsp;&nbsp;| : 3<br>x = <b>7</b><br>Probe: 3 · 7 + 5 = 21 + 5 = 26 ✓</div>
+    <div class="lex"><b>Beispiel</b><br>3x + 5 = 26 &nbsp;&nbsp;| − 5<br>3x = 21 &nbsp;&nbsp;| : 3<br>x = <b>7</b><br>Probe: 3 · 7 + 5 = 26 ✓</div>
     <p class="mut"><b>Tipp:</b> Bei 3x = 21 hilft das 1×1: 3 mal wie viel gibt 21?</p>`,
   gl4:`<h2>Gleichungen mit Klammern</h2>
     <p>Für Klammern gibt es zwei Wege. Beide führen zur gleichen Lösung.</p>
@@ -2181,13 +2190,13 @@ const LK={
   r1:`<h2>Rechteck: Fläche und Umfang</h2>
     <p>Die <b>Fläche A</b> sagt, wie viel Platz die Figur bedeckt (in cm², m²). Der <b>Umfang u</b> ist der Weg einmal rundherum (in cm, m).</p>
     <div class="lex"><b>Rechteck:</b> A = a · b &nbsp;und&nbsp; u = 2 · a + 2 · b<br><b>Quadrat:</b> A = s · s &nbsp;und&nbsp; u = 4 · s</div>
-    <div class="lex"><b>Beispiel: Rechteck 7 cm lang, 4 cm breit</b><br>A = 7 · 4 = <b>28 cm²</b><br>u = 2 · 7 + 2 · 4 = 14 + 8 = <b>22 cm</b></div>
+    <div class="lex"><b>Beispiel: Rechteck 7 cm lang, 4 cm breit</b><br>A = 7 · 4 = <b>28 cm²</b><br>u = 2 · 7 + 2 · 4<br>u = 14 + 8<br>u = <b>22 cm</b></div>
     <p class="mut"><b>Tipp:</b> Fläche hat immer ein ² bei der Einheit, Umfang nicht.</p>`,
   r2:`<h2>Fehlende Seite im Rechteck</h2>
     <h3>Fläche ist gegeben</h3><p>A = a · b, also <b>b = A : a</b>. Das ist das 1×1 rückwärts.</p>
     <div class="lex"><b>Beispiel: A = 24 cm², a = 6 cm</b><br>b = 24 : 6 = <b>4 cm</b> (denn 6 · 4 = 24)</div>
     <h3>Umfang ist gegeben</h3><ol><li>Halbiere den Umfang: Das ist a + b.</li><li>Zieh die bekannte Seite ab.</li></ol>
-    <div class="lex"><b>Beispiel: u = 20 cm, a = 6 cm</b><br>a + b = 20 : 2 = 10 cm<br>b = 10 − 6 = <b>4 cm</b></div>`,
+    <div class="lex"><b>Beispiel: u = 20 cm, a = 6 cm</b><br>b = 20 : 2 − 6<br>b = 10 − 6<br>b = <b>4 cm</b></div>`,
   r3:`<h2>Quadrat: Seite finden</h2>
     <p>Beim Quadrat sind alle 4 Seiten gleich lang.</p>
     <h3>So gehst du vor</h3><ol><li><b>Fläche gegeben:</b> Welche Zahl mal sich selbst ergibt die Fläche?</li><li><b>Umfang gegeben:</b> Umfang : 4.</li></ol>
@@ -2198,10 +2207,10 @@ const LK={
     <p>Für die Fläche gibt es zwei Wege. Beide führen zum gleichen Ergebnis.</p>
     <h3>Weg 1: Zerlegen und zusammenzählen</h3>
     <div class="lfig">${figSvg({P:[[0,0],[10,0],[10,4],[7,4],[7,6],[0,6]],side:[{i:0,t:'10 m'},{i:1,t:'4 m'},{i:3,t:'2 m'},{i:4,t:'7 m'}],ln:[[[0,4],[7,4]]],tx:[[5,2,'①'],[3.5,5,'②']]})}</div>
-    <div class="lex">① 10 · 4 = 40 m²<br>② 7 · 2 = 14 m²<br>A = 40 + 14 = <b>54 m²</b></div>
+    <div class="lex">① plus ②<br>A = 10 · 4 + 7 · 2<br>A = 40 + 14<br>A = <b>54 m²</b></div>
     <h3>Weg 2: Ergänzen und abziehen</h3>
     <div class="lfig">${figSvg({P:[[0,0],[10,0],[10,4],[7,4],[7,6],[0,6]],side:[{i:0,t:'10 m'},{i:5,t:'6 m'}],ln:[[[7,6],[10,6]],[[10,6],[10,4]]],tx:[[8.5,6.6,'3 m'],[10.9,5,'2 m']]})}</div>
-    <div class="lex">Ganzes Rechteck: 10 · 6 = 60 m²<br>Fehlende Ecke: 3 · 2 = 6 m²<br>A = 60 − 6 = <b>54 m²</b></div>
+    <div class="lex">ganzes Rechteck minus fehlende Ecke<br>A = 10 · 6 − 3 · 2<br>A = 60 − 6<br>A = <b>54 m²</b></div>
     <p><b>Welcher Weg?</b> Ist ein Stück angesetzt, zerlege. Fehlt eine Ecke oder ein Ausschnitt, ist Abziehen oft schneller.</p>
     <h3>Umfang</h3><p>Fahre einmal aussen herum und zähle alle Seiten zusammen.</p>
     <p class="mut"><b>Tipp:</b> Bei Stufen (fehlende Ecke oder aufgesetztes Stück) ist der Umfang gleich wie beim ganzen Rechteck. Ist ein Stück in der Mitte ausgeschnitten, kommen die zwei Seiten des Ausschnitts dazu.</p>`,
@@ -2224,7 +2233,7 @@ const LK={
     <p>Der Umfang u ist der Weg <b>einmal aussen herum</b>. Zähle alle vier Seiten zusammen.</p>
     <div class="lfig">${figSvg({P:[[0,0],[8,0],[10.1,4.5],[2.1,4.5]],side:[{i:0,t:'8 cm'},{i:1,t:'5 cm'},{i:2,t:'8 cm'},{i:3,t:'5 cm'}]})}</div>
     <h3>Schneller geht es so</h3><ol><li><b>Quadrat und Rhombus:</b> Alle Seiten sind gleich lang, also u = 4 · s.</li><li><b>Rechteck und Rhomboid:</b> Gegenüberliegende Seiten sind gleich lang, also u = 2 · a + 2 · b.</li><li><b>Andere Vierecke:</b> u = a + b + c + d.</li></ol>
-    <div class="lex"><b>Beispiel: a = 8 cm, b = 5 cm</b><br>u = 2 · 8 + 2 · 5 = 16 + 10 = <b>26 cm</b></div>
+    <div class="lex"><b>Beispiel: a = 8 cm, b = 5 cm</b><br>u = 2 · 8 + 2 · 5<br>u = 16 + 10<br>u = <b>26 cm</b></div>
     <p class="mut"><b>Tipp:</b> Oft sind nur zwei Seiten angeschrieben. Die anderen zwei gehören trotzdem dazu.</p>`,
   q4:`<h2>Fläche des Parallelogramms</h2>
     <div class="lfig">${parFig(6,2,3,3.6,{g:'g',s:'',h:'h'})}</div>
@@ -2235,7 +2244,7 @@ const LK={
   qm:`<h2>Umfang oder Fläche?</h2>
     <div class="lfig">${parFig(9,3,4,5,{g:'9 cm',s:'5 cm',h:'h = 4 cm'})}</div>
     <h3>Umfang: aussen herum</h3><p>Du brauchst die <b>Seiten</b>. Die Höhe brauchst du nicht.</p>
-    <div class="lex">u = 2 · 9 + 2 · 5 = 18 + 10 = <b>28 cm</b></div>
+    <div class="lex">u = 2 · 9 + 2 · 5<br>u = 18 + 10<br>u = <b>28 cm</b></div>
     <h3>Fläche: innen</h3><p>Du brauchst die Grundlinie und die <b>Höhe</b>. Die schräge Seite brauchst du nicht.</p>
     <div class="lex">A = 9 · 4 = <b>36 cm²</b></div>
     <p class="mut"><b>Tipp:</b> Schau auf die Einheit. Beim Umfang steht cm oder m, bei der Fläche cm² oder m².</p>`,
@@ -2244,7 +2253,7 @@ const LK={
     <h3>Die Fläche ist bekannt</h3><p>Aus A = g · h folgt <b>h = A : g</b> und <b>g = A : h</b>.</p>
     <div class="lex"><b>Beispiel: A = 42 cm², g = 7 cm</b><br>h = 42 : 7 = <b>6 cm</b> (denn 7 · 6 = 42)</div>
     <h3>Der Umfang ist bekannt</h3><ol><li><b>Rhombus:</b> Alle Seiten sind gleich lang, also s = u : 4.</li><li><b>Parallelogramm:</b> Halbiere den Umfang, dann hast du a + b. Zieh die bekannte Seite ab.</li></ol>
-    <div class="lex"><b>Beispiel: u = 26 cm, a = 8 cm</b><br>a + b = 26 : 2 = 13 cm<br>b = 13 − 8 = <b>5 cm</b></div>
+    <div class="lex"><b>Beispiel: u = 26 cm, a = 8 cm</b><br>b = 26 : 2 − 8<br>b = 13 − 8<br>b = <b>5 cm</b></div>
     <p class="mut"><b>Tipp:</b> Mach die Probe: 2 · 8 + 2 · 5 = 26. Stimmt!</p>`,
   d1:`<h2>Dreieck beschriften</h2>
     <div class="lfig">${(()=>{const P=triP(62,58);return figSvg({P,vl:['A','B','C'],side:[{i:0,t:'c'},{i:1,t:'a'},{i:2,t:'b'}],ang:[{i:0,t:'α'},{i:1,t:'β'},{i:2,t:'γ'}],h:[P[2],footOn(P,2),'h<tspan font-size="11" dy="4">c</tspan>']})})()}</div>
@@ -2263,28 +2272,28 @@ const LK={
     <div class="lfig">${triFig(6,3.4,2.2,{g:'g',h:'h'})}</div>
     <p><b>A = g · h : 2</b>. Die Höhe h steht senkrecht auf der Grundlinie g.</p>
     <p>Warum? Zwei gleiche Dreiecke ergeben zusammen ein Parallelogramm. Ein Dreieck ist also ein <b>halbes Parallelogramm</b>.</p>
-    <div class="lex"><b>Beispiel: g = 8 cm, h = 5 cm</b><br>A = 8 · 5 : 2 = 40 : 2 = <b>20 cm²</b></div>
+    <div class="lex"><b>Beispiel: g = 8 cm, h = 5 cm</b><br>A = 8 · 5 : 2<br>A = 40 : 2<br>A = <b>20 cm²</b></div>
     <p class="mut"><b>Tipp:</b> Im rechtwinkligen Dreieck ist eine Seite gleich die Höhe.</p>`,
   d5:`<h2>Fehlende Grösse im Dreieck</h2>
     <p>Rechne zuerst <b>A · 2</b>. Das ist die Fläche des ganzen Parallelogramms. Dann wie beim Parallelogramm:</p>
     <div class="lex"><b>h = A · 2 : g</b><br><b>g = A · 2 : h</b></div>
-    <div class="lex"><b>Beispiel: A = 15 cm², g = 6 cm</b><br>A · 2 = 30 cm²<br>h = 30 : 6 = <b>5 cm</b></div>
+    <div class="lex"><b>Beispiel: A = 15 cm², g = 6 cm</b><br>h = 15 · 2 : 6<br>h = 30 : 6<br>h = <b>5 cm</b></div>
     <p class="mut"><b>Achtung:</b> Das · 2 nicht vergessen!</p>`,
   d6:`<h2>Figuren mit Dreiecken</h2>
     <p>Für die Fläche gibt es zwei Wege. Schau zuerst, ob ein Dreieck angesetzt ist oder fehlt.</p>
     <h3>Dreieck angesetzt: zusammenzählen</h3>
     <div class="lfig">${figSvg({P:[[0,0],[8,0],[8,5],[4,8],[0,5]],side:[{i:0,t:'8 m'},{i:1,t:'5 m'}],h:[[4,8],[4,5],'3 m'],ln:[[[0,5],[8,5]]]})}</div>
-    <div class="lex"><b>Beispiel:</b> Rechteck 8 m · 5 m mit einem Dach: Dreieck mit g = 8 m, h = 3 m<br>A = 8 · 5 + 8 · 3 : 2 = 40 + 12 = <b>52 m²</b></div>
+    <div class="lex"><b>Beispiel:</b> Rechteck 8 m · 5 m mit einem Dach: Dreieck mit g = 8 m, h = 3 m<br>A = 8 · 5 + 8 · 3 : 2<br>A = 40 + 12<br>A = <b>52 m²</b></div>
     <h3>Dreieck fehlt: abziehen</h3>
     <div class="lfig">${cutFig(8,6,4,3,0,'m')}</div>
-    <div class="lex"><b>Beispiel:</b> Ganzes Rechteck 8 m · 6 m, die fehlende Ecke ist ein Dreieck mit 4 m und 3 m<br>A = 8 · 6 − 4 · 3 : 2 = 48 − 6 = <b>42 m²</b></div>
+    <div class="lex"><b>Beispiel:</b> Ganzes Rechteck 8 m · 6 m, die fehlende Ecke ist ein Dreieck mit 4 m und 3 m<br>A = 8 · 6 − 4 · 3 : 2<br>A = 48 − 6<br>A = <b>42 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
     <p class="mut"><b>Achtung:</b> Die Höhe und gestrichelte Linien gehören nicht zum Umfang.</p>`,
   pw:`<h2>Worte zu Termen</h2>
     <p>Manche Rechnungen stehen in Worten. Die Fachbegriffe sagen dir, welche Rechenart gemeint ist.</p>
     <div class="lex">die Summe von 24 und 12: <b>24 + 12</b><br>die Differenz von 60 und 10: <b>60 − 10</b><br>das Produkt von 2 und 5: <b>2 · 5</b><br>der Quotient von 20 und 4: <b>20 : 4</b></div>
     <h3>So gehst du vor</h3><ol><li>Suche die Fachbegriffe und schreibe jeden Teil als kleine Rechnung.</li><li>Verbinde die Teile mit der Rechenart aus dem Satz.</li><li>Was zuerst gerechnet werden muss, kommt in Klammern.</li></ol>
-    <div class="lex"><b>Beispiel:</b> Die Differenz von 60 und 10 wird durch das Produkt von 2 und 5 geteilt.<br>Term: <b>(60 − 10) : (2 · 5)</b><br>= 50 : 10 = <b>5</b></div>
+    <div class="lex"><b>Beispiel:</b> Die Differenz von 60 und 10 wird durch das Produkt von 2 und 5 geteilt.<br>Term: <b>(60 − 10) : (2 · 5)</b><br>50 : 10<br><b>5</b></div>
     <p class="mut"><b>Achtung:</b> Ohne Klammern wäre 60 − 10 : 2 · 5 = 35. Das ist etwas ganz anderes.</p>`,
   vs:`<h2>Terme selbst schreiben</h2>
     <p>Ein Term ist eine Rechnung mit Zahlen und Variablen. Die Variable steht für eine Zahl, die du noch nicht kennst.</p>
@@ -2371,27 +2380,27 @@ const LK={
   o1:`<h2>Volumen von Quader und Würfel</h2>
     <p>Das <b>Volumen V</b> sagt, wie viel <b>innen</b> Platz hat. Man misst es mit kleinen Würfeln, zum Beispiel cm³.</p>
     <div class="lfig">${boxSvg(5,3,2,'a','b','c')}</div>
-    <div class="lex"><b>Quader: V = a · b · c</b><br>a = 5 cm, b = 3 cm, c = 2 cm<br>V = 5 · 3 · 2 = 15 · 2 = <b>30 cm³</b></div>
-    <div class="lex"><b>Würfel: V = k · k · k</b> (alle Kanten gleich lang)<br>k = 4 cm<br>V = 4 · 4 · 4 = 16 · 4 = <b>64 cm³</b></div>
+    <div class="lex"><b>Quader: V = a · b · c</b><br>a = 5 cm, b = 3 cm, c = 2 cm<br>V = 5 · 3 · 2<br>V = 15 · 2<br>V = <b>30 cm³</b></div>
+    <div class="lex"><b>Würfel: V = k · k · k</b> (alle Kanten gleich lang)<br>k = 4 cm<br>V = 4 · 4 · 4<br>V = 16 · 4<br>V = <b>64 cm³</b></div>
     <p class="mut"><b>Tipp:</b> Zuerst die Schicht am Boden (a · b), dann mal die Anzahl Schichten (c).</p>`,
   o2:`<h2>Zusammengesetzte Körper</h2>
     <p>Es gibt zwei Wege. Beide geben das gleiche Volumen.</p>
     <div class="lfig">${kompL(6,5,2,2,3,'m')}</div>
-    <div class="lex"><b>1. Weg: zerlegen und zusammenzählen</b><br>linker Quader: 2 · 3 · 5 = 30<br>rechter Quader: 4 · 3 · 2 = 24<br>V = 30 + 24 = <b>54 m³</b></div>
-    <div class="lex"><b>2. Weg: ganzer Quader minus das fehlende Stück</b><br>ganzer Quader: 6 · 3 · 5 = 90<br>fehlendes Stück: 4 · 3 · 3 = 36<br>V = 90 − 36 = <b>54 m³</b></div>
+    <div class="lex"><b>1. Weg: zerlegen und zusammenzählen</b><br>linker Quader plus rechter Quader<br>V = 2 · 3 · 5 + 4 · 3 · 2<br>V = 30 + 24<br>V = <b>54 m³</b></div>
+    <div class="lex"><b>2. Weg: ganzer Quader minus das fehlende Stück</b><br>V = 6 · 3 · 5 − 4 · 3 · 3<br>V = 90 − 36<br>V = <b>54 m³</b></div>
     <p class="mut"><b>Achtung:</b> Manche Längen musst du zuerst ausrechnen. Der rechte Quader ist 6 − 2 = 4 m breit.</p>`,
   o3:`<h2>Oberfläche am Netz</h2>
     <p>Die <b>Oberfläche S</b> (englisch: surface) ist die Fläche <b>aussen herum</b>. Klappt man den Körper auf, entsteht das Netz. S ist die Fläche des ganzen Netzes.</p>
     <div class="lfig">${boxNet(5,3,2,'5 cm','3 cm','2 cm',['15','10','6'])}</div>
-    <div class="lex"><b>Quader: jede Fläche gibt es zweimal</b> (gleiche Farbe)<br>5 · 3 = 15 und 5 · 2 = 10 und 3 · 2 = 6<br>zusammen: 15 + 10 + 6 = 31<br>mal 2: S = <b>62 cm²</b></div>
-    <div class="lex"><b>Würfel: 6 gleiche Quadrate</b><br>k = 3 cm: S = 6 · 3 · 3 = 6 · 9 = <b>54 cm²</b></div>
+    <div class="lex"><b>Quader: jede Fläche gibt es zweimal</b> (gleiche Farbe)<br>5 · 3 = 15 und 5 · 2 = 10 und 3 · 2 = 6<br>S = (15 + 10 + 6) · 2<br>S = 31 · 2<br>S = <b>62 cm²</b></div>
+    <div class="lex"><b>Würfel: 6 gleiche Quadrate</b><br>k = 3 cm<br>S = 6 · 3 · 3<br>S = 6 · 9<br>S = <b>54 cm²</b></div>
     <p class="mut"><b>Achtung:</b> Das mal 2 beim Quader nicht vergessen!</p>`,
   o4:`<h2>Volumen oder Oberfläche?</h2>
     <p><b>Volumen V = innen.</b> Was hat Platz? Füllen, zum Beispiel mit Wasser oder Sand. Einheit mit hoch 3: cm³.</p>
     <p><b>Oberfläche S = aussen.</b> Was deckt den Körper zu? Einpacken oder anmalen. Einheit mit hoch 2: cm².</p>
     <div class="lfig">${boxSvg(4,3,2,'4 cm','3 cm','2 cm')}</div>
-    <div class="lex"><b>V:</b> 4 · 3 · 2 = <b>24 cm³</b></div>
-    <div class="lex"><b>S:</b> 4 · 3 = 12 und 4 · 2 = 8 und 3 · 2 = 6<br>12 + 8 + 6 = 26, mal 2 = <b>52 cm²</b></div>
+    <div class="lex">V = 4 · 3 · 2<br>V = 12 · 2<br>V = <b>24 cm³</b></div>
+    <div class="lex">4 · 3 = 12 und 4 · 2 = 8 und 3 · 2 = 6<br>S = (12 + 8 + 6) · 2<br>S = 26 · 2<br>S = <b>52 cm²</b></div>
     <p class="mut"><b>Tipp:</b> Schau auf die Einheit in der Frage: hoch 3 heisst Volumen, hoch 2 heisst Oberfläche.</p>`,
   o5:`<h2>Kante aus dem Volumen</h2>
     <p>Beim Würfel ist V = k · k · k. Ist V bekannt, suchst du die Zahl, die bei <b>□ · □ · □ = V</b> überall passt.</p>
@@ -2402,8 +2411,8 @@ const LK={
     <div class="lfig">${boxSvg(5,3,4,'5 cm','3 cm','c = ?')}</div>
     <p>V = a · b · c. Fehlt eine Seite, rechnest du rückwärts (Umkehroperation).</p>
     <ol><li>Multipliziere die zwei bekannten Seiten.</li><li>Teile das Volumen durch dieses Resultat.</li></ol>
-    <div class="lex"><b>Beispiel: V = 60 cm³, a = 5 cm, b = 3 cm</b><br>5 · 3 = 15<br>c = 60 : 15 = <b>4 cm</b><br>Probe: 5 · 3 · 4 = 60</div>
-    <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: 60 : 5 = 12, dann 12 : 3 = 4.</p>`,
+    <div class="lex"><b>Beispiel: V = 60 cm³, a = 5 cm, b = 3 cm</b><br>5 · 3 · c = 60<br>15 · c = 60<br>c = 60 : 15<br>c = <b>4 cm</b><br>Probe: 5 · 3 · 4 = 60</div>
+    <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: c = 60 : 5 : 3.</p>`,
 };
 function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
