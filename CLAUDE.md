@@ -345,7 +345,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **GoodNotes-Seiten, im Lernplan genannt:** «Verschieben», «Koordinaten auf der Karte», «ZA: Welche Abbildung?», «ZA: Andere Massstäbe». Theorieblatt Teile: 1 Begriffe, 2 Koordinatensystem und Punkte, 3 Spiegeln, 4 Verschieben, 5 Massstab, 6 Karte, 7 ZA Massstäbe.
 - **Erstellt und abgelegt am 21.12.2026:** `6b_Theorieblatt` und `_Lösung`, `Planung/6b_Ablauf`, `6b_Kapitel_neu.pdf`, `6b_Kapitel_L.pdf`, 6b in `Übersicht Lernziele 6`. Zusätzliche GoodNotes-Seite «Eine Karte genau ablesen» (ein Quadrat, in Zehntel geteilt).
 - **Karte in GoodNotes:** Ausschnitt 747–750 / 265–270, weil der Rest der Kartenquelle alte Prüfungspunkte trägt oder in der Prüfung vorkommt.
-- Alte 6b-Dateien am 21.12.2026 mit Einverständnis der Lehrperson gelöscht. **Noch offen:** ihre Rückmeldung zu 6b.
+- Alte 6b-Dateien am 21.12.2026 mit Einverständnis der Lehrperson gelöscht. **Rückmeldung läuft** (seit 22.12.2026, Block für Block): Block 1, Einstieg «Wo ist der Punkt?» kurz im Plenum, ohne Blatt, keine Partnerarbeit (5 Minuten). Block 2 ohne AH 3.2a, weil dort Dezimalzahlen vorkommen, die am Anfang zu schwierig sind; LZ 2 wird im gemeinsamen Einstieg gezeichnet, das bringen sie an Treffpunkt 1 mit. AH 3.2a (nur Koordinatensystem und Dreieck) ist Pflicht am Schluss von Block 3.
 
 ## 4z. Kapitel 6c (erstellt am 21.12.2026)
 
