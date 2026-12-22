@@ -2576,8 +2576,8 @@ const AREAS=[
     {id:'r-1', t:'Fläche und Umfang',            lk:LK.r1,g:gR1},
     {id:'r-2', t:'Fehlende Seite',               lk:LK.r2,g:gR2},
     {id:'r-3', t:'Quadrat: Seite aus der Fläche', lk:LK.r3,g:gR3},
-    {id:'r-4', t:'Zusammengesetzte Figuren',     lk:LK.r4,g:gR4},
-    {id:'r-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('rech')},
+    {id:'r-4', t:'Zusammengesetzte Figuren',     za:true,lk:LK.r4,g:gR4}, /* Wahl (Niveauwechsel): für die Prüfung nicht nötig */
+    {id:'r-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:['r-1','r-2','r-3'],g:exam('rech',['r-1','r-2','r-3'])},
   ]},
   {id:'vier',n:'Vierecke und Parallelogramme',kap:'7b',after:true,pre:'VIERECK',len:7,levels:[
     {id:'q-1', t:'Beschriften: a, b, c, d, α, β …',lk:LK.q1,g:gV1},
@@ -2595,8 +2595,8 @@ const AREAS=[
     {id:'d-3', t:'Winkel im Dreieck',            lk:LK.d3,g:gD3},
     {id:'d-4', t:'Fläche: g · h : 2',            lk:LK.d4,g:gD4},
     {id:'d-5', t:'Fehlende Grösse',              lk:LK.d5,g:gD5},
-    {id:'d-6', t:'Zusammengesetzte Figuren',     lk:LK.d6,g:gD6},
-    {id:'d-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('drei')},
+    {id:'d-6', t:'Zusammengesetzte Figuren',     za:true,lk:LK.d6,g:gD6}, /* Wahl, siehe r-4 */
+    {id:'d-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:['d-1','d-2','d-3','d-4','d-5'],g:exam('drei',['d-1','d-2','d-3','d-4','d-5'])},
   ]},
   {id:'term',n:'Variablen 2: Terme',kap:'8a',after:true,fol:true,pre:'TERM',len:7, /* Folgeauftrag in der Bank */
    ft:'Die Bank meldet sich nochmals: Ihre neuen Tresore rechnen mit Termen. Prüfe, ob du Terme richtig schreiben, zusammenfassen und umformen kannst.',levels:[
