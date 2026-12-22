@@ -355,7 +355,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Lernziele, gutgeheissen am 21.12.2026** (die Prüfung schaut sie später an) («Ich kann …»; `GOALS` im Spiel sind nachgeführt):
   1. Terme mit mehreren Plus und Minus ausrechnen, z.B. −15 + 3 − (−9). AH 5.2a, d (Wiederholung aus 6a)
   2. Bewegungen im Saldo-Spiel als Multiplikation aufschreiben und erklären, warum der Kontostand steigt oder sinkt. TB 1, 5, AH 5.1
-  3. ganze Zahlen multiplizieren. AH 1.2, 2.1a–b
+  3. ganze Zahlen multiplizieren. AH 2.1a–b
   4. ganze Zahlen dividieren und zu einer Multiplikation die beiden Divisionen aufschreiben. TB 2, AH 2.1c–d
   5. Potenzen mit negativer Basis ausrechnen und den Unterschied zwischen (−3)² und −3² erklären. TB 3, AH 3.1a–b
   6. ohne auszurechnen sagen, ob ein Resultat positiv oder negativ ist. AH 3.1e
@@ -368,7 +368,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Partnerauftrag** `6c_PA Saldo-Spiel` und `_Lösung`: spielen mit Protokoll, vier Arten von Würfen, Vorzeichenregeln, rückwärts denken. Material: Arbeitsblätter S. 44–46. Dazu `6c_Lernziele` (Blättchen).
 - **Tresore, gebaut am 21.12.2026** (Stockwerk `ganzc`, Code PLUSMINUS, alle mit Lernkarte `LK.zcp` bis `LK.zct`): 1 `z-p` Mehrere Plus und Minus (`gPM`), 2 `z-s` Saldo-Spiel (`gSaldo`), 3 `z-8` Mal (`gMal`), 4 `z-d` Geteilt (`gDivZ`, auch Division zur Multiplikation wählen), 5 `z-9` Potenzen (`gPot`), 6 `z-v` Positiv oder negativ (`gPN`), 7 `z-10` Richtige Reihenfolge (`gRF`, 10 Aufgaben), 8 `z-x` ZA Zahl für x (`gXZ`), 9 `z-t` ZA Terme vergleichen (`gVT`), Prüfung `z-exc` (`Z6C`, 1 bis 7, Reihenfolge kommt öfter vor). Die Nummern stehen auch im Lernplan. `GOALS` und `GNOT` sind nachgeführt.
 - **GoodNotes-Seiten, im Lernplan genannt:** «Terme Schritt für Schritt», «ZA: Terme vergleichen». Theorieblatt Teile 1 bis 7 = Lernziele 1 bis 7.
-- **Erstellt und abgelegt am 21.12.2026:** `6c_Theorieblatt` und `_Lösung`, `Planung/6c_Ablauf`, `6c_Kapitel_neu.pdf`, `6c_Kapitel_L.pdf`, 6c in `Übersicht Lernziele 6`. **Noch offen:** ihre Rückmeldung zu 6c, auch zur Prüfung.
+- **Erstellt und abgelegt am 21.12.2026:** `6c_Theorieblatt` und `_Lösung`, `Planung/6c_Ablauf`, `6c_Kapitel_neu.pdf`, `6c_Kapitel_L.pdf`, 6c in `Übersicht Lernziele 6`. **Rückmeldung läuft** (seit 22.12.2026): AH 1.2 weggelassen (auch nicht als Wahl). Treffpunkt 1: AH 2.1 mitbringen, bei drei Multiplikationen zuerst das Vorzeichen sagen, dann ausrechnen, und mit dem Saldo-Spiel erklären, warum (−5) · (−20) positiv ist. Die Prüfung schaut sie noch an.
 - Alte 6c-Dateien am 21.12.2026 mit Einverständnis der Lehrperson gelöscht (12 Dateien, auch `Lernziele 6.docx`). Behalten: `Prüfungsunterlagen/6c/form LK 6c` und `_L` als Vorlage für die formative Lernkontrolle.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
