@@ -782,6 +782,8 @@ function gridSvg(gp,tap,live){const m=gp.R||5,u=(GW-2*GP)/(2*m),X=x=>GP+(x+m)*u,
   if(gp.open)g+=`<polyline points="${gp.open.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#d9a441" stroke-width="3" stroke-linejoin="round"/>`;
   for(const q of [gp.seg,gp.seg2])if(q)g+=line(q,'stroke="currentColor" stroke-width="2" stroke-dasharray="4 4"');
   if(gp.ln)g+=line(gp.ln,'stroke="#ff9f43" stroke-width="3.5" stroke-dasharray="10 5"');
+  /* way = Weg in Häuschen (Kapitel 6b) */
+  if(gp.way)g+=`<polyline points="${gp.way.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="none" stroke="#4db8ff" stroke-width="3.5" stroke-linejoin="round"/>`;
   for(const[q,l]of gp.lns||[]){const a=px(q[0]),b=px(q[1]),n=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/n,(b[1]-a[1])/n];g+=line(q,'stroke="#ff9f43" stroke-width="3" stroke-dasharray="10 5"')+txt(free([10,n-10,28,n-28,48,n-48].flatMap(t=>[13,-13].map(h=>[a[0]+u[0]*t-u[1]*h,a[1]+u[1]*t+u[0]*h]))),l,18,'#ff9f43')}
   for(const p of gp.pts||[]){const c=p.z?'#ff9f43':p.ok?'#46f08c':'#d9a441';g+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="6" fill="${c}" stroke="#000" stroke-opacity=".4"/>`;if(p.l&&gp.plain)g+=txt(free(round(X(p.x),Y(p.y))),p.l,15,c);else if(p.l)g+=`<text x="${X(p.x)+8}" y="${Y(p.y)-8}" font-size="15" fill="${c}">${p.l}</text>`}
   if(tap)g+=`<circle cx="${X(tap[0])}" cy="${Y(tap[1])}" r="9" fill="none" stroke="currentColor" stroke-width="3"/><path d="M${X(tap[0])-14} ${Y(tap[1])}h28M${X(tap[0])} ${Y(tap[1])-14}v28" stroke="currentColor" stroke-width="2"/>`;
@@ -810,8 +812,11 @@ const MAPS={x:{n:'an der x-Achse gespiegelt',f:([x,y])=>[x,-y],r:'x bleibt gleic
 function shiftWords(dx,dy){return[dx?`${Math.abs(dx)} nach ${dx>0?'rechts':'links'}`:'',dy?`${Math.abs(dy)} nach ${dy>0?'oben':'unten'}`:''].filter(Boolean).join(' und ')}
 /* Regel beim Verschieben: (x + 3 | y − 2) */
 const shT=(v,d)=>d?`${v} ${d<0?'−':'+'} ${Math.abs(d)}`:v,shR=(dx,dy)=>`(${shT('x',dx)} | ${shT('y',dy)})`;
+/* Spiegeln am Ursprung mit Häuschen zählen: von A zum Ursprung, dann nochmals genau gleich */
+const oWay=(x,y)=>[[x,y],[x,0],[0,0],[0,-y],[-x,-y]],oSay=(x,y)=>[y?`${Math.abs(y)} nach ${y>0?'unten':'oben'}`:'',x?`${Math.abs(x)} nach ${x>0?'links':'rechts'}`:''].filter(Boolean).join(' und ');
 function mirrorQ(keys){const t=pick(keys),M=MAPS[t];let x,y;do[x,y]=rpt();while(t==='x'&&!y||t==='y'&&!x);const[a,b]=M.f([x,y]),gp={pts:[{x,y,l:'A'}],ax:t};
-  const h=`Bei einer Spiegelung ${M.n.replace('gespiegelt','')}gilt: ${M.r}. Aus A${cp(x,y)} wird A'<b>${cp(a,b)}</b>.`;
+  const h=`Bei einer Spiegelung ${M.n.replace('gespiegelt','')}gilt: ${M.r}. Aus A${cp(x,y)} wird A'<b>${cp(a,b)}</b>.`+(t==='o'?` Oder mit Häuschen zählen: von A zum Ursprung ${oSay(x,y)}, dann nochmals genau gleich.`:'');
+  if(t==='o'){const s=h+solGrid({...gp,way:oWay(x,y)},a,b,"A'");return Math.random()<.5?P2(`Der Sensor A${cp(x,y)} wird ${M.n}. Welche Koordinaten hat A'?`,[a,b],gp,s):TP(`Der Sensor A wird ${M.n}. Tippe dort, wo A' liegt.`,[a,b],gp,s)}
   return Math.random()<.5?P2(`Der Sensor A${cp(x,y)} wird ${M.n}. Welche Koordinaten hat A'?`,[a,b],gp,h):TP(`Der Sensor A wird ${M.n}. Tippe dort, wo A' liegt.`,[a,b],gp,h+solGrid(gp,a,b,"A'"))}
 /* 4 und 5 Spiegeln */
 const gKS=()=>mirrorQ(['x','y']), gKO=()=>mirrorQ(['o']);
@@ -2032,9 +2037,11 @@ const LK={
     <div class="lex"><b>An der y-Achse:</b> A (−3 | 4) wird A' (3 | 4)<br>y bleibt gleich, <b>x wechselt das Vorzeichen</b>.</div>
     <p class="mut"><b>Tipp:</b> Die Koordinate, die im Namen der Achse steht, bleibt gleich. An der x-Achse bleibt x.</p>`,
   ko5:`<h2>Spiegeln am Ursprung</h2>
-    <p>Du gehst vom Punkt gerade durch den Ursprung und auf der anderen Seite <b>gleich weit</b> weiter.</p>
+    <h3>Weg 1: mit einer Linie</h3><p>Du gehst vom Punkt gerade durch den Ursprung und auf der anderen Seite <b>gleich weit</b> weiter.</p>
     <div class="lfig">${gridSvg({ax:'o',pts:[{x:-3,y:4,l:'A'},{x:3,y:-4,l:"A'",ok:true}],seg:[[-3,4],[3,-4]]})}</div>
-    <div class="lex">A (−3 | 4) wird A' (3 | −4)<br><b>Beide Koordinaten wechseln das Vorzeichen.</b></div>
+    <h3>Weg 2: Häuschen zählen</h3><p>Von A zum Ursprung sind es <b>4 nach unten und 3 nach rechts</b>. Dann machst du <b>nochmals genau das Gleiche</b>.</p>
+    <div class="lfig">${gridSvg({ax:'o',pts:[{x:-3,y:4,l:'A'},{x:3,y:-4,l:"A'",ok:true}],way:oWay(-3,4)})}</div>
+    <h3>Koordinaten</h3><div class="lex">A (−3 | 4) wird A' (3 | −4)<br><b>Beide Koordinaten wechseln das Vorzeichen.</b></div>
     <h3>Vergleich</h3><div class="lex">an der x-Achse: nur <b>y</b> wechselt<br>an der y-Achse: nur <b>x</b> wechselt<br>am Ursprung: <b>beide</b> wechseln</div>
     <p class="mut"><b>Tipp:</b> Das Vorzeichen wechseln heisst: Du nimmst die Gegenzahl. Die 0 bleibt 0.</p>`,
   ko6:`<h2>Verschieben mit einer Regel</h2>
