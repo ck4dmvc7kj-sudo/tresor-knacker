@@ -11,7 +11,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
 | **8a, 8b** | **als Nächstes** (die Klasse macht 8 vor 7) | alles; im Ordner liegt noch nichts zu Kapitel 8 |
-| 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | Durchsicht durch die Lehrperson, noch nicht durchgeführt |
+| 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
+| 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
 
 **Zuerst lesen:** 4w (Standard für jede Lerneinheit), 4x bis 4z (Kapitel 6 als neuste Vorlage mit allen Rückmeldungen), `_werkzeuge/LIESMICH.md` (Skripte und Kontrolle vor dem Ablegen). Dann die fertigen Dateien von 6c im OneDrive öffnen: So sollen die Unterlagen aussehen.
 
@@ -394,7 +395,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 
 ## 4aa. Kapitel 7 (Konzept beschlossen am 22.12.2026, in Arbeit)
 
-- **1. Sek nur für Niveauwechsler** (1 bis 2 Personen pro Jahr), die übrige Klasse macht das Thema in der 2. Sek. Dort passt ein Projekt mit Konstruieren, Peerfeedback und Werkmappe (Beurteilung), Idee: Bild nach Max Bill, Farbe = Fläche, Kordel = Umfang. Erst später planen.
+- **1. Sek nur für Niveauwechsler** (1 bis 2 Personen pro Jahr), die übrige Klasse macht das Thema in der 2. Sek. Unterlagen dazu: 4ab.
 - **Selbstorganisiert mit Lernplan**, teils im Unterricht, teils zu Hause: muss ohne die Lehrperson funktionieren. **Rund 10 Lektionen:** 2 Rechtecke, 4 Parallelogramme, 4 Dreiecke. Drei Treffpunkte, je nach einem Teil.
 - **Inhalt:** 7a kurz als Einstieg, Schwerpunkt Berechnungen von Parallelogramm und Dreieck, dazu Beschriften und Figurenarten, Winkel, rückwärts rechnen. Konstruieren nur ein Dreieck mit Höhe, das zum Parallelogramm ergänzt wird (AH 7c 4.1), mit Anleitung. Zusammengesetzte Figuren höchstens Wahl.
 - **9 Lernziele, gutgeheissen am 22.12.2026** («Ich kann …»): Teil 1: 1 Umfang und Fläche erklären und berechnen, 2 fehlende Seite berechnen. Teil 2: 3 Vierecke beschriften und erkennen, 4 Parallelogramm in ein Rechteck verwandeln, Umfang und Fläche berechnen, 5 fehlende Seite oder Höhe berechnen. Teil 3: 6 Dreiecke beschriften und benennen, 7 Winkel in Vierecken und Dreiecken berechnen, 8 Dreieck mit Höhe konstruieren und zum Parallelogramm ergänzen, 9 Fläche des Dreiecks berechnen, auch rückwärts. `GOALS` im Spiel noch nicht nachgeführt.
@@ -411,6 +412,16 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Theorie:** zu jedem Thema ein Theorieblatt mit Lösung (wie Kapitel 6). **Abschluss:** Standortgespräch ohne Note, ca. 20 Minuten, rund 6 gemischte Aufgaben, 2 davon mit dem Merkheft erklären. Keine Prüfung mit Note.
 - **Lehrmittel:** alles Heft III, Themenbuch, Arbeitsblätter und Lösungen sind im Ordner. Lösungen 7b: Aufgaben 3.3 und 3.4 heissen dort 3.2 und 3.3; in der Tabelle der Eigenschaften sind «Diagonalen gleich lang» (nur Rechteck, Quadrat) und «senkrecht aufeinander» (auch Drachen) falsch angekreuzt.
 - Im Lehrmittel sind die Dreiecke 7c, im Spiel stehen sie unter 7b und 7c heisst dort Konstruktionen: Umbenennen ist noch nicht entschieden.
+
+## 4ab. Kapitel 7 für die Klasse in der 2. Sek (erstellt am 22.12.2026, noch nicht durchgesehen)
+
+- **Entscheide der Lehrperson:** zuerst Grundlagen mit Lernplan, dann das Projekt «Mein Bild nach Max Bill»; Werkmappe und kurze Prüfung zählen je zur Hälfte; rund 16 Lektionen (10 + 6, ohne Prüfung); konstruiert werden Dreieck und Parallelogramm. Den Rest hat sie Claude überlassen («nach deinem Gutdünken»), also bei Rückmeldungen offen ändern.
+- **Ablage:** `7 Ebene Figuren/2. Sek`, alle Dateien mit `7_2Sek_…` (Aufträge, Projekt, Theorieunterlagen, Prüfungsunterlagen, Planung, GoodNotes). Die Niveauwechsel-Dateien sind unverändert.
+- **Lernziele:** 1 bis 9 gleich wie beim Niveauwechsel, 10 Parallelogramm konstruieren, ZA 11 zusammengesetzte Figuren, ZA 12 Figuren mit gleicher Fläche finden und erklären, 13 Bild planen, 14 Bild herstellen, berechnen, verbessern.
+- **Theorie nur punktuell** (ihr Wunsch für die Klasse): Theorieblatt nur für die Teile 4, 6, 8, 9, 10 (aufwändig oder schwierig zu zeichnen), der Rest sind Merkheft-Aufträge zum selber Schreiben.
+- **Beurteilung:** Prüfung 16 + 4 ZA, Werkmappe 16 + 4 ZA, zusammen 40 Punkte (4 bei 20, beide Grundteile fehlerlos = 5.25, 5.5 ab 34). Konstruieren nur in der Werkmappe. Prüfung nach Block 10, vor dem Projekt, 30 Minuten.
+- **Projekt:** Quadrat 16 × 16 cm, 6 bis 8 Figuren, gleiche Farbe = gleiche Fläche und andere Form, Kordel = Umfang. Zwei Runden Peerfeedback zu dritt, Plan muss freigegeben werden (Treffpunkt 4). Durchgerechnetes Beispiel für die Lehrperson liegt bei.
+- **Offen:** ihre Rückmeldungen; `GOALS` im Spiel; in Word selbst noch nicht geöffnet, nur in der Vorschau geprüft.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
