@@ -751,9 +751,9 @@ function gXZ(){const t=pick([0,1,2]),a=R(2,12)*sg(),x=R(2,12)*sg();
   if(t===1)return S(`${nbT(`${fmt(p)} : x = ${fmt(a)}`)}. Welche Zahl ist x?`,x,[],`Durch welche Zahl muss man ${fmt(p)} teilen, damit es ${fmt(a)} gibt? ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${fmt(p)} : ${Pz(x)} = ${fmt(a)} ✓`);
   return S(`${nbT(`x : ${Pz(a)} = ${fmt(x)}`)}. Welche Zahl ist x?`,p,[],`Umkehroperation: ${neg1(x,a)} = <b>${fmt(p)}</b>. Probe: ${fmt(p)} : ${Pz(a)} = ${fmt(x)} ✓`)}
 /* ZA 9: zwei Terme ausrechnen und vergleichen */
-function gVT(){const seite=(ziel)=>{const x=R(2,9)*sg(),y=R(2,9)*sg(),t=R(0,2);let T,p,z;
-    if(t===2){const a=R(2,6),kl=Math.random()<.5;T=kl?`(−${a})²`:`−(${a}²)`;p=kl?a*a:-a*a;z=T}else{T=neg1(x,y);p=x*y;z=T}
-    const c=ziel===null?R(1,30)*sg():ziel-p;if(!c||Math.abs(c)>40||x>0&&y>0&&t!==2)return null;const f=`${c<0?'−':'+'} ${Math.abs(c)}`;return{T:`${T} ${f}`,v:p+c,h:UNT(`${z} ${f}`,`${fmt(p)} ${f}`,fmt(p+c))}};
+function gVT(){const seite=(ziel)=>{const x=R(2,5)*sg(),y=R(2,6)*sg(),t=R(0,2); /* bewusst kleine Zahlen: Kopfrechnen (22.12.2026) */let T,p,z;
+    if(t===2){const a=R(2,5),kl=Math.random()<.5;T=kl?`(−${a})²`:`−(${a}²)`;p=kl?a*a:-a*a;z=T}else{T=neg1(x,y);p=x*y;z=T}
+    const c=ziel===null?R(1,10)*sg():ziel-p;if(!c||Math.abs(c)>12||x>0&&y>0&&t!==2)return null;const f=`${c<0?'−':'+'} ${Math.abs(c)}`;return{T:`${T} ${f}`,v:p+c,h:UNT(`${z} ${f}`,`${fmt(p)} ${f}`,fmt(p+c))}};
   const L=seite(null);if(!L)return gVT();const d=pick([0,0,0,1,2,3,5,-1,-2,-3,-5]),Rt=seite(L.v+d);if(!Rt||Rt.T===L.T||Rt.v===-L.v&&d)return gVT();
   const z=L.v>Rt.v?'>':L.v<Rt.v?'<':'=';
   return C(`Grösser, kleiner oder gleich? ${nbT(L.T)} □ ${nbT(Rt.T)}`,z,['>','<','='],`Links:${L.h}Rechts:${Rt.h}Also <b>${fmt(L.v)} ${z} ${fmt(Rt.v)}</b>.${L.v<0&&Rt.v<0&&z!=='='?' Bei negativen Zahlen ist die Zahl näher bei 0 grösser.':''}`,true)}
@@ -2007,7 +2007,8 @@ const LK={
     <div class="lex"><b>Beispiel: −5 · 4 + 7 □ (−3)² − 25</b><br>−13 ist grösser als −16, also <b>&gt;</b></div>
     <div class="lex"><b>Links</b><br>−5 · 4 + 7<br>−20 + 7<br><b>−13</b></div>
     <div class="lex"><b>Rechts</b><br>(−3)² − 25<br>9 − 25<br><b>−16</b></div>
-    <p class="mut"><b>Tipp:</b> Von zwei negativen Zahlen ist die grösser, die näher bei 0 liegt. Die offene Seite vom Zeichen zeigt zur grösseren Zahl.</p>`,
+    <p class="mut"><b>Tipp:</b> Von zwei negativen Zahlen ist die grösser, die näher bei 0 liegt. Die offene Seite vom Zeichen zeigt zur grösseren Zahl.</p>
+    <p class="mut"><b>Notizen:</b> Leg ein Blatt bereit und schreib beide Resultate auf. Du musst dir nicht alles im Kopf merken.</p>`,
   kb:`<h2>Begriffe im Koordinatensystem</h2>
     <p>Zwei Zahlengeraden stehen <b>rechtwinklig</b> aufeinander. So kannst du jeden Punkt mit zwei Zahlen genau beschreiben.</p>
     <div class="lfig">${gridSvg({pts:[{x:4,y:-3,l:'P'}]})}</div>
