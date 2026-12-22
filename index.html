@@ -750,8 +750,7 @@ function gGM(){const[a,b]=fact(CORE,CORE),z=pick([1,10,10,100]),y=b*z*sg(),x=y>0
   const front=Math.random()<.5,T=`${front?fmt(x):Pz(x)} · ${Pz(y)}`,q=front?`${T} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${T}`;
   return Q(q,p+c,k,`Punkt vor Strich. Kernaufgabe: ${a} · ${b} = ${a*b}.${UNT(q,front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`,front?null:`${fmt(c)} ${einZ('+',p)}`,fmt(p+c))}`)}
 /* ZA 8: die Zahl für x finden */
-function gXZ(){const t=pick([0,0,1,1,2,2,3,3]),a=R(2,12)*sg(),x=R(2,12)*sg();
-  if(t===3){const b=R(1,20)*sg(),p=a*x,c=p+b;return S(`${nbT(`${fmt(a)} · x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`)}. Welche Zahl ist x?`,x,[],`Rechne rückwärts.${UNT(`${fmt(a)} · x ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)}`,`${fmt(a)} · x = ${fmt(c)} ${b<0?'+':'−'} ${Math.abs(b)}`,`${fmt(a)} · x = ${fmt(p)}`,`x = ${fmt(p)} : ${Pz(a)}`,`x = ${fmt(x)}`)}Probe: ${neg1(a,x)} ${b<0?'−':'+'} ${Math.abs(b)} = ${fmt(c)} ✓`)}
+function gXZ(){const t=pick([0,1,2]),a=R(2,12)*sg(),x=R(2,12)*sg();
   if(a>0&&x>0)return gXZ();const p=a*x;
   if(t===0)return S(`${nbT(`${fmt(a)} · x = ${fmt(p)}`)}. Welche Zahl ist x?`,x,[],`Umkehroperation: ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${neg1(a,x)} = ${fmt(p)} ✓`);
   if(t===1)return S(`${nbT(`${fmt(p)} : x = ${fmt(a)}`)}. Welche Zahl ist x?`,x,[],`Durch welche Zahl muss man ${fmt(p)} teilen, damit es ${fmt(a)} gibt? ${fmt(p)} : ${Pz(a)} = <b>${fmt(x)}</b>. Probe: ${fmt(p)} : ${Pz(x)} = ${fmt(a)} ✓`);
@@ -2006,9 +2005,7 @@ const LK={
     <p>x steht für eine Zahl, die du noch nicht kennst. Du findest sie mit der <b>Umkehroperation</b>.</p>
     <div class="lex"><b>−7 · x = 56</b><br>56 : (−7) = <b>−8</b><br>Probe: −7 · (−8) = 56 ✓</div>
     <div class="lex"><b>x : (−4) = 9</b><br>9 · (−4) = <b>−36</b><br>Probe: −36 : (−4) = 9 ✓</div>
-    <div class="lex"><b>−60 : x = −5</b><br>Hier teilst du: −60 : (−5) = <b>12</b><br>Probe: −60 : 12 = −5 ✓</div>
-    <h3>Zwei Schritte</h3><p>Mach zuerst das Plus oder Minus rückgängig, dann das Mal.</p>
-    <div class="lex"><b>4 · x + 9 = −19</b><br>4 · x = −19 − 9<br>4 · x = −28<br>x = −28 : 4<br>x = <b>−7</b><br>Probe: 4 · (−7) + 9 = −19 ✓</div>`,
+    <div class="lex"><b>−60 : x = −5</b><br>Hier teilst du: −60 : (−5) = <b>12</b><br>Probe: −60 : 12 = −5 ✓</div>`,
   zct:`<h2>Zwei Terme vergleichen</h2>
     <h3>So gehst du vor</h3><ol><li>Rechne den linken Term aus. Denk an Klammer, Potenz, Punkt, Strich.</li><li>Rechne den rechten Term aus.</li><li>Vergleiche die beiden Zahlen und setze &gt;, &lt; oder = ein.</li></ol>
     <div class="lex"><b>Beispiel: −5 · 4 + 7 □ (−3)² − 25</b><br>−13 ist grösser als −16, also <b>&gt;</b></div>
