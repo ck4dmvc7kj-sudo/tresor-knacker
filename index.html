@@ -732,23 +732,18 @@ function gPN(){const t=R(0,4),p1=()=>{const b=R(2,9),e=R(2,9);return[`(−${b})$
   else{const L=t===0?[n1(),p1()]:t===1?[p1(),p1()]:[n1(),n1(),n1()];n=L.reduce((a,l)=>a+l[1],0);if(!n)return gPN();if(L[0][0][0]==='('&&t!==1)L[0][0]=L[0][0].slice(1,-1);T=L.map(l=>l[0]).join(' · ');h=`Zähle die Minus. ${L.map(l=>l[2]).filter(Boolean).join(', ')}. Zusammen ${n}, das ist ${n%2?'ungerade':'gerade'}`}
   const a=n%2?'negativ':'positiv';if(a==='negativ'&&Math.random()<.35)return gPN(); /* Ausgleich, weil −3⁴ immer negativ ist */
   return C(`Positiv oder negativ? Rechne nicht aus: ${nbT(T)}`,a,['positiv','negativ'],`${h}. Das Resultat ist <b>${a}</b>.`,true)}
-/* 7 Klammer vor Potenz vor Punkt vor Strich */
-function gRF(){const t=pick([0,0,0,1,1,2,2,3,3,4,5,6]),n=(a,b)=>nz(a,b),pr=(x,y)=>`${Pz(x)} · ${Pz(y)}`,o=pick(['+','−']),op=(a,b)=>o==='+'?a+b:a-b,/* E: letzte Strichrechnung, wenn nötig mit Zwischenzeile (aus zwei Zeichen eines) und Resultat */ E=(a,b)=>[`${fmt(a)} ${pmZ(o,b)}`,`${fmt(a)} ${einZ(o,b)}`,fmt(op(a,b))];let q,v,h,k=[];
-  if(t===0){const x=n(-9,9),y=n(-9,9),c=R(2,40);if(x>0&&y>0||Math.abs(x)<2||Math.abs(y)<2)return gRF();k=fk(Math.abs(x),Math.abs(y));
-    if(Math.random()<.5){q=`${neg1(x,y)} ${o} ${c}`;v=op(x*y,c);h=`Punkt vor Strich.${UNT(q,...E(x*y,c))}`}
-    else{const d=c*sg();q=`${fmt(d)} ${o} ${pr(x,y)}`;v=op(d,x*y);h=`Punkt vor Strich.${UNT(q,...E(d,x*y))}`}}
-  else if(t===1){const[x,y,z,w]=[n(-9,9),n(-9,9),n(-9,9),n(-9,9)];if([x,y,z,w].some(u=>Math.abs(u)<2)||[x,y,z,w].filter(u=>u<0).length<2)return gRF();q=`${neg1(x,y)} ${o} ${pr(z,w)}`;v=op(x*y,z*w);h=`Zuerst beide Multiplikationen, dann Strich.${UNT(q,...E(x*y,z*w))}`}
-  else if(t===2){const a=n(-20,20),b=R(1,15),c=b+R(2,8),m=R(2,6),u=b-c,w=u*m;q=`${fmt(a)} ${o} (${b} − ${c}) · ${m}`;v=op(a,w);h=`Zuerst die Klammer, dann Punkt, dann Strich.${UNT(q,`${fmt(a)} ${o} (${fmt(u)}) · ${m}`,...E(a,w))}`}
-  else if(t===3){const a=R(2,9),x=n(-6,6),y=n(-9,9),kl=Math.random()<.65;if(Math.abs(x)<2||Math.abs(y)<2)return gRF();const P=kl?a*a:-a*a,T=kl?`(−${a})²`:`−${a}²`;q=`${T} ${o} ${pr(x,y)}`;v=op(P,x*y);h=`Zuerst die Potenz, dann Punkt, dann Strich.${UNT(q,`${fmt(P)} ${o} ${pr(x,y)}`,...E(P,x*y))}`}
-  else if(t===4){const m=n(-9,9),c=n(-20,20);if(Math.abs(m)<2)return gRF();const p=-8*m;q=`${fmt(p)} : (−2)³ ${o} ${Pz(c)}`;v=op(m,c);h=`Zuerst die Potenz, dann Punkt, dann Strich.${UNT(q,`${fmt(p)} : (−8) ${o} ${Pz(c)}`,...E(m,c))}`}
-  else if(t===5){const a=R(2,6),b=R(2,6),e=n(-6,6),x=-a*b*Math.abs(e),y=e>0?-a:a;if(Math.abs(e)<2)return gRF();q=`${fmt(x)} : ${Pz(y)} : ${b}`;v=x/y/b;h=`Nur Punktrechnungen: von links nach rechts.${UNT(q,`${fmt(x/y)} : ${b}`,fmt(v))}`}
-  else return gGM();
-  return Q(q,v,k,h)}
-/* 7, grössere Zahlen: gemischt bis ±1000 mit Punkt vor Strich */
-function gGM(){const[a,b]=fact(CORE,CORE),z=pick([1,10,10,100]),y=b*z*sg(),x=y>0?-a:a*sg(),p=x*y,c=R(1,30)*10*sg(),k=fk(a,b);
-  if(Math.abs(p+c)>1000)return gGM();
-  const front=Math.random()<.5,T=`${front?fmt(x):Pz(x)} · ${Pz(y)}`,q=front?`${T} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${T}`;
-  return Q(q,p+c,k,`Punkt vor Strich. Kernaufgabe: ${a} · ${b} = ${a*b}.${UNT(q,front?`${fmt(p)} ${c<0?'−':'+'} ${Math.abs(c)}`:`${fmt(c)} + ${Pz(p)}`,front?null:`${fmt(c)} ${einZ('+',p)}`,fmt(p+c))}`)}
+/* 7 Klammer vor Potenz vor Punkt vor Strich. Bewusst einfach, weil im Kopf gerechnet wird (Wunsch der Lehrperson, 22.12.2026):
+   höchstens zwei bis drei Schritte, kleine Zahlen, nie ein Minus vor einer Multiplikation wie 3 · 8 − (−3) · (−4) */
+function gRF(){const t=pick([0,0,0,1,1,2,3,3,4,4,5,6]),pr=(x,y)=>`${Pz(x)} · ${y<0?Pz(y):y}`,
+    st=c=>`${c<0?'−':'+'} ${Math.abs(c)}`,plus=(a,p)=>[`${fmt(a)} + ${Pz(p)}`,p<0?`${fmt(a)} − ${-p}`:null,fmt(a+p)];
+  const x=R(2,6)*sg(),y=R(2,9)*(x>0?-1:sg()),c=R(2,20)*sg();
+  if(t===0)return Q(`${neg1(x,y)} ${st(c)}`,x*y+c,fk(Math.abs(x),Math.abs(y)),`Punkt vor Strich.${UNT(`${neg1(x,y)} ${st(c)}`,`${fmt(x*y)} ${st(c)}`,fmt(x*y+c))}`);
+  if(t===1){const q=`${fmt(c)} + ${pr(x,y)}`;return Q(q,c+x*y,fk(Math.abs(x),Math.abs(y)),`Punkt vor Strich.${UNT(q,...plus(c,x*y))}`)}
+  if(t===2){const z=R(2,5),w=R(2,5),a=R(2,5),b=R(2,5),q=`${neg1(-a,b)} + ${z} · ${w}`;if(a===z&&b===w||a===w&&b===z)return gRF();return Q(q,z*w-a*b,[],`Zuerst beide Multiplikationen, dann Strich.${UNT(q,`${fmt(-a*b)} + ${z*w}`,fmt(z*w-a*b))}`)}
+  if(t===3){const b=R(1,9),d=b+R(2,6),m=R(2,6),vorne=Math.random()<.5,q=vorne?`(${b} − ${d}) · ${m}`:`${m} · (${b} − ${d})`;return Q(q,(b-d)*m,fk(d-b,m),`Zuerst die Klammer.${UNT(q,vorne?`${fmt(b-d)} · ${m}`:`${m} · (${fmt(b-d)})`,fmt((b-d)*m))}`)}
+  if(t===4){const a=R(2,7),kl=Math.random()<.7,p=kl?a*a:-a*a,T=kl?`(−${a})²`:`−${a}²`,q=`${T} ${st(c)}`;return Q(q,p+c,[],`Zuerst die Potenz, dann Strich.${kl?'':` Ohne Klammer wird nur die ${a} quadriert.`}${UNT(q,`${fmt(p)} ${st(c)}`,fmt(p+c))}`)}
+  if(t===5){const b=R(1,9),d=b+R(2,5),m=R(2,5),a=R(2,20),u=b-d,q=`${a} + (${b} − ${d}) · ${m}`;return Q(q,a+u*m,[],`Zuerst die Klammer, dann Punkt, dann Strich.${UNT(q,`${a} + (${fmt(u)}) · ${m}`,...plus(a,u*m))}`)}
+  const a=R(2,5),b=R(2,5),e=R(2,5),v=pick([1,-1]),q=`−${a*b*e} : ${v>0?`(−${a})`:a} : ${b}`;return Q(q,v*e,[],`Nur Punktrechnungen: von links nach rechts.${UNT(q,`${fmt(v*b*e)} : ${b}`,fmt(v*e))}`)}
 /* ZA 8: die Zahl für x finden */
 function gXZ(){const t=pick([0,1,2]),a=R(2,12)*sg(),x=R(2,12)*sg();
   if(a>0&&x>0)return gXZ();const p=a*x;
@@ -1998,9 +1993,10 @@ const LK={
   zcr:`<h2>Die richtige Reihenfolge</h2>
     <div class="lex"><b>1. Klammer</b><br><b>2. Potenz</b><br><b>3. Punkt</b> (mal und geteilt)<br><b>4. Strich</b> (plus und minus)</div>
     <p>Schreibe nach jedem Schritt den ganzen Term neu auf. Was noch nicht dran ist, schreibst du ab.</p>
-    <div class="lex"><b>Beispiel: 10 − (4 − 9) · 3</b><br>Klammer: 10 − (−5) · 3<br>Punkt: 10 − (−15)<br>ein Zeichen daraus machen: 10 + 15<br>Strich: <b>25</b></div>
+    <div class="lex"><b>Beispiel: 10 + (4 − 9) · 3</b><br>Klammer: 10 + (−5) · 3<br>Punkt: 10 + (−15)<br>ein Zeichen daraus machen: 10 − 15<br>Strich: <b>−5</b></div>
     <div class="lex"><b>Beispiel: (−4)² + 6 · (−5)</b><br>Potenz: 16 + 6 · (−5)<br>Punkt: 16 + (−30)<br>ein Zeichen daraus machen: 16 − 30<br>Strich: <b>−14</b></div>
-    <div class="lex"><b>Nur Punktrechnungen: von links nach rechts</b><br>−36 : (−6) : 2<br>6 : 2<br><b>3</b></div>`,
+    <div class="lex"><b>Nur Punktrechnungen: von links nach rechts</b><br>−36 : (−6) : 2<br>6 : 2<br><b>3</b></div>
+    <p class="mut"><b>Tipp:</b> Leg ein Blatt bereit und mach dir Notizen. Du musst dir nicht alles im Kopf merken.</p>`,
   zcx:`<h2>Die Zahl für x finden</h2>
     <p>x steht für eine Zahl, die du noch nicht kennst. Du findest sie mit der <b>Umkehroperation</b>.</p>
     <div class="lex"><b>−7 · x = 56</b><br>56 : (−7) = <b>−8</b><br>Probe: −7 · (−8) = 56 ✓</div>
@@ -3214,7 +3210,7 @@ const GOALS=[
     ['s','Ich kann ganze Zahlen dividieren und zu einer Multiplikation die beiden Divisionen aufschreiben.',['z-d']],
     ['t','Ich kann Potenzen mit negativer Basis ausrechnen und den Unterschied zwischen (−3)² und −3² erklären.',['z-9'],'Ausrechnen und erkennen ja, selbst erklären nein.'],
     ['s','Ich kann ohne auszurechnen sagen, ob ein Resultat positiv oder negativ ist.',['z-v']],
-    ['t','Ich kann Terme mit mehreren Schritten in der richtigen Reihenfolge ausrechnen und jeden Schritt aufschreiben.',['z-10'],'Ausrechnen ja, die Schritte aufschreiben nein.'],
+    ['t','Ich kann Terme mit mehreren Schritten in der richtigen Reihenfolge ausrechnen und jeden Schritt aufschreiben.',['z-10'],'Nur einfache Terme fürs Kopfrechnen, ohne Minus vor einer Multiplikation. Schwierigere und die Schritte aufschreiben: im Heft.'],
     ['s','ZA: Ich kann die Zahl für x finden, z.B. −13 · x = −65.',['z-x']],
     ['s','ZA: Ich kann zwei Terme ausrechnen und mit <, > oder = vergleichen.',['z-t']]]},
   {k:'7a',n:'Umfang und Flächeninhalt von Rechtecken',z:[
@@ -3295,7 +3291,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierige Terme wie 7 − (2 − 6) · 5','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
