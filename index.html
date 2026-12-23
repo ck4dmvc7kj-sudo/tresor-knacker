@@ -129,6 +129,8 @@ button.chip:hover{color:var(--ink)}
 .kap{font-size:13px;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:1px 9px;white-space:nowrap}
 .fbody{padding:16px 18px}
 .floor.shut{opacity:.78}
+.floor.hier{animation:hier 1.8s ease-out}
+@keyframes hier{0%,45%{border-color:var(--br);box-shadow:0 0 22px color-mix(in srgb,var(--br) 45%,transparent)}}
 .floor.shut .fhead h3{color:var(--mut)}
 .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:12px}
 .tile{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;background:var(--pan);border:2px solid var(--line);border-radius:14px;padding:12px 8px 10px;min-height:170px}
@@ -389,6 +391,7 @@ button.chip:hover{color:var(--ink)}
     <div id="rsafe"></div>
     <h2 id="rtitle"></h2>
     <p class="mut" id="rsub"></p>
+    <p id="rplan" hidden><b>Schau im Lernplan, was als Nächstes kommt.</b></p>
     <div id="rstars"></div>
     <div id="rstats"></div>
     <div id="rbadges"></div>
@@ -2421,6 +2424,7 @@ const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei 
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
    len = Anzahl Aufgaben pro Tresor in diesem Stockwerk (sonst 10).
    pre = Präfix des Freischalt-Codes: Damit öffnet die Lehrperson ein Stockwerk früher, wenn jemand unten noch nicht fertig ist. */
+/* lp:true = zu diesem Stockwerk gibt es einen Lernplan; das Ergebnis erinnert daran */
 const AREAS=[
   {id:'grund',n:'Grundlagen: 1×1',open:true,seq:true, /* seq: zuerst die Einstufung, danach sind alle Tresore offen */levels:[
     {id:'g-r1',t:'Reihen 1, 2, 5, 10',          g:gMul([1,2,5,10])},
@@ -2520,7 +2524,7 @@ const AREAS=[
     {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
     {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
   ]},
-  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresore 5 bis 7, ZA: 8 und 9). of = so viele Tresore braucht es für die Prüfung; za = für die Prüfung nicht nötig */
+  {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',lp:true,after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresore 5 bis 7, ZA: 8 und 9). of = so viele Tresore braucht es für die Prüfung; za = für die Prüfung nicht nötig */
     {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
     {id:'w-2',t:'Körper erkennen',              nb:true,lk:LK.kr,g:gKoerper},
     {id:'w-1',t:'Ist das ein Würfelnetz?',      nb:true,g:gNetz},
@@ -2533,7 +2537,7 @@ const AREAS=[
     {id:'w-d',t:'ZA: Körper im Drahtwürfel',za:true,nb:true,lk:LK.wd,g:gDraht},
     {id:'w-exb',t:'Abschlussprüfung 4b, 10 Aufgaben',len:10,ex:true,kp:'4b',of:W4B,nb:true,g:exam('werk',W4B)},
   ]},
-  {id:'ganz',n:'Negative Zahlen',kap:'6a',after:true,pre:'MINUS',neg:true,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6a), 21.12.2026: z-6 aus 6c hierher, z-k neu; ZA z-f und z-l */
+  {id:'ganz',n:'Negative Zahlen',kap:'6a',lp:true,after:true,pre:'MINUS',neg:true,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6a), 21.12.2026: z-6 aus 6c hierher, z-k neu; ZA z-f und z-l */
     {id:'z-1', t:'Zahlengerade: −3 − 7',         len:8,lk:LK.z1,g:gZG},
     {id:'z-2', t:'Temperaturen',                 len:8,lk:LK.z2,g:gTemp},
     {id:'z-3', t:'Gegenzahl, vergleichen, ordnen',len:8,lk:LK.z3,g:gGeg},
@@ -2546,7 +2550,7 @@ const AREAS=[
     {id:'z-l', t:'ZA: Die fehlende Zahl',        za:true,len:6,lk:LK.zl,g:gFehlt},
     {id:'z-ex',t:'Abschlussprüfung 6a, 10 Aufgaben',len:10,ex:true,of:Z6A,g:()=>Math.random()<.25?gVZ():exam('ganz',Z6A)()}, /* Terme ausrechnen kommt öfter vor */
   ]},
-  {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',after:true,pre:'KOORD',len:6,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6b), 21.12.2026: neu k-b, k-m, ZA k-w und k-n */
+  {id:'koord',n:'Überwachungsraum: Koordinaten',kap:'6b',lp:true,after:true,pre:'KOORD',len:6,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6b), 21.12.2026: neu k-b, k-m, ZA k-w und k-n */
     {id:'k-b', t:'Begriffe im Koordinatensystem', lk:LK.kb,g:gBeg},
     {id:'k-1', t:'Sensoren ablesen: A(3 | −2)',  lk:LK.ko1,g:gKA},
     {id:'k-2', t:'Sensoren setzen',              lk:LK.ko2,g:gKE},
@@ -2560,7 +2564,7 @@ const AREAS=[
     {id:'k-n', t:'ZA: Andere Massstäbe',         za:true,lk:LK.kn,g:gMstZ},
     {id:'k-ex',t:'Abschlussprüfung 6b, 10 Aufgaben',len:10,ex:true,of:K6B,g:exam('koord',K6B)},
   ]},
-  {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',after:true,pre:'PLUSMINUS',neg:true,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6c), 21.12.2026: neu z-p, z-s, z-d, z-v, ZA z-x und z-t */
+  {id:'ganzc',n:'Ganze Zahlen: Grundoperationen',kap:'6c',lp:true,after:true,pre:'PLUSMINUS',neg:true,levels:[ /* Reihenfolge wie im Unterricht (Lernplan 6c), 21.12.2026: neu z-p, z-s, z-d, z-v, ZA z-x und z-t */
     {id:'z-p', t:'Mehrere Plus und Minus',       len:8,lk:LK.zcp,g:gPM},
     {id:'z-s', t:'Saldo-Spiel: nehmen und geben', len:8,lk:LK.zcs,g:gSaldo},
     {id:'z-8', t:'Mal: −6 · 7',                  len:8,lk:LK.zcm,g:gMal},
@@ -2572,14 +2576,14 @@ const AREAS=[
     {id:'z-t', t:'ZA: Terme vergleichen',        za:true,len:6,lk:LK.zct,g:gVT},
     {id:'z-exc',t:'Abschlussprüfung 6c, 10 Aufgaben',len:10,ex:true,of:Z6C,g:()=>Math.random()<.25?gRF():exam('ganzc',Z6C)()}, /* Reihenfolge kommt öfter vor */
   ]},
-  {id:'rech',n:'Rechtecke: Fläche und Umfang',kap:'7a',after:true,pre:'RECHTECK',len:7,levels:[
+  {id:'rech',n:'Rechtecke: Fläche und Umfang',kap:'7a',lp:true,after:true,pre:'RECHTECK',len:7,levels:[
     {id:'r-1', t:'Fläche und Umfang',            lk:LK.r1,g:gR1},
     {id:'r-2', t:'Fehlende Seite',               lk:LK.r2,g:gR2},
     {id:'r-3', t:'Quadrat: Seite aus der Fläche', lk:LK.r3,g:gR3},
     {id:'r-4', t:'Zusammengesetzte Figuren',     za:true,lk:LK.r4,g:gR4}, /* Wahl (Niveauwechsel): für die Prüfung nicht nötig */
     {id:'r-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:['r-1','r-2','r-3'],g:exam('rech',['r-1','r-2','r-3'])},
   ]},
-  {id:'vier',n:'Vierecke und Parallelogramme',kap:'7b',after:true,pre:'VIERECK',len:7,levels:[
+  {id:'vier',n:'Vierecke und Parallelogramme',kap:'7b',lp:true,after:true,pre:'VIERECK',len:7,levels:[
     {id:'q-1', t:'Beschriften: a, b, c, d, α, β …',lk:LK.q1,g:gV1},
     {id:'q-2', t:'Vierecke erkennen',            lk:LK.q2,g:gV2},
     {id:'q-3', t:'Winkel im Viereck',            lk:LK.q3,g:gV3},
@@ -2589,7 +2593,7 @@ const AREAS=[
     {id:'q-5', t:'Fehlende Grösse',              lk:LK.q5,g:gV5},
     {id:'q-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vier')},
   ]},
-  {id:'drei',n:'Dreiecke',kap:'7b',after:true,pre:'DREIECK',len:7,levels:[
+  {id:'drei',n:'Dreiecke',kap:'7b',lp:true,after:true,pre:'DREIECK',len:7,levels:[
     {id:'d-1', t:'Beschriften: a, b, c, Höhen',  lk:LK.d1,g:gD1},
     {id:'d-2', t:'Dreiecke benennen',            lk:LK.d2,g:gD2},
     {id:'d-3', t:'Winkel im Dreieck',            lk:LK.d3,g:gD3},
@@ -2891,6 +2895,10 @@ function home(tab){if(tab)TAB=tab;show('s-home');applyLight(prof().eq);renderTop
   for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!=='p-'+TAB;
   ({map:renderMap,goals:renderGoals,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
 
+/* Zum Stockwerk a (Index): zeigt sein Gebäude, springt dorthin und lässt es kurz aufleuchten. Bewusst kein Knopf direkt zum nächsten Tresor, damit der Lernplan führt. */
+function goFloor(a){const b=bOf(a);if(b>=0)BLD=b;home('map');const el=$('fl-'+AREAS[a].id);if(!el)return;
+  scrollTo(0,el.getBoundingClientRect().top+scrollY-14);el.classList.add('hier');setTimeout(()=>el.classList.remove('hier'),1800)}
+
 function renderProfiles(){
   $('plist').innerHTML=DB.profiles.map(p=>`<div class="pcard"><button class="pick" data-act="pick" data-v="${esc(p.id)}">${avatar(p)}<span><b>${esc(p.name)}</b><small>${titleOf(p)} · ${starCount(p)} Sterne</small></span></button><button class="x" data-act="del" data-v="${esc(p.id)}" aria-label="Profil ${esc(p.name)} löschen">×</button></div>`).join('')||'<p class="mut">Noch keine Profile. Leg unten dein eigenes an.</p>';
   const last=DB.profiles.find(p=>p.id===DB.cur)||DB.profiles[0];applyLight(last?.eq);
@@ -2906,9 +2914,8 @@ const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3
 /* Einstufung als erste Kachel im 1×1 */
 const placeTile=(P,des)=>`<div class="tw"><button class="tile${P.placed?'':' cur'}" data-act="place"><span class="mini${P.placed?' ok':''}" style="--b:${des}"></span><small>Zum Start</small><b>Einstufung</b><small class="mut">${P.placed?'Erledigt':'20 kurze Aufgaben, danach sind alle Tresore offen'}</small></button>${P.placed?'':'<i class="nxt">Als Nächstes</i>'}</div>`;
 function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.daily.n:0,des=item('d',P.eq.d).b;
-  const allDone=openLevels(P).every(L=>P.stars[L.id]);
   const toPlace=!P.placed&&!(P.last&&AREAS[cur.a].id===P.last&&!P.stars[cur.id]); /* wer schon in einem anderen Stockwerk arbeitet, macht dort weiter */
-  let h=`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div>${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="level" data-v="${cur.id}">${allDone?'Prüfung wiederholen':`Weiter: ${lvN(cur)}, ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}`}</button>`}</div>`;
+  let h=`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div>${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
@@ -2922,9 +2929,9 @@ function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.d
     let body;
     if(!A.levels.length)body=`<p class="mut">${open?'Freigeschaltet. ':''}Dieses Stockwerk kommt in der 2. Sek dazu.</p>`;
     else if(!open)body=`<p class="mut">Gesperrt. ${A.extra?`Freiwilliges Modul. ${!A.with?'Es öffnet sich mit dem Code deiner Lehrperson.':AREAS[ai(A.with)].extra?`Öffnet sich zusammen mit «${esc(AREAS[ai(A.with)].n)}».`:AREAS[ai(A.with)].fol?`Öffnet sich mit einem späteren Auftrag der ${BUILDS[bOf(A.with)].n}.`:`Öffnet sich, sobald du «${esc(AREAS[ai(A.with)].n)}» (${fullFloor(A.with)}) erreicht hast.`}${A.pre&&A.with?' Mit dem Code deiner Lehrperson geht es früher.':''}`:A.after?`Öffnet sich, sobald du die Abschlussprüfung bei «${esc(AREAS[prevFloor(a)].n)}» bestanden hast.`+(A.pre?' Deine Lehrperson kann es mit einem Code auch früher öffnen.':''):'Deine Lehrperson schaltet dieses Stockwerk mit einem Code frei.'}</p>${A.extra&&!A.pre?'':'<button class="chip" data-act="code">Code eingeben</button>'}`;
-    else{const nx=!A.extra||n?nextIn(P,a):null;body=`<div class="tiles">${A.seq?placeTile(P,des):''}${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
+    else{const nx=A.seq?nextIn(P,a):null; /* «Als Nächstes» nur beim 1×1, sonst gilt der Lernplan */body=`<div class="tiles">${A.seq?placeTile(P,des):''}${A.levels.map(L=>{const un=unlocked(P,L),s=P.stars[L.id]||0;
       return `<div class="tw"><button class="tile${L===nx?' cur':''}" data-act="level" data-v="${L.id}" ${un?'':'disabled'}><span class="mini${s?' ok':''}" style="${P.looks[L.id]?`--b:${item('d',P.looks[L.id].d).b};--lc:${lightOf(P.looks[L.id])}`:`--b:${des}`}">${un?'':ic('lock')}</span><small>${lvN(L)}</small><b>${esc(L.t)}</b>${PREV&&GOALOF[L.id]?`<small class="mut">Lernziel ${GOALOF[L.id].join(', ')}</small>`:''}${un||!L.ex||A.seq&&!P.placed?starsHtml(s):`<small class="mut">Zuerst ${L.of?`Tresor ${LV[L.of[0]].nr} bis ${LV[L.of[L.of.length-1]].nr}`:'alle Tresore'} knacken</small>`}</button>${L===nx?'<i class="nxt">Als Nächstes</i>':''}${un&&L.lk?`<button class="lkt" data-act="lkcard" data-v="${L.id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</div>`}).join('')}</div>`}
-    return pre+`<section class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
+    return pre+`<section id="fl-${A.id}" class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
 
@@ -3056,15 +3063,16 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     const need=Math.ceil(rd.n*.7);
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
     info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Erfahrung pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
-    const nx=nextIn(P,L.a,L.i),nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
+    const nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
     if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die ':''}${lvN(nw)}.`;
-    info.btns.push(['Nochmal','again',null,'alt']);if(nx&&nx!==L)info.btns.push([`Weiter zu ${lvN(nx)}`,'level',nx.id]);if(GFROM)info.btns.push(['Zu den Lernzielen','tab','goals','alt']);else info.btns.push(['Zum Gebäude','map',null,'alt'])}
+    info.plan=s>0&&!!AREAS[L.a].lp;
+    info.btns.push(['Nochmal','again',null,'alt']);info.btns.push(GFROM?['Zu den Lernzielen','tab','goals']:['Zurück zum Stockwerk','floor',AREAS[L.a].id])}
   else if(rd.mode==='place'){const pass=PLACE.findIndex((g,gi)=>rd.fails.includes(gi)||!rd.qs.some(q=>q.grp===gi)),c=pass<0?PLACE.length:pass;
     PLACE.slice(0,c).flatMap(G=>G.ids).forEach(id=>{if(!P.stars[id])P.stars[id]=1});P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
     const st=nextIn(P,0)||curLevel();
     info.title='Einstufung abgeschlossen';
     info.sub=`${rd.ok} von ${rd.res.filter(Boolean).length} richtig. `+(c?`Die ersten ${AREAS[0].levels.findIndex(L=>!P.stars[L.id])} Tresore haben schon 1 Stern; du kannst sie jederzeit verbessern. Jetzt sind alle Tresore offen. Für dich passt am besten Tresor ${st.i+1}: ${st.t}.`:'Jetzt sind alle Tresore offen. Beginne am besten bei Tresor 1.');
-    info.btns.push([`Los: Tresor ${st.i+1}`,'level',st.id]);info.btns.push(['Zum Gebäude','map',null,'alt'])}
+    info.btns.push(['Zurück zum Stockwerk','floor',AREAS[0].id])}
   else if(rd.mode==='blitz'){const best=rd.ok>P.blitz;P.blitz=Math.max(P.blitz,rd.ok);P.rounds++;
     info.title=best?'Neuer Rekord!':'Zeit abgelaufen!';info.sub=`${rd.ok} richtige Antworten in 60 Sekunden.`+(best?'':` Dein Rekord: ${P.blitz}.`);info.cheer=best&&rd.ok>0;
     info.btns.push(['Nochmal','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
@@ -3082,7 +3090,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
   BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)&&bAreas(b).some(a=>AREAS[a].levels.length)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
   stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
-  show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;
+  show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;$('rplan').hidden=!info.plan;
   $('rsafe').innerHTML=safeSvg(P.eq.d,false,info.stars??(info.open||info.cheer?2:0));
   if(info.open||info.cheer)setTimeout(()=>$('rsafe').firstChild?.classList.add('open'),60);
   $('rstars').innerHTML=info.stars==null?'':[1,2,3].map(i=>`<span class="${i<=info.stars?'on':''}" style="--d:${.9+i*.25}s">${ic('star')}</span>`).join('');
@@ -3309,7 +3317,7 @@ function renderGoals(){const P=prof();let more=false,any=false;
     const todo=ids.filter(id=>unlocked(P,LV[id])&&(P.stars[id]||0)<3).sort((a,b)=>Math.max(1,P.stars[a]||0)-Math.max(1,P.stars[b]||0))[0]; /* zuerst «Noch üben», dann «Schon gut», sonst der Reihe nach */
     const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, ${lvN(L)}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
     h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
-      ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Als Nächstes':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
+      ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Noch nicht gespielt':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
       ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist oder einen Code deiner Lehrperson eingibst.</span></div>`:''}
       <div class="glist">${rows.map(({z,nr,l})=>`<div class="goal gm" style="--gc:${l<0?'var(--line)':GLV[l][1]}"><div><p>${esc(z[1])}</p>${GNOT[nr]?`<p class="mut gnote">Nicht im Spiel: ${esc(GNOT[nr])}.</p>`:''}<div class="ovt">${z[2].map(chip).join('')}</div></div><span class="gst">${l<0?'':GLV[l][0]}</span></div>`).join('')}</div></details>`}
   if(more)h+=`<div class="gnext"><span class="mut">${any?'Weitere Lernziele':'Deine Lernziele'} erscheinen hier, sobald die Tresore dazu offen sind. Mit dem Code deiner Lehrperson geht es früher.</span><button class="chip" data-act="code">Code eingeben</button></div>`;
@@ -3402,9 +3410,10 @@ const ACT={
   gopen:v=>document.querySelectorAll('[data-gk]').forEach(d=>{d.open=v==='1'}),
   learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
   learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
-  learnback:()=>{if(LEARN.play){show('s-play');return}home(GFROM?'goals':'map')},
+  learnback:()=>{if(LEARN.play){show('s-play');return}GFROM?home('goals'):goFloor(LV[LEARN.id].a)},
   tab:v=>home(v),
   map:()=>home('map'),
+  floor:v=>goFloor(ai(v)),
   bld:v=>{BLD=+v;home('map')},
   seenb:v=>{const P=prof();if(!P.seenB.includes(v))P.seenB.push(v);save();renderMap()},
   level:v=>{GFROM=false;if(LV[v])startRound('lvl',v)},
@@ -3416,7 +3425,7 @@ const ACT={
   fix:()=>startRound('fix'),
   again:()=>LAST&&startRound(LAST.mode,LAST.id),
   key:v=>key(v),
-  quit:()=>dlg({t:'Runde abbrechen? Sie zählt dann nicht.',yes:'Abbrechen',no:'Weiterspielen',danger:true,fn:()=>{clearInterval(timerI);RD=null;home()}}),
+  quit:()=>dlg({t:'Runde abbrechen? Sie zählt dann nicht.',yes:'Abbrechen',no:'Weiterspielen',danger:true,fn:()=>{const L=RD&&RD.mode==='lvl'&&!GFROM?LV[RD.id]:null;clearInterval(timerI);RD=null;L?goFloor(L.a):home()}}),
   buy:v=>buy(v),
   ava:v=>setAva(v),
   code:()=>dlg({t:'Code eingeben, den du von deiner Lehrperson bekommen hast:',input:'z.B. TERM-7K2X',yes:'Freischalten',fn:v=>redeem(v)}),
