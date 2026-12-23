@@ -1447,12 +1447,12 @@ const dg=x=>`${x}°`;
 /* 7a Rechtecke */
 function gR1(){const sq=Math.random()<.3,u=pick(['cm','m']);let a,b;if(sq){a=b=R(3,12)}else{const[x,y]=fact(CORE,CORE);a=Math.max(x,y);b=Math.min(x,y);if(a===b)return gR1()}
   const img=figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:sq?[{i:0,t:`${a} ${u}`}]:[{i:0,t:`${a} ${u}`},{i:1,t:`${b} ${u}`}]}),nm=sq?'Quadrats':'Rechtecks';
-  if(Math.random()<.5)return S(`Wie gross ist die Fläche A dieses ${nm} (in ${u}²)?`,a*b,a<=10?fk(a,b):[],sq?`A = s · s = ${a} · ${a} = <b>${a*a} ${u}²</b>`:`A = a · b = ${a} · ${b} = <b>${a*b} ${u}²</b>`,img);
+  if(Math.random()<.5)return S(`Wie gross ist die Fläche A dieses ${nm} (in ${u}²)?`,a*b,a<=10?fk(a,b):[],sq?`A = s · s = ${a} · ${a} = <b>${a*a} ${u}²</b>`:`Grundlinie mal Höhe: A = g · h = ${a} · ${b} = <b>${a*b} ${u}²</b>`,img);
   return S(`Wie gross ist der Umfang u dieses ${nm} (in ${u})?`,2*a+2*b,[],sq?UNA('u','4 · s',`4 · ${a}`,`${4*a} ${u}`):UNA('u','2 · a + 2 · b',`2 · ${a} + 2 · ${b}`,`${2*a} + ${2*b}`,`${2*a+2*b} ${u}`),img)}
 function gR2(){const[x,y]=fact(CORE,CORE),a=Math.max(x,y),b=Math.min(x,y);if(a===b)return gR2();const u=pick(['cm','m']);
-  const img=figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:[{i:0,t:`${a} ${u}`},{i:1,t:'?',hl:true}]});
-  if(Math.random()<.55)return S(`Das Rechteck hat die Fläche A = ${a*b} ${u}². Wie lang ist die Seite b (in ${u})?`,b,fk(a,b),`A = a · b, also b = A : a = ${a*b} : ${a} = <b>${b} ${u}</b>`,img);
-  const U=2*a+2*b;return S(`Das Rechteck hat den Umfang u = ${U} ${u}. Wie lang ist die Seite b (in ${u})?`,b,[],`Der halbe Umfang ist a + b. Davon ziehst du a ab.${UNA('b',`${U} : 2 − ${a}`,`${U/2} − ${a}`,`${b} ${u}`)}`,img)}
+  const img=(p,q)=>figSvg({P:[[0,0],[a,0],[a,b],[0,b]],side:[{i:0,t:`${p} = ${a} ${u}`},{i:1,t:`${q} = ?`,hl:true}]}); /* Fläche mit g und h (wie Parallelogramm und Dreieck), Umfang mit den Seiten a und b */
+  if(Math.random()<.55)return S(`Das Rechteck hat die Fläche A = ${a*b} ${u}². Wie gross ist die Höhe h (in ${u})?`,b,fk(a,b),`A = g · h, also h = A : g = ${a*b} : ${a} = <b>${b} ${u}</b>`,img('g','h'));
+  const U=2*a+2*b;return S(`Das Rechteck hat den Umfang u = ${U} ${u}. Wie lang ist die Seite b (in ${u})?`,b,[],`Der halbe Umfang ist a + b. Davon ziehst du a ab.${UNA('b',`${U} : 2 − ${a}`,`${U/2} − ${a}`,`${b} ${u}`)}`,img('a','b'))}
 function gR3(){const s=R(2,15),u=pick(['cm','m']),t=R(0,4),img=figSvg({P:[[0,0],[s,0],[s,s],[0,s]],side:[{i:0,t:'?',hl:true}]});
   if(t<=2)return S(`Ein Quadrat hat die Fläche ${s*s} ${u}². Wie lang ist eine Seite (in ${u})?`,s,s<=10?fk(s,s):[],`Gesucht ist die Zahl, die mit sich selbst multipliziert ${s*s} ergibt: ${s} · ${s} = ${s*s}. Die Seite ist <b>${s} ${u}</b> lang.`,img);
   if(t===3)return S(`Ein Quadrat hat den Umfang ${4*s} ${u}. Wie lang ist eine Seite (in ${u})?`,s,s<=10?fk(4,s):[],`Ein Quadrat hat 4 gleich lange Seiten: ${4*s} : 4 = <b>${s} ${u}</b>`,img);
@@ -2250,13 +2250,17 @@ const LK={
     <p class="mut"><b>Tipp:</b> «doppelt so viel» heisst 2x, «3 mehr» heisst x + 3.</p>`,
   r1:`<h2>Rechteck: Fläche und Umfang</h2>
     <p>Die <b>Fläche A</b> sagt, wie viel Platz die Figur bedeckt (in cm², m²). Der <b>Umfang u</b> ist der Weg einmal rundherum (in cm, m).</p>
-    <div class="lex"><b>Rechteck:</b> A = a · b &nbsp;und&nbsp; u = 2 · a + 2 · b<br><b>Quadrat:</b> A = s · s &nbsp;und&nbsp; u = 4 · s</div>
-    <div class="lex"><b>Beispiel: Rechteck 7 cm lang, 4 cm breit</b><br>A = 7 · 4 = <b>28 cm²</b><br>u = 2 · 7 + 2 · 4<br>u = 14 + 8<br>u = <b>22 cm</b></div>
+    <h3>Fläche: Grundlinie mal Höhe</h3>
+    <div class="lfig">${figSvg({P:[[0,0],[7,0],[7,4],[0,4]],side:[{i:0,t:'Grundlinie g = 7 cm'},{i:1,t:'h = 4 cm'}]})}</div>
+    <p><b>A = g · h</b>. Beim Rechteck ist die Höhe h gleich lang wie die andere Seite. Beim Quadrat sind Grundlinie und Höhe gleich lang: <b>A = s · s</b>.</p>
+    <h3>Umfang: alle Seiten zusammen</h3>
+    <p>Rechteck mit den Seiten a und b: <b>u = 2 · a + 2 · b</b><br>Quadrat mit der Seite s: <b>u = 4 · s</b></p>
+    <div class="lex"><b>Beispiel: das Rechteck im Bild</b><br>A = 7 · 4 = <b>28 cm²</b><br>u = 2 · 7 + 2 · 4<br>u = 14 + 8<br>u = <b>22 cm</b></div>
     <p class="mut"><b>Tipp:</b> Fläche hat immer ein ² bei der Einheit, Umfang nicht.</p>`,
   r2:`<h2>Fehlende Seite im Rechteck</h2>
-    <h3>Fläche ist gegeben</h3><p>A = a · b, also <b>b = A : a</b>. Das ist das 1×1 rückwärts.</p>
-    <div class="lex"><b>Beispiel: A = 24 cm², a = 6 cm</b><br>b = 24 : 6 = <b>4 cm</b> (denn 6 · 4 = 24)</div>
-    <h3>Umfang ist gegeben</h3><ol><li>Halbiere den Umfang: Das ist a + b.</li><li>Zieh die bekannte Seite ab.</li></ol>
+    <h3>Fläche ist gegeben</h3><p>A = g · h, also <b>h = A : g</b>. Das ist das 1×1 rückwärts.</p>
+    <div class="lex"><b>Beispiel: A = 24 cm², g = 6 cm</b><br>h = 24 : 6 = <b>4 cm</b> (denn 6 · 4 = 24)</div>
+    <h3>Umfang ist gegeben</h3><p>Beim Umfang geht es um die Seiten a und b.</p><ol><li>Halbiere den Umfang: Das ist a + b.</li><li>Zieh die bekannte Seite ab.</li></ol>
     <div class="lex"><b>Beispiel: u = 20 cm, a = 6 cm</b><br>b = 20 : 2 − 6<br>b = 10 − 6<br>b = <b>4 cm</b></div>`,
   r3:`<h2>Quadrat: Seite finden</h2>
     <p>Beim Quadrat sind alle 4 Seiten gleich lang.</p>
