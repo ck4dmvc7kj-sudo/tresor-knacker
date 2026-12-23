@@ -1117,6 +1117,11 @@ function codeQ(lists){const L=pick(lists);let i,j;do{i=R(0,L.length-1);j=R(0,L.l
   const alt=d>1?n/d:n>=3?n-1:n+1,alt2=d>1?n+d:n+2,opts=[codeTxt(n,!left),codeTxt(alt,left),codeTxt(alt,!left),codeTxt(alt2,left)];
   return C(`Welcher Code passt zur Umrechnung ${u1} → ${u2}?`,codeTxt(n,left),opts,codeWhy(u1,u2,n,left))}
 const gCode=()=>codeQ([CU.len,CU.len,CU.gew,CU.hohl]), gCode2=()=>codeQ([CU.fl,CU.vol]);
+/* Nur das Komma verschieben, der Code ist gegeben (seit 23.12.2026 wieder drin) */
+function gKomma(){const n=R(1,4),left=Math.random()<.5;let x;
+  do x=pick([R(2,99),R(2,99),R(100,999),R(11,99)/10,R(101,999)/100,R(11,999)/10]);while(left&&x/10**n<1e-6||!left&&x*10**n>=1e5);
+  const r=+(left?x/10**n:x*10**n).toFixed(8);
+  return{...D(`Verschiebe das Komma mit dem Code (${codeTxt(n,left)}): ${nf(x)} = □`,r,[],`${shiftWhy(x,n,left)} Ergebnis: <b>${nf(r)}</b>`),s:true}}
 
 function gZeit(){const t=pick([0,0,1,1,2,2,4,4,5,5,3]); /* Dezimalstunden (t 3) nur selten: im Kopf sehr schwierig */
   if(t===0){const h=R(2,9);return Q(`${h} h = □ min`,h*60,fk(h,6),`1 h = 60 min. ${h} · 60 = <b>${h*60} min</b>`)}
@@ -1882,6 +1887,13 @@ function findQ(){if(Math.random()<.5){let T,B,z;do{z=[R(-1,1),R(-1,1)];T=triG();
   const base={plain:true,poly:T,poly2:B};return C('Das grüne Dreieck ist das Spiegelbild. Welche Linie ist die Spiegelachse?',a,L,`Die Achse liegt genau in der Mitte zwischen jedem Punkt und seinem Bildpunkt und steht senkrecht auf der Verbindung. Das ist <b>${a}</b>.${gridSvg({...base,ln:axL([t,m]),seg:[T[0],B[0]],seg2:[T[1],B[1]]})}`,true,gridSvg({...base,lns:ord.map((x,i)=>[axL(x),L[i]])}))}
 
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
+/* Einheiten-Streifen: ein Kästchen = eine Stelle, grosse Einheit links. So zeigt der Weg im Streifen gleich die Richtung des Kommas.
+   von/bis (optional) = Einheiten, zwischen denen die Sprünge gezeichnet werden */
+const USTR={len:['km','','','m','dm','cm','mm'],gew:['t','','','kg','','','g','','','mg'],hohl:['hl','','l','dl','cl','ml']};
+function unitSvg(k,von,bis){const L=USTR[k],w=Math.min(46,334/L.length),W=L.length*w+6,i=L.indexOf(von),j=L.indexOf(bis),y=von?48:4,cx=n=>3+(n+.5)*w,d=j<i?-1:1,c='#d9a441';let a='';
+  if(von){for(let n=i;n!==j;n+=d){const x1=cx(n)+d*4,x2=cx(n+d)-d*4;a+=`<path d="M${x1} ${y-5}Q${(x1+x2)/2} ${y-28} ${x2} ${y-7}" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M${x2+d*2} ${y-3}l${-d*8} ${-3}l${d*5} ${-5}Z" fill="${c}"/>`}
+    a+=`<text x="${(cx(i)+cx(j))/2}" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${codeTxt(Math.abs(i-j),d<0)}</text>`}
+  return `<svg viewBox="0 0 ${W} ${y+38}" style="max-width:${Math.round(W*1.25)}px" role="img" aria-label="${von?`Von ${von} bis ${bis}: Code ${codeTxt(Math.abs(i-j),d<0)}`:'Einheiten: '+L.filter(Boolean).join(', ')}">${L.map((u,n)=>`<rect x="${3+n*w}" y="${y}" width="${w}" height="34" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.45:u?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${u?`<text x="${cx(n)}" y="${y+23}" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">${u}</text>`:''}`).join('')}${a}</svg>`}
 const LK={
   z1:`<h2>Rechnen an der Zahlengeraden</h2>
     <p>Die Zahlengerade geht links von der Null weiter. Dort stehen die <b>negativen Zahlen</b>, rechts die positiven.</p>
@@ -2108,6 +2120,43 @@ const LK={
     <h3>So gehst du vor</h3><ol><li>Teile durch die kleinste Primzahl, die aufgeht (zuerst 2, dann 3, 5, 7 …).</li><li>Mach mit dem Ergebnis weiter, bis 1 übrig bleibt.</li><li>Alle Zahlen, durch die du geteilt hast, sind die Primfaktoren.</li></ol>
     <div class="lex"><b>Beispiel: 60</b><br>60 : 2 = 30<br>30 : 2 = 15<br>15 : 3 = 5<br>5 : 5 = 1<br>Also <b>60 = 2 · 2 · 3 · 5</b>. Probe: 2 · 2 · 3 · 5 = 60.</div>
     <p class="mut"><b>Tipp:</b> Teilbarkeitsregeln helfen: gerade Zahl → durch 2; Quersumme durch 3 teilbar → durch 3; Endziffer 0 oder 5 → durch 5.</p>`,
+  gkc:`<h2>Den Code bilden</h2>
+    <p>Der Code sagt dir, wie du beim Umrechnen das <b>Komma verschiebst</b>. Der <b>Pfeil</b> ist die Richtung, die <b>Zahl</b> sagt, um wie viele Stellen.</p>
+    <h3>So gehst du vor</h3><ol><li>Suche beide Einheiten im Streifen. Ein Kästchen ist eine Stelle.</li><li>Zähle die <b>Sprünge</b> von der ersten zur zweiten Einheit. Die leeren Kästchen zählen mit.</li><li>Gehst du im Streifen nach links, zeigt der Pfeil nach links. Gehst du nach rechts, zeigt er nach rechts.</li></ol>
+    <div class="lex"><b>Beispiel: mm → m</b><br>3 Sprünge nach links: Code <b>← 3</b><div class="lfig">${unitSvg('len','mm','m')}</div></div>
+    <div class="lex"><b>Beispiel: l → cl</b><br>2 Sprünge nach rechts: Code <b>2 →</b><div class="lfig">${unitSvg('hohl','l','cl')}</div></div>
+    <h3>Kontrolle</h3>
+    <p>Einheit wird <b>grösser</b>, Zahl wird <b>kleiner</b>: <b>←</b><br>Einheit wird <b>kleiner</b>, Zahl wird <b>grösser</b>: <b>→</b></p>
+    <p class="mut"><b>Tipp:</b> Denk an 1 m = 100 cm. Der Zentimeter ist die kleinere Einheit, darum braucht es mehr davon.</p>`,
+  gkk:`<h2>Komma verschieben</h2>
+    <p>Der Code ist schon gegeben. Du musst nur noch das Komma verschieben.</p>
+    <h3>So gehst du vor</h3><ol><li>Suche das <b>Komma</b>. Siehst du keines, steht es unsichtbar <b>ganz hinten</b>.</li><li>Schau den Code an: Der <b>Pfeil</b> zeigt die Richtung, die <b>Zahl</b> sagt, wie viele Stellen.</li><li>Fehlen Stellen, fülle mit <b>Nullen</b> auf: bei ← vorne, bei → hinten.</li><li>Verschiebe das Komma Stelle für Stelle.</li></ol>
+    <div class="lex"><b>Beispiel: 8 mit Code ← 2</b><br>Komma suchen: 8.<br>Nullen vorne auffüllen: 008.<br>1 Stelle nach links: 00.8<br>2 Stellen nach links: <b>0.08</b></div>
+    <div class="lex"><b>Beispiel: 4.7 mit Code 3 →</b><br>Nullen hinten auffüllen: 4.700<br>1 Stelle nach rechts: 47.00<br>2 Stellen nach rechts: 470.0<br>3 Stellen nach rechts: <b>4700</b></div>
+    <p class="mut"><b>Kontrolle:</b> Bei ← wird die Zahl kleiner, bei → wird sie grösser.</p>`,
+  gkl:`<h2>Längen umrechnen</h2>
+    <p>Zuerst bildest du den Code, dann verschiebst du das Komma.</p>
+    <div class="lfig">${unitSvg('len')}</div>
+    <h3>So gehst du vor</h3><ol><li>Bilde den <b>Code</b> und schreibe ihn auf.</li><li>Suche das <b>Komma</b>. Siehst du keines, steht es unsichtbar <b>ganz hinten</b>.</li><li>Fülle mit <b>Nullen</b> auf, wenn Stellen fehlen.</li><li>Verschiebe das Komma.</li></ol>
+    <div class="lex"><b>Beispiel: 52 mm = □ m</b><br>Code: <b>← 3</b><br>Komma suchen: 52.<br>Nullen vorne auffüllen: 0052.<br>3 Stellen nach links: <b>0.052 m</b></div>
+    <div class="lex"><b>Beispiel: 3.6 km = □ m</b><br>Code: <b>3 →</b><br>Nullen hinten auffüllen: 3.600<br>3 Stellen nach rechts: <b>3600 m</b></div>
+    <p class="mut"><b>Kontrolle:</b> Ist die Einheit grösser geworden? Dann muss die Zahl kleiner sein.</p>`,
+  gkg:`<h2>Gewichte umrechnen</h2>
+    <p>Bei den Gewichten sind es von einer Einheit zur nächsten immer <b>3 Stellen</b>.</p>
+    <div class="lfig">${unitSvg('gew')}</div>
+    <div class="lex">1 t = 1000 kg<br>1 kg = 1000 g<br>1 g = 1000 mg</div>
+    <h3>So gehst du vor</h3><ol><li>Bilde den <b>Code</b> und schreibe ihn auf.</li><li>Suche das <b>Komma</b> und fülle mit Nullen auf.</li><li>Verschiebe das Komma.</li></ol>
+    <div class="lex"><b>Beispiel: 640 g = □ kg</b><br>Code: <b>← 3</b><br>Komma suchen: 640.<br>Null vorne auffüllen: 0640.<br>3 Stellen nach links: <b>0.640 kg</b>, also 0.64 kg</div>
+    <div class="lex"><b>Beispiel: 0.07 t = □ kg</b><br>Code: <b>3 →</b><br>Null hinten auffüllen: 0.070<br>3 Stellen nach rechts: <b>70 kg</b></div>
+    <p class="mut"><b>Tipp:</b> Nullen ganz hinten nach dem Komma kannst du weglassen: 0.640 = 0.64.</p>`,
+  gkh:`<h2>Hohlmasse umrechnen</h2>
+    <p>Mit Hohlmassen gibst du an, wie viel Flüssigkeit in ein Gefäss passt.</p>
+    <div class="lfig">${unitSvg('hohl')}</div>
+    <div class="lex">1 hl = 100 l<br>1 l = 10 dl = 100 cl = 1000 ml</div>
+    <h3>So gehst du vor</h3><ol><li>Bilde den <b>Code</b> und schreibe ihn auf. Achtung: Von hl bis l sind es <b>2 Stellen</b>.</li><li>Suche das <b>Komma</b> und fülle mit Nullen auf.</li><li>Verschiebe das Komma.</li></ol>
+    <div class="lex"><b>Beispiel: 45 cl = □ l</b><br>Code: <b>← 2</b><br>Komma suchen: 45.<br>Null vorne auffüllen: 045.<br>2 Stellen nach links: <b>0.45 l</b></div>
+    <div class="lex"><b>Beispiel: 2.5 dl = □ ml</b><br>Code: <b>2 →</b><br>Null hinten auffüllen: 2.50<br>2 Stellen nach rechts: <b>250 ml</b></div>
+    <p class="mut"><b>Tipp:</b> Denk an eine Flasche mit 1.5 l. Das sind 15 dl oder 1500 ml.</p>`,
   pz1:`<h2>Was heisst Prozent?</h2>
     <p><b>Prozent</b> heisst «von Hundert». 30 % heisst: 30 von 100. <b>100 % ist das Ganze.</b></p>
     <h3>Drei Prozente, die du kennen musst</h3><ol><li><b>50 %</b> ist die Hälfte: <b>: 2</b></li><li><b>25 %</b> ist ein Viertel: <b>: 4</b></li><li><b>10 %</b> ist ein Zehntel: <b>: 10</b></li></ol>
@@ -2493,10 +2542,11 @@ const AREAS=[
     {id:'tx-3',t:'Primfaktoren: 60 = 2 · 2 · 3 · □',lk:LK.pf,g:gPF},
   ]},
   {id:'groe',n:'Grössen umrechnen',kap:'3b',after:true,pre:'MASS',len:8,levels:[
-    {id:'m-c1',t:'Code bilden',                 g:gCode},
-    {id:'m-1', t:'Längen: mm, cm, dm, m, km',   g:gLen},
-    {id:'m-2', t:'Gewichte: mg, g, kg, t',      g:gGew},
-    {id:'m-3', t:'Hohlmasse: ml, cl, dl, l, hl',g:gHohl},
+    {id:'m-c1',t:'Code bilden',                 lk:LK.gkc,g:gCode},
+    {id:'m-c2',t:'Komma verschieben',           lk:LK.gkk,g:gKomma},
+    {id:'m-1', t:'Längen: mm, cm, dm, m, km',   lk:LK.gkl,g:gLen},
+    {id:'m-2', t:'Gewichte: mg, g, kg, t',      lk:LK.gkg,g:gGew},
+    {id:'m-3', t:'Hohlmasse: ml, cl, dl, l, hl',lk:LK.gkh,g:gHohl},
     {id:'m-4', t:'Zeit: s, min, h, d',          g:gZeit},
     {id:'m-5', t:'Vorsilben: kilo, milli …',    g:gVors},
     {id:'m-6', t:'Gemischt: 3 m 45 cm',         g:gMix},
@@ -3160,7 +3210,7 @@ const GOALS=[
   {k:'3b',n:'Grössen und Prozente',z:[
     ['u','Ich kann Längen, Inhalte (Hohlmasse) und Gewichte von Gegenständen abschätzen und eine geeignete Masseinheit wählen.',[],'Schätzen an echten Gegenständen.'],
     ['u','Ich kann für wichtige Grössen (mm, cm, dm, m, ml, dl, l, g, kg, t) ein Beispiel nennen.',[],'Beispiele nennen.'],
-    ['s','Ich kann Grössen (Längen, Gewichte, Hohlmasse, Zeiten) umrechnen.',['m-c1','m-1','m-2','m-3','m-4','m-6']],
+    ['s','Ich kann Grössen (Längen, Gewichte, Hohlmasse, Zeiten) umrechnen.',['m-c1','m-c2','m-1','m-2','m-3','m-4','m-6']],
     ['s','Ich kenne die Vorsilben und ihre Bedeutungen.',['m-5']],
     ['s','Ich kann einfache Dreisätze lösen.',['m-7']],
     ['t','Ich kann prozentuale Anteile von Grössen berechnen (mit Brüchen, mit Dezimalbrüchen, mit Dreisatz …).',['pz-1','pz-2'],'Der Weg über Dezimalbrüche und Dreisatz fehlt.'],
