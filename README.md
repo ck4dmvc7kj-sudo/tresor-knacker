@@ -40,6 +40,10 @@ Im Lehrerbereich: Codes, Vorschau (alles offen, nichts wird gespeichert) und die
 
 Dazu: Einstufung als erste Kachel beim 1×1, Sterne, Titel pro Auftrag, Erfahrung und Stufen, eigene Figur (Aussehen gratis wählbar, Kleidung, Kopfbedeckung und Werkzeug mit Goldbarren), Goldbarren für Ausrüstung, Abzeichen, Reiter «1×1» mit Tafel, Wartung und Blitzrunde (60 Sekunden reines 1×1).
 
+## Nora und der eigene Tresor
+
+Beim ersten Öffnen eines Profils stellt sich die Ausbildnerin Nora vor und führt ein kurzes Interview (Freizeit, Stärken, Berufswunsch, Ziele, Mathe). Die Antworten werden im Tresor mit dem eigenen Namen in der Zentrale eingeschlossen. Er geht am Ende der Ausbildung auf (noch nicht gebaut). Damit es dann einen persönlichen Rückblick gibt, zeichnet das Spiel im Hintergrund den Verlauf auf (1×1 pro Monat, Tresore, Lernziele). Alles bleibt im Spielstand auf dem Gerät.
+
 ## Lehrerbereich und Codes
 
 Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag der Firma: Zentrale, Bank, Lagerhaus, Museum und Baubüro. Auf der Karte wählt man das Gebäude oben aus, und die Stockwerke werden in jedem Gebäude ab dem Erdgeschoss gezählt. Öffnet sich ein neues Gebäude, erscheint «Neuer Auftrag». Pro abgeschlossenem Auftrag gibt es einen neuen Titel (Auszubildende/r, Junior-Prüfer/in, Bank-Prüfer/in …); die Erfahrung zählt daneben als Stufe 1–8 und schaltet Ausrüstung frei.

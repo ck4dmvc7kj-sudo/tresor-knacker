@@ -80,6 +80,12 @@ button.chip:hover{color:var(--ink)}
 
 .mission.prev{border-color:#e88c7d}
 #s-learn{max-width:720px}
+.nora{max-width:760px;margin:0 auto}.nora .bild{border:1px solid var(--line);border-radius:16px 16px 0 0;overflow:hidden;background:var(--pan)}.nora .bild svg{display:block;width:100%;height:auto}.nora .bild .safe{overflow:visible}
+.nora .txt{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px}.nora .bild+.txt{border-radius:0 0 14px 14px}.nora .txt p{font-size:19px;margin:0}.nora .txt p+p{margin-top:10px}.nora .wer{color:var(--br);font-family:var(--hd);font-size:16px;margin-bottom:4px}
+.nora .fr{display:flex;gap:16px;align-items:center}.nora .fr .av{width:84px;height:84px}.nora .fr h2{margin:0;font-size:clamp(22px,3.4vw,28px)}.nora textarea,.nora input{margin:14px 0 0}.nora textarea{min-height:110px;resize:vertical}.nora .vs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nora .vs .on{border-color:var(--br);color:var(--ink);background:var(--pan2)}.nora .row{justify-content:space-between}
+.nora dl{margin:0}.nora dl>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.nora dt{color:var(--mut);font-size:15px}.nora dd{margin:0;overflow-wrap:anywhere;grid-column:1}.nora dl button{grid-column:2;grid-row:1/3}
+.nora .zu{text-align:center}.nora .zu .safe{width:min(260px,62vw);display:block;margin:0 auto 16px}.nora .zu .row{justify-content:center;margin-top:16px}
+.dtr{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--pan);border-left:6px solid var(--br);border-radius:14px;padding:12px 18px;margin-bottom:16px}.dtr .safe{width:74px;flex:none}.dtr h3{margin:0}.dtr p{margin:2px 0 0}.dtr>div{flex:1 1 180px}
 .learn{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px;line-height:1.5}
 .learn h2{margin:0 0 8px}.learn h3{margin:16px 0 4px;font-size:17px}.learn ol{margin:4px 0;padding-left:22px}
 .lbod{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;align-items:end;margin:12px 0;text-align:center;font-size:14px}.lbod svg{max-width:120px!important;width:100%;height:auto;display:block;margin:0 auto 4px}
@@ -399,6 +405,8 @@ button.chip:hover{color:var(--ink)}
   </div>
 </section>
 
+<section id="s-nora" class="screen" hidden><div id="nora"></div></section>
+
 <section id="s-learn" class="screen" hidden>
   <div class="pbar"><button class="ghost" data-act="learnback">Zurück</button><b id="ltitle"></b></div>
   <div class="learn" id="lbody"></div>
@@ -471,13 +479,19 @@ const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 let PREV=null; /* Lehrer-Vorschau: eigenes Profil nur im Speicher, alles offen, nichts wird gespeichert */
 const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
+/* Verlauf für den Rückblick am Ende der Ausbildung (die Lernenden sehen ihn vorerst nicht):
+   d = Beginn, old = beim Beginn wurde schon gespielt, e = erste 5 Versuche pro 1×1-Aufgabe («01101»),
+   m = pro Monat: f = 1×1 [richtig, falsch] ohne Wiederholungen und ohne Blitzrunde, b = Stand der 1×1-Tafel (Reihenfolge HKEYS), n = [richtig, alle] bei allen Aufgaben,
+   l = pro Tresor: d zuerst gespielt, n Runden, r erste Runde [richtig, alle], o zuerst geknackt, on in welcher Runde, s3 zuerst 3 Sterne, u = war schon vor dem Verlauf geknackt,
+   g = Lernziel sitzt seit (leer = schon vorher), pl = erste Einstufung */
+const newHist=()=>({d:today(),old:false,e:{},m:{},l:{},g:{},pl:null});
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',hist:newHist(),iv:null,ivd:null,seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;delete n.days;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
   for(const A of AREAS)if(['kong','teil','teilx'].includes(A.id)&&!n.areas.includes(A.id)&&A.levels.some(L=>n.stars[L.id]!=null))n.areas=[...n.areas,A.id]; /* Kapitel 1 und 2c waren früher ohne Code offen: bleiben offen, wenn schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
   if(!p.bz)n.blitz=0; /* Rekorde von früher, als die Blitzrunde noch Aufgaben aus allen Tresoren hatte */
-  n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
+  n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});if(!p.hist)n.hist.old=n.total>0;stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
   return n};
 
@@ -493,6 +507,17 @@ function fact(rows,cols=TEN,swap=true){
   return swap&&Math.random()<.5?[e[1],e[0]]:[e[0],e[1]];
 }
 function rec(keys,ok){const P=prof();for(const k of keys){const f=P.facts[k]||(P.facts[k]={ok:0,bad:0,s:0});if(ok){f.ok++;f.s++;if(f.bad>0&&f.s>=3)f.bad--}else{f.bad++;f.s=0}}}
+const HKEYS=TEN.flatMap(a=>TEN.filter(b=>b>=a).map(b=>fk(a,b)));
+const histM=P=>{const k=today().slice(0,7);return P.hist.m[k]||(P.hist.m[k]={f:{},b:'',n:[0,0]})};
+function histQ(P,keys,ok){const m=histM(P),e=P.hist.e;m.n[1]++;if(ok)m.n[0]++;
+  for(const k of new Set(keys)){const f=m.f[k]||(m.f[k]=[0,0]);f[ok?0:1]++;if((e[k]||'').length<5)e[k]=(e[k]||'')+(ok?1:0)}}
+const histB=P=>{histM(P).b=HKEYS.map(k=>status(P.facts[k])).join('')};
+/* vor dem Eintragen der neuen Sterne aufrufen; s = Sterne dieser Runde */
+function histL(P,L,s,rd){const H=P.hist,h=H.l[L.id]||(H.l[L.id]={d:today(),n:0,r:[rd.ok,rd.n]}),prev=P.stars[L.id]||0;
+  if(!h.n&&prev&&!H.pl?.ids.includes(L.id))h.u=1;h.n++;
+  if(s&&!h.o&&!h.u){h.o=today();h.on=h.n}
+  if(s===3&&!h.s3&&prev<3)h.s3=today()}
+const goalsDone=P=>GOALS.flatMap(G=>G.z.map((z,i)=>[`${G.k}.${i+1}`,z])).filter(([,z])=>z[2].length&&gLevel(P,z)===2).map(([nr])=>nr);
 function status(f){if(!f)return 0;if(f.s>=3)return 3;if(f.s===0&&f.bad)return 1;return 2}
 
 /* ---------- Tipps ---------- */
@@ -2929,7 +2954,7 @@ const toolIcon=eq=>`<span class="av" style="--c:${lightOf(eq)}"><svg viewBox="0 
 /* avatar(Profil, Überschreibungen für eq, fürs Aussehen) */
 const avatar=(p,o={},oa={},bare=false)=>{const eq={...(p?.eq||newProfile('').eq),...o},c=lightOf(eq);
   return `<span class="av fig" style="--c:${c}"><svg viewBox="0 0 64 64" aria-hidden="true">${figSvgA(eq,{...p?.ava,...oa})}${bare?'':`<circle cx="49" cy="49" r="9.5" style="fill:var(--pan);stroke:var(--br)" stroke-width="1.5"/><g transform="translate(42.2 42.2) scale(.57)" fill="${c}" color="${c}">${item('w',eq.w).s}</g>`}</svg></span>`};
-function safeSvg(id,open=false,bars=0){const d=item('d',id);let ticks='';
+function safeSvg(id,open=false,bars=0,name=''){const d=item('d',id);let ticks='';
   for(let i=0;i<40;i++){const a=i*9*Math.PI/180,r1=i%5?30:26;ticks+=`<line x1="${(100+Math.cos(a)*r1).toFixed(1)}" y1="${(102+Math.sin(a)*r1).toFixed(1)}" x2="${(100+Math.cos(a)*34).toFixed(1)}" y2="${(102+Math.sin(a)*34).toFixed(1)}"/>`}
   const gold=Array.from({length:bars},(_,i)=>`<path d="M${44+i*38} 176h32l-6-16h-20Z" fill="#f2c94c" stroke="#9c7417" stroke-width="2"/>`).join('');
   const bolt=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${d.e}"/>`;
@@ -2943,6 +2968,7 @@ ${bolt(40,40)}${bolt(160,40)}${bolt(40,164)}${bolt(160,164)}
 <rect x="8" y="42" width="12" height="28" rx="4" fill="${d.e}"/><rect x="8" y="134" width="12" height="28" rx="4" fill="${d.e}"/>
 <circle cx="100" cy="102" r="44" fill="${d.e}"/><circle cx="100" cy="102" r="37" fill="#14181e"/>
 <g stroke="#c9d1db" stroke-width="2">${ticks}</g>
+${name?`<rect x="48" y="33" width="104" height="21" rx="4" fill="#d9a441" stroke="#8f6620" stroke-width="1.5"/><text x="100" y="48.5" text-anchor="middle" font-size="${Math.min(15,Math.round(1500/name.length)/10)}" font-weight="700" fill="#2b1c03">${esc(name)}</text>`:''}
 <g class="dial"><circle cx="100" cy="102" r="21" fill="${d.b}" stroke="#000" stroke-opacity=".35" stroke-width="3"/><path d="M100 84v-10" stroke="var(--lc)" stroke-width="5" stroke-linecap="round"/><circle cx="100" cy="102" r="5" fill="${d.e}"/></g>
 <rect x="154" y="78" width="12" height="48" rx="6" fill="${d.e}"/><circle cx="160" cy="102" r="3" fill="var(--lc)"/></g></svg>`}
 
@@ -2998,6 +3024,7 @@ function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
   if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
   else if(folNew(P,BLD).length){const F=folNew(P,BLD)[0];h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Folgeauftrag</small><h2>${B.n}: ${F.n}</h2><p>${F.ft}</p><button class="btn" data-act="seenb" data-v="${F.id}">Auftrag annehmen</button></div></div>`}
   else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
+  if(BLD===0)h+=ownSafe(P);
   const nm=BLD===0?newMods(P).map(A=>A.id):[];let wb=false;
   h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a);if(A.fol&&!open)return''; /* Folgeauftrag erst zeigen, wenn er offen ist */const n=A.levels.filter(L=>P.stars[L.id]).length;
     const pre=A.extra&&!wb?(wb=true,`<div class="wbh"><h2>Weiterbildung</h2>${(m=>`<div class="wbs"><span class="chip">${m.d} von ${m.n} abgeschlossen</span>${m.o?`<span class="chip on">${modsTxt(m.o)} offen</span>`:''}${m.l?`<span class="chip">${modsTxt(m.l)} noch gesperrt</span>`:''}</div>`)(modStat(P))}<p class="mut">Freiwillige Module. Ein neues Modul kommt dazu, sobald du im passenden Stockwerk angekommen bist oder einen Code deiner Lehrperson eingibst. Für jedes fertige Modul gibt es ein Zertifikat.</p></div>`):'';
@@ -3009,6 +3036,56 @@ function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
     return pre+`<section id="fl-${A.id}" class="floor${open?'':' shut'}" style="--bc:${B.c}"><div class="fhead"><span class="fl">${floorName(a)}</span><h3>${esc(A.n)}</h3>${kapTag(A)}${nm.includes(A.id)?'<i class="newm">Neu</i>':''}${A.levels.length&&open?`<small>${n} von ${A.levels.length} Tresoren geknackt</small>`:''}</div><div class="fbody">${body}</div></section>`}).join('');
   $('p-map').innerHTML=h;
   if(nm.length){P.seenM.push(...nm);save()}} /* neue Module gelten als gesehen, sobald die Zentrale angezeigt wurde */
+
+/* ---------- Nora: Begrüssung und Interview ----------
+   Neues Profil: 3 Bilder, 7 Fragen, Kontrolle, dann werden die Antworten im eigenen Tresor eingeschlossen (P.iv={d:Datum,a:{id:Text}}).
+   P.ivd = noch nicht fertiges Interview. Der Tresor geht erst am Ende der Ausbildung auf (noch nicht gebaut, siehe CLAUDE.md 4ac). */
+const IVQ=[ /* id nie ändern; v = Vorschläge zum Antippen, m = mehrere möglich, l = langes Feld */
+  {id:'frei', t:'Was machst du gern, wenn du frei hast?',p:'z.B. Fussball, zeichnen, gamen, kochen'},
+  {id:'gut',  t:'Worin bist du gut, auch ausserhalb der Schule?',p:'z.B. zuhören, Sachen reparieren, tanzen'},
+  {id:'beruf',t:'Welcher Beruf interessiert dich?',p:'einer oder mehrere',v:['Weiss ich noch nicht']},
+  {id:'sek',  t:'Was möchtest du in der Sek erreichen?',p:'z.B. gute Noten, eine Lehrstelle, mehr Selbstvertrauen'},
+  {id:'mathe',t:'Wie geht es dir mit Mathe?',p:'ehrlich, in deinen Worten',v:['Ich mag Mathe','Es geht so','Ich habe oft Mühe','Mathe stresst mich']},
+  {id:'ziel', t:'Was möchtest du in Mathe besser können?',p:'z.B. die 7er-Reihe',v:['Das 1×1','Kopfrechnen','Textaufgaben','Weniger Fehler machen'],m:true},
+  {id:'mir',  t:'Was möchtest du dir selbst sagen?',p:'Du liest es, wenn dein Tresor aufgeht.',l:true}];
+const NORA_F=`<path d="M20 27Q18 11 32 11T44 27L46 42H18Z" fill="#5a3825"/><path d="${BODY_P}" fill="#2f4a5e"/><path d="M26 44.5L32 53 38 44.5Z" fill="#e8ecf0"/><rect x="27.5" y="36" width="9" height="10" rx="3" fill="#c79a78"/><ellipse cx="32" cy="27" rx="10.5" ry="12.5" fill="#e6b48e"/><path d="M21 26Q21 13 33 13T43 26Q38 23 35 18 30 24 21 26Z" fill="#5a3825"/><circle cx="27.8" cy="28.2" r="1.3" fill="#1d232b"/><circle cx="36.2" cy="28.2" r="1.3" fill="#1d232b"/><path d="M25.5 24.8q2.3-1 4.6 0M33.9 24.8q2.3-1 4.6 0" stroke="#5a3825" stroke-width="1.1" fill="none"/><path d="M28.8 33.8q3.2 2.4 6.4 0" stroke="#8a5a40" stroke-width="1.2" fill="none" stroke-linecap="round"/><rect x="42" y="54" width="8" height="5" rx="1" fill="#d9a441"/>`;
+const at=(x,y,w,h,vb,c,st='')=>`<svg x="${x}" y="${y}" width="${w}" height="${h}" viewBox="${vb}"${st}>${c}</svg>`;
+const safeAt=(x,y,w,name='')=>safeSvg('d-stahl',false,0,name).replace('<svg class="safe"',`<svg x="${x}" y="${y}" width="${w}" height="${(w*1.07).toFixed(1)}"`);
+const NORA=[ /* Begrüssung: Bild und Text */
+  {b:()=>`<rect width="640" height="240" fill="#181e26"/><rect y="204" width="640" height="36" fill="#232b36"/><rect x="300" y="26" width="290" height="36" rx="6" fill="#0e1217" stroke="#8f6620"/><text x="445" y="51" text-anchor="middle" font-size="18" font-weight="700" fill="#d9a441">Zentrale</text>${[300,396,492].map(x=>safeAt(x,102,98)).join('')}${at(50,32,208,208,'0 0 64 64',NORA_F)}`,
+   t:P=>[`Hallo ${esc(P.name)}. Ich bin Nora Brunner und begleite dich durch die Ausbildung.`,'Wir prüfen Tresore: Wir öffnen sie, bevor es jemand anderes tut.']},
+  {b:()=>`<rect width="640" height="240" fill="#181e26"/>${at(382,22,208,208,'0 0 64 64',NORA_F)}<rect y="204" width="640" height="36" fill="#6b4a2c"/><g transform="rotate(-4 190 120)"><rect x="70" y="34" width="240" height="164" rx="6" fill="#f4f1e8"/><path d="M190 34V198" stroke="#c9c2b0" stroke-width="2"/><g font-size="20" fill="#2c3d55"><text x="86" y="76">7 · 8 = 54</text><text x="86" y="114">7 · 8 = 58</text><text x="206" y="76">5 · 8 = 40</text><text x="206" y="114">2 · 8 = 16</text><text x="206" y="160" font-weight="700">7 · 8 = 56</text></g><path d="M82 82L182 58M82 120L182 96" stroke="#c0392b" stroke-width="2.5"/><path d="M204 170H302" stroke="#2f8f57" stroke-width="3"/></g>`,
+   t:()=>['Dafür musst du rechnen, meistens im Kopf. In der Schule war das nicht meine Stärke. Gelernt habe ich es trotzdem, Schritt für Schritt.','Fehler gehören hier zur Arbeit.']},
+  {b:P=>`<rect width="640" height="260" fill="#181e26"/><path d="M250 0H390L500 226H140Z" fill="#232d38"/><rect y="224" width="640" height="36" fill="#232b36"/>${safeAt(222,20,196,P.name)}${at(34,100,160,160,'0 0 64 64',NORA_F)}${at(446,100,160,160,'0 0 64 64',figSvgA(P.eq,P.ava),` style="--c:${lightOf(P.eq)}" fill="none"`)}`,h:260,
+   t:()=>['Dieser Tresor gehört dir. Er geht erst auf, wenn du bei uns fertig bist.',`Zuerst möchte ich dich kennenlernen. Ich stelle dir ${IVQ.length} Fragen, und deine Antworten schliessen wir hier ein. Später bekommst du sie als Brief zurück.`,'Du kannst jede Frage überspringen. Das Spiel schickt deine Antworten nirgends hin, sie bleiben in deinem Spielstand.']}];
+const NQ=NORA.length,NK=NQ+IVQ.length; /* Schritte: Bilder, Fragen, Kontrolle */
+let NZ=false; /* aus der Kontrolle zu einer Frage zurück */
+const dateDe=d=>new Date(d+'T12:00').toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'});
+function showNora(){const P=prof();if(!P||P.iv)return home('map');P.ivd=P.ivd||{i:0,a:{}};NZ=false;applyLight(P.eq);show('s-nora');renderNora()}
+function renderNora(){const P=prof(),D=P.ivd,i=D.i,wer='<div class="wer">Nora Brunner, Ausbildnerin</div>';let h;
+  const bar=t=>`<div class="pbar"><button class="ghost" data-act="nlater">Später</button><b>${t}</b></div>`;
+  if(i<NQ){const S=NORA[i];h=`${bar('Willkommen')}<div class="bild"><svg viewBox="0 0 640 ${S.h||240}" aria-hidden="true">${S.b(P)}</svg></div><div class="txt">${wer}${S.t(P).map(t=>`<p>${t}</p>`).join('')}</div>
+    <div class="row">${i?'<button class="btn alt" data-act="nback">Zurück</button>':'<span></span>'}<button class="btn" data-act="nnext">${i===NQ-1?'Interview starten':'Weiter'}</button></div>`}
+  else if(i<NK){const q=IVQ[i-NQ],v=D.a[q.id]||'';
+    h=`${bar(`Frage ${i-NQ+1} von ${IVQ.length}`)}<form class="txt" id="nf" autocomplete="off"><div class="fr"><span class="av fig" style="--c:#d9a441"><svg viewBox="0 0 64 64" aria-hidden="true">${NORA_F}</svg></span><h2><label for="nin">${q.t}</label></h2></div>
+      ${q.l?`<textarea id="nin" maxlength="300" placeholder="${q.p}">${esc(v)}</textarea>`:`<input id="nin" maxlength="120" enterkeyhint="next" placeholder="${q.p}" value="${esc(v)}">`}
+      ${q.v?`<div class="vs">${q.v.map((x,j)=>`<button type="button" class="chip" data-act="nchip" data-v="${j}">${x}</button>`).join('')}</div>`:''}</form>
+    <div class="row"><button class="btn alt" data-act="nback">Zurück</button><button class="btn" data-act="nnext" id="nok"></button></div>`}
+  else h=`${bar('Stimmt alles?')}<div class="txt">${wer}<p>Danke. Lies nochmals durch. Danach schliessen wir alles ein, und du kannst es nicht mehr ändern.</p></div>
+    <div class="txt"><dl>${IVQ.map((q,j)=>`<div><dt>${q.t}</dt><dd>${D.a[q.id]?esc(D.a[q.id]):'<span class="mut">übersprungen</span>'}</dd><button class="ghost" data-act="nedit" data-v="${j}" aria-label="Ändern: ${q.t}">Ändern</button></div>`).join('')}</dl></div>
+    <div class="row"><span></span><button class="btn" data-act="nzu">In den Tresor legen</button></div>`;
+  $('nora').innerHTML=`<div class="nora">${h}</div>`;scrollTo(0,0);if(i>=NQ&&i<NK){noraIn();$('nin').focus({preventScroll:true})}}
+const noraQ=()=>IVQ[prof().ivd.i-NQ];
+function noraIn(){const q=noraQ(),v=$('nin').value.trim(),D=prof().ivd;if(v)D.a[q.id]=v;else delete D.a[q.id];
+  $('nok').textContent=v?(NZ?'Übernehmen':'Weiter'):NZ?'Leer lassen':'Überspringen';
+  const ps=v.split(', ');document.querySelectorAll('.nora .vs button').forEach((b,j)=>{const on=q.m?ps.includes(q.v[j]):v===q.v[j];b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)})}
+function noraGo(n){const D=prof().ivd;D.i=NZ?NK:Math.max(0,Math.min(NK,D.i+n));NZ=false;save();renderNora()}
+function noraChip(j){const q=noraQ(),x=q.v[j],e=$('nin');if(q.m){const ps=e.value.split(',').map(t=>t.trim()).filter(Boolean),k=ps.indexOf(x);k<0?ps.push(x):ps.splice(k,1);const t=ps.join(', ');if(t.length<=120)e.value=t}else e.value=e.value.trim()===x?'':x;noraIn()}
+function noraZu(){const P=prof();P.iv={d:today(),a:P.ivd.a};P.ivd=null;save();
+  $('nora').innerHTML=`<div class="nora"><div class="zu">${safeSvg('d-stahl',true,0,P.name)}<div class="wer">Nora Brunner, Ausbildnerin</div><h2>Eingeschlossen.</h2><p>Ich bin gespannt, was du bei uns alles schaffst. Fangen wir an!</p><div class="row"><button class="btn" data-act="nend">Ausbildung beginnen</button></div></div></div>`;scrollTo(0,0);
+  setTimeout(()=>$('nora').querySelector('.safe')?.classList.remove('open'),500);setTimeout(()=>tone(160,.25,'square'),1600)}
+/* Der eigene Tresor in der Zentrale */
+const ownSafe=P=>`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}</div>`;
 
 /* Blitzrunde: steht im Reiter «1×1» unter der Tafel */
 const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Erfahrung.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
@@ -3116,7 +3193,7 @@ function choose(i){if(!RD||busy||RD.st!=='ask')return;const q=RD.qs[RD.i];if(!q.
   [...$('chs').children].forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.a)b.classList.add('right');else if(j===+i)b.classList.add('wrong')});check()}
 function touchDay(P){const t=today(),m=monday();if(P.daily.date!==t)P.daily={date:t,n:0,ok:false};P.daily.n++;
   if(P.daily.n>=DAYN&&!P.daily.ok){P.daily.ok=true;if(P.week.m!==m)P.week={m,d:0};P.week.d++;if(P.week.d===WEEKD){P.weeks++;if(RD)RD.wz=true}}}
-function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q.a):q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
+function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q.a):q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);if(!q.rep&&!bl)histQ(P,q.k,ok);
   if(!q.rep&&!bl)RD.res[q.ix]=ok?'ok':'bad';
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
     const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.gold+=1;if(!q.rep)RD.ok++;
@@ -3132,9 +3209,9 @@ function nextQ(){RD.i++;RD.inp='';RD.st='ask';
   if(RD.mode==='blitz'){if(Date.now()>=RD.end)return;if(RD.i>=RD.qs.length)RD.qs.push(blitzQ(RD.qs))}
   else if(RD.i>=RD.qs.length||(RD.mode==='place'&&RD.fails.length>=2&&RD.qs[RD.i].grp!==RD.qs[RD.i-1].grp)){finish();return}
   renderQ()}
-function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t0=titleOf(P),a0=AREAS.map((A,a)=>areaOpen(P,a)),b0=BUILDS.map((B,b)=>bOpen(P,b)),v0=availCount(P);RD=null;
+function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=rankOf(P.xp).i,t0=titleOf(P),a0=AREAS.map((A,a)=>areaOpen(P,a)),b0=BUILDS.map((B,b)=>bOpen(P,b)),v0=availCount(P);RD=null;
   const info={stars:null,rows:[],btns:[],badges:[],open:false};
-  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0,u0=new Set(openLevels(P).map(l=>l.id));
+  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0,u0=new Set(openLevels(P).map(l=>l.id));histL(P,L,s,rd);
     P.stars[L.id]=Math.max(s,prev);P.last=AREAS[L.a].id; /* 0 = gespielt, aber noch nicht geknackt */if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
     const need=Math.ceil(rd.n*.7);
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
@@ -3144,7 +3221,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     info.plan=s>0&&!!AREAS[L.a].lp;
     info.btns.push(['Nochmal','again',null,'alt']);info.btns.push(GFROM?['Zu den Lernzielen','tab','goals']:['Zurück zum Stockwerk','floor',AREAS[L.a].id])}
   else if(rd.mode==='place'){const pass=PLACE.findIndex((g,gi)=>rd.fails.includes(gi)||!rd.qs.some(q=>q.grp===gi)),c=pass<0?PLACE.length:pass;
-    PLACE.slice(0,c).flatMap(G=>G.ids).forEach(id=>{if(!P.stars[id])P.stars[id]=1});P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
+    const pi=PLACE.slice(0,c).flatMap(G=>G.ids).filter(id=>!P.stars[id]);pi.forEach(id=>{P.stars[id]=1});if(!P.placed)P.hist.pl={d:today(),ok:rd.ok,n:rd.res.filter(Boolean).length,ids:pi};P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
     const st=nextIn(P,0)||curLevel();
     info.title='Einstufung abgeschlossen';
     info.sub=`${rd.ok} von ${rd.res.filter(Boolean).length} richtig. `+(c?`Die ersten ${AREAS[0].levels.findIndex(L=>!P.stars[L.id])} Tresore haben schon 1 Stern; du kannst sie jederzeit verbessern. Jetzt sind alle Tresore offen. Für dich passt am besten Tresor ${st.i+1}: ${st.t}.`:'Jetzt sind alle Tresore offen. Beginne am besten bei Tresor 1.');
@@ -3166,6 +3243,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     if(!a0[a]&&areaOpen(P,a)&&A.fol){const b=bOf(a);info.rows.push(['Folgeauftrag',BUILDS[b].n]);info.btns.unshift([`Folgeauftrag: ${BUILDS[b].n}`,'bld',b]);info.cheer=true;return}
     if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
   BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)&&bAreas(b).some(a=>AREAS[a].levels.length)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
+  histB(P);for(const nr of goalsDone(P))if(P.hist.g[nr]==null)P.hist.g[nr]=g0.includes(nr)?'':today();
   stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
   show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;$('rplan').hidden=!info.plan;
   $('rsafe').innerHTML=safeSvg(P.eq.d,false,info.stars??(info.open||info.cheer?2:0));
@@ -3468,7 +3546,8 @@ addEventListener('afterprint',()=>{(GF.pr||[]).forEach(d=>{d.open=false});setTim
 function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id)});
   PREV=P;BLD=null;home('map')}
 function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach();if(TVIEW==='ziele')scrollTo(0,TSCR);TSCR=0}
-function enter(){const P=prof();BLD=null;if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
+function enter(){const P=prof();BLD=null;if(!P.iv&&!P.ivd?.spaeter){showNora();return} /* zuerst das Interview, ein Code wartet solange */
+  if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
   home('map')}
 const ACT={
   ch:v=>choose(+v),
@@ -3488,6 +3567,14 @@ const ACT={
   learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
   learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
   learnback:()=>{if(LEARN.play){show('s-play');return}GFROM?home('goals'):goFloor(LV[LEARN.id].a)},
+  nora:()=>showNora(),
+  nnext:()=>noraGo(1),
+  nback:()=>noraGo(-1),
+  nchip:v=>noraChip(+v),
+  nedit:v=>{prof().ivd.i=NQ+ +v;NZ=true;renderNora()},
+  nzu:()=>noraZu(),
+  nend:()=>enter(),
+  nlater:()=>{const D=prof().ivd;if(NZ)D.i=NK;NZ=false;D.spaeter=true;save();enter()},
   tab:v=>home(v),
   map:()=>home('map'),
   floor:v=>goFloor(ai(v)),
@@ -3520,7 +3607,8 @@ document.addEventListener('pointerdown',e=>{const g=e.target.closest('#qimg svg[
   const b=g.getBoundingClientRect(),m=q.gp.R||5,st=q.gp.st||1, /* st = Schritt: .5 erlaubt Punkte zwischen den Linien */
     u=(GW-2*GP)/(2*m),sx=(e.clientX-b.left)/b.width*GW,sy=(e.clientY-b.top)/b.height*GW;
   RD.tap=[Math.max(-m,Math.min(m,st*Math.round(((sx-GP)/u-m)/st))),Math.max(-m,Math.min(m,st*Math.round((m-(sy-GP)/u)/st)))];sKey();drawImg();renderAns()});
-document.addEventListener('submit',e=>{if(e.target.id==='tf'){e.preventDefault();teachSubmit()}});
+document.addEventListener('submit',e=>{if(e.target.id==='tf'){e.preventDefault();teachSubmit()}else if(e.target.id==='nf'){e.preventDefault();noraGo(1)}});
+document.addEventListener('input',e=>{if(e.target.id==='nin'){noraIn();save()}});
 addEventListener('keydown',e=>{
   if(!$('modal').hidden){if(e.key==='Escape')closeModal();else if(e.key==='Enter'&&!$('myes').hidden&&document.activeElement===$('minp')){e.preventDefault();ACT.myes()}return}
   if($('s-play').hidden||!RD)return;
