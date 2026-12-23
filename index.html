@@ -433,7 +433,7 @@ button.chip:hover{color:var(--ink)}
    Enthält nur Prüfsummen, weder das Passwort noch die Codes selbst. */
 const CONFIG={"teacher":"9a69132571bdf8eef4ab9942030502349ae83cbfa9fe6667957fe47e1bb3c9fa","codes":{"kong":"5fd16bff8f86317a98496cfc82f6907bcd7db25c937af74f71fae12164cedfe3","vari":"83c7bc5e0c7d1b701c9e4864b2f2aca8b42f4569b0986857b06fe2a8cce8199e","teil":"dbac2c406a9d325259be15159a24e739031cc2ab9653dd25f75d37be13b5f857","groe":"acb4da9075bf1251e5f0ea73ada621fb1804fa2e1d066237535819f198afb7e3","flvo":"6a7ed818fff8a2618c00e80ad40b1844eb25e0c2162c7362bfce977d3664898c","werk":"b0fd8c2e33f93439879f4ea8a7edd4db73b9bd2837ba226db1323093ab59cc47","ganz":"bf5cc644fa805830124c620d2f9228ef6fcaa03d87ec609a52d13aebd77940f8","koord":"dd2fd4ff0b602983a2fb1e9a0ba6da72383a1d85d32390d1bc6cfc68745cc9ff","ganzc":"e625967e737784f7309724214ffc49e7d2eea28bef5e6f00cfe74b8054fe17ae","rech":"4d9eb85c634d98fc31334d9ddb95b2663294264e94b4de54a05819a5ff66be22","vier":"64e08e2f79a2dd7c06ccda041a02d2221f8551131a1bc21d24adf30d4d0850f4","drei":"e6834bca3eac497c7088ef4b5c92d72bb06f8e1c8d9c162e4a9389964b221664","term":"d9ab59cf404b798df67f9c0993806657b92a09eea3da76bc9a851f5649f196ad","koer":"597fedf457e7912e8fad68f60a6ec5eb23d4854501b796216331c67efecaa61e"}};
 
-const KEY='tresorknacker.v1', GOAL=30;
+const KEY='tresorknacker.v1', DAYN=15, WEEKD=2; /* Wochenziel: an WEEKD Tagen (Mo bis So) je DAYN richtige Antworten */
 const $=i=>document.getElementById(i);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
@@ -442,7 +442,7 @@ const fmt=n=>{const t=Math.abs(n)>=10000?String(Math.abs(n)).replace(/\B(?=(\d{3
 const Pz=n=>n<0?`(${fmt(n)})`:fmt(n);
 const ds=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
 const today=()=>ds(new Date());
-const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return ds(d)};
+const monday=()=>{const d=new Date();d.setDate(d.getDate()-(d.getDay()+6)%7);return ds(d)}; /* Montag dieser Woche */
 const ic=(id,c='')=>`<svg class="ic ${c}" aria-hidden="true"><use href="#i-${id}"/></svg>`;
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -471,10 +471,10 @@ const load=()=>{try{const s=localStorage.getItem(KEY);if(s)return JSON.parse(s)}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(DB))}catch(e){}};
 let PREV=null; /* Lehrer-Vorschau: eigenes Profil nur im Speicher, alles offen, nichts wird gespeichert */
 const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],days:{last:'',streak:0},daily:{date:'',n:0},warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
-const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
+const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;delete n.days;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
   for(const A of AREAS)if(['kong','teil','teilx'].includes(A.id)&&!n.areas.includes(A.id)&&A.levels.some(L=>n.stars[L.id]!=null))n.areas=[...n.areas,A.id]; /* Kapitel 1 und 2c waren früher ohne Code offen: bleiben offen, wenn schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
   if(!p.bz)n.blitz=0; /* Rekorde von früher, als die Blitzrunde noch Aufgaben aus allen Tresoren hatte */
   n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
@@ -2777,8 +2777,10 @@ const BADGES=[
   {id:'b-t100', s:'100',n:'100 Treffer',      d:'100 richtige Antworten',               c:P=>P.total>=100},
   {id:'b-t500', s:'500',n:'500 Treffer',      d:'500 richtige Antworten',               c:P=>P.total>=500},
   {id:'b-t1k',  s:'1k', n:'1000 Treffer',     d:'1000 richtige Antworten',              c:P=>P.total>=1000},
-  {id:'b-d3',   s:'3T', n:'Dranbleiben',      d:'3 Tage hintereinander geübt',          c:P=>P.days.streak>=3},
-  {id:'b-d7',   s:'7T', n:'Ganze Woche',      d:'7 Tage hintereinander geübt',          c:P=>P.days.streak>=7},
+  {id:'b-d3',   s:'3T', n:'Dranbleiben',      d:'3 Tage hintereinander geübt',          old:true,c:()=>false}, /* seit dem Wochenziel nicht mehr zu holen, wer es hat, behält es */
+  {id:'b-d7',   s:'7T', n:'Ganze Woche',      d:'7 Tage hintereinander geübt',          old:true,c:()=>false},
+  {id:'b-w3',   s:'3W', n:'Guter Rhythmus',   d:'3 Wochenziele geschafft',              c:P=>P.weeks>=3},
+  {id:'b-w10',  s:'10W',n:'Ausdauer',         d:'10 Wochenziele geschafft',             c:P=>P.weeks>=10},
   {id:'b-r7',   s:'7',  n:'7er-Profi',        d:'Die ganze 7er-Reihe gemeistert',       c:P=>rowDone(P,7)},
   {id:'b-r689', s:'8',  n:'Knacknüsse',       d:'6er-, 8er- und 9er-Reihe gemeistert',  c:P=>[6,8,9].every(r=>rowDone(P,r))},
   {id:'b-a0',   s:'EG', n:'Erdgeschoss geprüft',d:'Alle Tresore im Erdgeschoss der Zentrale geöffnet',c:P=>areaDone(P,0)},
@@ -2970,17 +2972,20 @@ function renderProfiles(){
   $('art').innerHTML=safeSvg(last?last.eq.d:'d-stahl');
   $('pend').hidden=!PEND;if(PEND)$('pend').textContent=`Freischalt-Code erkannt. Wähle dein Profil oder leg eines an, dann wird das Stockwerk geöffnet.`;
 }
-function dayStreak(P){return P.days.last===today()||P.days.last===yday()?P.days.streak:0}
-function renderTop(){const P=prof(),r=rankOf(P.xp),d=dayStreak(P);
+/* Wochenziel: d = Übungstage dieser Woche, n = richtige Antworten heute, ok = heute zählt schon */
+function weekOf(P){const t=P.daily.date===today();return{d:P.week.m===monday()?P.week.d:0,n:t?P.daily.n:0,ok:t&&!!P.daily.ok}}
+function weekHtml(P){const w=weekOf(P),done=w.d>=WEEKD,pc=done?100:(w.d+(w.ok?0:Math.min(1,w.n/DAYN)))/WEEKD*100;
+  return `<div><b>Wochenziel</b><div class="bar"><i style="width:${pc}%"></i></div><small>${done?'Geschafft! Das reicht für diese Woche.':`${w.d} von ${WEEKD} Übungstagen diese Woche. ${w.ok?'Für heute reicht es.':`Heute: ${Math.min(w.n,DAYN)} von ${DAYN} richtigen Antworten`}`}</small></div>`}
+function renderTop(){const P=prof(),r=rankOf(P.xp);
   $('me').innerHTML=`${avatar(P)}<div style="flex:1"><b>${esc(P.name)}</b><small class="ttl">${titleOf(P)}</small><div class="xpb"><i style="width:${r.pct}%"></i></div><small>${r.n}: ${P.xp} Erfahrung${r.next?' · nächste Stufe bei '+r.next:''}</small></div>`;
-  $('stats').innerHTML=`<span class="chip" title="Goldbarren für die Ausrüstung"><span class="gold">${ic('bar')}</span>${P.gold} Goldbarren</span><span class="chip"><span class="gold">${ic('fl')}</span>${d} ${d===1?'Tag':'Tage'} in Folge</span><span class="chip"><span class="gold">${ic('star')}</span>${starCount(P)} / ${ALL.length*3}</span><button class="chip" data-act="code">Code eingeben</button><button class="chip" data-act="export">Spielstand speichern</button><button class="chip" data-act="sound">${DB.sound?'Ton an':'Ton aus'}</button><button class="chip" data-act="switch">Profil wechseln</button>`;
+  $('stats').innerHTML=`<span class="chip" title="Goldbarren für die Ausrüstung"><span class="gold">${ic('bar')}</span>${P.gold} Goldbarren</span><span class="chip"><span class="gold">${ic('fl')}</span>${P.weeks} ${P.weeks===1?'Wochenziel':'Wochenziele'} geschafft</span><span class="chip"><span class="gold">${ic('star')}</span>${starCount(P)} / ${ALL.length*3}</span><button class="chip" data-act="code">Code eingeben</button><button class="chip" data-act="export">Spielstand speichern</button><button class="chip" data-act="sound">${DB.sound?'Ton an':'Ton aus'}</button><button class="chip" data-act="switch">Profil wechseln</button>`;
 }
 const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3].map(i=>ic('star',i<=s?'on':'')).join('')}</span>`;
 /* Einstufung als erste Kachel im 1×1 */
 const placeTile=(P,des)=>`<div class="tw"><button class="tile${P.placed?'':' cur'}" data-act="place"><span class="mini${P.placed?' ok':''}" style="--b:${des}"></span><small>Zum Start</small><b>Einstufung</b><small class="mut">${P.placed?'Erledigt':'20 kurze Aufgaben, danach sind alle Tresore offen'}</small></button>${P.placed?'':'<i class="nxt">Als Nächstes</i>'}</div>`;
-function renderMap(){const P=prof(),cur=curLevel(),dn=P.daily.date===today()?P.daily.n:0,des=item('d',P.eq.d).b;
+function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
   const toPlace=!P.placed&&!(P.last&&AREAS[cur.a].id===P.last&&!P.stars[cur.id]); /* wer schon in einem anderen Stockwerk arbeitet, macht dort weiter */
-  let h=`<div class="mission"><div><b>Tagesziel</b><div class="bar"><i style="width:${Math.min(100,dn/GOAL*100)}%"></i></div><small>${dn>=GOAL?'Geschafft! ':''}${Math.min(dn,GOAL)} von ${GOAL} richtigen Antworten heute</small></div>${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
+  let h=`<div class="mission">${weekHtml(P)}${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
@@ -3010,7 +3015,7 @@ function renderTafel(){const P=prof();let h='<div class="hd">·</div>'+TEN.map(n
 const medal=(b,on)=>`<svg class="medal" viewBox="0 0 64 72" aria-hidden="true"><path d="M16 0h12l8 24H24ZM36 0h12l-8 24H28Z" fill="${on?'#8f6620':'#323c4a'}"/><circle cx="32" cy="46" r="23" fill="${on?'#e3b53c':'#1e252f'}" stroke="${on?'#9c7417':'#323c4a'}" stroke-width="4"/><text x="32" y="53" text-anchor="middle" font-size="${b.s.length>2?15:19}" font-weight="700" font-family="Chakra Petch,sans-serif" fill="${on?'#3a2700':'#56627a'}">${b.s}</text></svg>`;
 const badgeCard=(b,on)=>`<div class="badge${on?'':' off'}">${medal(b,on)}<b>${b.n}</b><small>${b.d}</small></div>`;
 function renderBadges(){const P=prof();
-  $('p-badges').innerHTML=`<h2>Abzeichen</h2><p class="mut">${P.badges.length} von ${BADGES.length} gesammelt</p><div class="bgrid">${BADGES.map(b=>badgeCard(b,P.badges.includes(b.id))).join('')}</div>`}
+  const bs=BADGES.filter(b=>!b.old||P.badges.includes(b.id));$('p-badges').innerHTML=`<h2>Abzeichen</h2><p class="mut">${P.badges.length} von ${bs.length} gesammelt</p><div class="bgrid">${bs.map(b=>badgeCard(b,P.badges.includes(b.id))).join('')}</div>`}
 
 function renderShop(){const P=prof();
   const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].filter(it=>inSeason(it)||P.own.includes(it.id)).map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
@@ -3104,7 +3109,8 @@ function key(v){if(!RD||busy)return;
   sKey();renderAns()}
 function choose(i){if(!RD||busy||RD.st!=='ask')return;const q=RD.qs[RD.i];if(!q.ch||q.ch[i]==null)return;RD.inp=q.ch[i];
   [...$('chs').children].forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.a)b.classList.add('right');else if(j===+i)b.classList.add('wrong')});check()}
-function touchDay(P){const t=today();if(P.days.last!==t){P.days.streak=P.days.last===yday()?P.days.streak+1:1;P.days.last=t}if(P.daily.date!==t)P.daily={date:t,n:0};P.daily.n++}
+function touchDay(P){const t=today(),m=monday();if(P.daily.date!==t)P.daily={date:t,n:0,ok:false};P.daily.n++;
+  if(P.daily.n>=DAYN&&!P.daily.ok){P.daily.ok=true;if(P.week.m!==m)P.week={m,d:0};P.week.d++;if(P.week.d===WEEKD){P.weeks++;if(RD)RD.wz=true}}}
 function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q.a):q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);
   if(!q.rep&&!bl)RD.res[q.ix]=ok?'ok':'bad';
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
@@ -3145,6 +3151,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,r0=rankOf(P.xp).i,t
     info.btns.push(['Nochmals warten','again']);info.btns.push(['Zur 1×1-Tafel','tab','tafel','alt'])}
   P.xp+=rd.xp;P.gold+=rd.gold;
   info.rows=[['Erfahrung','+'+rd.xp],['Goldbarren','+'+rd.gold],['Beste Serie',rd.maxs]];
+  if(rd.wz){info.rows.unshift(['Wochenziel','Geschafft']);info.cheer=true}
   const r1=rankOf(P.xp);if(r1.i>r0){info.rows.push(['Neue Stufe',r1.n.replace('Stufe ','')]);info.cheer=true}
   const t1=titleOf(P);if(t1!==t0){info.rows.unshift(['Neuer Titel',t1]);info.cheer=true}
   const nv=availCount(P)-v0;if(nv>0){info.rows.push(['Neue Ausrüstung',nv===1?'1 Gegenstand':nv+' Gegenstände']);info.cheer=true}
@@ -3392,13 +3399,13 @@ const gCountAll=(G,id)=>G.z.some(z=>z[2].includes(id)&&gCount(z).includes(id));
 const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Blitzrunde, Ausrüstung …)</summary><ul class="ovx">
     <li><b>Einstufung:</b> erste Kachel beim 1×1, 20 Aufgaben. Danach sind dort alle Tresore offen; was sicher sitzt, hat schon 1 Stern.</li>
     <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Beim 1×1 kommt zuerst die Einstufung. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
-    <li><b>Tagesziel:</b> ${GOAL} richtige Antworten pro Tag, dazu Tage in Folge.</li>
+    <li><b>Wochenziel:</b> an ${WEEKD} Tagen pro Woche (Montag bis Sonntag) geübt. Ein Tag zählt ab ${DAYN} richtigen Antworten, auch im Unterricht. Geschaffte Wochen gehen nie verloren, mehr üben gibt dafür keine zusätzliche Belohnung.</li>
     <li><b>Blitzrunde:</b> 60 Sekunden reines 1×1 aus geknackten Tresoren (Reiter «1×1»), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
     <li><b>Erfahrung und Stufen:</b> Erfahrung gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
     <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}.</li>
-    <li><b>Abzeichen:</b> ${BADGES.length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>
+    <li><b>Abzeichen:</b> ${BADGES.filter(b=>!b.old).length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>
   </ul></details>`;
 
 /* ---------- Lehrerbereich ---------- */
