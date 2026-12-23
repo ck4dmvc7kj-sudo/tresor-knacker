@@ -55,7 +55,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Brüche und Dezimalzahlen kommen erst in der 2. Sek** (Entscheid der Lehrperson, 20.12.2026): das Gebäude Juwelier samt beiden Stockwerken ist ganz entfernt. Für die 2. Sek sucht die Lehrperson später etwas Passendes.
 
-**Plan der Lehrperson (20.12.2026):** Das 1. Jahr ist inhaltlich fast fertig, die Lehrperson testet es jetzt und will es zuerst perfekt haben. Die grauen Zeilen (`GNOT`) bleiben vorerst so. Danach zusammen das 2. Jahr **organisatorisch** planen: Übergang vom 1. Jahr, Ziel und Rahmengeschichte (weiter Tresore knacken oder etwas anderes). Dann gibt sie alle Lernziele des 2. Jahres, und Claude macht einen Vorschlag. Im 2. Jahr sollen die Lernenden vermehrt **selbstständig mit Lernkarten** Themen erarbeiten, im 3. Jahr sehr vieles selbstorganisiert. Nichts davon vorziehen.
+**Plan der Lehrperson (20.12.2026):** Das 1. Jahr ist inhaltlich fast fertig, die Lehrperson testet es jetzt und will es zuerst perfekt haben. Die grauen Zeilen (`GNOT`) bleiben vorerst so. Danach zusammen das 2. Jahr **organisatorisch** planen: Übergang vom 1. Jahr, Ziel und Rahmengeschichte (weiter Tresore knacken oder etwas anderes). Dann gibt sie alle Lernziele des 2. Jahres, und Claude macht einen Vorschlag. Im 2. Jahr sollen die Lernenden vermehrt **selbstständig mit Lernkarten** Themen erarbeiten, im 3. Jahr sehr vieles selbstorganisiert. Nichts davon vorziehen. **Konzept der Geschichte für alle drei Jahre: Abschnitt 4ac** (23.12.2026, noch nichts gebaut).
 
 **Lernplan im Spiel (Entscheid der Lehrperson, 23.12.2026):** vorerst nicht, der Lernplan bleibt auf Papier, auch keine Block-Angabe bei den Tresoren. Sie schaut zuerst, wie es mit der Klasse läuft. Für das 2. und 3. Jahr will sie es andenken: bei der Planung des 2. Jahres daran erinnern. Dann als Versuch mit einem Kapitel, und der Plan im Spiel ersetzt das Papier ganz (nicht zwei Pläne nebeneinander).
 
@@ -429,6 +429,27 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Beurteilung:** Prüfung 16 + 4 ZA, Werkmappe 16 + 4 ZA, zusammen 40 Punkte (4 bei 20, beide Grundteile fehlerlos = 5.25, 5.5 ab 34). Konstruieren nur in der Werkmappe. Prüfung nach Block 10, vor dem Projekt, 30 Minuten.
 - **Projekt:** Quadrat 16 × 16 cm, 6 bis 8 Figuren, gleiche Farbe = gleiche Fläche und andere Form, Kordel = Umfang. Zwei Runden Peerfeedback zu dritt, Plan muss freigegeben werden (Treffpunkt 4). Durchgerechnetes Beispiel für die Lehrperson liegt bei.
 - **Offen:** ihre Rückmeldungen; `GOALS` im Spiel; in Word selbst noch nicht geöffnet, nur in der Vorschau geprüft.
+
+## 4ac. Geschichte über drei Jahre (Konzept, 23.12.2026, noch nichts gebaut)
+
+Mit der Lehrperson in den Grundzügen entwickelt. Sie will es **gut durchdenken, kein Schnellschuss**: erst bauen, wenn sie es ausdrücklich sagt. Ziel: spürbarer Neuanfang, Bewährtes behalten, Bezug zum Leben der Lernenden, glaubwürdig. **Die Geschichte darf nicht vom Kerngeschäft (Rechnen) ablenken.**
+
+| Teil | Zeit | Rolle |
+|---|---|---|
+| 1 Ausbildung | bis das Lehrmittel der 1. Sek fertig ist, meist November der 2. Sek (jetzige Klasse: November 2027) | Prüfer/in in Ausbildung |
+| 2 Filiale | ab dann, Lehrmittel der 2. Sek; Beginn der Berufswahl | Leiter/in einer Filiale in einer anderen Stadt |
+| 3 Eigene Firma | 3. Sek: Rest vom Lehrmittel der 2. Sek, einige Kapitel der 3. Sek | selbstständig |
+
+- **Teil 1, Anfang:** Die Ausbildnerin (vorläufig Nora Brunner, hatte früher selbst Mühe mit Mathe) begrüsst und macht ein **Interview**. Fragen: Was machst du gern, wenn du frei hast? Worin bist du gut, auch ausserhalb der Schule? Welcher Beruf interessiert dich? («Weiss ich noch nicht» gilt auch.) Was möchtest du in der Sek erreichen? Wie geht es dir mit Mathe? Was möchtest du in Mathe besser können? Was möchtest du dir selbst sagen? Vorschlag: jede Frage lässt sich überspringen. «Wer ist für dich da?» ist gestrichen. Die Antworten werden in den Tresor mit dem eigenen Namen eingeschlossen (ersetzt den Brief auf Papier).
+- **Teil 1, Schluss:** Der Tresor geht auf, für alle, egal wie weit jemand ist. Darin: Brief mit den eigenen Stichworten, persönlicher **Rückblick** («Wrapped»: Erfolge und Schwierigkeiten, 1×1-Tafel früher und heute, z.B. «Am Anfang hattest du Mühe mit der 7er-Reihe …»), Überblick über die erreichten Lernziele. Positiv, mutmachend für das zweite Lehrmittel und die Berufswahl, aber nur mit echten Zahlen. Dazu Noras Angebot, eine Filiale zu leiten.
+- **Verlauf aufzeichnen:** Das Spiel speichert heute nur den aktuellen Stand (`P.facts`, `bad` sinkt beim Üben wieder). Für den Rückblick braucht es einen Verlauf: 1×1 pro Monat und Reihe, erster Erfolg und Anzahl Versuche pro Tresor, wann ein Lernziel «Sitzt» erreicht. Rückwirkend nicht möglich. **Soll die jetzige Klasse einen vollständigen Rückblick bekommen, müssen Interview und Verlauf vor ihrem Einstieg nach den Weihnachtsferien (Januar 2027) eingebaut sein.** Noch nicht entschieden: von selbst daran erinnern. Brief und Rückblick haben Zeit bis Herbst 2027.
+- **Teil 2:** Stadt wählen, umziehen, leeres Büro. Jedes Kapitel ist ein Auftrag bei neuer Kundschaft (z.B. Hotel, Stadion, Flughafen), gleich wie heute Bank oder Museum: Die Mathe muss nicht zum Ort passen. Die Lernenden arbeiten sich mit Lernkarten selbst ein.
+- **Büro einrichten** (Idee der Lehrperson): neue Shop-Abteilung, mit Goldbarren kaufen. Ausrüstung aus Teil 1 bleibt, neue kann weiterhin gekauft werden. Vorschläge dazu: feste Plätze statt freies Schieben, nur im eigenen Reiter, besondere Stücke erst nach einem abgeschlossenen Auftrag, kleines Startkapital für neue Lernende.
+- **Teil 3:** Name, Logo und Farben der Firma wählen, Möbel kommen mit, der Lernplan im Spiel passt als Auftragsbuch. Schluss: Eine neue Lernende oder ein neuer Lernender fängt an, die Lernenden stellen jetzt Noras Fragen und geben einen Rat weiter (freiwillig an die nächste 1. Sek).
+- **Niveauwechsel** (Vorschlag): Wer geht, öffnet den eigenen Tresor am letzten Tag. Wer vor November kommt, macht Interview und Einstufung, Stockwerke öffnen mit Codes. Wer später kommt, startet direkt mit einer Filiale. Nie Vergleiche mit anderen.
+- **Verworfen, nicht wieder vorschlagen:** enge Verbindung mit dem Berufswahlunterricht, Mathe in Berufe verpacken (wirkt gesucht), Schnuppern in Betrieben, eigenen Tresor in einer Werkstatt bauen.
+- **Datenschutz:** Antworten bleiben im Browser und in der Datei, die die Lernenden selbst speichern; das Spiel schickt nichts ins Internet. Keine Fragen zu Familie oder Gesundheit.
+- **Offen:** Name und Texte von Nora, Kundschaft pro Kapitel (braucht die Lernziele des 2. Lehrmittels), Städte.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
