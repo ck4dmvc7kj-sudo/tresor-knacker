@@ -14,6 +14,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
 
+**Einstieg der Klasse (Plan der Lehrperson, 23.12.2026):** Nach den Weihnachtsferien steigt die Klasse mit den Grundlagen 1×1 ins Spiel ein, während sie im Unterricht noch bei 3c ist. 3c wird nicht freigeschaltet, der erste Code kommt mit Kapitel 4. Unterlagen im OneDrive-Ordner «Einstieg Tresor Knacker»: `Einstieg_Ablauf` (Teil 1 45 Min., Teil 2 20 Min., danach kurze Zeitfenster) und `Einstieg_Erste Schritte` (Blatt mit QR-Code). Block 1 im `4a_Ablauf` ist noch nicht angepasst: Profil und Einstufung fallen dort weg (vorschlagen, ihre Fassung erhalten). Bei Gelegenheit nach den Erfahrungen fragen.
+
 **Zuerst lesen:** 4w (Standard für jede Lerneinheit), 4x bis 4z (Kapitel 6 als neuste Vorlage mit allen Rückmeldungen), `_werkzeuge/LIESMICH.md` (Skripte und Kontrolle vor dem Ablegen). Dann die fertigen Dateien von 6c im OneDrive öffnen: So sollen die Unterlagen aussehen.
 
 **Kapitel 8, Ausgangslage:**
