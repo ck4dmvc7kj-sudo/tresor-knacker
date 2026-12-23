@@ -85,6 +85,12 @@ button.chip:hover{color:var(--ink)}
 .nora .fr{display:flex;gap:16px;align-items:center}.nora .fr .av{width:84px;height:84px}.nora .fr h2{margin:0;font-size:clamp(22px,3.4vw,28px)}.nora textarea,.nora input{margin:14px 0 0}.nora textarea{min-height:110px;resize:vertical}.nora .vs{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}.nora .vs .on{border-color:var(--br);color:var(--ink);background:var(--pan2)}.nora .row{justify-content:space-between}
 .nora dl{margin:0}.nora dl>div{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.nora dt{color:var(--mut);font-size:15px}.nora dd{margin:0;overflow-wrap:anywhere;grid-column:1}.nora dl button{grid-column:2;grid-row:1/3}
 .nora .zu{text-align:center}.nora .zu .safe{width:min(260px,62vw);display:block;margin:0 auto 16px}.nora .zu .row{justify-content:center;margin-top:16px}
+.brief{background:#f4f1e8;color:#262b33;border-radius:8px;padding:26px clamp(20px,5vw,44px);margin-bottom:16px;font-size:18px;line-height:1.6;overflow-wrap:anywhere}.brief p{margin:0 0 14px}.brief q{quotes:'«' '»';font-weight:700}.brief .mir{border-left:4px solid #d9a441;padding:4px 0 4px 16px;margin:18px 0;font-size:21px}.brief .mir small{display:block;color:#5d6470}
+.nora .txt h2{margin:0 0 10px}.nora .txt h3{margin:0 0 6px}.wzahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:12px}.wzahl div{background:var(--pan2);border-radius:12px;padding:12px 14px}.wzahl b{display:block;font-family:var(--hd);font-size:32px;line-height:1.1;color:var(--br)}
+.zwei{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:12px}.zwei h3{text-align:center}.zwei .grid1x1{gap:2px;font-size:clamp(9px,1.6vw,13px)}.zwei .grid1x1 div{border-radius:3px}.wkey{display:flex;flex-wrap:wrap;gap:4px 16px;margin-top:12px;font-size:15px;color:var(--mut)}.wkey i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px}
+.balk{display:flex;gap:6px;align-items:flex-end;margin-top:16px}.balk div{flex:1;text-align:center;font-size:13px;color:var(--mut)}.balk i{display:block;background:var(--br);border-radius:4px 4px 0 0;margin:2px 0 4px}
+.wz{display:grid;grid-template-columns:1fr auto;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}.wz .gbar{grid-column:1/-1;width:100%}.nora details{margin-top:14px}.nora summary{cursor:pointer;padding:8px 0;font-weight:600}.nora details li{margin:4px 0}
+@media(max-width:560px){.zwei{grid-template-columns:1fr}.zwei .grid1x1{font-size:13px}}
 .dtr{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;background:var(--pan);border-left:6px solid var(--br);border-radius:14px;padding:12px 18px;margin-bottom:16px}.dtr .safe{width:74px;flex:none}.dtr h3{margin:0}.dtr p{margin:2px 0 0}.dtr>div{flex:1 1 180px}
 .learn{background:var(--pan);border-radius:14px;padding:18px 22px;margin-bottom:16px;line-height:1.5}
 .learn h2{margin:0 0 8px}.learn h3{margin:16px 0 4px;font-size:17px}.learn ol{margin:4px 0;padding-left:22px}
@@ -2956,7 +2962,7 @@ const avatar=(p,o={},oa={},bare=false)=>{const eq={...(p?.eq||newProfile('').eq)
   return `<span class="av fig" style="--c:${c}"><svg viewBox="0 0 64 64" aria-hidden="true">${figSvgA(eq,{...p?.ava,...oa})}${bare?'':`<circle cx="49" cy="49" r="9.5" style="fill:var(--pan);stroke:var(--br)" stroke-width="1.5"/><g transform="translate(42.2 42.2) scale(.57)" fill="${c}" color="${c}">${item('w',eq.w).s}</g>`}</svg></span>`};
 function safeSvg(id,open=false,bars=0,name=''){const d=item('d',id);let ticks='';
   for(let i=0;i<40;i++){const a=i*9*Math.PI/180,r1=i%5?30:26;ticks+=`<line x1="${(100+Math.cos(a)*r1).toFixed(1)}" y1="${(102+Math.sin(a)*r1).toFixed(1)}" x2="${(100+Math.cos(a)*34).toFixed(1)}" y2="${(102+Math.sin(a)*34).toFixed(1)}"/>`}
-  const gold=Array.from({length:bars},(_,i)=>`<path d="M${44+i*38} 176h32l-6-16h-20Z" fill="#f2c94c" stroke="#9c7417" stroke-width="2"/>`).join('');
+  const gold=bars<0?'<g transform="rotate(-6 146 156)"><rect x="112" y="138" width="62" height="38" rx="2" fill="#f4f1e8"/><path d="M112 139L143 160 174 139" fill="none" stroke="#b9ae98" stroke-width="2"/></g>':Array.from({length:bars},(_,i)=>`<path d="M${44+i*38} 176h32l-6-16h-20Z" fill="#f2c94c" stroke="#9c7417" stroke-width="2"/>`).join('');
   const bolt=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="${d.e}"/>`;
   return `<svg class="safe${open?' open':''}" viewBox="0 0 200 214" aria-hidden="true">
 <rect x="22" y="198" width="30" height="12" rx="3" fill="${d.e}"/><rect x="148" y="198" width="30" height="12" rx="3" fill="${d.e}"/>
@@ -3084,8 +3090,65 @@ function noraChip(j){const q=noraQ(),x=q.v[j],e=$('nin');if(q.m){const ps=e.valu
 function noraZu(){const P=prof();P.iv={d:today(),a:P.ivd.a};P.ivd=null;save();
   $('nora').innerHTML=`<div class="nora"><div class="zu">${safeSvg('d-stahl',true,0,P.name)}<div class="wer">Nora Brunner, Ausbildnerin</div><h2>Eingeschlossen.</h2><p>Ich bin gespannt, was du bei uns alles schaffst. Fangen wir an!</p><div class="row"><button class="btn" data-act="nend">Ausbildung beginnen</button></div></div></div>`;scrollTo(0,0);
   setTimeout(()=>$('nora').querySelector('.safe')?.classList.remove('open'),500);setTimeout(()=>tone(160,.25,'square'),1600)}
+/* ---------- Der Tresor geht auf: Brief, Rückblick, Lernziele, Angebot ----------
+   ENTWURF, nur in der Vorschau (Zentrale, «Dein Tresor»), mit erfundenem Verlauf aus demoP. Die Seiten rechnen mit dem echten Aufbau von P.hist.
+   Grundsatz: nur sagen, was die Zahlen zeigen; ermutigend, nie im Vergleich mit anderen. */
+let WRAP=null; /* {P, i} */
+const rowKeys=r=>CORE.concat(10).map(b=>fk(r,b));
+const ofTen=x=>Math.round(x*10);
+const monDe=(k,l='long')=>new Date(k+'-15T12:00').toLocaleDateString('de-CH',{month:l});
+/* Reihe r: Anteil richtig bei den ersten Versuchen, pro Monat (ab 8 Antworten) und zuletzt */
+function rowStat(P,r){const ks=rowKeys(r),e=ks.map(k=>P.hist.e[k]||'').join(''),ms=Object.keys(P.hist.m).sort().map(k=>{const c=[0,0];ks.forEach(x=>{const f=P.hist.m[k].f[x];if(f){c[0]+=f[0];c[1]+=f[0]+f[1]}});return{k,n:c[1],p:c[0]/c[1]}}).filter(m=>m.n>=8);
+  return{r,a:e.length>=8?[...e].filter(x=>x==='1').length/e.length:null,ms,z:ms.length?ms[ms.length-1].p:null,ok:ks.filter(k=>status(P.facts[k])===3).length,n:ks.length}}
+const quo=t=>`<q>${esc(t.replace(/[.,;\s]+$/,''))}</q>`;
+function briefHtml(P){const a=P.iv.a,h=[`<p>Hallo ${esc(P.name)}</p>`];
+  if(!Object.keys(a).length)h.push(`<p>Am ${dateDe(P.iv.d)} haben wir uns kennengelernt. Aufgeschrieben hast du damals nichts, und das ist in Ordnung. Dafür habe ich gesehen, was du seither gemacht hast. Schau selbst.</p>`);
+  else{h.push(`<p>Am ${dateDe(P.iv.d)} haben wir uns kennengelernt. Du hast mir einiges über dich erzählt, und ich habe es für dich aufbewahrt.</p>`);
+    if(a.frei)h.push(`<p>Das hast du damals gern gemacht, wenn du frei hattest: ${quo(a.frei)}. Machst du es immer noch?</p>`);
+    if(a.gut)h.push(`<p>Ich habe dich gefragt, worin du gut bist. Deine Antwort: ${quo(a.gut)}. Vergiss das nicht, auch wenn es einmal nicht so läuft.</p>`);
+    if(a.beruf)h.push(/weiss (ich|es) (noch )?nicht/i.test(a.beruf)?'<p>Welcher Beruf dich interessiert, wusstest du noch nicht. Das ist völlig in Ordnung. Jetzt beginnt die Zeit, in der du es herausfinden kannst.</p>':`<p>Beim Beruf hast du geschrieben: ${quo(a.beruf)}. Vielleicht stimmt das noch, vielleicht hat es sich geändert. Beides ist gut.</p>`);
+    if(a.sek)h.push(`<p>In der Sek wolltest du das erreichen: ${quo(a.sek)}. Du bist unterwegs, und du hast noch Zeit.</p>`);
+    if(a.mathe||a.ziel)h.push(`<p>${a.mathe?`So ging es dir mit Mathe: ${quo(a.mathe)}. `:''}${a.ziel?`Das wolltest du besser können: ${quo(a.ziel)}. `:''}Was seither passiert ist, siehst du gleich.</p>`);
+    if(a.mir)h.push(`<div class="mir"><small>Und das wolltest du dir selbst sagen:</small>${esc(a.mir)}</div>`)}
+  return h.join('')+'<p style="margin:0">Nora</p>'}
+const board=st=>`<div class="grid1x1"><div class="hd">·</div>${TEN.map(n=>`<div class="hd">${n}</div>`).join('')}${TEN.map(a=>`<div class="hd">${a}</div>`+TEN.map(b=>`<div class="s${st(fk(a,b))}">${a*b}</div>`).join('')).join('')}</div>`;
+function wrapPages(P){const H=P.hist,pg=[],nora=t=>`<div class="txt"><div class="wer">Nora Brunner, Ausbildnerin</div>${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  pg.push({t:'Dein Tresor geht auf',b:'Brief lesen',h:`<div class="zu">${safeSvg('d-stahl',false,-1,P.name)}</div>${nora([`${esc(P.name)}, es ist so weit. Du bist mit dem ersten Lehrmittel fertig, und dieser Tresor gehört dir.`])}`,open:true});
+  pg.push({t:'Dein Brief',h:`<div class="brief">${briefHtml(P)}</div>`});
+  const L=ALL.filter(l=>P.stars[l.id]>0),z3=L.filter(l=>P.stars[l.id]===3).length;
+  pg.push({t:'Dein Rückblick',h:`<div class="txt"><h2>Das hast du gemacht</h2><div class="wzahl"><div><b>${fmt(P.total)}</b>richtige Antworten</div><div><b>${L.length}</b>geknackte Tresore</div><div><b>${z3}</b>davon mit 3 Sternen</div>${P.weeks>1?`<div><b>${P.weeks}</b>geschaffte Wochenziele</div>`:''}</div></div>${nora(['Das hat dir niemand geschenkt. Jede Zahl hier hast du selbst erarbeitet.'])}`});
+  /* 1×1 */
+  const mk=Object.keys(H.m).sort(),R1=CORE.map(r=>rowStat(P,r)),im=R1.filter(x=>x.a!=null&&x.z!=null&&x.z-x.a>=.15&&ofTen(x.z)>ofTen(x.a)).sort((x,y)=>(y.z-y.a)-(x.z-x.a))[0];
+  const b0=mk.length>1&&H.m[mk[0]].b,all=HKEYS.filter(k=>status(P.facts[k])===3).length;
+  if(mk.length)pg.push({t:'Dein 1×1',h:`<div class="txt"><h2>Dein 1×1</h2><div class="${b0?'zwei':''}">${b0?`<div><h3>Ende ${monDe(mk[0])}</h3>${board(k=>b0[HKEYS.indexOf(k)])}</div>`:''}<div><h3>Heute</h3>${board(k=>status(P.facts[k]))}</div></div><div class="wkey"><span><i style="background:var(--br)"></i>gemeistert</span><span><i style="background:#2f5f8f"></i>im Training</span><span><i style="background:var(--bad)"></i>noch wackelig</span><span><i style="background:#1a2029;border:1px solid var(--line)"></i>noch nicht geübt</span></div></div>`});
+  if(im)pg.push({t:'Deine grösste Verbesserung',h:`<div class="txt"><h2>Die ${im.r}er-Reihe</h2><p>Am Anfang waren etwa <b>${ofTen(im.a)} von 10</b> Antworten richtig. Zuletzt waren es <b>${ofTen(im.z)} von 10</b>.</p>${im.ms.length>1?`<div class="balk" role="img" aria-label="Richtige Antworten von 10 pro Monat: ${im.ms.map(m=>monDe(m.k)+' '+ofTen(m.p)).join(', ')}">${im.ms.map(m=>`<div>${ofTen(m.p)}<i style="height:${Math.max(4,m.p*110).toFixed(0)}px"></i>${monDe(m.k,'short').replace('.','')}</div>`).join('')}</div><small>Richtige Antworten von 10, pro Monat</small>`:''}</div>${nora([`Am Anfang hattest du mit der ${im.r}er-Reihe noch Mühe. Das hat sich stark verändert, weil du geübt hast.`])}`});
+  const zaeh=L.map(l=>({l,h:H.l[l.id]})).filter(x=>x.h&&x.h.on>=2).sort((x,y)=>y.h.on-x.h.on)[0],off=R1.filter(x=>x.ok<x.n&&P.facts&&rowKeys(x.r).some(k=>P.facts[k])).sort((x,y)=>x.ok-y.ok)[0];
+  if(zaeh||off)pg.push({t:'Drangeblieben',h:`${zaeh?`<div class="txt"><h2>Drangeblieben</h2><p>Der Tresor «${esc(zaeh.l.t)}» ging nicht sofort auf. In der ersten Runde waren ${zaeh.h.r[0]} von ${zaeh.h.r[1]} richtig. In Runde ${zaeh.h.on} hast du ihn geknackt${P.stars[zaeh.l.id]===3?', und heute hat er 3 Sterne':''}.</p></div>`:''}
+    ${off?`<div class="txt"><h2>Das nimmst du mit</h2><p>Bei der ${off.r}er-Reihe sind ${off.ok} von ${off.n} Feldern gemeistert. Der Rest braucht noch etwas Übung. Wie das geht, weisst du: ein paar Minuten «Wartung», dann eine Pause, dann nochmals.</p></div>`:''}`});
+  /* Lernziele: nur Kapitel, die mindestens zur Hälfte begonnen sind */
+  const K=GOALS.map(G=>({G,z:G.z.filter(z=>z[2].length).map(z=>[z[1],gLevel(P,z)])})).filter(k=>k.z.length&&k.z.filter(z=>z[1]>=0).length*2>=k.z.length),cn=(k,l)=>k.z.filter(z=>z[1]===l).length,todo=K.flatMap(k=>k.z.filter(z=>z[1]===0).map(z=>`<li><b>${k.G.k}</b> ${esc(z[0])}</li>`));
+  if(K.length){const si=K.reduce((n,k)=>n+cn(k,2),0),gt=K.reduce((n,k)=>n+cn(k,1),0);
+    pg.push({t:'Deine Lernziele',h:`<div class="txt"><h2>${si===1?'1 Lernziel sitzt':si?`${si} Lernziele sitzen`:'Deine Lernziele'}</h2>${gt?`<p class="mut">Bei ${gt} weiteren steht «Schon gut».</p>`:''}${K.map(k=>`<div class="wz"><span><b>${k.G.k}</b> ${esc(k.G.n)}</span><span class="mut">${cn(k,2)?`${cn(k,2)} von ${k.z.length} ${cn(k,2)===1?'sitzt':'sitzen'}`:cn(k,1)?`${cn(k,1)}-mal schon gut`:'begonnen'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>cn(k,l)?`<i style="width:${cn(k,l)/k.z.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></div>`).join('')}
+      <div class="wkey">${[2,1,0].map(l=>`<span><i style="background:${GLV[l][1]}"></i>${GLV[l][0]}</span>`).join('')}</div>${todo.length?`<details><summary>Hier kannst du noch zulegen (${todo.length})</summary><ul>${todo.join('')}</ul></details>`:''}</div>`})}
+  pg.push({t:'Wie geht es weiter?',b:'Ich bin dabei',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true"><rect width="640" height="240" fill="#2b3f55"/><circle cx="560" cy="58" r="24" fill="#f2c94c"/><path d="M0 206V130H60V96H120V206ZM150 206V70H214V206ZM236 206V116H300V206ZM470 206V104H540V206ZM556 206V140H640V206Z" fill="#1d2b3b"/><g fill="#f2c94c" opacity=".75">${[[74,112],[96,112],[74,138],[166,88],[188,88],[166,118],[188,148],[252,134],[274,160],[488,122],[512,122],[488,154],[580,158],[606,158]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="13"/>`).join('')}</g><rect y="204" width="640" height="36" fill="#232b36"/>${at(318,48,192,192,'0 0 64 64',NORA_F)}${at(130,80,160,160,'0 0 64 64',figSvgA(P.eq,P.ava),` style="--c:${lightOf(P.eq)}" fill="none"`)}</svg></div>
+    ${nora(['Ich habe noch etwas für dich. Wir eröffnen eine Filiale in einer anderen Stadt, und ich möchte, dass du sie leitest.','Das heisst: ein neues Lehrmittel, neue Aufträge, und du arbeitest dich öfter selbst ein. Bald schaust du dir auch Berufe an. Du musst dafür nicht alles schon können. Einen Schritt nach dem anderen, das kennst du.','Traust du dir das zu?'])}`});
+  return pg}
+/* Erfundener Verlauf für die Vorschau: 7er-Reihe stark verbessert, 8er-Reihe noch offen */
+function demoP(P){const ms=['01','02','03','04','05','06','08','09','10','11'].map(m=>'2027-'+m),H={...newHist(),d:'2027-01-11'},facts={},stars={};
+  const hard=k=>{const[a,b]=k.split('x').map(Number);return a>=6&&b<=9?2:a>=3&&b>=6&&b<=9?1:0},open8=['6x8','8x8','8x9','4x8'];
+  ms.forEach((m,i)=>{const f={};HKEYS.forEach((k,j)=>{const n=2+(i+j)%2,d=hard(k),p=open8.includes(k)?.45+i*.03:1-(k.includes('7')&&d?.85:[.05,.25,.5][d])*Math.pow(1-i/9,1.4),bad=Math.round(n*(1-p)+((j*7+i*3)%10)/10-.5);f[k]=[n-Math.max(0,Math.min(n,bad)),Math.max(0,Math.min(n,bad))]});
+    H.m[m]={f,b:i?'':HKEYS.map((k,j)=>[j%4?3:2,j%3?2:1,j%3?1:0][hard(k)]).join(''),n:[0,0]}});
+  HKEYS.forEach((k,j)=>{H.e[k]=k.includes('7')&&hard(k)?'00100':['11111','01111',j%2?'01101':'01011'][hard(k)];facts[k]=open8.includes(k)?{ok:9,bad:3,s:j%2?1:0}:{ok:20,bad:0,s:5}});
+  ['grund','pvs','vari','groe','flvo','ganz','koord','ganzc'].forEach(id=>AREAS[ai(id)].levels.forEach((L,i)=>{if(L.za)return;const s=[3,3,2,3,1,3,2][(i+id.length)%7];stars[L.id]=s;H.l[L.id]={d:'2027-03-01',n:2,r:[8,10],o:'2027-03-01',on:1}}));
+  H.l['z-6']={d:'2027-08-30',n:5,r:[3,10],o:'2027-09-10',on:4,s3:'2027-09-17'};stars['z-6']=3;
+  const iv=P.iv||{d:'2027-01-11',a:{frei:'Fussball und mit Kolleginnen abmachen',gut:'zuhören, Sachen reparieren',beruf:'Köchin',sek:'eine Lehrstelle finden',mathe:'Ich habe oft Mühe',ziel:'Das 1×1, Weniger Fehler machen',mir:'Gib nicht so schnell auf!'}};
+  return{...P,name:P.name==='Vorschau'?'Lena':P.name,iv,hist:H,facts,stars,total:2840,weeks:14}}
+function showWrap(){if(!PREV)return;WRAP={P:demoP(PREV),i:0};show('s-nora');renderWrap()} /* vorerst nur in der Vorschau */
+function renderWrap(){const pg=wrapPages(WRAP.P),i=WRAP.i,g=pg[i];
+  $('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="wend">Schliessen</button><b>${g.t}</b><small>${i+1} von ${pg.length}</small></div><p class="mut">Entwurf mit erfundenen Beispielzahlen${PREV?.iv?'. Der Brief benützt deine Antworten aus dem Interview':''}.</p>${g.h}<div class="row">${i?'<button class="btn alt" data-act="wnav" data-v="-1">Zurück</button>':'<span></span>'}<button class="btn" data-act="${i<pg.length-1?'wnav':'wend'}" data-v="1">${g.b||'Weiter'}</button></div></div>`;scrollTo(0,0);
+  if(g.open)setTimeout(()=>{const e=$('nora').querySelector('.safe');if(e){e.classList.add('open');sWin();burst()}},700)}
 /* Der eigene Tresor in der Zentrale */
-const ownSafe=P=>`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}</div>`;
+const ownSafe=P=>`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}${P.preview?'<button class="btn alt" data-act="wrap">Tresor öffnen (Entwurf)</button>':''}</div>`;
 
 /* Blitzrunde: steht im Reiter «1×1» unter der Tafel */
 const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Erfahrung.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
@@ -3568,6 +3631,9 @@ const ACT={
   learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
   learnback:()=>{if(LEARN.play){show('s-play');return}GFROM?home('goals'):goFloor(LV[LEARN.id].a)},
   nora:()=>showNora(),
+  wrap:()=>showWrap(),
+  wnav:v=>{WRAP.i+=+v;renderWrap()},
+  wend:()=>{WRAP=null;home('map')},
   nnext:()=>noraGo(1),
   nback:()=>noraGo(-1),
   nchip:v=>noraChip(+v),
