@@ -521,6 +521,7 @@ Die fertige Einmaleins-Expedition liegt als Vorlage unter `../einmaleins-expedit
 - Änderungen testen (lokal im Browser), dann **selbst committen** mit einer kurzen deutschen Commit-Nachricht.
 - **Nicht pushen** (Git hat hier keine GitHub-Anmeldung). Am Schluss nur sagen: **«Du kannst jetzt pushen.»** Die Lehrperson pusht in GitHub Desktop.
 - Erklärungen kurz und auf Deutsch, ohne Fachjargon.
+- **Personenbezeichnungen immer in beiden Formen**, die weibliche zuerst (Abzeichen: «Term-Expertin oder -Experte»; Titel kurz: «Bank-Prüfer/in»).
 
 ## 7. GitHub einrichten (einmalig, macht die Lehrperson)
 

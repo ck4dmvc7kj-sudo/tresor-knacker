@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Tresor-Knacker</title>
-<meta name="claude:search" content="Ein Kopfrechentrainer im Tresor-Look: Man prüft als Sicherheitsteam die Tresore einer Firma und öffnet sie mit richtigen Rechnungen, Stockwerk für Stockwerk, vom 1×1 über Rechnen mit Nullen und Rechentricks bis Punkt vor Strich. Die Aufgaben stehen auf einem leuchtenden Tresor-Display mit Zahlentastatur. Mit Sternen, Erfahrung, Stufen, Goldbarren, Ausrüstung für Tresor, Display und Bedienfeld, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel, einem Einstufungstest und einem Lehrerbereich, der weitere Stockwerke per QR-Code freischaltet. Ähnlich wie ein Lernspiel oder Mathe-Trainer mit Spielerprofilen.">
+<meta name="claude:search" content="Ein Kopfrechentrainer im Tresor-Look: Man prüft als Sicherheitsteam die Tresore einer Firma und öffnet sie mit richtigen Rechnungen, Stockwerk für Stockwerk, vom 1×1 über Rechnen mit Nullen und Rechentricks bis Punkt vor Strich. Die Aufgaben stehen auf einem leuchtenden Tresor-Display mit Zahlentastatur. Mit Sternen, Erfahrung, Stufen, Goldbarren, Ausrüstung für Tresor, Display und Bedienfeld, Abzeichen, einer 60-Sekunden-Blitzrunde, einer farbigen 1×1-Tafel, einem Einstufungstest und einem Lehrerbereich, der weitere Stockwerke per QR-Code freischaltet. Ähnlich wie ein Lernspiel oder Mathe-Trainer mit eigenen Profilen.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600;700&family=Chakra+Petch:wght@600;700&display=swap" rel="stylesheet">
@@ -2785,29 +2785,29 @@ const BADGES=[
   {id:'b-d7',   s:'7T', n:'Ganze Woche',      d:'7 Tage hintereinander geübt',          old:true,c:()=>false},
   {id:'b-w3',   s:'3W', n:'Guter Rhythmus',   d:'3 Wochenziele geschafft',              c:P=>P.weeks>=3},
   {id:'b-w10',  s:'10W',n:'Ausdauer',         d:'10 Wochenziele geschafft',             c:P=>P.weeks>=10},
-  {id:'b-r7',   s:'7',  n:'7er-Profi',        d:'Die ganze 7er-Reihe gemeistert',       c:P=>rowDone(P,7)},
+  {id:'b-r7',   s:'7',  n:'7er-Expertin oder -Experte',        d:'Die ganze 7er-Reihe gemeistert',       c:P=>rowDone(P,7)},
   {id:'b-r689', s:'8',  n:'Knacknüsse',       d:'6er-, 8er- und 9er-Reihe gemeistert',  c:P=>[6,8,9].every(r=>rowDone(P,r))},
   {id:'b-a0',   s:'EG', n:'Erdgeschoss geprüft',d:'Alle Tresore im Erdgeschoss der Zentrale geöffnet',c:P=>areaDone(P,0)},
   {id:'b-a3',   s:'XY', n:'Alles im Blick',   d:'Alle Tresore im Überwachungsraum geöffnet',c:P=>areaDone(P,'koord')},
   {id:'b-a2',   s:'−',  n:'Unter Null',       d:'Alle Tresore bei den negativen Zahlen geöffnet',c:P=>areaDone(P,'ganz')},
-  {id:'b-a6',   s:'±',  n:'Vorzeichen-Profi', d:'Alle Tresore beim Rechnen mit ganzen Zahlen geöffnet',c:P=>areaDone(P,'ganzc')},
+  {id:'b-a6',   s:'±',  n:'Vorzeichen-Expertin oder -Experte', d:'Alle Tresore beim Rechnen mit ganzen Zahlen geöffnet',c:P=>areaDone(P,'ganzc')},
   {id:'b-a1',   s:'PS', n:'Rechenregeln',     d:'Alle Tresore im 1. Stock der Zentrale geöffnet',    c:P=>areaDone(P,'pvs')},
   {id:'b-var',  s:'x',  n:'Platzhalter',      d:'Alle Tresore bei den Variablen geöffnet',c:P=>areaDone(P,'vari')},
   {id:'b-teil', s:'÷',  n:'Zertifikat Teiler', d:'Weiterbildung «Teiler und Teilbarkeit» abgeschlossen',c:P=>areaDone(P,'teil')},
-  {id:'b-mass', s:'kg', n:'Umrechner',        d:'Alle Tresore bei den Grössen geöffnet',c:P=>areaDone(P,'groe')},
+  {id:'b-mass', s:'kg', n:'Umrechnerin oder Umrechner',        d:'Alle Tresore bei den Grössen geöffnet',c:P=>areaDone(P,'groe')},
   {id:'b-raum', s:'m³', n:'Raumwunder',       d:'Alle Tresore bei Flächen und Volumen geöffnet',c:P=>areaDone(P,'flvo')},
   {id:'b-h1',   s:'Z',  n:'Ausgebildet',      d:'Den Auftrag Zentrale abgeschlossen',   c:P=>bDone(P,0)},
   {id:'b-h2',   s:'B',  n:'Bank geprüft',     d:'Den Auftrag Bank abgeschlossen',       c:P=>bDone(P,1)},
   {id:'b-h3',   s:'L',  n:'Lager geprüft',    d:'Den Auftrag Lagerhaus abgeschlossen',  c:P=>bDone(P,2)},
   {id:'b-h4',   s:'M',  n:'Museum geprüft',   d:'Den Auftrag Museum abgeschlossen',     c:P=>bDone(P,3)},
-  {id:'b-a10',  s:'ab', n:'Term-Profi',       d:'Alle Tresore bei den Termen geöffnet',c:P=>areaDone(P,'term')},
+  {id:'b-a10',  s:'ab', n:'Term-Expertin oder -Experte',       d:'Alle Tresore bei den Termen geöffnet',c:P=>areaDone(P,'term')},
   {id:'b-h2f',  s:'B+', n:'Folgeauftrag Bank',d:'Den Folgeauftrag der Bank (Terme) abgeschlossen',c:P=>areaDone(P,'term')},
-  {id:'b-a11',  s:'V',  n:'Körper-Profi',     d:'Alle Tresore bei Volumen und Oberfläche geöffnet',c:P=>areaDone(P,'koer')},
+  {id:'b-a11',  s:'V',  n:'Körper-Expertin oder -Experte',     d:'Alle Tresore bei Volumen und Oberfläche geöffnet',c:P=>areaDone(P,'koer')},
   {id:'b-z6',   s:'=',  n:'Zertifikat Gleichungen',d:'Weiterbildung «Gleichungen» abgeschlossen',c:P=>areaDone(P,'glei')},
   {id:'b-h5',   s:'A',  n:'Pläne geprüft',    d:'Den Auftrag Baubüro abgeschlossen',c:P=>bDone(P,4)},
-  {id:'b-a7',   s:'□',  n:'Flächenprofi',     d:'Alle Tresore bei den Rechtecken geöffnet',c:P=>areaDone(P,'rech')},
-  {id:'b-a8',   s:'◇',  n:'Viereck-Kenner',   d:'Alle Tresore bei den Vierecken geöffnet',c:P=>areaDone(P,'vier')},
-  {id:'b-a9',   s:'△',  n:'Dreieck-Kenner',   d:'Alle Tresore bei den Dreiecken geöffnet',c:P=>areaDone(P,'drei')},
+  {id:'b-a7',   s:'□',  n:'Flächen-Expertin oder -Experte',     d:'Alle Tresore bei den Rechtecken geöffnet',c:P=>areaDone(P,'rech')},
+  {id:'b-a8',   s:'◇',  n:'Viereck-Kennerin oder -Kenner',   d:'Alle Tresore bei den Vierecken geöffnet',c:P=>areaDone(P,'vier')},
+  {id:'b-a9',   s:'△',  n:'Dreieck-Kennerin oder -Kenner',   d:'Alle Tresore bei den Dreiecken geöffnet',c:P=>areaDone(P,'drei')},
   {id:'b-z2',   s:'ggT',n:'Zertifikat ggT/kgV',d:'Weiterbildung «ggT, kgV, Primfaktoren» abgeschlossen',c:P=>areaDone(P,'teilx')},
   {id:'b-z3',   s:'%',  n:'Zertifikat Prozent',d:'Weiterbildung «Prozente» abgeschlossen',c:P=>areaDone(P,'proz')},
   {id:'b-z5',   s:'ha', n:'Zertifikat Grundstücke',d:'Weiterbildung «Grundstücke» abgeschlossen',c:P=>areaDone(P,'flur')},
@@ -2991,7 +2991,7 @@ const placeTile=(P,des)=>`<div class="tw"><button class="tile${P.placed?'':' cur
 function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
   const toPlace=!P.placed&&!(P.last&&AREAS[cur.a].id===P.last&&!P.stars[cur.id]); /* wer schon in einem anderen Stockwerk arbeitet, macht dort weiter */
   let h=`<div class="mission">${weekHtml(P)}${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
-  if(P.preview)h=`<div class="mission prev"><div><b>Lehrer-Vorschau</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
+  if(P.preview)h=`<div class="mission prev"><div><b>Vorschau für Lehrpersonen</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
