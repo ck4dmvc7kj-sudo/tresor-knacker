@@ -1887,14 +1887,14 @@ function findQ(){if(Math.random()<.5){let T,B,z;do{z=[R(-1,1),R(-1,1)];T=triG();
   const base={plain:true,poly:T,poly2:B};return C('Das grüne Dreieck ist das Spiegelbild. Welche Linie ist die Spiegelachse?',a,L,`Die Achse liegt genau in der Mitte zwischen jedem Punkt und seinem Bildpunkt und steht senkrecht auf der Verbindung. Das ist <b>${a}</b>.${gridSvg({...base,ln:axL([t,m]),seg:[T[0],B[0]],seg2:[T[1],B[1]]})}`,true,gridSvg({...base,lns:ord.map((x,i)=>[axL(x),L[i]])}))}
 
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
-/* Einheiten-Streifen: ein Kästchen = eine Stelle, grosse Einheit rechts (so zeichnet es die Lehrperson).
-   Der Streifen dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
-   von/bis (optional) = Einheiten, zwischen denen die Sprünge gezeichnet werden */
-const USTR={len:['mm','cm','dm','m','','','km'],gew:['mg','','','g','','','kg','','','t'],hohl:['ml','cl','dl','l','','hl']};
-function unitSvg(k,von,bis){const L=USTR[k],w=Math.min(46,334/L.length),W=L.length*w+6,[i,j]=[L.indexOf(von),L.indexOf(bis)].sort((a,b)=>a-b),y=von?48:4,cx=n=>3+(n+.5)*w,c='#d9a441';let a='';
-  if(von){for(let n=i;n<j;n++)a+=`<path d="M${cx(n)+3} ${y-3}Q${cx(n)+w/2} ${y-30} ${cx(n+1)-3} ${y-3}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
-    a+=`<text x="${(cx(i)+cx(j))/2}" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${st(j-i)}</text>`}
-  return `<svg viewBox="0 0 ${W} ${y+38}" style="max-width:${Math.round(W*1.25)}px" role="img" aria-label="${von?`Von ${von} bis ${bis}: ${st(j-i)}`:'Einheiten: '+L.filter(Boolean).join(', ')}">${L.map((u,n)=>`<rect x="${3+n*w}" y="${y}" width="${w}" height="34" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.45:u?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${u?`<text x="${cx(n)}" y="${y+23}" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">${u}</text>`:''}`).join('')}${a}</svg>`}
+/* Bild wie das laminierte Blättchen «Masse Abfolge» der Lehrperson: Vorsilben, darunter die Einheiten, dazwischen die Stellen (rot).
+   Es dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
+   von/bis (optional) = Einheiten, zwischen denen gezählt wird */
+const UVS=['m','c','d','','(da)','h','k','M'],UST=[1,1,1,1,1,1,3];
+const UEH={len:['mm','cm','dm','m','','','km',''],gew:['mg','','','g','','','kg','t'],hohl:['ml','cl','dl','l','','hl','','']};
+function unitSvg(k,von,bis){const L=UEH[k],w=n=>n===3?66:38,x=n=>3+n*38+(n>3?28:0),cx=n=>x(n)+w(n)/2,[i,j]=[L.indexOf(von),L.indexOf(bis)].sort((a,b)=>a-b),c='#d9a441',sum=UST.slice(i,j),tot=sum.reduce((a,b)=>a+b,0);
+  const T=(X,Y,t,f,o='')=>`<text x="${X}" y="${Y}" text-anchor="middle" font-size="${f}" fill="currentColor" ${o}>${t}</text>`;
+  return `<svg viewBox="0 0 338 ${von?134:108}" role="img" aria-label="${von?`Von ${von} bis ${bis}: ${sum.length>1?sum.join(' + ')+' = ':''}${st(tot)}`:'Vorsilben m, c, d, Grundmasseinheit, da, h, k, M. Einheiten: '+L.filter(Boolean).join(', ')}">${UVS.map((v,n)=>`<rect x="${x(n)}" y="3" width="${w(n)}" height="28" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="${x(n)}" y="31" width="${w(n)}" height="32" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.5:L[n]?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${n===3?T(cx(n),15,'Grundmass-',10.5)+T(cx(n),26,'einheit',10.5):T(cx(n),22,v,14)}${L[n]?T(cx(n),53,L[n],16,'font-weight="700"'):''}`).join('')}${UST.map((z,n)=>{const on=!von||n>=i&&n<j,a=cx(n)+3,b=cx(n+1)-3;return `<g opacity="${on?1:.3}"><path d="M${a} 67Q${(a+b)/2} 87 ${b} 67" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><text x="${(a+b)/2}" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="${WR}">${z}</text></g>`}).join('')}${von?T(169,126,(sum.length>1?sum.join(' + ')+' = ':'')+st(tot),16,'font-weight="700"'):''}</svg>`}
 const LK={
   z1:`<h2>Rechnen an der Zahlengeraden</h2>
     <p>Die Zahlengerade geht links von der Null weiter. Dort stehen die <b>negativen Zahlen</b>, rechts die positiven.</p>
@@ -2123,11 +2123,11 @@ const LK={
     <p class="mut"><b>Tipp:</b> Teilbarkeitsregeln helfen: gerade Zahl → durch 2; Quersumme durch 3 teilbar → durch 3; Endziffer 0 oder 5 → durch 5.</p>`,
   gkc:`<h2>Den Code bilden</h2>
     <p>Der Code sagt dir, wie du beim Umrechnen das <b>Komma verschiebst</b>. Der <b>Pfeil</b> ist die Richtung, die <b>Zahl</b> sagt, um wie viele Stellen.</p>
-    <h3>So gehst du vor</h3><ol><li><b>Zahl:</b> Zähle im Streifen die Sprünge von einer Einheit zur anderen. Die leeren Kästchen zählen mit.</li><li><b>Pfeil:</b> Wird die Einheit grösser oder kleiner?</li></ol>
+    <h3>So gehst du vor</h3><ol><li><b>Zahl:</b> Nimm dein Blättchen «Masse Abfolge». Zähle die <b>roten Zahlen</b> (Stellen) zwischen den beiden Einheiten zusammen.</li><li><b>Pfeil:</b> Wird die Einheit grösser oder kleiner?</li></ol>
     <div class="lex">Einheit wird <b>grösser</b>, Zahl wird <b>kleiner</b>: <b>←</b><br>Einheit wird <b>kleiner</b>, Zahl wird <b>grösser</b>: <b>→</b></div>
-    <div class="lex"><b>Beispiel: mm → m</b><div class="lfig">${unitSvg('len','mm','m')}</div>Die Einheit wird grösser, die Zahl wird kleiner: Code <b>← 3</b></div>
-    <div class="lex"><b>Beispiel: l → cl</b><div class="lfig">${unitSvg('hohl','l','cl')}</div>Die Einheit wird kleiner, die Zahl wird grösser: Code <b>2 →</b></div>
-    <p class="mut"><b>Achtung:</b> Der Pfeil gehört zum Komma, nicht zum Weg im Streifen.</p>
+    <div class="lex"><b>Beispiel: mm → m</b><div class="lfig">${unitSvg('len','mm','m')}</div>Die Einheit wird grösser, die Zahl wird kleiner.<br>Code: <b>← 3</b></div>
+    <div class="lex"><b>Beispiel: l → cl</b><div class="lfig">${unitSvg('hohl','l','cl')}</div>Die Einheit wird kleiner, die Zahl wird grösser.<br>Code: <b>2 →</b></div>
+    <p class="mut"><b>Achtung:</b> Der Pfeil im Code zeigt, wohin das <b>Komma</b> geht, nicht den Weg auf dem Blättchen.</p>
     <p class="mut"><b>Tipp:</b> Denk an 1 m = 100 cm. Der Zentimeter ist die kleinere Einheit, darum braucht es mehr davon.</p>`,
   gkk:`<h2>Komma verschieben</h2>
     <p>Der Code ist schon gegeben. Du musst nur noch das Komma verschieben.</p>
@@ -2145,6 +2145,7 @@ const LK={
   gkg:`<h2>Gewichte umrechnen</h2>
     <p>Bei den Gewichten sind es von einer Einheit zur nächsten immer <b>3 Stellen</b>.</p>
     <div class="lfig">${unitSvg('gew')}</div>
+    <p>Die <b>Tonne</b> steht bei <b>M</b>: 1 t ist gleich viel wie 1 Mg.</p>
     <div class="lex">1 t = 1000 kg<br>1 kg = 1000 g<br>1 g = 1000 mg</div>
     <h3>So gehst du vor</h3><ol><li>Bilde den <b>Code</b> und schreibe ihn auf.</li><li>Suche das <b>Komma</b> und fülle mit Nullen auf.</li><li>Verschiebe das Komma.</li></ol>
     <div class="lex"><b>Beispiel: 640 g = □ kg</b><br>Code: <b>← 3</b><br>Komma suchen: 640.<br>Null vorne auffüllen: 0640.<br>3 Stellen nach links: <b>0.640 kg</b>, also 0.64 kg</div>
