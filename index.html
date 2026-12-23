@@ -1887,13 +1887,14 @@ function findQ(){if(Math.random()<.5){let T,B,z;do{z=[R(-1,1),R(-1,1)];T=triG();
   const base={plain:true,poly:T,poly2:B};return C('Das grüne Dreieck ist das Spiegelbild. Welche Linie ist die Spiegelachse?',a,L,`Die Achse liegt genau in der Mitte zwischen jedem Punkt und seinem Bildpunkt und steht senkrecht auf der Verbindung. Das ist <b>${a}</b>.${gridSvg({...base,ln:axL([t,m]),seg:[T[0],B[0]],seg2:[T[1],B[1]]})}`,true,gridSvg({...base,lns:ord.map((x,i)=>[axL(x),L[i]])}))}
 
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
-/* Einheiten-Streifen: ein Kästchen = eine Stelle, grosse Einheit links. So zeigt der Weg im Streifen gleich die Richtung des Kommas.
+/* Einheiten-Streifen: ein Kästchen = eine Stelle, grosse Einheit rechts (so zeichnet es die Lehrperson).
+   Der Streifen dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
    von/bis (optional) = Einheiten, zwischen denen die Sprünge gezeichnet werden */
-const USTR={len:['km','','','m','dm','cm','mm'],gew:['t','','','kg','','','g','','','mg'],hohl:['hl','','l','dl','cl','ml']};
-function unitSvg(k,von,bis){const L=USTR[k],w=Math.min(46,334/L.length),W=L.length*w+6,i=L.indexOf(von),j=L.indexOf(bis),y=von?48:4,cx=n=>3+(n+.5)*w,d=j<i?-1:1,c='#d9a441';let a='';
-  if(von){for(let n=i;n!==j;n+=d){const x1=cx(n)+d*4,x2=cx(n+d)-d*4;a+=`<path d="M${x1} ${y-5}Q${(x1+x2)/2} ${y-28} ${x2} ${y-7}" fill="none" stroke="${c}" stroke-width="2.2"/><path d="M${x2+d*2} ${y-3}l${-d*8} ${-3}l${d*5} ${-5}Z" fill="${c}"/>`}
-    a+=`<text x="${(cx(i)+cx(j))/2}" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${codeTxt(Math.abs(i-j),d<0)}</text>`}
-  return `<svg viewBox="0 0 ${W} ${y+38}" style="max-width:${Math.round(W*1.25)}px" role="img" aria-label="${von?`Von ${von} bis ${bis}: Code ${codeTxt(Math.abs(i-j),d<0)}`:'Einheiten: '+L.filter(Boolean).join(', ')}">${L.map((u,n)=>`<rect x="${3+n*w}" y="${y}" width="${w}" height="34" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.45:u?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${u?`<text x="${cx(n)}" y="${y+23}" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">${u}</text>`:''}`).join('')}${a}</svg>`}
+const USTR={len:['mm','cm','dm','m','','','km'],gew:['mg','','','g','','','kg','','','t'],hohl:['ml','cl','dl','l','','hl']};
+function unitSvg(k,von,bis){const L=USTR[k],w=Math.min(46,334/L.length),W=L.length*w+6,[i,j]=[L.indexOf(von),L.indexOf(bis)].sort((a,b)=>a-b),y=von?48:4,cx=n=>3+(n+.5)*w,c='#d9a441';let a='';
+  if(von){for(let n=i;n<j;n++)a+=`<path d="M${cx(n)+3} ${y-3}Q${cx(n)+w/2} ${y-30} ${cx(n+1)-3} ${y-3}" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/>`;
+    a+=`<text x="${(cx(i)+cx(j))/2}" y="17" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">${st(j-i)}</text>`}
+  return `<svg viewBox="0 0 ${W} ${y+38}" style="max-width:${Math.round(W*1.25)}px" role="img" aria-label="${von?`Von ${von} bis ${bis}: ${st(j-i)}`:'Einheiten: '+L.filter(Boolean).join(', ')}">${L.map((u,n)=>`<rect x="${3+n*w}" y="${y}" width="${w}" height="34" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.45:u?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${u?`<text x="${cx(n)}" y="${y+23}" text-anchor="middle" font-size="16" font-weight="600" fill="currentColor">${u}</text>`:''}`).join('')}${a}</svg>`}
 const LK={
   z1:`<h2>Rechnen an der Zahlengeraden</h2>
     <p>Die Zahlengerade geht links von der Null weiter. Dort stehen die <b>negativen Zahlen</b>, rechts die positiven.</p>
@@ -2122,11 +2123,11 @@ const LK={
     <p class="mut"><b>Tipp:</b> Teilbarkeitsregeln helfen: gerade Zahl → durch 2; Quersumme durch 3 teilbar → durch 3; Endziffer 0 oder 5 → durch 5.</p>`,
   gkc:`<h2>Den Code bilden</h2>
     <p>Der Code sagt dir, wie du beim Umrechnen das <b>Komma verschiebst</b>. Der <b>Pfeil</b> ist die Richtung, die <b>Zahl</b> sagt, um wie viele Stellen.</p>
-    <h3>So gehst du vor</h3><ol><li>Suche beide Einheiten im Streifen. Ein Kästchen ist eine Stelle.</li><li>Zähle die <b>Sprünge</b> von der ersten zur zweiten Einheit. Die leeren Kästchen zählen mit.</li><li>Gehst du im Streifen nach links, zeigt der Pfeil nach links. Gehst du nach rechts, zeigt er nach rechts.</li></ol>
-    <div class="lex"><b>Beispiel: mm → m</b><br>3 Sprünge nach links: Code <b>← 3</b><div class="lfig">${unitSvg('len','mm','m')}</div></div>
-    <div class="lex"><b>Beispiel: l → cl</b><br>2 Sprünge nach rechts: Code <b>2 →</b><div class="lfig">${unitSvg('hohl','l','cl')}</div></div>
-    <h3>Kontrolle</h3>
-    <p>Einheit wird <b>grösser</b>, Zahl wird <b>kleiner</b>: <b>←</b><br>Einheit wird <b>kleiner</b>, Zahl wird <b>grösser</b>: <b>→</b></p>
+    <h3>So gehst du vor</h3><ol><li><b>Zahl:</b> Zähle im Streifen die Sprünge von einer Einheit zur anderen. Die leeren Kästchen zählen mit.</li><li><b>Pfeil:</b> Wird die Einheit grösser oder kleiner?</li></ol>
+    <div class="lex">Einheit wird <b>grösser</b>, Zahl wird <b>kleiner</b>: <b>←</b><br>Einheit wird <b>kleiner</b>, Zahl wird <b>grösser</b>: <b>→</b></div>
+    <div class="lex"><b>Beispiel: mm → m</b><div class="lfig">${unitSvg('len','mm','m')}</div>Die Einheit wird grösser, die Zahl wird kleiner: Code <b>← 3</b></div>
+    <div class="lex"><b>Beispiel: l → cl</b><div class="lfig">${unitSvg('hohl','l','cl')}</div>Die Einheit wird kleiner, die Zahl wird grösser: Code <b>2 →</b></div>
+    <p class="mut"><b>Achtung:</b> Der Pfeil gehört zum Komma, nicht zum Weg im Streifen.</p>
     <p class="mut"><b>Tipp:</b> Denk an 1 m = 100 cm. Der Zentimeter ist die kleinere Einheit, darum braucht es mehr davon.</p>`,
   gkk:`<h2>Komma verschieben</h2>
     <p>Der Code ist schon gegeben. Du musst nur noch das Komma verschieben.</p>
