@@ -164,6 +164,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Jedes Profil hat eine **Figur als Brustbild** (`avatar(p, eqÜberschreibung, avaÜberschreibung, ohneWerkzeug)`, gezeichnet von `figSvgA`), überall wo früher nur das Werkzeug-Abzeichen war (Profil oben, Profilliste, Shop). Das Werkzeug steht als kleines Abzeichen unten rechts.
 - **Aussehen gratis** und jederzeit änderbar im Shop unter «Dein Aussehen» (`P.ava={s,c,h,g}`: Hautfarbe, Haarfarbe, Frisur, Brille; Listen in `AVA`). Keine Wahl Junge/Mädchen, alles frei kombinierbar.
 - **Kaufen kann man nur Ausrüstung:** Shop-Gruppen `j` Kleidung (`j-…`) und `h` Kopf (`h-…`; `cov` = deckt den Kopf ab, `ng` = ohne Brille/Augen). Gratis-Start `j-pulli`, `h-ohne`. Freischaltung wie bisher über `r`, `a`, `when`.
+- **Figur ausbauen: die Klasse entscheidet mit** (Lehrperson, 23.12.2026): Nach dem Einstieg fragt sie die Lernenden, was ihnen bei der Figur fehlt. Bis dahin nichts bauen; bei der Frage nach den Erfahrungen mit dem Einstieg daran erinnern. Ideen: mehr Frisuren, Kopftuch (gratis beim Aussehen), Augenfarbe, Sommersprossen, Bart, Ohrringe, Gesichtsformen, Hauttöne, Gesichtsausdrücke. Avatar aus anderen Apps importieren (z.B. Memoji) eher nicht: Ausrüstung passt nicht mehr, Datenschutz, beliebige Bilder.
 - Stil bewusst schlicht (kein Comic), damit es für 13–15-Jährige nicht kindlich wirkt. Abzeichen `b-shop` zählt nur gekaufte Gegenstände (`p>0`).
 
 ## 4g. Gebäude (19.12.2026)
