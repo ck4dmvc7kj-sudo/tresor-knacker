@@ -55,6 +55,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Plan der Lehrperson (20.12.2026):** Das 1. Jahr ist inhaltlich fast fertig, die Lehrperson testet es jetzt und will es zuerst perfekt haben. Die grauen Zeilen (`GNOT`) bleiben vorerst so. Danach zusammen das 2. Jahr **organisatorisch** planen: Übergang vom 1. Jahr, Ziel und Rahmengeschichte (weiter Tresore knacken oder etwas anderes). Dann gibt sie alle Lernziele des 2. Jahres, und Claude macht einen Vorschlag. Im 2. Jahr sollen die Lernenden vermehrt **selbstständig mit Lernkarten** Themen erarbeiten, im 3. Jahr sehr vieles selbstorganisiert. Nichts davon vorziehen.
 
+**Lernplan im Spiel (Entscheid der Lehrperson, 23.12.2026):** vorerst nicht, der Lernplan bleibt auf Papier, auch keine Block-Angabe bei den Tresoren. Sie schaut zuerst, wie es mit der Klasse läuft. Für das 2. und 3. Jahr will sie es andenken: bei der Planung des 2. Jahres daran erinnern. Dann als Versuch mit einem Kapitel, und der Plan im Spiel ersetzt das Papier ganz (nicht zwei Pläne nebeneinander).
+
 **Noch offen:** Auf einem echten iPad wurden Auswahl-Knöpfe und Wortfeld noch nicht getestet.
 
 ---
