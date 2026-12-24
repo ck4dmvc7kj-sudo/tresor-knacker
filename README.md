@@ -15,8 +15,8 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Museum | 1. Stock | Überwachungsraum: Koordinaten (6b: Begriffe, Punkte ablesen und setzen, Spiegeln, Verschieben mit Regel, Massstab 1 : 100 000; ZA: zwei Abbildungen, andere Massstäbe) | nach der Prüfung darunter oder mit Code |
 | Museum | 2. Stock | Ganze Zahlen: Grundoperationen (6c: mehrere Plus und Minus, Saldo-Spiel, Mal, Geteilt, Potenzen, positiv oder negativ, richtige Reihenfolge; ZA: Zahl für x, Terme vergleichen) | nach der Prüfung darunter oder mit Code |
 | Baubüro | Erdgeschoss | Rechtecke: Fläche und Umfang (7a) | nach dem Museum oder mit Code |
-| Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | nach der Prüfung darunter oder mit Code |
-| Baubüro | 2. Stock | Dreiecke (7b) | nach der Prüfung darunter oder mit Code |
+| Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | zusammen mit den Rechtecken (ein Code für alle drei) |
+| Baubüro | 2. Stock | Dreiecke (7b) | zusammen mit den Rechtecken (ein Code für alle drei) |
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a) | nach dem Baubüro oder mit Code |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b) | nach «Variablen 2: Terme» oder mit Code |
 

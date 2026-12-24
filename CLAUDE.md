@@ -190,7 +190,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Erdgeschoss `rech` (7a, Code-Präfix `RECHTECK`): Fläche/Umfang, fehlende Seite, Quadratseite aus der Fläche (bis 15²), zusammengesetzte Figuren. 1. Stock `vier` (7b, `VIERECK`, Tresore `q-1` bis `q-ex`, weil `v-…` schon bei den Variablen vergeben ist): Beschriften, Vierecke erkennen und Ja/Nein-Aussagen, Winkel (360°, Parallelogramm, Drachen), Fläche g · h und fehlende Grösse. 2. Stock `drei` (7b, `DREIECK`): Beschriften und Höhen, Dreiecke benennen, Winkel (180°), Fläche g · h : 2, fehlende Grösse, zusammengesetzte Figuren. `len:7`, Prüfungen 10.
 - **Weggelassen:** 7c Konstruktionen, Schaufigur.
 - Figuren zeichnet `figSvg` massstabgetreu (Winkel im Bild stimmen genau, allgemeines Viereck über `quadFromAng`).
-- Die drei Stockwerke brauchen Codes in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
+- **Ein Code für das ganze Baubüro** (Wunsch der Lehrperson, 24.12.2026): RECHTECK öffnet auch `vier` und `drei` (`mit:'rech'`, ohne eigenen Code; VIERECK und DREIECK gibt es nicht mehr). Grund: Im Lernplan kommen die drei Prüfungen und Tresor 4 der Rechtecke erst am Schluss, der 1. Stock wird aber schon ab Block 3 gebraucht. Lernpläne, Ablauf und GoodNotes sind angepasst.
 - **Tresor-`id`s müssen im ganzen Spiel eindeutig sein** (Sterne hängen daran).
 - Prozente-Modul (`proz`) seit 19.12.2026 mit `len:6`.
 
@@ -428,6 +428,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Theorie nur punktuell** (ihr Wunsch für die Klasse): Theorieblatt nur für die Teile 4, 6, 8, 9, 10 (aufwändig oder schwierig zu zeichnen), der Rest sind Merkheft-Aufträge zum selber Schreiben.
 - **Beurteilung:** Prüfung 16 + 4 ZA, Werkmappe 16 + 4 ZA, zusammen 40 Punkte (4 bei 20, beide Grundteile fehlerlos = 5.25, 5.5 ab 34). Konstruieren nur in der Werkmappe. Prüfung nach Block 10, vor dem Projekt, 30 Minuten.
 - **Projekt:** Quadrat 16 × 16 cm, 6 bis 8 Figuren, gleiche Farbe = gleiche Fläche und andere Form, Kordel = Umfang. Zwei Runden Peerfeedback zu dritt, Plan muss freigegeben werden (Treffpunkt 4). Durchgerechnetes Beispiel für die Lehrperson liegt bei.
+- **Ablauf:** Treffpunkte 1 bis 3 sind seit 24.12.2026 beschrieben (Frage, gute Antwort, Beispiel), wie bei Kapitel 4 und 6. Das bei jedem neuen Ablauf gleich machen.
 - **Offen:** ihre Rückmeldungen; `GOALS` im Spiel; in Word selbst noch nicht geöffnet, nur in der Vorschau geprüft.
 
 ## 4ac. Geschichte über drei Jahre (Konzept, 23.12.2026; Interview, Tresor und Verlauf sind gebaut)
