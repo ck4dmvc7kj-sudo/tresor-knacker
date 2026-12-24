@@ -426,6 +426,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Ablage:** siehe 4aa, alle Dateien mit `7_2Sek_…`; die Projektblätter liegen bei den Aufträgen.
 - **Lernziele:** 1 bis 9 gleich wie beim Niveauwechsel, 10 Parallelogramm konstruieren, ZA 11 zusammengesetzte Figuren, ZA 12 Figuren mit gleicher Fläche finden und erklären, 13 Bild planen, 14 Bild herstellen, berechnen, verbessern.
 - **Theorie nur punktuell** (ihr Wunsch für die Klasse): Theorieblatt nur für die Teile 4, 6, 8, 9, 10 (aufwändig oder schwierig zu zeichnen), der Rest sind Merkheft-Aufträge zum selber Schreiben.
+- **Lösungen zur Theorie in einem Dokument** (Wunsch der Lehrperson, 24.12.2026): `7_2Sek_Merkheft und Theorieblatt_Lösung`, nach Blöcken geordnet. Ändert sich ein Merkheft-Auftrag oder das Theorieblatt, dieses Dokument neu erstellen (`k7d.py`).
 - **Beurteilung:** Prüfung 16 + 4 ZA, Werkmappe 16 + 4 ZA, zusammen 40 Punkte (4 bei 20, beide Grundteile fehlerlos = 5.25, 5.5 ab 34). Konstruieren nur in der Werkmappe. Prüfung nach Block 10, vor dem Projekt, 30 Minuten.
 - **Projekt:** Quadrat 16 × 16 cm, 6 bis 8 Figuren, gleiche Farbe = gleiche Fläche und andere Form, Kordel = Umfang. Zwei Runden Peerfeedback zu dritt, Plan muss freigegeben werden (Treffpunkt 4). Durchgerechnetes Beispiel für die Lehrperson liegt bei.
 - **Ablauf:** Treffpunkte 1 bis 3 sind seit 24.12.2026 beschrieben (Frage, gute Antwort, Beispiel), wie bei Kapitel 4 und 6. Das bei jedem neuen Ablauf gleich machen.
