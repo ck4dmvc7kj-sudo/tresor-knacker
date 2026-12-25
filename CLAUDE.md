@@ -431,6 +431,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Beurteilung:** Prüfung 16 + 4 ZA, Werkmappe 16 + 4 ZA, zusammen 40 Punkte (4 bei 20, beide Grundteile fehlerlos = 5.25, 5.5 ab 34). Konstruieren nur in der Werkmappe. Prüfung nach Block 10, vor dem Projekt, 30 Minuten.
 - **Projekt:** Quadrat 16 × 16 cm, 6 bis 8 Figuren, gleiche Farbe = gleiche Fläche und andere Form, Kordel = Umfang. Zwei Runden Peerfeedback zu dritt, Plan muss freigegeben werden (Treffpunkt 4). Durchgerechnetes Beispiel für die Lehrperson liegt bei.
 - **Ablauf:** Treffpunkte 1 bis 3 sind seit 24.12.2026 beschrieben (Frage, gute Antwort, Beispiel), wie bei Kapitel 4 und 6. Das bei jedem neuen Ablauf gleich machen.
+- **Austausch zu zweit vor jedem Treffpunkt** (Wunsch der Lehrperson, 25.12.2026): im Lernplan oben erklärt (erklären und zeigen, zuhören und Rückmeldung geben, wechseln), beim Treffpunkt zum Abhaken «zu zweit erklärt, mit: …». Ist die andere Person noch nicht so weit, hört sie **trotzdem zu**: Gut erklärt ist es, wenn sie es versteht. Niemand sucht sich jemand anderen. Einstiegsfrage im Ablauf: «Was hast du nach dem Austausch besser erklärt als vorher?» Kein Termin bei den Treffpunkten der Klasse; nur beim Niveauwechsel, dort auch kein Austausch zu zweit.
 - **Offen:** ihre Rückmeldungen; `GOALS` im Spiel; in Word selbst noch nicht geöffnet, nur in der Vorschau geprüft.
 
 ## 4ac. Geschichte über drei Jahre (Konzept, 23.12.2026; Interview, Tresor und Verlauf sind gebaut)
