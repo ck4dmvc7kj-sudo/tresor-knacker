@@ -1600,7 +1600,19 @@ function gD1(){let al,be;do{al=R(45,80);be=R(45,80)}while(al+be>140);const P=tri
   if(t===1){const i=R(0,2),L=['α','β','γ'];return C('Wie heisst der gelb markierte Winkel?',L[i],L,`Das ist der Winkel <b>${L[i]}</b> bei ${vl[i]}. ${triHint}`,true,figSvg({P,vl,ang:[{i,hl:true}]}))}
   if(t===2){const i=R(0,2),s=['a','b','c'][i];return C('Auf welcher Seite steht die gelb markierte Höhe senkrecht?',s,['a','b','c'],`Das ist die Höhe h<sub>${s}</sub>: Sie geht von der Ecke ${vl[i]} senkrecht auf die gegenüberliegende Seite <b>${s}</b>.`,true,figSvg({P,vl,h:[P[i],footOn(P,i),'',true]}))}
   const i=R(0,2),s=['a','b','c'][i];return C(`Welche Seite liegt gegenüber der Ecke ${vl[i]}?`,s,['a','b','c'],`Gegenüber von ${vl[i]} liegt die Seite <b>${s}</b>. ${triHint}`,true,figSvg({P,vl}))}
-function gD2(){const t=R(0,2);
+/* Beide Namen zusammen: w = Art nach dem grössten Winkel (0 spitz, 1 recht, 2 stumpf), s = Art nach den Seiten (0 gleichseitig, 1 gleichschenklig, 2 ungleichseitig) */
+const DN2=(w,s)=>`${['spitzwinklig','rechtwinklig','stumpfwinklig'][w]} und ${['gleichseitig','gleichschenklig','ungleichseitig'][s]}`;
+function triW(w,s){if(s===0)return[60,60,60];if(w===1&&s===1)return[45,45,90];
+  for(;;){const a=R(4,16)*5,b=s===1?a:R(4,16)*5,c=180-a-b,m=Math.max(a,b,c);if(c<20||(m<90?0:m===90?1:2)!==w||new Set([a,b,c]).size!==(s===1?2:3))continue;
+    const v=[a,b,c].sort((x,y)=>x-y);if(s===2&&(v[1]-v[0]<10||v[2]-v[1]<10))continue;return[a,b,c]}} /* ungleiche Winkel deutlich verschieden */
+function gD2k(){const[w,s]=pick([[0,0],[0,1],[0,1],[0,2],[1,1],[1,1],[1,2],[2,1],[2,1],[2,2]]),ws=shuf(triW(w,s)),m=Math.max(...ws),nm=DN2(w,s),eq=s===1?ws.find((x,i)=>ws.indexOf(x)!==i):0;
+  const why=`Grösster Winkel ${dg(m)}: <b>${nm.split(' ')[0]}</b>. ${['Alle drei Winkel sind gleich','Zwei Winkel sind gleich ('+dg(eq)+')','Alle Winkel sind verschieden'][s]}: <b>${nm.split(' ')[2]}</b>.`;
+  /* gleichseitig und spitz-gleichschenklig nie zusammen: ein gleichseitiges Dreieck hat auch zwei gleiche Seiten. Ablenker: immer einer mit gleicher Winkelart und einer mit gleicher Seitenart, wenn es ihn gibt */
+  const al=[[0,0],[0,1],[0,2],[1,1],[1,2],[2,1],[2,2]].filter(x=>(x[0]!==w||x[1]!==s)&&!(w===0&&x[0]===0&&s+x[1]===1)),A=shuf(al.filter(x=>x[0]===w)),B=shuf(al.filter(x=>x[0]!==w&&x[1]===s)),D=shuf(al.filter(x=>x[0]!==w&&x[1]!==s)),dis=[...A.slice(0,1),...B.slice(0,1),...shuf([...A.slice(1),...B.slice(1),...D])].slice(0,3);
+  if(Math.random()<.6)return C('Wie heisst dieses Dreieck genau? Achte auf Winkel und Seiten.',nm,dis.map(x=>DN2(...x)),why,false,figSvg({P:triP(ws[0],ws[1]),ang:ws.map((x,i)=>({i,t:dg(x),ra:x===90}))}));
+  const tx=v=>v.map(dg).join(', ');
+  return C(`Welche Winkel hat ein Dreieck, das ${nm} ist?`,tx(ws),dis.map(x=>tx(shuf(triW(...x)))),why)}
+function gD2(){if(Math.random()<.5)return gD2k();const t=R(0,2);
   if(t<2){const k=R(0,2);let a,b;if(k===0)do{a=R(7,16)*5;b=R(7,16)*5}while(a+b<=95||a+b>=160);else if(k===1){a=R(4,14)*5;b=90-a}else{a=R(19,26)*5;b=R(4,(160-a)/5)*5} /* kleinster Winkel 20°, damit die Beschriftung Platz hat */
     const c=180-a-b,ws=shuf([a,b,c]),L=['spitzwinklig','rechtwinklig','stumpfwinklig'],why=['Alle Winkel sind kleiner als 90°.','Ein Winkel ist genau 90°.','Ein Winkel ist grösser als 90°.'][k];
     if(t===0)return C(`Ein Dreieck hat die Winkel ${ws.map(dg).join(', ')}. Wie heisst es?`,L[k],L,`${why} Also <b>${L[k]}</b>.`,true);
@@ -2364,7 +2376,7 @@ const LK={
     <p>Die zwei Winkel an der Basis heissen <b>Basiswinkel</b>. Es gilt in beide Richtungen:</p>
     <div class="lex">2 gleich lange Seiten → <b>2 gleiche Basiswinkel</b><br>2 gleiche Winkel → <b>gleichschenklig</b></div>
     <p>So erkennst du es auch ohne Seitenlängen: 40°, 40°, 100° ist gleichschenklig. Sind alle drei Winkel gleich (60°), ist es gleichseitig.</p>
-    <p class="mut"><b>Tipp:</b> Ein Dreieck hat beide Namen, z.B. rechtwinklig und gleichschenklig.</p>`,
+    <p class="mut"><b>Tipp:</b> Ein Dreieck hat immer beide Namen. Schau zuerst den grössten Winkel an, dann, ob zwei Winkel gleich sind: 45°, 45°, 90° ist <b>rechtwinklig und gleichschenklig</b>.</p>`,
   d3:`<h2>Winkel im Dreieck</h2>
     <p>In jedem Dreieck geben die 3 Winkel zusammen <b>180°</b>.</p>
     <div class="lex"><b>Beispiel:</b> α = 50°, β = 70°<br>γ = 180° − 50° − 70° = <b>60°</b></div>

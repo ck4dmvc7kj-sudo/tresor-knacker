@@ -192,6 +192,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Figuren zeichnet `figSvg` massstabgetreu (Winkel im Bild stimmen genau, allgemeines Viereck über `quadFromAng`).
 - **Ein Code für das ganze Baubüro** (Wunsch der Lehrperson, 24.12.2026): RECHTECK öffnet auch `vier` und `drei` (`mit:'rech'`, ohne eigenen Code; VIERECK und DREIECK gibt es nicht mehr). Grund: Im Lernplan kommen die drei Prüfungen und Tresor 4 der Rechtecke erst am Schluss, der 1. Stock wird aber schon ab Block 3 gebraucht. Lernpläne, Ablauf und GoodNotes sind angepasst.
 - **Tresore in der Reihenfolge des Lernplans, Themen nicht mischen** (Wunsch der Lehrperson, 25.12.2026): Rechtecke, Vierecke und Dreiecke bleiben getrennte Stockwerke. Vierecke neu: 1 Beschriften, 2 Erkennen, 3 Nur Umfang, 4 Nur Fläche, 5 gemischt, 6 Fehlende Grösse, 7 Winkel (`q-3`, Block 7). Rechtecke und Dreiecke unverändert. Die Nummern stehen auch in Lernplänen, Theorieblättern, Ablauf, Übersicht, GoodNotes und den Lösungen zum Standortgespräch.
+- **Dreiecke benennen** (`d-2`, Wunsch der Lehrperson, 25.12.2026): rund die Hälfte der Aufgaben fragt beide Namen zusammen, z.B. «rechtwinklig und gleichschenklig» (`gD2k`), am Bild oder umgekehrt vom Namen zu den Winkeln. Gleichschenklig heisst auch zwei gleiche Basiswinkel (Lernkarte `LK.d2`).
 - **Tresor-`id`s müssen im ganzen Spiel eindeutig sein** (Sterne hängen daran).
 - Prozente-Modul (`proz`) seit 19.12.2026 mit `len:6`.
 
