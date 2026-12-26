@@ -55,7 +55,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Brüche und Dezimalzahlen kommen erst in der 2. Sek** (Entscheid der Lehrperson, 20.12.2026): das Gebäude Juwelier samt beiden Stockwerken ist ganz entfernt. Für die 2. Sek sucht die Lehrperson später etwas Passendes.
 
-**Plan der Lehrperson (20.12.2026):** Das 1. Jahr ist inhaltlich fast fertig, die Lehrperson testet es jetzt und will es zuerst perfekt haben. Die grauen Zeilen (`GNOT`) bleiben vorerst so. Danach zusammen das 2. Jahr **organisatorisch** planen: Übergang vom 1. Jahr, Ziel und Rahmengeschichte (weiter Tresore knacken oder etwas anderes). Dann gibt sie alle Lernziele des 2. Jahres, und Claude macht einen Vorschlag. Im 2. Jahr sollen die Lernenden vermehrt **selbstständig mit Lernkarten** Themen erarbeiten, im 3. Jahr sehr vieles selbstorganisiert. Nichts davon vorziehen. **Konzept der Geschichte für alle drei Jahre: Abschnitt 4ac** (23.12.2026, Interview, Tresor und Verlauf gebaut).
+**Plan der Lehrperson (20.12.2026):** Das 1. Jahr ist inhaltlich fast fertig, die Lehrperson testet es jetzt und will es zuerst perfekt haben. Die grauen Zeilen (`GNOT`) bleiben vorerst so. Danach zusammen das 2. Jahr **organisatorisch** planen: Übergang vom 1. Jahr, Ziel und Rahmengeschichte (weiter Tresore knacken oder etwas anderes). Dann gibt sie alle Lernziele des 2. Jahres, und Claude macht einen Vorschlag. Im 2. Jahr sollen die Lernenden vermehrt **selbstständig mit Lernkarten** Themen erarbeiten, im 3. Jahr sehr vieles selbstorganisiert. Nichts davon vorziehen. **Konzept der Geschichte für alle drei Jahre: Abschnitt 4ac** (23.12.2026, Interview, Tresor und Verlauf gebaut). **Konzept der 3. Sek in drei Teilen: Abschnitt 4ad** (26.12.2026, nur notiert).
 
 **Lernplan im Spiel (Entscheid der Lehrperson, 23.12.2026):** vorerst nicht, der Lernplan bleibt auf Papier, auch keine Block-Angabe bei den Tresoren. Sie schaut zuerst, wie es mit der Klasse läuft. Für das 2. und 3. Jahr will sie es andenken: bei der Planung des 2. Jahres daran erinnern. Dann als Versuch mit einem Kapitel, und der Plan im Spiel ersetzt das Papier ganz (nicht zwei Pläne nebeneinander).
 
@@ -449,7 +449,7 @@ Mit der Lehrperson in den Grundzügen entwickelt. Entscheid: **starten und mit d
 |---|---|---|
 | 1 Ausbildung | bis das Lehrmittel der 1. Sek fertig ist, meist November der 2. Sek (jetzige Klasse: November 2027) | Prüfer/in in Ausbildung |
 | 2 Filiale | ab dann, Lehrmittel der 2. Sek; Beginn der Berufswahl | Leiter/in einer Filiale in einer anderen Stadt |
-| 3 Eigene Firma | 3. Sek: Rest vom Lehrmittel der 2. Sek, einige Kapitel der 3. Sek | selbstständig |
+| 3 Eigene Firma | 3. Sek: Rest vom Lehrmittel der 2. Sek, einige Kapitel der 3. Sek, Repetition für die Berufswelt (4ad) | selbstständig |
 
 - **Teil 1, Anfang:** Die Ausbildnerin (vorläufig Nora Brunner, hatte früher selbst Mühe mit Mathe) begrüsst und macht ein **Interview**. Fragen: Was machst du gern, wenn du frei hast? Worin bist du gut, auch ausserhalb der Schule? Welcher Beruf interessiert dich? («Weiss ich noch nicht» gilt auch.) Was möchtest du in der Sek erreichen? Wie geht es dir mit Mathe? Was möchtest du in Mathe besser können? Was möchtest du dir selbst sagen? Jede Frage lässt sich überspringen. «Wer ist für dich da?» ist gestrichen. Die Antworten werden in den Tresor mit dem eigenen Namen eingeschlossen (ersetzt den Brief auf Papier).
 - **Teil 1, Schluss:** Der Tresor geht auf, für alle, egal wie weit jemand ist. Darin: Brief mit den eigenen Stichworten, persönlicher **Rückblick** («Wrapped»: Erfolge und Schwierigkeiten, 1×1-Tafel früher und heute, z.B. «Am Anfang hattest du Mühe mit der 7er-Reihe …»), Überblick über die erreichten Lernziele. Positiv, mutmachend für das zweite Lehrmittel und die Berufswahl, aber nur mit echten Zahlen. Dazu Noras Angebot, eine Filiale zu leiten.
@@ -464,6 +464,39 @@ Mit der Lehrperson in den Grundzügen entwickelt. Entscheid: **starten und mit d
 - **Verworfen, nicht wieder vorschlagen:** enge Verbindung mit dem Berufswahlunterricht, Mathe in Berufe verpacken (wirkt gesucht), Schnuppern in Betrieben, eigenen Tresor in einer Werkstatt bauen.
 - **Datenschutz:** Antworten bleiben im Browser und in der Datei, die die Lernenden selbst speichern; das Spiel schickt nichts ins Internet. Keine Fragen zu Familie oder Gesundheit.
 - **Offen:** Name und Texte von Nora, Kundschaft pro Kapitel (braucht die Lernziele des 2. Lehrmittels), Städte.
+
+## 4ad. Konzept 3. Sek (Idee der Lehrperson, 26.12.2026; nur notiert, noch nichts bauen)
+
+Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
+
+| Teil | Inhalt | Für wen | Form |
+|---|---|---|---|
+| 1 Neue Themen | was im Lehrmittel noch wichtig ist, z.B. Bankenmathematik | offen | die Lehrperson unterrichtet es aktiv, oder die Lernenden bauen es in ihren Plan ein |
+| 2 Repetition für die Berufswelt, gemeinsam | negative Zahlen, Prozent, Dezimalbrüche und Brüche, Proportionalität usw. | alle, obligatorisch | allenfalls eine Übersicht mit Aufträgen, die auf Stockwerke der 1. und 2. Sek verweisen |
+| 3 Repetition für die Berufswelt, individuell | Themen, die für den eigenen Beruf wichtig sind | jede und jeder für sich | siehe Ablauf |
+
+**Ablauf Teil 3:**
+1. Die Lernenden nehmen Kontakt auf mit ihrem Betrieb und der zukünftigen Berufsschule und suchen die Themen, die für ihren Beruf wichtig sind. Allenfalls gibt es dafür einen Auftrag, den sie abarbeiten.
+2. Sie geben ihre Liste ab.
+3. Die Lehrperson macht für diesen Beruf eine Übersicht über die Themen.
+4. Allenfalls kommen dafür neue Tresore oder anderes dazu.
+
+**Verhältnis zu 4ac:** Verworfen bleibt dort, Mathe künstlich in Berufe zu verpacken. Hier geht es um etwas anderes: Betrieb und Berufsschule sagen, welche Mathe es wirklich braucht.
+
+**Gedanken von Claude (Vorschläge, nicht entschieden):**
+- Zur Geschichte (eigene Firma, 4ac): Der Plan der Lernenden könnte das Auftragsbuch im Spiel sein. Teil 2 sind Aufträge für alle, Teil 3 der persönliche Auftrag.
+- Prozente gibt es im Spiel als freiwilliges Modul (`proz`), negative Zahlen als `ganz` und `ganzc`. Brüche und Dezimalzahlen kommen erst mit der 2. Sek, zur Proportionalität gibt es nur den einfachen Dreisatz bei 3b.
+- Übersichten pro Beruf aufbewahren: Mit jedem Jahrgang wächst eine Sammlung, und Tresore lassen sich für mehrere Berufe brauchen.
+- Namen von Lernenden und Betrieben gehören nicht ins Spiel und nicht auf GitHub (öffentlich), nur Beruf und Themen.
+
+**Offene Fragen:**
+- Welche Themen gehören zu Teil 1, welche genau zu Teil 2? Wie viel Zeit bekommt jeder Teil, und laufen sie nacheinander oder nebeneinander?
+- Wann startet Teil 3? Die Lehrstellen werden nicht alle gleichzeitig gefunden.
+- Was machen Lernende ohne Lehrstelle oder mit einem anderen Weg (Brückenangebot, weiterführende Schule)?
+- Teil 2: Repetieren alle alles, oder zeigt zuerst ein Test, was jemand noch braucht?
+- Teil 2: Reichen die alten Tresore, oder braucht es eine eigene Fassung zum Repetieren? Wer dort schon 3 Sterne hat, bekommt beim Wiederholen kaum Belohnung.
+- Teil 3: Wie viel Aufwand pro Beruf ist für die Lehrperson machbar?
+- Wie wird die Arbeit beurteilt?
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
