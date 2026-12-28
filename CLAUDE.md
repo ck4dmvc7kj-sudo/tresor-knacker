@@ -257,6 +257,9 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Figuren `SYF`/`SYM`: Achsen (`axesOf`) und Drehungen (`rotOf`) werden aus den Ecken berechnet. Neue Figur = nur Ecken eintragen.
 - Spiegeln im Häuschengitter **ohne Koordinaten** (`gp.plain`), weil 6b erst später kommt. Beschriftungen suchen sich dort selbst einen freien Platz (`free`).
 - **Weggelassen:** Konstruieren, Skizzieren, Tangram, Drehwinkel messen.
+- **Neu geplant am 28.12.2026, noch nicht gebaut** (die Lehrperson hat den Tresorplan noch nicht bestätigt): Kapitel 1 wird mit der Klasse nicht durchgeführt (kostet zu viel Zeit, der Anschluss ans Niveau M ist wichtiger). Es wird nur im Spiel bearbeitet, für schnelle Lernende und solche, die das Niveau wechseln. Ziel: Achsen- und Punktspiegelung verstehen und im Alltag sehen. **Konstruieren fällt ganz weg** (Entscheid der Lehrperson), auch kein Blatt dazu.
+- **Lernziele (Vorschlag):** 1 achsensymmetrisch erklären, Achsen finden; 2 punktsymmetrisch erklären, erkennen; 3 im Alltag erkennen und unterscheiden; 4 an der Achse spiegeln; 5 am Zentrum spiegeln; 6 erkennen, ob an Achse oder Punkt gespiegelt wurde und ob das Bild stimmt; ZA 7 Achse und Zentrum finden; ZA 8 Drehsymmetrie und Drehwinkel. Wichtigste Ziele: 3 und 6.
+- **Tresorplan (Vorschlag):** 1 `ks-1`, 2 `ks-3` (Lernkarte und Tipps ohne Drehsymmetrie, weil diese erst als ZA kommt), 3 neu Alltag, 4 `ks-5`, 5 `ks-6`, 6 neu Achse oder Punkt?, 7 `ks-7` ZA, 8 `ks-2` ZA, Prüfung aus 1 bis 6. `ks-4` Begriffe fällt weg, die Begriffe kommen in die Lernkarten 4 bis 6. Keine Automarken (Spiel ist öffentlich).
 
 ## 4s. Ergänzungen zu einzelnen Lernzielen (20.12.2026)
 
