@@ -10,7 +10,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 |---|---|---|
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
-| **8a, 8b** | **als Nächstes** (die Klasse macht 8 vor 7) | alles; im Ordner liegt noch nichts zu Kapitel 8 |
+| **8a** | **in Arbeit** (die Klasse macht 8 vor 7), Konzept beschlossen, Prüfung erstellt (28.12.2026, Abschnitt 4ae) | Lernplan, Blättchen, Partnerauftrag, Tresore, Theorieblatt, Ablauf, GoodNotes, Übersicht |
+| 8b | Grundidee steht (Abschnitt 4ae) | alles; erst nach 8a |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
 
@@ -502,6 +503,31 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - Teil 2: Reichen die alten Tresore, oder braucht es eine eigene Fassung zum Repetieren? Wer dort schon 3 Sterne hat, bekommt beim Wiederholen kaum Belohnung.
 - Teil 3: Wie viel Aufwand pro Beruf ist für die Lehrperson machbar?
 - Wie wird die Arbeit beurteilt?
+
+## 4ae. Kapitel 8 (Konzept beschlossen am 28.12.2026, 8a in Arbeit)
+
+- Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (AH S. 160–173, TB S. 80–83). Früher zwei Teile mit zwei Prüfungen, jetzt **eine Prüfung**. **Zeit: 12 Lektionen und 1 Reserve** (Planung; sie lässt sich nachher von den Lernenden leiten).
+- **Roter Faden: Bohnen.** Teller = Sack, Becher = Variable, **rote Bohnen im Becher, Borlotti offen** (gemäss GoodNotes; das Grobkonzept 2b sagt es umgekehrt). Zusammenschieben = ausmultiplizieren (4 Teller mit je 1 Becher und 3 Bohnen: 4(x + 3) = 4x + 12), gleichmässig verteilen = ausklammern (6x + 12 auf 2, 3 oder 6 Teller). Die Rechteck-Kärtchen (TB 6) braucht es nicht, höchstens Wahl.
+- Bohnen in Block 1, ab Block 2 das Restaurant. Bohnen kurz zurück in Block 4 (3x + 2 ist nicht 5x) und Block 5, ab Block 6 formal.
+- **x ist die Anzahl Bohnen im Becher, nicht der Becher; k ist der Preis eines Kaffees, nicht der Kaffee.** Von Anfang an betonen.
+- **Lernziele 8a** («Ich kann …»; `GOALS` im Spiel noch nicht nachgeführt):
+  1. zu einer Situation einen Term schreiben und zu einem Term eine Situation erzählen. TB 1, 2, AH 1.1, 1.2, 2.1, 2.2
+  2. Terme nach den drei Abmachungen schreiben. (Zettel «Drei wichtige Abmachungen»)
+  3. genau beschreiben, wofür eine Variable und ein Term stehen. AH 5.1
+  4. Terme zusammenfassen und multiplizieren. TB 6, 7, AH 6.2, 6.3b, 7.2, 7.3
+  5. eine Situation mit zwei Termen beschreiben und erklären, warum beide stimmen. TB 3, 4, AH 3.1–3.4, 4.1
+  6. ausmultiplizieren und eine Zahl ausklammern. AH 6.1, 7.1 **(wichtigstes Ziel)**
+  7. Zahlen einsetzen, auch negative, und so prüfen, ob zwei Terme gleichwertig sind. AH 6.1, 7.1
+  8. Klammern nach Plus und Minus auflösen, z.B. 5x − (2x + 3). AH 7.4b, c, e, f, h, i
+  - ZA 9: Variablen vor der Klammer ausmultiplizieren und ausklammern, z.B. a² + 4a = a(a + 4). TB 8, AH 8.1
+  - ZA 10: Klammern mit zwei Minus auflösen, z.B. 4a − (3 − 2a). AH 7.4a, d, g
+- **Weglassen:** Terme wie 12x − 3(2x − a). **ZA oder Wahl:** schwierige Zeilen in AH 1.2c, AH 9.1, 9.2.
+- **Blöcke:** 1 Bohnen legen, zeichnen, Term (1½), 2 Restaurant und Abmachungen (1½), 3 Variable beschreiben (1), Treffpunkt 1, 4 Zusammenfassen und multiplizieren (2), 5 Partnerauftrag verteilen und zusammenschieben (1½), Treffpunkt 2, 6 Ausmultiplizieren, ausklammern, mit Einsetzen kontrollieren (2), 7 Klammern auflösen (1½), Treffpunkt 3, 8 Abschluss (1).
+- **Einstieg Block 1:** Sack A x, B 6 mehr, C doppelt so viele (zusammen 4x + 6, bei x = 5 sind es 26). Dann 4 Teller mit je 1 Becher und 3 Bohnen: 4(x + 3) oder 4x + 12? Bleibt bis Block 5 offen.
+- **GoodNotes** (nochmals bestätigt, 28.12.2026): Alles, was besprochen wird, kommt als Seite hinein, siehe 4ab.
+- **Prüfung** `8a_Prüfung_neu` und `_Lösungen` abgelegt (`Prüfungsunterlagen/8a`): ohne Taschenrechner, eine Aufgabe pro Lernziel, 32 + 8 Punkte, Noten wie bei Kapitel 6. LZ 6 zählt am meisten (7). Prüfungszahlen stehen in `_werkzeuge/pr/mkp8a.py`, nicht als Beispiele verwenden (auch nicht Badi und Kiosk). Die Lehrperson schaut sie noch an.
+- **Im Spiel vorgeschlagen, noch nicht gebaut:** Reihenfolge des Unterrichts, Lernkarten für alle, vier neue Tresore (Situation und Term, Klammern auflösen, zwei ZA), `tm-4` ohne n(x + m) − kx, Stockwerk öffnet nach 6c (`ganzc`).
+- **8b, Grundidee** (von der Lehrperson gutgeheissen, erst nach 8a planen): bisher immer wieder gescheitert. Kurz mit Bohnen (zwei Teller mit gleich vielen Bohnen, auf beiden Seiten das Gleiche wegnehmen: 3x + 4 = x + 10), dann als Hauptteil formal üben (gleiche Form mit Strich rechts, kleine Zahlen, kleine Stufen, immer mit Probe), Texte erst am Schluss: zuerst nur die Gleichung aufstellen, dann auch lösen. Offene Frage an sie: Scheiterten die Lernenden eher am Aufstellen oder am Lösen?
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
