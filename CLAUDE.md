@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 |---|---|---|
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
-| **8a** | **in Arbeit** (die Klasse macht 8 vor 7), Konzept beschlossen, Prüfung, Lernplan, Blättchen und Partnerauftrag erstellt (28.12.2026, Abschnitt 4ae) | Tresore, Theorieblatt, Ablauf, GoodNotes, Übersicht |
+| **8a** | **in Arbeit** (die Klasse macht 8 vor 7), Konzept beschlossen, Prüfung, Lernplan, Blättchen, Partnerauftrag und Tresore erstellt (28.12.2026, Abschnitt 4ae) | Theorieblatt, Ablauf, GoodNotes, Übersicht |
 | 8b | Grundidee steht (Abschnitt 4ae) | alles; erst nach 8a |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
@@ -22,8 +22,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 **Kapitel 8, Ausgangslage:**
 - Die Lehrperson legt zuerst den Ordner mit Lehrmittel (Arbeitsheft **III**), Lernzielen und alter Prüfung an. Fehlt er, darum bitten und nicht anderswo suchen.
 - Dann wie immer: Heft prüfen, alles lesen, **Lernziele**, **Prüfung**, erst danach der Rest. Zeit pro Teilkapitel erfragen.
-- Im Spiel gibt es schon das Stockwerk `term` (8a, Code TERM, Abschnitt 4l) und das Modul `glei` (8b). Vor dem Umbau beachten: `tm-1` bis `tm-8` und `gl-5` haben **keine Lernkarte**; `glei` hat keinen eigenen Code und öffnet mit `term`; es gibt noch keine ZA-Tresore; `tm-4` enthält Terme wie 4(x + 2) − 3x (Minus vor einer Multiplikation, siehe 4z: weglassen oder zur ZA, die Lehrperson fragen).
-- `term` öffnet sich heute erst nach dem Baubüro (Kapitel 7) oder mit Code. Weil die Klasse 8 vor 7 macht und 7 nicht für alle ist, der Lehrperson eine neue Reihenfolge vorschlagen. Betroffen: Reihenfolge in `AREAS`, Folgeauftrag `koer` (9b, öffnet nach `term`), Titel und Abzeichen vom Baubüro.
+- Das Stockwerk `term` (8a, Code TERM) ist seit 28.12.2026 umgebaut, siehe 4ae. Bei 8b beachten: `gl-5` hat **keine Lernkarte**; `glei` hat keinen eigenen Code und öffnet mit `term`.
+- `term` öffnet sich nach 6c (`nach:'ganzc'`), nicht mehr nach dem Baubüro. Das Baubüro öffnet sich weiterhin auch nach 6c, `koer` (9b) nach `term`. Offen: Soll das Baubüro (Kapitel 7, 2. Sek) erst später aufgehen?
 - Ihr offener Wunsch zu den Aufgaben steht unten bei «Erinnerung Kapitel 8»: beim Start von selbst ansprechen.
 
 **Kapitel 7:** Konzept beschlossen und Unterlagen erstellt, siehe 4aa. Als Nächstes folgt Kapitel 8.
@@ -175,6 +175,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Ein Gebäude ist offen, sobald eines seiner Stockwerke offen ist. Am Freischalten der Stockwerke ändert sich nichts.
 - **Neuer Auftrag:** Nach dem Öffnen eines neuen Gebäudes zeigt das Ergebnis einen Knopf «Neuer Auftrag: …». Auf der Karte erscheint eine Auftragskarte mit Bild und «Auftrag annehmen» (`P.seenB`). Alte Spielstände setzen alle schon offenen Gebäude auf gesehen.
 - Abzeichen `b-h1` bis `b-h4` für abgeschlossene Aufträge (alle Pflicht-Stockwerke fertig).
+- `nach:'<Stockwerk-id>'` am Stockwerk: öffnet nach diesem Stockwerk statt nach dem vorherigen in `AREAS`.
 - **Neues Stockwerk:** Die `id` zusätzlich in `areas` des passenden Gebäudes eintragen. Ein neues Gebäude braucht einen Eintrag in `BUILDS` und eine Zeichnung in `bldSvg`.
 
 ## 4j. Museum nach dem Unterricht: 6a, 6b, 6c (19.12.2026)
@@ -199,7 +200,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 
 ## 4l. Kapitel 8: Terme und Gleichungen (19.12.2026)
 
-- **8a obligatorisch** als **Folgeauftrag in der Bank**: Stockwerk `term` «Variablen 2: Terme» (Bank, 1. Stock, `fol:true`, Text `ft`, Code-Präfix `TERM`, `len:7`, Prüfung 10). Öffnet nach dem Baubüro; der Juwelier öffnet danach.
+- **8a obligatorisch** als **Folgeauftrag in der Bank**: Stockwerk `term` «Variablen 2: Terme» (Bank, 1. Stock, `fol:true`, Text `ft`, Code-Präfix `TERM`, `len:7`, Prüfung 10). Öffnet seit 28.12.2026 nach 6c (`nach`). **Tresore und Reihenfolge unten sind überholt, siehe 4ae.**
 - **Folgeauftrag** (`fol:true`): zählt nicht für `bDone`, damit Titel und Abzeichen `b-h2` bleiben. Solange der Folgeauftrag zu ist, zeigt die Karte ihn nicht und zählt seine Tresore nicht mit. Die Karte nutzt `bAll` für «Erledigt» und `folNew` für «Folgeauftrag» (Auftragskarte, gesehen über `P.seenB` mit der Stockwerk-`id`). Eigene Abzeichen `b-h2f` und `b-a10`.
 - Tresore: Abmachungen (b · 9 · a = 9ab, Faktor 1, Malpunkt vor Klammer), Zusammenfassen, Multiplizieren/Dividieren, Einsetzen mit Klammern, Variable beschreiben (`SIT`), Zwei Wege (`TWO`: n(x + m) und nx + nm), Ausmultiplizieren, Ausklammern und gleichwertige Terme.
 - **Term-Eingabe** `TM` (`term:true`, Wortfeld): Leerzeichen und Reihenfolge der Summanden egal (`canonT`), **Gross/Klein zählt** (Grossbuchstaben sind falsch, der Tipp sagt es), Faktoren müssen in der Reihenfolge der Abmachungen stehen. Term-Tresore haben `nb:true`.
@@ -513,7 +514,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Roter Faden: Bohnen.** Teller = Sack, Becher = Variable, **rote Bohnen im Becher, Borlotti offen** (gemäss GoodNotes; das Grobkonzept 2b sagt es umgekehrt). Zusammenschieben = ausmultiplizieren (4 Teller mit je 1 Becher und 3 Bohnen: 4(x + 3) = 4x + 12), gleichmässig verteilen = ausklammern (6x + 12 auf 2, 3 oder 6 Teller). Die Rechteck-Kärtchen (TB 6) braucht es nicht, höchstens Wahl.
 - Bohnen in Block 1, ab Block 2 das Restaurant. Bohnen kurz zurück in Block 4 (3x + 2 ist nicht 5x) und Block 5, ab Block 6 formal.
 - **x ist die Anzahl Bohnen im Becher, nicht der Becher; k ist der Preis eines Kaffees, nicht der Kaffee.** Von Anfang an betonen.
-- **Lernziele 8a** («Ich kann …»; `GOALS` im Spiel noch nicht nachgeführt):
+- **Lernziele 8a** («Ich kann …»; `GOALS` im Spiel nachgeführt):
   1. zu einer Situation einen Term schreiben und zu einem Term eine Situation erzählen. TB 1, 2, AH 1.1, 1.2, 2.1, 2.2
   2. Terme nach den drei Abmachungen schreiben. (Zettel «Drei wichtige Abmachungen»)
   3. genau beschreiben, wofür eine Variable und ein Term stehen. AH 5.1
@@ -533,7 +534,8 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Einstieg Block 1:** Sack A x, B 6 mehr, C doppelt so viele (zusammen 4x + 6, bei x = 5 sind es 26). Dann 4 Teller mit je 1 Becher und 3 Bohnen: 4(x + 3) oder 4x + 12? Bleibt bis Block 5 offen.
 - **GoodNotes** (nochmals bestätigt, 28.12.2026): Alles, was besprochen wird, kommt als Seite hinein, siehe 4ab.
 - **Prüfung** `8a_Prüfung_neu` und `_Lösungen` abgelegt (`Prüfungsunterlagen/8a`): ohne Taschenrechner, eine Aufgabe pro Lernziel, 32 + 8 Punkte, Noten wie bei Kapitel 6. LZ 6 zählt am meisten (7). Prüfungszahlen stehen in `_werkzeuge/pr/mkp8a.py`, nicht als Beispiele verwenden (auch nicht Badi und Kiosk). Die Lehrperson schaut sie noch an.
-- **Im Spiel vorgeschlagen, noch nicht gebaut:** Reihenfolge des Unterrichts, Lernkarten für alle, vier neue Tresore (Situation und Term, Klammern auflösen, zwei ZA), `tm-4` ohne n(x + m) − kx, Stockwerk öffnet nach 6c (`ganzc`).
+- **Tresore gebaut am 28.12.2026** (Nummern wie oben, alle mit Lernkarte `LK.ts`, `t1` bis `t8`, `tk`, `tz`, `tm`): neu `tm-s` Situation und Term (`gSit`, Restaurant und Bohnen), `tm-k` Klammern auflösen (`gKlam`, nach dem Minus nie ein zweites Minus), `tm-z` ZA Variable vor der Klammer (`gVkl`; a² auch als a^2, aa oder a2), `tm-m` ZA zwei Minus (`gKlZ`). Prüfung `tm-ex` aus `T8A`, Ausmultiplizieren und Ausklammern kommen öfter vor.
+- Geändert: `tm-4` ohne n(x + m) − kx, dafür negative Zahlen und «Kommt das Gleiche heraus?»; `tm-7` ohne Variable vor der Klammer; `tm-2` mit «Kann man 4x + 3 noch zusammenfassen?»; `tm-6` mit Bohnen. Figuren `bohnSvg([[Becher, Bohnen], …])`. `sameTerm` vergleicht jetzt Terme mit allen Buchstaben. `GOALS` und `GNOT` nachgeführt (8a.1 bis 8a.10).
 - **8b, Grundidee** (von der Lehrperson gutgeheissen, erst nach 8a planen): bisher immer wieder gescheitert. Kurz mit Bohnen (zwei Teller mit gleich vielen Bohnen, auf beiden Seiten das Gleiche wegnehmen: 3x + 4 = x + 10), dann als Hauptteil formal üben (gleiche Form mit Strich rechts, kleine Zahlen, kleine Stufen, immer mit Probe), Texte erst am Schluss: zuerst nur die Gleichung aufstellen, dann auch lösen. Offene Frage an sie: Scheiterten die Lernenden eher am Aufstellen oder am Lösen?
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)

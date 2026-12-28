@@ -1044,10 +1044,12 @@ function gVar2T(){const L=var2L();return C(`Welcher Term passt? ${L[0]}`,L[1],L[
 /* Term selbst schreiben: jede richtige Schreibweise zählt (3 · x, 3x, x · 3). Verglichen wird der Wert für mehrere Zahlen. */
 function termVal(str,V){const t=String(str).replace(/\s+/g,'').replace(/[-–—−]/g,'-').replace(/[*×•∙⋅]/g,'·').replace(/[/÷]/g,':').replace(/,/g,'.');let i=0;
   const atom=()=>{if(t[i]==='('){i++;const v=sum();if(t[i++]!==')')return NaN;return v}const m=/^\d+(\.\d+)?/.exec(t.slice(i));if(m){i+=m[0].length;return+m[0]}const c=t[i++];return c in V?V[c]:NaN};
-  const prod=()=>{let v=atom();while(i<t.length&&!'+-)'.includes(t[i])){if(t[i]===':'){i++;v/=atom()}else{if(t[i]==='·')i++;v*=atom()}}return v};
+  const quad=()=>{let v=atom();while(t[i]==='²'){i++;v*=v}return v};
+  const prod=()=>{let v=quad();while(i<t.length&&!'+-)'.includes(t[i])){if(t[i]===':'){i++;v/=quad()}else{if(t[i]==='·')i++;v*=quad()}}return v};
   const sum=()=>{let sg=1;if(t[i]==='-'){sg=-1;i++}let v=sg*prod();while(t[i]==='+'||t[i]==='-'){const c=t[i++];v+=(c==='+'?1:-1)*prod()}return v};
   if(!t)return NaN;const v=sum();return i===t.length?v:NaN}
-const sameTerm=(a,b)=>[{x:7.3,y:4.1,a:5.7,b:3.9},{x:2.9,y:8.3,a:1.7,b:6.1},{x:11.1,y:1.3,a:9.7,b:2.3}].every(V=>Math.abs(termVal(a,V)-termVal(b,V))<1e-6);
+const TVS=[[7,1.3],[11,2.9],[17,.7]].map(([p,o])=>Object.fromEntries([...'abcdefghijklmnopqrstuvwxyz'].map((c,i)=>[c,(i*p)%29+o]))); /* Testzahlen für jeden Buchstaben */
+const sameTerm=(a,b)=>TVS.every(V=>Math.abs(termVal(a,V)-termVal(b,V))<1e-6);
 const TW=(q,a,h)=>({...TM(q,a,h),eq:true});
 const FACH=['','','Doppelte','Dreifache','Vierfache','Fünffache','Sechsfache','Siebenfache','Achtfache','Neunfache'];
 /* Bewusst einfach (Wunsch der Lehrperson, 20.12.2026): meist nur ein Rechenschritt, kleine Zahlen, zwei Schritte nur in Leserichtung */
@@ -1667,11 +1669,33 @@ function canonSum(s){const parts=[];let d=0,cur='',sign='+';
   if(cur!=='')parts.push(sign+canonFac(cur));return parts.sort().join('')}
 function canonFac(f){let out='',d=0,st=-1;for(let i=0;i<f.length;i++){const ch=f[i];
   if(ch==='('){if(d===0)st=i;d++;continue}if(ch===')'){d--;if(d===0)out+='('+canonSum(f.slice(st+1,i))+')';continue}if(d===0)out+=ch}return out}
-const canonT=s=>canonSum(String(s).replace(/\s+/g,'').replace(/[-–—]/g,'−').replace(/\*/g,'·'));
+const canonT=s=>canonSum(String(s).replace(/\s+/g,'').replace(/[-–—]/g,'−').replace(/\*/g,'·').replace(/([a-z])(?:\^2|·?\1)/g,'$1²')); /* a^2, aa und a·a gelten als a² */
 const TM=(q,a,h,alt=[])=>({q,a,k:[],h,s:true,word:true,term:true,alt});
 const mono=(c,v)=>!v?String(c).replace('-','−'):c===1?v:c===-1?'−'+v:c+v; /* 1x → x */
 const sumT=ts=>ts.filter(([c])=>c!==0).map(([c,v],i)=>i===0?mono(c,v):(c<0?' − ':' + ')+mono(Math.abs(c),v)).join('');
 const srt=vs=>[...vs].sort().join('');
+/* Teller mit Bechern (x) und offenen Bohnen: ts=[[Becher,Bohnen],…] */
+function bohnSvg(ts){let x=2,b='';const cols=k=>Math.min(k,k>4?Math.ceil(k/2):k);
+  ts.forEach(([c,k])=>{const w=c*32+(k?cols(k)*14+8:0)+20;b+=`<rect x="${x}" y="2" width="${w}" height="54" rx="12" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6"/>`;
+    for(let i=0;i<c;i++){const m=x+26+i*32;b+=`<path d="M${m-13} 14h26l-4 31h-18Z" fill="#6fa8dc" fill-opacity=".25" stroke="#6fa8dc" stroke-width="1.8" stroke-linejoin="round"/><text x="${m}" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">x</text>`}
+    const C0=cols(k),z=k>4?2:1;for(let i=0;i<k;i++)b+=`<ellipse cx="${x+c*32+(c?21:17)+(i%C0)*14}" cy="${z===1?40:28+Math.floor(i/C0)*12}" rx="5.2" ry="3.9" fill="#d08a52" stroke="currentColor" stroke-opacity=".5"/>`;x+=w+8});
+  return `<svg viewBox="0 0 ${x-4} 58" style="width:100%;max-width:${Math.min(520,(x-4)*1.5)}px" role="img" aria-label="${ts.map(([c,k])=>`Teller mit ${c} ${c===1?'Becher':'Bechern'} und ${k} ${k===1?'Bohne':'Bohnen'}`).join(', ')}">${b}</svg>`}
+/* Situation und Term: im Restaurant (Lernplan 8a, Tresor 1). Die Variable ist immer der Preis, nie das Ding selbst. */
+const REST={b:['Brötchen','ein Brötchen','eines Brötchens'],k:['Kaffee','einen Kaffee','eines Kaffees'],s:['Suppen','eine Suppe','einer Suppe'],t:['Tee','einen Tee','eines Tees']};
+function gSit(){const t=pick([0,0,1,1,2,2,3,4,5,6,6]),[u,v]=shuf(Object.keys(REST)).slice(0,2).sort();let n,m;do{n=R(2,8);m=R(2,7)}while(n===m);
+  const U=REST[u],V=REST[v],d1=`${u} = Preis ${U[2]} in Fr.`,d2=`${u} = Preis ${U[2]}, ${v} = Preis ${V[2]} (in Fr.)`,
+    two=(a,b)=>`Du bestellst ${a===1?U[1]:a+' '+U[0]} und ${b===1?V[1]:b+' '+V[0]}.`,plus=(a,b)=>`Du bestellst ${a===1?U[1]:a+' '+U[0]} und ein Mineral für ${b} Fr.`,
+    je=(a,b)=>`${a} Personen bestellen je ${U[1]} und ein Mineral für ${b} Fr.`,je2=a=>`${a} Personen bestellen je ${U[1]} und ${V[1]}.`;
+  if(t===6){const c=R(1,4),k=R(1,8);return{...TW(`In jedem Becher sind x Bohnen. Schreibe den Term für alle Bohnen auf dem Teller.`,`${mono(c,'x')} + ${k}`,`${c} Becher mit je x Bohnen und ${k} offene ${k===1?'Bohne':'Bohnen'}: <b>${mono(c,'x')} + ${k}</b>`),img:bohnSvg([[c,k]])}}
+  if(t===4)return TW(`${n} Personen teilen sich eine Rechnung gleichmässig. x = Betrag der ganzen Rechnung in Fr. Schreibe den Term für den Betrag pro Person.`,`x : ${n}`,`Der ganze Betrag wird auf ${n} Personen verteilt: <b>x : ${n}</b>`);
+  if(t===5){const N=pick([50,100]);return TW(`Du bestellst ${n} ${U[0]} und bezahlst mit ${N} Fr. ${d1} Schreibe den Term für das Rückgeld.`,`${N} − ${n}${u}`,`Von ${N} Fr. wird weggenommen, was die ${n} ${U[0]} kosten: ${n} · ${u}. Term: <b>${N} − ${n}${u}</b>`)}
+  const[d,sit,T,w,h]=[
+    [d2,two(n,m),`${n}${u} + ${m}${v}`,[two(m,n),je2(n+m),two(n,1)],`${n} mal der Preis ${U[2]} plus ${m} mal der Preis ${V[2]}`],
+    [d1,plus(n,m),`${n}${u} + ${m}`,[plus(m,n),je(n,m),plus(1,n+m)],`${n} mal der Preis ${U[2]}, das Mineral kommt nur einmal dazu`],
+    [d1,je(n,m),`${n}(${u} + ${m})`,[plus(n,m),je(m,n),plus(1,n*m)],`In der Klammer steht, was eine Person bezahlt. Das nimmt man ${n}-mal`],
+    [d2,je2(n),`${n}(${u} + ${v})`,[two(n,1),two(1,n),two(1,1)],`In der Klammer steht, was eine Person bezahlt. Das nimmt man ${n}-mal`]][t];
+  if(Math.random()<.5)return TW(`${sit} ${d} Schreibe den Term für den ganzen Betrag.`,T,`${h}: <b>${T}</b>`);
+  return C(`${d} Welche Situation passt zum Term ${T}?`,sit,w,`${h}. Richtig ist: <b>${sit}</b>`)}
 const ABM='Abmachungen: Den Malpunkt vor Variablen und Klammern lässt man weg. Zuerst die Zahl, dann die Variablen nach dem Alphabet. Den Faktor 1 schreibt man nicht.';
 function gTm1(){const n=R(2,15),t=R(0,6),[v,w,u]=shuf(['a','b','c','d','e','x','y']);
   if(t===0){const f=shuf([String(n),v]);return TM(`Schreibe kürzer: ${f.join(' · ')}`,`${n}${v}`,`${f.join(' · ')} = <b>${n}${v}</b>. Die Zahl steht vorne, der Malpunkt fällt weg.`)}
@@ -1686,7 +1710,9 @@ function gTm1(){const n=R(2,15),t=R(0,6),[v,w,u]=shuf(['a','b','c','d','e','x','
   if(t===5){const k=R(2,9);return TM(`Schreibe kürzer: ${v} · ${k} · ${w} · ${n}`,`${k*n}${srt([v,w])}`,`Zahlen zusammen: ${k} · ${n} = ${k*n}. Dann die Variablen nach dem Alphabet: <b>${k*n}${srt([v,w])}</b>`)}
   const f=shuf([String(n),v,w]),a=`${n}${srt([v,w])}`,[p,q]=[v,w].sort();
   return C(`Welche Schreibweise ist richtig für ${f.join(' · ')}?`,a,[`${n}${q}${p}`,`${p}${q}${n}`,`${p}${n}${q}`],`Richtig ist <b>${a}</b>. ${ABM}`)}
-function gTm2(){const t=R(0,3),v=pick(['a','b','x','y','m']);
+function gTm2(){const t=R(0,4),v=pick(['a','b','x','y','m']);
+  if(t===4){let a,b;do{a=R(2,9);b=R(2,9)}while(a===b);const z=Math.random()<.5,w=v==='a'?'b':v==='x'?'y':'',T=z||!w?`${a}${v} + ${b}`:`${a}${v} + ${b}${w}`,x=z||!w?v:v+w;
+    return C(`Kann man ${T} noch zusammenfassen?`,'Nein, fertig',[`Ja: ${a+b}${x}`,`Ja: ${a*b}${x}`,`Ja: ${a+b}`],z||!w?`<b>Nein.</b> ${a}${v} sind ${a} Becher mit je ${v} Bohnen, ${b} sind offene Bohnen. Das ist nicht das Gleiche.`:`<b>Nein.</b> ${v} und ${w} können verschiedene Zahlen sein. Nur Gleiches lässt sich zusammenfassen.`)}
   if(t===0){let a,b,c;do{a=R(1,9);b=R(1,9);c=R(1,9)}while(a+b-c<2);const r=a+b-c;
     return TM(`Fasse zusammen: ${sumT([[a,v],[b,v],[-c,v]])}`,mono(r,v),`Gleiche Variable, also die Zahlen davor zusammenrechnen: ${a} + ${b} − ${c} = ${r}. Ergebnis: <b>${mono(r,v)}</b>${a===1||b===1||c===1?` (${v} heisst 1${v})`:''}`)}
   if(t===1){const[p,q]=pick([['a','b'],['x','y'],['m','n']]);let a,b,c,d;do{a=R(1,9);b=R(1,9);c=R(1,9);d=R(0,6)}while(b-d<1);
@@ -1701,13 +1727,20 @@ function gTm3(){const t=R(0,4),[n,m]=fact(CORE,CORE),v=pick(['a','b','x','y']);
   if(t===2)return TM(`Vereinfache: ${n*m}${v} : ${n}`,`${m}${v}`,`${n*m} : ${n} = ${m}. Ergebnis: <b>${m}${v}</b>`);
   if(t===3)return TM(`Vereinfache: ${n} · ${v} · ${m}`,`${n*m}${v}`,`${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`);
   return TM(`Vereinfache: ${n}${v} · ${m}`,`${n*m}${v}`,`${n} · ${m} = ${n*m}. Ergebnis: <b>${n*m}${v}</b>`)}
-function gTm4(){const t=R(0,5);
+/* Einsetzen: auch negative Zahlen; nie ein Minus vor einer Multiplikation (Niveau G, siehe CLAUDE.md 4z). t 6, 7 = mit Einsetzen prüfen, ob zwei Terme gleichwertig sind */
+function gTm4(){const t=pick([0,1,2,3,4,5,5,6,6,7,7]);
   if(t===0){const n=R(2,9),m=R(1,8),x=R(1,10-m);return S(`Berechne ${n}(x + ${m}) für x = ${x}.`,n*(x+m),fk(n,x+m),`Einsetzen, dann zuerst die Klammer.${UNT(`${n}(x + ${m})`,`${n} · (${x} + ${m})`,`${n} · ${x+m}`,n*(x+m))}`)}
   if(t===1){const n=R(2,9),m=R(1,8),x=R(m+1,m+9);return S(`Berechne ${n}(x − ${m}) für x = ${x}.`,n*(x-m),fk(n,x-m),`Einsetzen, dann zuerst die Klammer.${UNT(`${n}(x − ${m})`,`${n} · (${x} − ${m})`,`${n} · ${x-m}`,n*(x-m))}`)}
   if(t===2){const a=R(2,9),b=R(2,9),x=R(2,9),y=R(2,9);return S(`Berechne ${a}x + ${b}y für x = ${x} und y = ${y}.`,a*x+b*y,[fk(a,x),fk(b,y)],`${a}x heisst ${a} · x.${UNT(`${a}x + ${b}y`,`${a} · ${x} + ${b} · ${y}`,`${a*x} + ${b*y}`,a*x+b*y)}`)}
   if(t===3){const x=R(2,9),y=R(2,9),c=R(2,20);return S(`Berechne xy + ${c} für x = ${x} und y = ${y}.`,x*y+c,fk(x,y),`xy heisst x · y.${UNT(`xy + ${c}`,`${x} · ${y} + ${c}`,`${x*y} + ${c}`,x*y+c)}`)}
   if(t===4){const n=R(2,5),a=R(2,5),b=R(2,5);return S(`Berechne ${n}ab für a = ${a} und b = ${b}.`,n*a*b,[fk(n,a)],`${n}ab heisst ${n} · a · b.${UNT(`${n}ab`,`${n} · ${a} · ${b}`,`${n*a} · ${b}`,n*a*b)}`)}
-  const n=R(2,6),m=R(1,5),k=R(2,5),x=R(2,8);return S(`Berechne ${n}(x + ${m}) − ${k}x für x = ${x}.`,n*(x+m)-k*x,[fk(n,x+m),fk(k,x)],`Einsetzen, dann Klammer vor Punkt vor Strich.${UNT(`${n}(x + ${m}) − ${k}x`,`${n} · (${x} + ${m}) − ${k} · ${x}`,`${n} · ${x+m} − ${k} · ${x}`,`${n*(x+m)} − ${k*x}`,n*(x+m)-k*x)}`)}
+  if(t===5){const n=R(2,6),x=-R(1,6),m=R(1,12);if(Math.random()<.5)return S(`Berechne ${n}x + ${m} für x = ${fmt(x)}.`,n*x+m,fk(n,-x),`Eine negative Zahl kommt beim Einsetzen in eine Klammer.${UNT(`${n}x + ${m}`,`${n} · (${fmt(x)}) + ${m}`,`${fmt(n*x)} + ${m}`,fmt(n*x+m))}`);
+    return S(`Berechne ${n}(x + ${m}) für x = ${fmt(x)}.`,n*(x+m),x+m?fk(n,Math.abs(x+m)):[],`Einsetzen, dann zuerst die Klammer.${UNT(`${n}(x + ${m})`,`${n} · (${fmt(x)} + ${m})`,`${n} · ${Pz(x+m)}`,fmt(n*(x+m)))}`)}
+  const n=R(2,5),m=R(2,6),k=R(2,5),x=R(1,4),v=pick(['a','x','y']),W=(a,b)=>`${a} · ${x} + ${b}`;
+  const [A,B,ok,za,zb]=Math.random()<.5?[`${n}(${v} + ${m})`,`${n}${v} + ${t===6?n*m:m}`,t===6,[`${n} · (${x} + ${m})`,`${n} · ${x+m}`,n*(x+m)],[W(n,t===6?n*m:m),`${n*x} + ${t===6?n*m:m}`,n*x+(t===6?n*m:m)]]
+    :[`${n}${v} + ${m} + ${k}${v}`,t===6?`${n+k}${v} + ${m}`:`${n+k+m}${v}`,t===6||x===1,[`${n} · ${x} + ${m} + ${k} · ${x}`,`${n*x} + ${m} + ${k*x}`,n*x+m+k*x],t===6?[W(n+k,m),`${(n+k)*x} + ${m}`,(n+k)*x+m]:[`${n+k+m} · ${x}`,(n+k+m)*x]];
+  if(t===7&&ok)return gTm4(); /* bei 1 käme zufällig das Gleiche heraus */
+  return JN(`Setze ${v} = ${x} ein: Kommt bei ${A} und bei ${B} das Gleiche heraus?`,ok,`Erster Term:${UNT(A,...za)}<br>Zweiter Term:${UNT(B,...zb)}<br>${ok?'<b>Ja</b>, das Gleiche. Die Terme sind gleichwertig.':'<b>Nein.</b> Also sind die Terme nicht gleichwertig.'}`)}
 /* Sachsituationen: c Situation ohne Variable, v Bedeutung von x, vw falsche Bedeutungen, t Term, m was der Term beschreibt, mw falsche Bedeutungen, tw falsche Terme */
 const SIT=[
   ()=>{const n=R(4,9),m=R(5,15);return{c:`Ein Velo kostet pro Stunde ${n} Fr. Miete und einmal ${m} Fr. Grundgebühr.`,v:'Anzahl Stunden',vw:['Preis pro Stunde in Fr.','Grundgebühr in Fr.','Mietpreis in Fr.'],t:`${n}x + ${m}`,m:'Mietpreis in Fr.',mw:['Anzahl Stunden','Preis pro Stunde in Fr.','Grundgebühr in Fr.'],tw:[`${m}x + ${n}`,`${n} + ${m} + x`,`${n}(x + ${m})`]}},
@@ -1720,11 +1753,11 @@ const SIT=[
   ()=>{const n=R(2,5),m=R(3,6);return{c:`Eine Wandergruppe geht ${m} Stunden lang immer gleich schnell. Danach fährt sie ${n} km mit der Seilbahn.`,v:'Strecke pro Stunde in km',vw:['Anzahl Stunden','ganze Strecke in km','Strecke mit der Seilbahn in km'],t:`${m}x + ${n}`,m:'ganze Strecke in km',mw:['Strecke pro Stunde in km','Anzahl Stunden','Strecke mit der Seilbahn in km'],tw:[`${n}x + ${m}`,`x + ${m} + ${n}`,`${m}(x + ${n})`]}},
 ];
 const lc=s=>s[0].toLowerCase()+s.slice(1);
-function gTm5(){const s=pick(SIT)(),t=R(0,2);
-  if(t===0)return C(`${s.c} Der Term ${s.t} beschreibt: ${s.m}. Wofür steht x?`,`x = ${s.v}`,s.vw.map(w=>`x = ${w}`),`<b>x = ${s.v}</b>. Eine gute Beschreibung sagt genau, was x ist, mit Einheit.`);
-  if(t===1)return C(`${s.c} x = ${s.v}. Was beschreibt der Term ${s.t}?`,s.m,s.mw,`${s.t} beschreibt: <b>${lc(s.m)}</b>.`);
-  if(Math.random()<.6)return TW(`${s.c} x = ${s.v}. Schreibe den Term für: ${s.m}`,s.t,`Passender Term: <b>${s.t}</b>`);
-  return C(`${s.c} x = ${s.v}. Welcher Term beschreibt: ${s.m}?`,s.t,s.tw,`Richtig ist <b>${s.t}</b>.`)}
+function gTm5(){let s;do s=pick(SIT)();while(s.tw.some(w=>sameTerm(w,s.t))||uniq([s.t,...s.tw]).length<4);const t=R(0,2),dot=z=>z.endsWith('.')?z:z+'.'; /* gleiche Zahlen (z.B. 5x + 5) geben nur 3 Antworten, darum nochmals */
+  if(t===0)return C(`${s.c} Der Term ${s.t} beschreibt: ${dot(s.m)} Wofür steht x?`,`x = ${s.v}`,s.vw.map(w=>`x = ${w}`),`<b>x = ${s.v}</b>. Eine gute Beschreibung sagt genau, was x ist, mit Einheit.`);
+  if(t===1)return C(`${s.c} x = ${dot(s.v)} Was beschreibt der Term ${s.t}?`,s.m,s.mw,`${s.t} beschreibt: <b>${lc(s.m)}</b>.`);
+  if(Math.random()<.6)return TW(`${s.c} x = ${dot(s.v)} Schreibe den Term für: ${s.m}`,s.t,`Passender Term: <b>${s.t}</b>`);
+  return C(`${s.c} x = ${dot(s.v)} Welcher Term beschreibt: ${s.m}?`,s.t,s.tw,`Richtig ist <b>${s.t}</b>.`)}
 /* Zwei Wege: n(x + m) oder nx + n·m */
 const TWO=[
   (n,m)=>[`${n} Freunde gehen ins Kino. Jede Person zahlt x Fr. Eintritt und ${m} Fr. für Popcorn. Wie viel bezahlen alle zusammen?`,'was eine Person bezahlt','alle Eintritte'],
@@ -1733,7 +1766,10 @@ const TWO=[
   (n,m)=>[`Mia rennt ${n} Runden. Eine Runde ist x m auf der Bahn und ${m} m über den Platz. Wie weit rennt sie?`,'die Länge einer Runde','alle Meter auf der Bahn'],
   (n,m)=>[`${n} Lernende kaufen je ein Heft für x Fr. und einen Stift für ${m} Fr. Wie viel bezahlen alle zusammen?`,'was eine Person bezahlt','alle Hefte'],
 ];
-function gTm6(){const n=R(3,9),m=R(2,9),[txt,per,all]=pick(TWO)(n,m),A=`${n}(x + ${m})`,B=`${n}x + ${n*m}`,t=R(0,3),W=[`${n}x + ${m}`,`x + ${n*m}`,`${n}x + ${n+m}`,`${n} + x + ${m}`];
+function gTm6(){const n=R(3,9),m=R(2,9),[txt,per,all]=pick(TWO)(n,m),A=`${n}(x + ${m})`,B=`${n}x + ${n*m}`,t=R(0,4),W=[`${n}x + ${m}`,`x + ${n*m}`,`${n}x + ${n+m}`,`${n} + x + ${m}`];
+  if(t===4){const a=R(2,4),b=pick([2,3,4].filter(z=>z!==a)),K=`${a}(x + ${b})`,L=`${a}x + ${a*b}`,z=Math.random()<.5,im=bohnSvg(Array(a).fill([1,b]));
+    return z?C('In jedem Becher sind x Bohnen. Welcher Term rechnet zuerst aus, was auf einem Teller liegt?',K,[L,`${a}x + ${b}`,`${b}(x + ${a})`],`Auf jedem Teller liegt x + ${b}, und es sind ${a} Teller: <b>${K}</b>`,false,im)
+      :C('In jedem Becher sind x Bohnen. Alles kommt auf einen Haufen. Welcher Term passt?',L,[`${a}x + ${b}`,`x + ${a*b}`,`${a+a*b}x`],`${a} Becher und ${a} mal ${b} Bohnen: <b>${L}</b>`,false,im)}
   if(t===0)return C(`${txt} Ein Term ist ${A}. Welcher Term passt auch?`,B,W,`${A}: zuerst ${per}, dann mal ${n}. ${B}: zuerst ${all}, dann ${n} · ${m} = ${n*m} dazu. Beide Terme sind gleichwertig: <b>${B}</b>`);
   if(t===1)return C(`${txt} Ein Term ist ${B}. Welcher Term passt auch?`,A,[`${n}(x + ${n*m})`,`${n}x + ${m}`,`x(${n} + ${m})`],`${B} = ${n} · x + ${n} · ${m}. Mit Klammer: <b>${A}</b>. Zuerst ${per}, dann mal ${n}.`);
   if(t===2)return C(`${txt} Welcher Term rechnet zuerst aus: ${per}?`,A,[B,`${n}x + ${m}`,`x + ${n*m}`],`<b>${A}</b>: In der Klammer steht ${per}, das nimmt man ${n}-mal.`);
@@ -1743,15 +1779,33 @@ function gTm7(){const t=R(0,4),[n,m]=fact(CORE,[2,3,4,5,6,7,8,9]),v=pick(['a','x
   if(t===1)return TM(`Multipliziere aus: ${n}(${v} − ${m})`,`${n}${v} − ${n*m}`,`Jede Zahl und jede Variable in der Klammer mal ${n}.${UNT(`${n}(${v} − ${m})`,`${n} · ${v} − ${n} · ${m}`,`${n}${v} − ${n*m}`)}`);
   if(t===2){const k=R(2,5);return TM(`Multipliziere aus: ${n}(${k}${v} + ${m})`,`${n*k}${v} + ${n*m}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${k}${v} + ${m})`,`${n} · ${k}${v} + ${n} · ${m}`,`${n*k}${v} + ${n*m}`)}`)}
   if(t===3){const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${n}(${p} + ${q})`,`${n}${p} + ${n}${q}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${p} + ${q})`,`${n} · ${p} + ${n} · ${q}`,`${n}${p} + ${n}${q}`)}`)}
-  const[p,q]=pick([['a','b'],['x','y']]);return TM(`Multipliziere aus: ${p}(${q} + ${m})`,`${p}${q} + ${m}${p}`,`Jeden Summanden in der Klammer mal ${p}. Die Zahl kommt vor die Variable.${UNT(`${p}(${q} + ${m})`,`${p} · ${q} + ${p} · ${m}`,`${p}${q} + ${m}${p}`)}`)}
-function gTm8(){const t=R(0,4),v=pick(['a','x','y']);
+  const[p,q]=pick([['a','b'],['x','y']]),k=R(2,5);return TM(`Multipliziere aus: ${n}(${k}${p} + ${q})`,`${n*k}${p} + ${n}${q}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${k}${p} + ${q})`,`${n} · ${k}${p} + ${n} · ${q}`,`${n*k}${p} + ${n}${q}`)}`)}
+function gTm8(){const t=R(0,3),v=pick(['a','x','y']);
   if(t<=1){let n,k,m;do{n=R(2,9);k=R(1,5);m=R(1,9)}while(gcd(k,m)!==1);const neg=t===1,inn=`${mono(k,v)} ${neg?'−':'+'} ${m}`,T=`${n*k}${v} ${neg?'−':'+'} ${n*m}`;
     return TM(`Klammere aus (grösste Zahl vor die Klammer): ${T}`,`${n}(${inn})`,`${n*k} und ${n*m} sind beide in der ${n}er-Reihe: ${n*k} = ${n} · ${k}, ${n*m} = ${n} · ${m}. Also <b>${n}(${inn})</b>`)}
   if(t===2){const n=R(2,9),[p,q]=pick([['a','b'],['x','y']]);return TM(`Klammere aus: ${n}${p} + ${n}${q}`,`${n}(${p} + ${q})`,`Beide Summanden haben den Faktor ${n}: <b>${n}(${p} + ${q})</b>`)}
-  const n=R(2,9),m=R(2,9),A=`${n}(${v} + ${m})`;
-  if(t===3)return C(`Welcher Term ist gleichwertig wie ${A}?`,`${n}${v} + ${n*m}`,[`${n}${v} + ${m}`,`${v} + ${n*m}`,`${n*m}${v}`],`Ausmultiplizieren: ${n} · ${v} + ${n} · ${m} = <b>${n}${v} + ${n*m}</b>`);
-  const ok=Math.random()<.45,B=ok?`${n}${v} + ${n*m}`:pick([`${n}${v} + ${m}`,`${v} + ${n*m}`]);
-  return JN(`Sind ${A} und ${B} gleichwertig?`,ok,ok?`<b>Ja</b>: ${n} · ${v} + ${n} · ${m} = ${n}${v} + ${n*m}.`:`<b>Nein</b>: Man muss jeden Summanden mit ${n} multiplizieren: ${A} = ${n}${v} + ${n*m}.`)}
+  let n,k,m;do{n=R(2,9);k=R(2,5);m=R(1,9)}while(gcd(k,m)!==1);const T=`${n*k}${v} + ${n*m}`,A=`${n}(${k}${v} + ${m})`;
+  return C(`Welcher Term ist gleichwertig wie ${T}?`,A,[`${n}(${k}${v} + ${n*m})`,`${n*k}(${v} + ${m})`,`${n}(${k}${v} − ${m})`,`${n}(${v} + ${m})`],`Kontrolliere mit Ausmultiplizieren.${UNT(A,`${n} · ${k}${v} + ${n} · ${m}`,T)}`)}
+/* Klammern nach Plus und Minus auflösen: in der Klammer nach dem Minus steht immer ein Plus (zwei Minus = ZA, gKlZ) */
+function gKlam(){const t=pick([0,0,1,2,2,2,3,4]),v=pick(['a','b','x','y']);let a,b,m;do{a=R(3,9);b=R(1,8);m=R(1,9)}while(a-b<1);const B=mono(b,v),A=mono(a,v);
+  if(t===0){const T=`${A} + (${B} + ${m})`;return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,`${a+b}${v} + ${m}`,`Plus vor der Klammer: Die Klammer fällt einfach weg.${UNT(T,`${A} + ${B} + ${m}`,`${a+b}${v} + ${m}`)}`)}
+  if(t===1){const T=`${A} + (${m} − ${B})`,e=sumT([[a-b,v],[m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Plus vor der Klammer: Die Klammer fällt einfach weg.${UNT(T,`${A} + ${m} − ${B}`,`${A} − ${B} + ${m}`,e)}`)}
+  if(t===2){const T=`${A} − (${B} + ${m})`,e=sumT([[a-b,v],[-m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Minus vor der Klammer: Alles in der Klammer wird weggenommen.${UNT(T,`${A} − ${B} − ${m}`,e)}`)}
+  if(t===3){const c=m+R(2,9),T=`${A} + ${c} − (${B} + ${m})`,e=sumT([[a-b,v],[c-m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Minus vor der Klammer: Alles in der Klammer wird weggenommen.${UNT(T,`${A} + ${c} − ${B} − ${m}`,`${A} − ${B} + ${c} − ${m}`,e)}`)}
+  const T=`${A} − (${B} + ${m})`,e=`${A} − ${B} − ${m}`;return C(`Welcher Term ist gleichwertig wie ${T}?`,e,[`${A} − ${B} + ${m}`,`${A} + ${B} + ${m}`,`${A} + ${B} − ${m}`],`Beides wird weggenommen, ${B} und ${m}: <b>${e}</b>`)}
+/* ZA 9: Variable vor der Klammer */
+function gVkl(){const t=pick([0,0,1,2,2,3,4]),v=pick(['a','b','x','y']),m=R(2,9),[p,q]=pick([['a','b'],['x','y']]),Q=`${v}² + ${m}${v}`,al=[`${v}2 + ${m}${v}`],tip=` (${v}² darfst du als ${v}^2 oder ${v}${v} eintippen)`;
+  if(t===0)return TM(`Multipliziere aus: ${v}(${v} + ${m})${tip}`,Q,`Jeden Summanden in der Klammer mal ${v}.${UNT(`${v}(${v} + ${m})`,`${v} · ${v} + ${v} · ${m}`,Q)}`,al);
+  if(t===1)return TM(`Multipliziere aus: ${p}(${q} + ${m})`,`${p}${q} + ${m}${p}`,`Jeden Summanden in der Klammer mal ${p}. Die Zahl kommt vor die Variable.${UNT(`${p}(${q} + ${m})`,`${p} · ${q} + ${p} · ${m}`,`${p}${q} + ${m}${p}`)}`);
+  if(t===2)return TM(`Klammere die Variable aus: ${Q}`,`${v}(${v} + ${m})`,`In beiden Teilen steckt ${v}.${UNT(Q,`${v} · ${v} + ${v} · ${m}`,`${v}(${v} + ${m})`)}`);
+  if(t===3)return TM(`Klammere die Variable aus: ${p}${q} + ${m}${p}`,`${p}(${q} + ${m})`,`In beiden Teilen steckt ${p}.${UNT(`${p}${q} + ${m}${p}`,`${p} · ${q} + ${p} · ${m}`,`${p}(${q} + ${m})`)}`);
+  return C(`Welcher Term ist gleichwertig wie ${v}(${v} + ${m})?`,Q,[`2${v} + ${m}${v}`,`${v}² + ${m}`,`${m}${v}²`],`${v} · ${v} ist ${v}², nicht 2${v}. Richtig ist <b>${Q}</b>`)}
+/* ZA 10: Minus vor der Klammer und Minus in der Klammer */
+function gKlZ(){const t=R(0,3),v=pick(['a','b','x','y']);let a,b,m;do{a=R(2,9);b=R(1,7);m=R(1,9)}while(a-b<1);const A=mono(a,v),B=mono(b,v),W='Zuerst alles wegnehmen. Was in der Klammer ein Minus hat, kommt wieder dazu.';
+  if(t===0){const T=`${A} − (${m} − ${B})`,e=`${a+b}${v} − ${m}`;return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} − ${m} + ${B}`,`${A} + ${B} − ${m}`,e)}`)}
+  if(t===1){const T=`${A} − (${B} − ${m})`,e=sumT([[a-b,v],[m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} − ${B} + ${m}`,e)}`)}
+  if(t===2){const c=R(2,9),T=`${A} + ${c} − (${B} − ${m})`,e=sumT([[a-b,v],[c+m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} + ${c} − ${B} + ${m}`,`${A} − ${B} + ${c} + ${m}`,e)}`)}
+  const T=`${A} − (${m} − ${B})`,e=`${A} − ${m} + ${B}`;return C(`Welcher Term ist gleichwertig wie ${T}?`,e,[`${A} − ${m} − ${B}`,`${A} + ${m} − ${B}`,`${A} + ${m} + ${B}`],`${W} Richtig ist <b>${e}</b>`)}
 
 /* ---------- Kapitel 8b: Gleichungen (Weiterbildungsmodul) ---------- */
 const GL=(g,s)=>`${g} &nbsp;&nbsp;| ${s}`; /* Zeile einer Gleichung mit dem Schritt hinter dem Strich */
@@ -2415,6 +2469,77 @@ const LK={
     <h3>Vom Wort zum Zeichen</h3>
     <div class="lex">das Dreifache von x: <b>3 · x</b><br>die Hälfte von x: <b>x : 2</b><br>5 mehr als x: <b>x + 5</b><br>5 weniger als x: <b>x − 5</b></div>
     <p class="mut"><b>Achtung:</b> «5 weniger als x» ist x − 5, nicht 5 − x.<br><b>Beim Eintippen</b> darfst du 3 · x, 3*x oder kurz 3x schreiben.</p>`,
+  ts:`<h2>Situation und Term</h2>
+    <p>Ein Term sagt mit Zahlen und Variablen, wie man rechnet. Die Variable steht für eine <b>Zahl</b>, zum Beispiel für einen Preis.</p>
+    <div class="lfig">${bohnSvg([[3,5]])}</div><p>In jedem Becher sind x Bohnen, 5 liegen offen: <b>3x + 5</b></p>
+    <h3>So gehst du vor</h3><ol><li>Lies, wofür die Variable steht.</li><li>Rechne in Gedanken mit einer Zahl.</li><li>Schreibe die gleiche Rechnung mit der Variablen.</li></ol>
+    <div class="lex"><b>Beispiel:</b> s = Preis einer Suppe in Fr.<br>4 Suppen und ein Mineral für 5 Fr.: <b>4s + 5</b><br>4 Personen, je eine Suppe und ein Mineral für 5 Fr.: <b>4(s + 5)</b></div>
+    <p class="mut"><b>Achtung:</b> s ist der Preis einer Suppe, nicht die Suppe. Achte auf das Wort «je»: Dann braucht es oft eine Klammer.</p>`,
+  t1:`<h2>Die drei Abmachungen</h2>
+    <p>Alle schreiben Terme gleich. Dafür gibt es drei Abmachungen.</p>
+    <div class="lex"><b>1. Malpunkt weglassen</b> vor Variablen und Klammern<br>7 · x = <b>7x</b><br>3 · (a + 2) = <b>3(a + 2)</b></div>
+    <div class="lex"><b>2. Zuerst die Zahl, dann die Variablen nach dem Alphabet</b><br>b · 4 · a = <b>4ab</b></div>
+    <div class="lex"><b>3. Den Faktor 1 nicht schreiben</b><br>1 · y = <b>y</b></div>
+    <p class="mut"><b>Achtung:</b> Zwischen zwei Zahlen braucht es den Malpunkt. 3 · 5 ist nicht 35.<br><b>Beim Eintippen:</b> Variablen klein schreiben.</p>`,
+  t5:`<h2>Variable genau beschreiben</h2>
+    <p>Eine Variable steht für eine Zahl. Schreibe genau auf, <b>welche</b> Zahl gemeint ist.</p>
+    <div class="lex">zu ungenau: x = Gipfeli<br>gut: <b>x = Preis eines Gipfelis in Fr.</b><br>auch gut, aber etwas anderes: <b>x = Anzahl Gipfeli</b></div>
+    <h3>So gehst du vor</h3><ol><li>Was weisst du noch nicht?</li><li>Ist es ein Preis, eine Anzahl, eine Länge, ein Alter?</li><li>Schreibe die Einheit dazu.</li></ol>
+    <div class="lex"><b>Beispiel:</b> x = Preis eines Gipfelis in Fr.<br>6x + 2 beschreibt: <b>Preis von 6 Gipfeli und etwas für 2 Fr.</b></div>
+    <p class="mut"><b>Tipp:</b> Setze eine Zahl ein. Gibt der Satz Sinn? «Der Preis eines Gipfelis ist 2 Fr.» passt.</p>`,
+  t2:`<h2>Zusammenfassen</h2>
+    <p>Nur <b>Gleiches</b> lässt sich zusammenfassen: Becher mit Bechern, Bohnen mit Bohnen.</p>
+    <div class="lfig">${bohnSvg([[2,4],[3,1]])}</div><div class="lex">2x + 4 + 3x + 1<br>2x + 3x + 4 + 1<br><b>5x + 5</b></div>
+    <h3>So gehst du vor</h3><ol><li>Ordne: Gleiches nebeneinander. Das Zeichen davor kommt mit.</li><li>Rechne die Zahlen vor der gleichen Variablen zusammen.</li></ol>
+    <div class="lex"><b>Beispiel mit zwei Variablen</b><br>6a + 5b − 2a<br>6a − 2a + 5b<br><b>4a + 5b</b></div>
+    <p class="mut"><b>Achtung:</b> 5x + 5 ist fertig. Es ist nicht 10x, denn niemand weiss, wie viele Bohnen in einem Becher sind.<br>x heisst 1x.</p>`,
+  t3:`<h2>Multiplizieren und dividieren</h2>
+    <p>Rechne mit den Zahlen, die Variable bleibt stehen.</p>
+    <div class="lex"><b>Beispiel: 5 · 3x</b><br>5-mal 3 Becher sind 15 Becher: <b>15x</b></div>
+    <div class="lex"><b>Beispiel: 4b · 6a</b><br>Zahlen: 4 · 6 = 24<br>Variablen nach dem Alphabet: <b>24ab</b></div>
+    <div class="lex"><b>Beispiel: 28y : 7</b><br>28 : 7 = 4<br><b>4y</b></div>
+    <p class="mut"><b>Achtung, nicht verwechseln:</b><br>3x + 5x = 8x (zusammenfassen)<br>3 · 5x = 15x (multiplizieren)</p>`,
+  t6:`<h2>Zwei Wege, ein Term</h2>
+    <p>Viele Situationen lassen sich auf zwei Arten rechnen. Beide Terme sind <b>gleichwertig</b>.</p>
+    <div class="lfig">${bohnSvg([[1,2],[1,2],[1,2]])}</div>
+    <div class="lex"><b>Weg 1, Teller für Teller:</b> 3(x + 2)<br><b>Weg 2, alles auf einen Haufen:</b> 3x + 6</div>
+    <div class="lex"><b>Beispiel:</b> 5 Personen, je eine Suppe für x Fr. und ein Mineral für 4 Fr.<br>zuerst, was eine Person bezahlt, dann mal 5: <b>5(x + 4)</b><br>zuerst alle Suppen, dann alle Mineral dazu: <b>5x + 20</b></div>
+    <p class="mut"><b>Achtung:</b> 5x + 4 ist falsch. Dann hätte nur eine Person ein Mineral.</p>`,
+  t7:`<h2>Ausmultiplizieren</h2>
+    <p>Die Zahl vor der Klammer multipliziert <b>jeden Teil</b> in der Klammer. Das ist wie Teller zusammenschieben.</p>
+    <div class="lfig">${bohnSvg([[1,3],[1,3]])}</div><p>2 Teller mit je x + 3: <b>2(x + 3) = 2x + 6</b></p>
+    <div class="lex"><b>Beispiel: 5(x + 6)</b><br>5 · x + 5 · 6<br><b>5x + 30</b></div>
+    <div class="lex"><b>Beispiel: 7(2a − 3)</b><br>7 · 2a − 7 · 3<br><b>14a − 21</b></div>
+    <p class="mut"><b>Achtung:</b> Den zweiten Teil nicht vergessen. 5(x + 6) ist nicht 5x + 6.</p>`,
+  t8:`<h2>Ausklammern</h2>
+    <p>Ausklammern ist das Umgekehrte vom Ausmultiplizieren. Das ist wie gleichmässig auf Teller verteilen.</p>
+    <h3>So gehst du vor</h3><ol><li>Welche Zahl steckt in <b>beiden</b> Teilen? Nimm die grösste.</li><li>Schreibe diese Zahl vor die Klammer.</li><li>Dividiere jeden Teil durch diese Zahl. Das kommt in die Klammer.</li></ol>
+    <div class="lex"><b>Beispiel: 12x + 20</b><br>4 steckt in 12 und in 20<br>4 · 3x + 4 · 5<br><b>4(3x + 5)</b></div>
+    <div class="lex"><b>Beispiel: 6a − 6b</b><br>6 · a − 6 · b<br><b>6(a − b)</b></div>
+    <p class="mut"><b>Kontrolle:</b> Multipliziere wieder aus. Kommt der erste Term heraus? Gibt es in der Klammer noch eine gemeinsame Zahl, warst du noch nicht bei der grössten.</p>`,
+  t4:`<h2>Einsetzen</h2>
+    <p>Du ersetzt die Variable durch eine Zahl und rechnest aus: <b>Klammer vor Punkt vor Strich</b>.</p>
+    <div class="lex"><b>Beispiel: 6(x + 2) für x = 5</b><br>6 · (5 + 2)<br>6 · 7<br><b>42</b></div>
+    <div class="lex"><b>Beispiel: 4x + 10 für x = −3</b><br>4 · (−3) + 10<br>−12 + 10<br><b>−2</b></div>
+    <h3>So prüfst du, ob zwei Terme gleichwertig sind</h3><p>Setze in beide Terme die gleiche Zahl ein. Kommt nicht das Gleiche heraus, sind sie <b>nicht</b> gleichwertig.</p>
+    <div class="lex"><b>4(x + 5) und 4x + 5 für x = 2</b><br>4 · 7 = 28<br>8 + 5 = 13<br><b>nicht gleichwertig</b></div>
+    <p class="mut"><b>Tipp:</b> Setze nicht 0 oder 1 ein, dort stimmt es manchmal zufällig.<br>Negative Zahlen kommen nach dem Malpunkt in eine Klammer.</p>`,
+  tk:`<h2>Klammern auflösen</h2>
+    <p>Schau, welches Zeichen <b>vor</b> der Klammer steht.</p>
+    <div class="lex"><b>Plus vor der Klammer:</b> Die Klammer fällt einfach weg.<br>4x + (2x + 6)<br>4x + 2x + 6<br><b>6x + 6</b></div>
+    <div class="lex"><b>Minus vor der Klammer:</b> Alles in der Klammer wird weggenommen.<br>9x − (4x + 2)<br>9x − 4x − 2<br><b>5x − 2</b></div>
+    <h3>Warum?</h3><p>Du hast 50 Fr. und bezahlst eine Suppe für 9 Fr. und ein Mineral für 4 Fr.: 50 − (9 + 4). Es wird beides weggenommen: 50 − 9 − 4.</p>
+    <p class="mut"><b>Achtung:</b> Das Minus gilt für jeden Teil in der Klammer, nicht nur für den ersten.</p>`,
+  tz:`<h2>Variable vor der Klammer</h2>
+    <p>Auch eine Variable kann vor der Klammer stehen. Sie multipliziert jeden Teil. Merke: <b>x · x = x²</b></p>
+    <div class="lex"><b>Ausmultiplizieren: x(x + 6)</b><br>x · x + x · 6<br><b>x² + 6x</b></div>
+    <div class="lex"><b>Ausklammern: ab + 5a</b><br>a steckt in beiden Teilen<br>a · b + a · 5<br><b>a(b + 5)</b></div>
+    <p class="mut"><b>Achtung:</b> x² ist x · x, aber 2x ist x + x.<br><b>Beim Eintippen</b> darfst du für x² auch x^2 oder xx schreiben.</p>`,
+  tm:`<h2>Zwei Minus</h2>
+    <p>Steht ein Minus vor der Klammer und eines in der Klammer, nimmst du zuerst zu viel weg. Das kommt wieder dazu.</p>
+    <div class="lex"><b>Mit Geld:</b> Du hast 50 Fr. Die Rechnung ist 20 Fr., du bekommst 3 Fr. Rabatt.<br>50 − (20 − 3)<br>50 − 20 + 3<br><b>33</b></div>
+    <div class="lex"><b>Beispiel: 6x − (5 − 2x)</b><br>6x − 5 + 2x<br>6x + 2x − 5<br><b>8x − 5</b></div>
+    <p class="mut"><b>Merke:</b> Beim Minus vor der Klammer wechselt jedes Zeichen in der Klammer: aus Plus wird Minus, aus Minus wird Plus. Kontrolliere mit einer Zahl.</p>`,
   wb:`<h2>Kippen und drehen</h2>
     <p>Ein Körper lässt sich auf sechs Arten bewegen. Jede Bewegung hat einen Buchstaben.</p>
     <div class="lfig"><svg viewBox="0 0 330 105" aria-hidden="true">${bSvg(LKB,165,48)}${bTxt(165,102,'Start',14)}</svg></div>
@@ -2532,6 +2657,7 @@ let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
+const T8A=['tm-s','tm-1','tm-5','tm-2','tm-3','tm-6','tm-7','tm-8','tm-4','tm-k']; /* 8a: gleich wie Z6A */
 const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
@@ -2719,17 +2845,21 @@ const AREAS=[
     {id:'d-6', t:'Zusammengesetzte Figuren',     za:true,lk:LK.d6,g:gD6}, /* Wahl, siehe r-4 */
     {id:'d-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:['d-1','d-2','d-3','d-4','d-5'],g:exam('drei',['d-1','d-2','d-3','d-4','d-5'])},
   ]},
-  {id:'term',n:'Variablen 2: Terme',kap:'8a',after:true,fol:true,pre:'TERM',len:7, /* Folgeauftrag in der Bank */
+  {id:'term',n:'Variablen 2: Terme',kap:'8a',lp:true,after:true,nach:'ganzc',fol:true,pre:'TERM',neg:true,len:7, /* Folgeauftrag in der Bank; nach = öffnet nach 6c, weil die Klasse Kapitel 8 vor 7 macht. Reihenfolge wie im Lernplan 8a (28.12.2026) */
    ft:'Die Bank meldet sich nochmals: Ihre neuen Tresore rechnen mit Termen. Prüfe, ob du Terme richtig schreiben, zusammenfassen und umformen kannst.',levels:[
-    {id:'tm-1',t:'Abmachungen: b · 9 · a = 9ab', nb:true,g:gTm1},
-    {id:'tm-2',t:'Zusammenfassen: 3x + 5x',      nb:true,g:gTm2},
-    {id:'tm-3',t:'Multiplizieren: 3 · 4x',       nb:true,g:gTm3},
-    {id:'tm-4',t:'Einsetzen mit Klammern',       g:gTm4},
-    {id:'tm-5',t:'Variable beschreiben',         nb:true,g:gTm5},
-    {id:'tm-6',t:'Zwei Wege, ein Term',          g:gTm6},
-    {id:'tm-7',t:'Ausmultiplizieren: 4(x + 3)',  nb:true,g:gTm7},
-    {id:'tm-8',t:'Ausklammern und gleichwertig', nb:true,g:gTm8},
-    {id:'tm-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('term')},
+    {id:'tm-s',t:'Situation und Term',           nb:true,len:8,lk:LK.ts,g:gSit},
+    {id:'tm-1',t:'Abmachungen: b · 9 · a = 9ab', nb:true,lk:LK.t1,g:gTm1},
+    {id:'tm-5',t:'Variable beschreiben',         nb:true,lk:LK.t5,g:gTm5},
+    {id:'tm-2',t:'Zusammenfassen: 3x + 5x',      nb:true,lk:LK.t2,g:gTm2},
+    {id:'tm-3',t:'Multiplizieren: 3 · 4x',       nb:true,lk:LK.t3,g:gTm3},
+    {id:'tm-6',t:'Zwei Wege, ein Term',          lk:LK.t6,g:gTm6},
+    {id:'tm-7',t:'Ausmultiplizieren: 4(x + 3)',  nb:true,len:8,lk:LK.t7,g:gTm7},
+    {id:'tm-8',t:'Ausklammern: 6x + 9',          nb:true,len:8,lk:LK.t8,g:gTm8},
+    {id:'tm-4',t:'Einsetzen und prüfen',         lk:LK.t4,g:gTm4},
+    {id:'tm-k',t:'Klammern auflösen',            nb:true,lk:LK.tk,g:gKlam},
+    {id:'tm-z',t:'ZA: Variable vor der Klammer', nb:true,za:true,len:6,lk:LK.tz,g:gVkl},
+    {id:'tm-m',t:'ZA: Klammern mit zwei Minus',  nb:true,za:true,len:6,lk:LK.tm,g:gKlZ},
+    {id:'tm-ex',t:'Abschlussprüfung 8a, 10 Aufgaben',len:10,ex:true,of:T8A,g:()=>Math.random()<.2?pick([gTm7,gTm8])():exam('term',T8A)()}, /* Ausmultiplizieren und Ausklammern kommen öfter vor */
   ]},
   {id:'glei',n:'Gleichungen',kap:'8b',after:true,extra:true,with:'term',neg:true,len:6,levels:[
     {id:'gl-1',t:'Ist das eine Lösung?',         lk:LK.gl1,g:gGl1},
@@ -2792,7 +2922,7 @@ const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with», mit «pre» auch über einen eigenen Code (Werkstatt), ohne «with» nur über den Code (Kapitel 1 und 2c). Der Code öffnet ein Stockwerk früher. */
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
-const prevFloor=a=>{let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
+const prevFloor=a=>{if(AREAS[a].nach)return ai(AREAS[a].nach);let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
 const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||(!!A.with&&areaOpen(P,ai(A.with))); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with); ohne «with» nur mit dem Code */
   if(A.mit&&areaOpen(P,ai(A.mit)))return true; /* mit = öffnet zusammen mit diesem Stockwerk (Baubüro: ein Code für alle drei) */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
@@ -3478,17 +3608,17 @@ const GOALS=[
     ['s','Ich kann Dreiecke und Vierecke richtig beschriften (Ecken, Seiten, Diagonalen, Winkel, Höhen).',['q-1','d-1']],
     ['u','Ich kann Dreiecke und Vierecke nach vorgegebenen Angaben konstruieren (mit Schaufigur).',[],'Konstruieren.'],
     ['u','Ich kann Höhen im Dreieck und Viereck und den Höhenschnittpunkt im Dreieck konstruieren.',[],'Konstruieren.']]},
-  {k:'8a',n:'Terme und Termumformungen',sub:{0:'1. Teil',6:'2. Teil'},z:[
-    ['s','Ich kann Sachsituationen mit Hilfe von Variablen und Termen darstellen (vom Text zum Term).',['v-3','v-5','v-s','tm-5']],
-    ['t','Ich kann aus Zeichnungen, Termen und Variablen eine Sachsituation erzählen (vom Term zum Text).',['v-4','tm-5'],'Auswählen ja, selbst erzählen und Zeichnungen nein.'],
-    ['s','Ich kann in Terme konkrete Zahlen einfügen und berechnen.',['tm-4']],
-    ['s','Ich kenne wichtige Abmachungen beim Schreiben von Variablen und Zahlen.',['tm-1']],
-    ['s','Ich kann spezielle Sachsituationen auf zwei verschiedene Arten in Termen darstellen und verstehe den Unterschied.',['tm-6']],
-    ['t','Ich kann in einer Sachsituation eine sinnvolle Variable setzen und die Sachsituation damit korrekt beschreiben.',['tm-5'],'Die Beschreibung wird ausgewählt, nicht selbst geschrieben.'],
-    ['t','Ich kann Sachsituationen, Terme und Variablen und Zeichnungen ineinander umwandeln.',['tm-5','tm-6'],'Zeichnungen fehlen.'],
-    ['s','Ich kann in Terme konkrete Zahlen einfügen und berechnen.',['tm-4']],
-    ['s','Ich kann Terme und Sachsituationen auf zwei Arten darstellen und sie durch Ausmultiplizieren und Ausklammern ineinander verwandeln.',['tm-6','tm-7','tm-8']],
-    ['s','Ich kann algebraische Terme mit und ohne Klammern umformen und gleichwertige Terme erkennen.',['tm-2','tm-3','tm-7','tm-8']]]},
+  {k:'8a',n:'Terme',z:[ /* neu am 28.12.2026, Wortlaut wie im Lernplan 8a */
+    ['t','Ich kann zu einer Situation einen Term schreiben und zu einem Term eine Situation erzählen.',['tm-s'],'Die Situation wird ausgewählt, nicht selbst erzählt.'],
+    ['s','Ich kann Terme nach den drei Abmachungen schreiben.',['tm-1']],
+    ['t','Ich kann genau beschreiben, wofür eine Variable und ein Term stehen.',['tm-5'],'Die Beschreibung wird ausgewählt, nicht selbst geschrieben.'],
+    ['s','Ich kann Terme zusammenfassen und multiplizieren.',['tm-2','tm-3']],
+    ['t','Ich kann eine Situation mit zwei Termen beschreiben und erklären, warum beide stimmen.',['tm-6'],'Selbst erklären nicht.'],
+    ['s','Ich kann ausmultiplizieren und eine Zahl ausklammern (wichtigstes Ziel).',['tm-7','tm-8']],
+    ['s','Ich kann Zahlen einsetzen, auch negative, und so prüfen, ob zwei Terme gleichwertig sind.',['tm-4']],
+    ['s','Ich kann Klammern nach Plus und Minus auflösen, z.B. 5x − (2x + 3).',['tm-k']],
+    ['s','ZA: Ich kann mit einer Variablen vor der Klammer ausmultiplizieren und ausklammern, z.B. a² + 4a = a(a + 4).',['tm-z']],
+    ['s','ZA: Ich kann Klammern mit zwei Minus auflösen, z.B. 4a − (3 − 2a).',['tm-m']]]},
   {k:'8b',n:'Gleichungen',z:[
     ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen als Gleichungen darstellen.',['gl-7'],'Die passende Gleichung auswählen ja, selbst aufschreiben nein.'],
     ['u','Ich sehe bei einfachen Gleichungsauflösungen den Zusammenhang der Schritte mit der Sachsituation.',[],'Gespräch im Unterricht.'],
@@ -3539,7 +3669,7 @@ const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']]
 const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
-  '8a.2':'selbst eine Sachsituation erzählen','8a.6':'die Variable selbst beschreiben','8a.7':'mit Zeichnungen arbeiten','8b.1':'die Gleichung selbst aufschreiben'};
+  '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'die Gleichung selbst aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
 const gLevel=(P,z)=>{const ids=gCount(z);if(!ids.some(id=>P.stars[id]!=null))return -1;return Math.max(0,Math.min(...ids.map(id=>P.stars[id]||0))-1)};
