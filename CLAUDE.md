@@ -13,7 +13,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | **8a** | die Klasse macht 8 vor 7; alle Unterlagen erstellt (28.12.2026, Abschnitt 4ae) | Durchsicht durch die Lehrperson |
 | 8b | Grundidee steht (Abschnitt 4ae) | alles; erst nach 8a |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
-| 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
+| 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
 **Einstieg der Klasse (Plan der Lehrperson, 23.12.2026):** Nach den Weihnachtsferien steigt die Klasse mit den Grundlagen 1×1 ins Spiel ein, während sie im Unterricht noch bei 3c ist. 3c wird nicht freigeschaltet, der erste Code kommt mit Kapitel 4. Unterlagen im OneDrive-Ordner «Einstieg Tresor Knacker»: `Einstieg_Ablauf` (Teil 1 45 Min. mit Noras Interview, Teil 2 25 Min. mit Figur und Ausrüstung, danach kurze Zeitfenster) und `Einstieg_Erste Schritte` (Blatt mit QR-Code). Block 1 im `4a_Ablauf` ist daran angepasst (Werkstatt öffnen 5 Min., Lernplan 20 Min.). Die GoodNotes 4a (Dossier und Lösungen, Seiten 2 und 3) sind ebenfalls angepasst: «Öffne dein Profil», «Alles fertig? Arbeite beim 1×1 an deinem Ziel weiter». Bei Gelegenheit nach den Erfahrungen fragen.
 
@@ -436,7 +436,7 @@ Vorlage ist Kapitel 4a im OneDrive-Ordner «Tresor Knacker». Gilt für alle wei
 - **Lehrmittel:** alles Heft III, Themenbuch, Arbeitsblätter und Lösungen sind im Ordner. Lösungen 7b: Aufgaben 3.3 und 3.4 heissen dort 3.2 und 3.3; in der Tabelle der Eigenschaften sind «Diagonalen gleich lang» (nur Rechteck, Quadrat) und «senkrecht aufeinander» (auch Drachen) falsch angekreuzt.
 - Im Lehrmittel sind die Dreiecke 7c, im Spiel stehen sie unter 7b und 7c heisst dort Konstruktionen: Umbenennen ist noch nicht entschieden.
 
-## 4ab. Kapitel 7 für die Klasse in der 2. Sek (erstellt am 22.12.2026, noch nicht durchgesehen)
+## 4ab. Kapitel 7 für die Klasse in der 2. Sek (erstellt am 22.12.2026, durchgesehen am 28.12.2026)
 
 - **Entscheide der Lehrperson:** zuerst Grundlagen mit Lernplan, dann das Projekt «Mein Bild nach Max Bill»; Werkmappe und kurze Prüfung geben zusammen die Note (30 und 20 Punkte); rund 16 Lektionen (10 + 6, ohne Prüfung); konstruiert werden Dreieck und Parallelogramm. Den Rest hat sie Claude überlassen («nach deinem Gutdünken»), also bei Rückmeldungen offen ändern.
 - **Ablage:** siehe 4aa, alle Dateien mit `7_2Sek_…`; die Projektblätter liegen bei den Aufträgen.
