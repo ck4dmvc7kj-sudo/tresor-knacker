@@ -1176,17 +1176,46 @@ function gMix(){const t=R(0,3),[a,b,u1,u2,f]=[[R(1,9),R(5,95),'m','cm',100],[R(1
 function gDrei(){const p=R(2,9),n=R(2,6);let m;do m=R(2,9);while(m===n);
   const[ding,ein]=pick([['Hefte','Fr.'],['kg Äpfel','Fr.'],['Kinotickets','Fr.'],['Liter Saft','Fr.'],['Pakete','kg']]);
   const vb=ein==='kg'?['wiegen','Wie viel wiegen']:['kosten','Wie viel kosten'];return S(`${n} ${ding} ${vb[0]} ${p*n} ${ein}${ein.endsWith('.')?'':'.'} ${vb[1]} ${m} ${ding}?`,p*m,fk(p,m),`Zuerst für 1: ${p*n} : ${n} = ${p}. Dann für ${m}: ${m} · ${p} = <b>${p*m} ${ein}</b>`)}
-/* Zusatzraum: einfache Prozente und Bruchteile */
-function gPz1(){const p=pick([50,25,10]),g=p===50?R(2,40)*2:p===25?R(2,30)*4:R(2,50)*10;
-  return S(`${p} % von ${g} Fr.`,g*p/100,[],`${p} % = ${p===50?'die Hälfte':p===25?'ein Viertel':'ein Zehntel'}: ${g} : ${100/p} = <b>${g*p/100} Fr.</b>`)}
-function gPz2(){const p=pick([20,5,1,75]),g=p===1?R(2,9)*100:p===75?R(2,20)*4:p===5?R(2,20)*20:R(2,20)*5;
-  const h={20:`20 % = ein Fünftel: ${g} : 5 = <b>${g/5}</b>`,5:`10 % = ${g/10}, 5 % ist die Hälfte davon: <b>${g/20}</b>`,1:`1 % = ein Hundertstel: ${g} : 100 = <b>${g/100}</b>`,75:`25 % = ${g/4}, 75 % = 3 · ${g/4} = <b>${g*3/4}</b>`}[p];
-  return S(`${p} % von ${g} Fr.`,g*p/100,[],h)}
-const BRP=[['½',50],['¼',25],['¾',75],['⅕',20],['⅒',10],['⅖',40]];
+/* Prozente (3b). 28.12.2026 neu geordnet: Grundteil pz-s, pz-3, pz-4, pz-1, pz-2; ZA pz-w, pz-a, pz-p. Alles im Kopf lösbar, alle Resultate ganze Zahlen, keine Dezimalzahlen */
+const PEH=['Fr.','m','kg','l','cm'];
+function stab(n,k,lab){const X=20,W=300,w=W/n,t=(x,y,a,c)=>`<text x="${x}" y="${y}" text-anchor="${c||'middle'}" font-size="15" font-weight="700" fill="currentColor">${a}</text>`; /* Stab mit n gleichen Teilen, k gefärbt; lab: Prozente darunter */
+  return `<svg viewBox="0 0 340 ${lab?88:80}" style="max-width:340px;width:100%" aria-hidden="true">${[...Array(n)].map((_,i)=>`<rect x="${X+i*w}" y="26" width="${w}" height="34" fill="${i<k?'#ff9f43':'#ffffff'}" stroke="#1b2028" stroke-width="2"/>`).join('')}${t(X,18,'0 %')}${t(X+W,18,'100 %')}${lab&&k<n?t(X+k*w,80,k*100/n+' %'):''}</svg>`}
+function gPzS(){const r=Math.random();
+  if(r<.62){const n=pick([2,4,5,5,10,10]),k=R(1,n-1),p=100/n,no=r>.45,a=(no?n-k:k)*p,m=no?n-k:k;
+    return{...S(`Wie viele Prozent des Stabs sind ${no?'<b>nicht</b> ':''}gefärbt?`,a,[],`Der ganze Stab ist 100 %. Er hat ${n} gleiche Teile. Ein Teil ist 100 % : ${n} = ${p} %.${m>1?` ${m} Teile sind ${m} · ${p} % = <b>${a} %</b>`:` Also <b>${a} %</b>`}${stab(n,k,true)}`,stab(n,k)),bk:true}}
+  if(r<.75){const n=pick([5,10]),p=100/n,k=R(2,n-1);return{...S(`Du willst ${k*p} % dieses Stabs färben. Wie viele Teile sind das?`,k,[],`Der Stab hat ${n} gleiche Teile. Ein Teil ist 100 % : ${n} = ${p} %. ${k*p} : ${p} = <b>${k} Teile</b>${stab(n,k,true)}`,stab(n,0)),bk:true}}
+  if(r<.87){const p=pick([3,7,20,30,45,60,80]);return C(`Was heisst ${p} %?`,`${p} von 100`,[`${p} von 10`,`100 von ${p}`,`${p} von 1000`],`Prozent heisst «von Hundert». ${p} % heisst <b>${p} von 100</b>`)}
+  const p=5*R(2,18),[q,z]=pick([[`Ein Akku ist zu ${p} % geladen. Wie viele Prozent fehlen, bis er voll ist?`,'Voll'],[`${p} % der Plätze in einem Bus sind besetzt. Wie viele Prozent sind frei?`,'Alle Plätze'],[`Du hast ${p} % eines Films gesehen. Wie viele Prozent fehlen noch?`,'Der ganze Film']]);
+  return S(q,100-p,[],`${z}: Das sind 100 %.${UNT(`100 % − ${p} %`,`${100-p} %`)}`)}
+function gPz1(){const p=pick([50,25,10]),g=p===50?R(2,40)*2:p===25?R(2,20)*4:R(2,50)*10,e=pick(PEH);
+  return S(`Wie viel sind ${p} % von ${g} ${e}?`,g*p/100,[],`${p} % = ${p===50?'die Hälfte':p===25?'ein Viertel':'ein Zehntel'}: ${g} : ${100/p} = <b>${g*p/100} ${e}</b>`)}
+function gPz2(){const p=pick([20,5,1,75]),g=p===1?R(2,9)*100:p===75?R(2,12)*4:p===5?R(2,12)*20:R(2,20)*5,e=pick(PEH);
+  const h={20:`20 % = ein Fünftel: ${g} : 5 = <b>${g/5} ${e}</b>`,5:`10 % = ${g/10} ${e}, 5 % ist die Hälfte davon: <b>${g/20} ${e}</b>`,1:`1 % = ein Hundertstel: ${g} : 100 = <b>${g/100} ${e}</b>`,75:`25 % = ein Viertel, 75 % = 3 Viertel.${UNT(`${g} : 4 · 3`,`${g/4} · 3`,`${g*3/4} ${e}`)}`}[p];
+  return S(`Wie viel sind ${p} % von ${g} ${e}?`,g*p/100,[],h)}
+const BRP=[['½',50],['¼',25],['¾',75],['⅕',20],['⅒',10],['⅖',40],['⅗',60],['⅘',80]];
 function gPzB(){const[b,p]=pick(BRP);if(Math.random()<.5)return S(`Wie viele Prozent sind ${b}?`,p,[],`${b} = ${p} von 100 = <b>${p} %</b>`);
-  return C(`Welcher Bruch ist ${p} %?`,b,BRP.map(x=>x[0]),`${p} % = ${p} von 100 = <b>${b}</b>`)}
+  return C(`Welcher Bruch ist ${p} %?`,b,shuf(BRP.map(x=>x[0])),`${p} % = ${p} von 100 = <b>${b}</b>`)}
+/* ZA: Weg über 10 % oder 1 % */
+const pz10=(g,p,e='')=>UNT(`${g} : 10 · ${p/10}`,`${g/10} · ${p/10}`,`${g*p/100}${e&&' '+e}`), pz01=(g,p,e='')=>UNT(`${g} : 100 · ${p}`,`${g/100} · ${p}`,`${g*p/100}${e&&' '+e}`);
+function gPzW(){const e=pick(PEH),r=Math.random();
+  if(r<.4){const p=pick([30,40,60,70,80,90]),g=R(2,12)*10;return S(`Wie viel sind ${p} % von ${g} ${e}?`,g*p/100,fk(p/10,g/10),`Zuerst 10 %, also : 10. Dann mal ${p/10}.${pz10(g,p,e)}`)}
+  if(r<.8){const p=pick([2,3,4,6,7,8,9,11,12]),g=R(2,p>9?6:9)*100;return S(`Wie viel sind ${p} % von ${g} ${e}?`,g*p/100,p>9?[]:fk(p,g/100),`Zuerst 1 %, also : 100. Dann mal ${p}.${pz01(g,p,e)}`)}
+  const g=R(2,10)*20;return S(`Wie viel sind 15 % von ${g} ${e}?`,g*15/100,[],`15 % sind 10 % und 5 %.<br>10 % = ${g/10} ${e}<br>5 % = die Hälfte davon = ${g/20} ${e}${UNT(`${g/10} + ${g/20}`,`${g*15/100} ${e}`)}`)}
+/* p % von g mit Weg, für Alltagsaufgaben */
+const pzWeg=(g,p,e)=>p===50?UNT(`${g} : 2`,`${g/2} ${e}`):p===25?UNT(`${g} : 4`,`${g/4} ${e}`):p===20?UNT(`${g} : 5`,`${g/5} ${e}`):p===10?UNT(`${g} : 10`,`${g/10} ${e}`):p===75?UNT(`${g} : 4 · 3`,`${g/4} · 3`,`${g*3/4} ${e}`):pz10(g,p,e);
+const RAB=[['Eine Jacke',[80,120,160]],['Ein Paar Schuhe',[80,100,120]],['Ein Rucksack',[60,80,100]],['Ein Kopfhörer',[40,60,80]],['Ein T-Shirt',[20,40]],['Ein Spiel',[40,60]]];
+function gPzA(){const r=Math.random();
+  if(r<.5){const[d,ps]=pick(RAB),g=pick(ps),p=pick([10,20,25,30,50]),a=g*p/100,neu=r>.22;
+    return S(`${d} kostet ${g} Fr. Es gibt ${p} % Rabatt. Wie viele Franken ${neu?'bezahlst du':'sparst du'}?`,neu?g-a:a,[],neu?`Zuerst den Rabatt berechnen:${pzWeg(g,p,'Fr.')}<br>Dann vom Preis wegnehmen:${UNT(`${g} − ${a}`,`${g-a} Fr.`)}`:`Rabatt: ${p} % von ${g} Fr.${pzWeg(g,p,'Fr.')}`)}
+  if(r<.65){const g=pick([200,300,500,1000]),p=pick([10,20,30,40,50]);return S(`Ein Getränk besteht zu ${p} % aus Fruchtsaft. Wie viele ml Fruchtsaft sind in ${g} ml?`,g*p/100,[],`${p} % von ${g} ml${pzWeg(g,p,'ml')}`)}
+  if(r<.8){const g=pick([10,20]),p=pick(g===10?[20,30,40,50,60,70,80]:[20,25,30,40,50,60,70,75,80]);return S(`Voll geladen läuft ein Handy ${g} Stunden. Jetzt ist es zu ${p} % geladen. Wie viele Stunden läuft es noch?`,g*p/100,[],`${p} % von ${g} h${pzWeg(g,p,'h')}`)}
+  const g=pick([200,400,600]),p=pick([10,20,25,50,70,75,80]),frei=Math.random()<.4,a=g*p/100;
+  return S(`Ein Kino hat ${g} Plätze. ${p} % sind besetzt. Wie viele Plätze sind ${frei?'frei':'besetzt'}?`,frei?g-a:a,[],`Besetzt: ${p} % von ${g}${pzWeg(g,p,'Plätze')}${frei?`<br>Frei:${UNT(`${g} − ${a}`,`${g-a} Plätze`)}`:''}`)}
+function gPzP(){const p=pick([10,20,25,30,40,50,60,70,75,80,90]),g=pick([25,75].includes(p)?[8,12,20,40,80]:[10,20,30,40,50]),a=g*p/100;
+  const q=pick([`Wie viele Prozent sind ${a} von ${g} Fr.?`,`Von ${g} Aufgaben sind ${a} richtig. Wie viele Prozent sind richtig?`,`In einem Bus hat es ${g} Plätze. ${a} ${a===1?'ist':'sind'} besetzt. Wie viele Prozent sind besetzt?`].slice(0,g<20||g>50?2:3));
+  return S(a===1?q.replace('sind 1 richtig','ist 1 richtig').replace('sind 1 von','ist 1 von'):q,p,[],p===50?`${a} ist die Hälfte von ${g}: <b>50 %</b>`:p===25?`${g} : 4 = ${a}. ${a} ist ein Viertel von ${g}: <b>25 %</b>`:p===75?`Ein Viertel von ${g} ist ${g/4}. ${a} sind 3-mal so viel, also drei Viertel: <b>75 %</b>`:`10 % von ${g} sind ${g/10}.<br>${a} : ${g/10} = ${p/10}. Also ${p===10?'genau 10 %':`${p/10}-mal 10 %`}: <b>${p} %</b>`)}
 function gBT(){const[z,n]=pick([[1,2],[1,3],[1,4],[3,4],[2,3],[1,5],[2,5],[3,5]]),e=R(2,9),g=e*n;
-  return S(`Wie viel sind ${z}/${n} von ${g}?`,e*z,fk(n,e),`Durch ${n} teilen gibt ${n===2?'die Hälfte':n===3?'ein Drittel':n===4?'ein Viertel':'ein Fünftel'}${z>1?`, dann mal ${z}`:''}.${z>1?UNT(`${g} : ${n} · ${z}`,`${e} · ${z}`,e*z):UNT(`${g} : ${n}`,e)}`)}
+  return S(`Wie viel sind ${z}/${n} von ${g} ${pick(PEH)}?`,e*z,fk(n,e),`Durch ${n} teilen gibt ${n===2?'die Hälfte':n===3?'ein Drittel':n===4?'ein Viertel':'ein Fünftel'}${z>1?`, dann mal ${z}`:''}.${z>1?UNT(`${g} : ${n} · ${z}`,`${e} · ${z}`,e*z):UNT(`${g} : ${n}`,e)}`)}
 
 /* ---------- Flächen und Volumen (Lernziele 3c) ---------- */
 const gFl=()=>conv(UN.fl,1e6), gFla=()=>conv(UN.fla,1e4), gFla1=()=>conv(UN.fla.slice(0,3),1e4), gVol=()=>conv(UN.vol,1e9); /* bis mm³ ↔ m³ und m³ ↔ km³ (Code 9) */
@@ -2340,19 +2369,46 @@ const LK={
     <h3>Stunden mit Komma</h3>
     <div class="lex">0.5 h = eine halbe Stunde = <b>30 min</b><br>0.25 h = eine Viertelstunde = <b>15 min</b><br>0.75 h = drei Viertelstunden = <b>45 min</b><br>0.1 h = ein Zehntel von 60 min = <b>6 min</b></div>
     <p class="mut"><b>Achtung:</b> 1.5 h sind nicht 1 h 50 min. Es sind 1 h und eine halbe Stunde, also 60 min + 30 min = 90 min.</p>`,
-  pz1:`<h2>Was heisst Prozent?</h2>
-    <p><b>Prozent</b> heisst «von Hundert». 30 % heisst: 30 von 100. <b>100 % ist das Ganze.</b></p>
-    <h3>Drei Prozente, die du kennen musst</h3><ol><li><b>50 %</b> ist die Hälfte: <b>: 2</b></li><li><b>25 %</b> ist ein Viertel: <b>: 4</b></li><li><b>10 %</b> ist ein Zehntel: <b>: 10</b></li></ol>
-    <div class="lex"><b>Beispiel: 25 % von 80 Fr.</b><br>25 % ist ein Viertel, also durch 4 teilen.<br>80 : 4 = <b>20 Fr.</b></div>
-    <p class="mut"><b>Tipp:</b> 10 % findest du am schnellsten: Komma eine Stelle nach links. 10 % von 70 Fr. = 7 Fr.</p>`,
+  pzs:`<h2>Was heisst Prozent?</h2>
+    <p><b>Prozent</b> heisst «von Hundert». 30&nbsp;% heisst: 30 von 100. <b>100&nbsp;% ist das Ganze.</b></p>
+    <p>An einem Stab siehst du das gut. Der ganze Stab ist 100&nbsp;%.</p>
+    <h3>So gehst du vor</h3><ol><li>Zähle, in wie viele <b>gleiche Teile</b> der Stab geteilt ist.</li><li>Teile 100&nbsp;% durch diese Zahl. So viel ist <b>ein Teil</b>.</li><li>Rechne mal die Anzahl gefärbter Teile.</li></ol>
+    <div class="lex"><b>Beispiel: 5 Teile, 3 gefärbt</b>${stab(5,3,true)}Ein Teil: 100&nbsp;% : 5 = 20&nbsp;%<br>Drei Teile: 3 · 20&nbsp;% = <b>60&nbsp;%</b></div>
+    <div class="lex"><b>Nicht gefärbt</b><br>Beides zusammen gibt immer 100&nbsp;%.${UNT('100&nbsp;% − 60&nbsp;%','40&nbsp;%')}</div>
+    <p class="mut"><b>Tipp:</b> Schätze zuerst. Ist mehr als die Hälfte gefärbt? Dann sind es mehr als 50&nbsp;%.</p>`,
+  pz1:`<h2>50&nbsp;%, 25&nbsp;% und 10&nbsp;%</h2>
+    <p>Diese drei Prozente brauchst du am häufigsten. Du musst nur teilen:</p>
+    <div class="lex"><b>50&nbsp;%</b> ist die Hälfte: <b>durch 2</b>${stab(2,1,true)}</div>
+    <div class="lex"><b>25&nbsp;%</b> ist ein Viertel: <b>durch 4</b>${stab(4,1,true)}</div>
+    <div class="lex"><b>10&nbsp;%</b> ist ein Zehntel: <b>durch 10</b>${stab(10,1,true)}</div>
+    <div class="lex"><b>Beispiel: 25&nbsp;% von 80 Fr.</b><br>25&nbsp;% ist ein Viertel, also durch 4 teilen.<br>80 : 4 = <b>20 Fr.</b></div>
+    <p class="mut"><b>Tipp:</b> 25&nbsp;% ist die Hälfte von der Hälfte. Bei 80 Fr.: zuerst 40 Fr., dann 20 Fr.</p>`,
   pz2:`<h2>Prozente aus Bekanntem bauen</h2>
     <p>Viele Prozente kannst du aus 50 %, 25 % und 10 % zusammensetzen.</p>
     <h3>So gehst du vor</h3><ol><li><b>20 %</b> ist ein Fünftel: <b>: 5</b></li><li><b>1 %</b> ist ein Hundertstel: <b>: 100</b></li><li><b>5 %</b> ist die Hälfte von 10 %.</li><li><b>75 %</b> ist 3-mal 25 %.</li></ol>
     <div class="lex"><b>Beispiel: 5 % von 60 Fr.</b><br>10 % von 60 Fr. = 6 Fr.<br>5 % ist die Hälfte davon: <b>3 Fr.</b></div>
     <div class="lex"><b>Beispiel: 75 % von 40 Fr.</b><br>25 % von 40 Fr. = 40 : 4 = 10 Fr.<br>75 % = 3 · 10 Fr. = <b>30 Fr.</b></div>`,
+  pzw:`<h2>ZA: Der Weg über 10&nbsp;% oder 1&nbsp;%</h2>
+    <p>So kannst du jede Prozentzahl berechnen. Du suchst zuerst einen kleinen Teil, den du leicht findest.</p>
+    <h3>So gehst du vor</h3><ol><li>Endet die Prozentzahl mit 0? Dann rechne zuerst <b>10&nbsp;%</b>: durch 10.</li><li>Sonst rechne zuerst <b>1&nbsp;%</b>: durch 100.</li><li>Dann mal so viel, wie du brauchst.</li></ol>
+    <div class="lex"><b>Beispiel: 30&nbsp;% von 50 Fr.</b><br>10&nbsp;% sind 5 Fr. Du brauchst 3-mal so viel.${pz10(50,30,'Fr.')}</div>
+    <div class="lex"><b>Beispiel: 7&nbsp;% von 300 m</b><br>1&nbsp;% sind 3 m. Du brauchst 7-mal so viel.${pz01(300,7,'m')}</div>
+    <div class="lex"><b>Beispiel: 15&nbsp;% von 40 kg</b><br>10&nbsp;% = 4 kg<br>5&nbsp;% = die Hälfte davon = 2 kg${UNT('4 + 2','6 kg')}</div>
+    <p class="mut"><b>Tipp:</b> Mach dir Notizen. Schreib zuerst auf, wie viel 10&nbsp;% oder 1&nbsp;% sind.</p>`,
+  pza:`<h2>ZA: Prozente im Alltag</h2>
+    <p>Prozente triffst du bei Rabatten, auf Etiketten und beim Akku. Überlege immer zuerst: <b>Was ist das Ganze, also 100&nbsp;%?</b></p>
+    <h3>So gehst du vor</h3><ol><li>Suche das Ganze (z.B. den alten Preis).</li><li>Berechne den Anteil in Prozent.</li><li>Lies die Frage nochmals: Ist der <b>Anteil</b> gesucht oder der <b>Rest</b>?</li></ol>
+    <div class="lex"><b>Beispiel: Eine Hose kostet 50 Fr. Es gibt 20&nbsp;% Rabatt.</b><br>Das Ganze: 50 Fr.<br>Rabatt: 50 : 5 = 10 Fr. So viel <b>sparst</b> du.<br>Neuer Preis: 50 − 10 = 40 Fr. So viel <b>bezahlst</b> du.</div>
+    <p class="mut"><b>Tipp:</b> Mach die Probe: Was du sparst und was du bezahlst, gibt zusammen den alten Preis. 10 + 40 = 50.</p>`,
+  pzp:`<h2>ZA: Wie viele Prozent sind es?</h2>
+    <p>Hier kennst du den Teil und das Ganze. Gesucht ist die Prozentzahl.</p>
+    <h3>So gehst du vor</h3><ol><li>Prüfe zuerst: Ist es die Hälfte (<b>50&nbsp;%</b>), ein Viertel (<b>25&nbsp;%</b>) oder drei Viertel (<b>75&nbsp;%</b>)?</li><li>Sonst berechne <b>10&nbsp;%</b> vom Ganzen.</li><li>Wie oft hat das im Teil Platz? So viele Mal 10&nbsp;% sind es.</li></ol>
+    <div class="lex"><b>Beispiel: 9 von 30 Fr.</b><br>10&nbsp;% von 30 Fr. sind 3 Fr.<br>9 : 3 = 3, also 3-mal 10&nbsp;%: <b>30&nbsp;%</b></div>
+    <div class="lex"><b>Beispiel: 4 von 16 Aufgaben</b><br>16 : 4 = 4. Das ist ein Viertel: <b>25&nbsp;%</b></div>
+    <p class="mut"><b>Tipp:</b> Schätze zuerst: Ist es mehr oder weniger als die Hälfte?</p>`,
   pz3:`<h2>Prozent und Brüche</h2>
     <p>Ein Bruch und eine Prozentzahl können den gleichen Anteil zeigen. Diese musst du kennen:</p>
-    <div class="lex">½ = <b>50 %</b>, &nbsp;¼ = <b>25 %</b>, &nbsp;¾ = <b>75 %</b><br>⅕ = <b>20 %</b>, &nbsp;⅖ = <b>40 %</b>, &nbsp;⅒ = <b>10 %</b></div>
+    <div class="lex">½ = <b>50 %</b>, &nbsp;¼ = <b>25 %</b>, &nbsp;¾ = <b>75 %</b><br>⅕ = <b>20 %</b>, &nbsp;⅖ = <b>40 %</b>, &nbsp;⅗ = <b>60 %</b>, &nbsp;⅘ = <b>80 %</b><br>⅒ = <b>10 %</b></div>
     <h3>So findest du es heraus</h3><ol><li>Erweitere den Bruch, bis unten 100 steht.</li><li>Die Zahl oben ist die Prozentzahl.</li></ol>
     <div class="lex"><b>Beispiel: ⅕</b><br>1/5 = 20/100 (oben und unten mal 20)<br>20 von 100 = <b>20 %</b></div>
     <p class="mut"><b>Tipp:</b> ⅖ ist doppelt so viel wie ⅕, also 2 · 20 % = 40 %.</p>`,
@@ -2743,6 +2799,7 @@ const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.inc
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
 const T8A=['tm-s','tm-1','tm-5','tm-2','tm-3','tm-6','tm-7','tm-8','tm-4','tm-k']; /* 8a: gleich wie Z6A */
 const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
+const PZT=['pz-s','pz-3','pz-4','pz-1','pz-2']; /* Prozente, Grundteil */
 const K1=['ks-1','ks-3','ks-a','ks-5','ks-6','ks-u']; /* Kapitel 1: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
@@ -2832,11 +2889,16 @@ const AREAS=[
     {id:'m-7', t:'Einfacher Dreisatz',          g:gDrei},
     {id:'m-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('groe')},
   ]},
-  {id:'proz',n:'Prozente',kap:'3b',after:true,extra:true,with:'groe',len:6,levels:[
+  {id:'proz',n:'Prozente',kap:'3b',after:true,extra:true,with:'groe',pre:'PROZ',len:6,levels:[ /* öffnet mit 3b oder mit dem eigenen Code (für Lernende, die das Niveau wechseln) */
+    {id:'pz-s',t:'Prozent am Stab',             lk:LK.pzs,g:gPzS},
+    {id:'pz-3',t:'Prozent und Brüche',          lk:LK.pz3,g:gPzB},
+    {id:'pz-4',t:'Bruchteile: ¾ von 48',        lk:LK.bt, g:gBT},
     {id:'pz-1',t:'50 %, 25 %, 10 % von …',      lk:LK.pz1,g:gPz1},
     {id:'pz-2',t:'20 %, 5 %, 1 %, 75 % von …',  lk:LK.pz2,g:gPz2},
-    {id:'pz-3',t:'Prozent und Brüche',          lk:LK.pz3,g:gPzB},
-    {id:'pz-4',t:'Bruchteile: ¾ von 48',        lk:LK.bt,g:gBT},
+    {id:'pz-w',t:'ZA: Der Weg über 10 % oder 1 %',za:true,lk:LK.pzw,g:gPzW},
+    {id:'pz-a',t:'ZA: Prozente im Alltag',      za:true,lk:LK.pza,g:gPzA},
+    {id:'pz-p',t:'ZA: Wie viele Prozent sind es?',za:true,lk:LK.pzp,g:gPzP},
+    {id:'pz-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:PZT,g:exam('proz',PZT)},
   ]},
   {id:'flvo',n:'Flächen und Volumen',kap:'3c',after:true,pre:'RAUM',len:6,levels:[
     {id:'f-c', t:'Code bilden mit ² und ³',     g:gCode2},
@@ -3599,9 +3661,13 @@ const GOALS=[
     ['s','Ich kann Grössen (Längen, Gewichte, Hohlmasse, Zeiten) umrechnen.',['m-c1','m-c2','m-1','m-2','m-3','m-4','m-6']],
     ['s','Ich kenne die Vorsilben und ihre Bedeutungen.',['m-5']],
     ['s','Ich kann einfache Dreisätze lösen.',['m-7']],
-    ['t','Ich kann prozentuale Anteile von Grössen berechnen (mit Brüchen, mit Dezimalbrüchen, mit Dreisatz …).',['pz-1','pz-2'],'Der Weg über Dezimalbrüche und Dreisatz fehlt.'],
+    ['t','Ich kann erklären, was Prozent heisst, und Anteile an einem Stab ablesen.',['pz-s'],'Ablesen ja, selbst erklären nein.'], /* 3b.6 bis 3b.12: Prozente, neu am 28.12.2026 */
     ['s','Ich kann Prozente in Brüche umrechnen und umgekehrt.',['pz-3']],
-    ['u','Ich kann mit dem Prozentgummiband prozentuale Anteile bestimmen.',[],'Mit dem echten Gummiband.']]},
+    ['s','Ich kann Bruchteile von Grössen berechnen.',['pz-4']],
+    ['s','Ich kann einfache Prozente im Kopf berechnen, z.B. 25 % von 80 Fr.',['pz-1','pz-2']],
+    ['s','ZA: Ich kann Prozente über 10 % oder 1 % berechnen, z.B. 30 % von 50 Fr.',['pz-w'],'Im Kopf lösbar, ohne Taschenrechner.'],
+    ['s','ZA: Ich kann Prozentaufgaben aus dem Alltag lösen, z.B. mit Rabatt.',['pz-a']],
+    ['s','ZA: Ich kann berechnen, wie viele Prozent ein Teil vom Ganzen ist, z.B. 9 von 30.',['pz-p']]]},
   {k:'3c',n:'Flächen und Volumen',z:[
     ['u','Ich kann die Flächen und Volumen von Gegenständen abschätzen und eine geeignete Masseinheit wählen.',[],'Schätzen an echten Gegenständen.'],
     ['s','Ich kann Volumen und Flächen umrechnen.',['f-c','f-1','f-3','f-2','gr-2']],
@@ -3737,7 +3803,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
 const GNOT={'1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
-  '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
+  '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'die Gleichung selbst aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */

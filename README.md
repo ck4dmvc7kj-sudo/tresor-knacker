@@ -31,7 +31,7 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 | Symmetrie und Spiegeln (1: Achsen- und Punktsymmetrie, Symmetrie im Alltag, Spiegeln im Häuschengitter, Achse oder Punkt?; ZA: Achse und Zentrum finden, Drehsymmetrie) | nur mit Code |
 | Teiler und Teilbarkeit (2c) | nur mit Code |
 | ggT, kgV, Primfaktoren (2c) | nur mit Code (gleicher Code wie «Teiler und Teilbarkeit») |
-| Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |
+| Prozente (3b: Prozent am Stab, Prozent und Brüche, Bruchteile, einfache Prozente; ZA: Weg über 10 % oder 1 %, Alltag, Wie viele Prozent?) | Grössen umrechnen, oder mit eigenem Code |
 | Grundstücke: Aren und Hektaren (3c: m², a, ha, km², Grundstücke) | Flächen und Volumen |
 | Werkstatt: Körper und Ansichten (4: Würfelnetze, Körper erkennen, Ecken/Kanten/Flächen, Kippen und drehen, gleicher Körper, Ansichten; ZA: versteckte Würfel, Drahtwürfel; je eine Prüfung 4a und 4b) | Flächen und Volumen, oder mit eigenem Code |
 | Gleichungen (8b: Lösung prüfen, Umformungen, Gleichungen lösen, Textgleichungen) | Variablen 2: Terme |
