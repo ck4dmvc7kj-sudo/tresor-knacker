@@ -235,6 +235,7 @@ button.chip:hover{color:var(--ink)}
 #hint svg{display:block;width:100%;max-width:360px;margin:8px auto 0}
 #qimg svg{display:block;width:100%;max-width:360px;margin:0 auto 10px}
 #qtext.txt{font-size:clamp(19px,4.8vw,26px);line-height:1.3;text-shadow:0 0 8px currentColor}
+#qtext b{text-decoration:underline;text-underline-offset:.15em} /* die Frage ist schon fett, darum unterstrichen */
 .xkeys{grid-column:1/-1;display:flex;gap:10px}
 .xkeys[hidden]{display:none}
 .pad .xkeys button{flex:1;min-height:50px;font-size:30px}
@@ -3518,7 +3519,7 @@ function startPlay(){show('s-play');$('lkb').hidden=!(RD.mode==='lvl'&&LV[RD.id]
 function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(timerI);finish()}}
 function renderLeds(){if(RD.mode==='blitz')return;const q=RD.qs[RD.i];
   $('leds').innerHTML=Array.from({length:RD.n},(_,i)=>`<i class="${RD.res[i]||''}${q&&!q.rep&&q.ix===i&&!RD.res[i]?' now':''}"></i>`).join('')}
-function renderQ(){const q=RD.qs[RD.i];$('qtext').textContent=q.s||/[=□]/.test(q.q)?q.q:q.q+' =';$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair;$('negb').hidden=!ng;$('sepb').hidden=$('dotb').hidden=!q.pair;const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
+function renderQ(){const q=RD.qs[RD.i];$('qtext').innerHTML=esc(q.s||/[=□]/.test(q.q)?q.q:q.q+' =').replace(/&lt;(\/?)b&gt;/g,'<$1b>'); /* nur <b> ist in der Frage erlaubt */$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair;$('negb').hidden=!ng;$('sepb').hidden=$('dotb').hidden=!q.pair;const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
   $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.placeholder=q.eq?'z.B. 4x + 1':q.term?'Term':'';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
   const cb=$('chs');cb.hidden=!q.ch;cb.classList.toggle('one',!!q.ch&&q.ch.some(o=>o.length>14));cb.innerHTML=q.ch?q.ch.map((o,i)=>`<button data-act="ch" data-v="${i}">${esc(o)}</button>`).join(''):'';
   $('card').className='lcd';$('fb').textContent=q.rep?'Nochmals, diesmal klappt’s.':'';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();renderLeds()}
