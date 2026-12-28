@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 |---|---|---|
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
-| **8a** | **in Arbeit** (die Klasse macht 8 vor 7), Konzept beschlossen, Prüfung erstellt (28.12.2026, Abschnitt 4ae) | Lernplan, Blättchen, Partnerauftrag, Tresore, Theorieblatt, Ablauf, GoodNotes, Übersicht |
+| **8a** | **in Arbeit** (die Klasse macht 8 vor 7), Konzept beschlossen, Prüfung, Lernplan und Blättchen erstellt (28.12.2026, Abschnitt 4ae) | Partnerauftrag, Tresore, Theorieblatt, Ablauf, GoodNotes, Übersicht |
 | 8b | Grundidee steht (Abschnitt 4ae) | alles; erst nach 8a |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
@@ -522,7 +522,10 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
   - ZA 9: Variablen vor der Klammer ausmultiplizieren und ausklammern, z.B. a² + 4a = a(a + 4). TB 8, AH 8.1
   - ZA 10: Klammern mit zwei Minus auflösen, z.B. 4a − (3 − 2a). AH 7.4a, d, g
 - **Weglassen:** Terme wie 12x − 3(2x − a). **ZA oder Wahl:** schwierige Zeilen in AH 1.2c, AH 9.1, 9.2.
-- **Blöcke:** 1 Bohnen legen, zeichnen, Term (1½), 2 Restaurant und Abmachungen (1½), 3 Variable beschreiben (1), Treffpunkt 1, 4 Zusammenfassen und multiplizieren (2), 5 Partnerauftrag verteilen und zusammenschieben (1½), Treffpunkt 2, 6 Ausmultiplizieren, ausklammern, mit Einsetzen kontrollieren (2), 7 Klammern auflösen (1½), Treffpunkt 3, 8 Abschluss (1).
+- **Lernplan** `8a_Lernplan` und Blättchen `8a_Lernziele` abgelegt (3 Seiten, mit «zu zweit erklärt» vor jedem Treffpunkt wie bei 7). **Blöcke:** 1 Bohnen legen, zeichnen, Term (1½), 2 Restaurant und Abmachungen (2), 3 Variable beschreiben (1), Treffpunkt 1, 4 Zusammenfassen und multiplizieren (1½), 5 Partnerauftrag «Bohnen verteilen» (1½), Treffpunkt 2, 6 Ausmultiplizieren, ausklammern, einsetzen (2), 7 Klammern auflösen (1½), Treffpunkt 3, 8 Abschluss (1).
+- **AH 6.2 und 7.2 erst in Block 6**, weil man dort schon ausklammern muss. Alles «ohne Kärtchen».
+- **Tresor-Nummern im Lernplan (so bauen):** 1 Situation und Term (neu), 2 Abmachungen (`tm-1`), 3 Variable beschreiben (`tm-5`), 4 Zusammenfassen (`tm-2`), 5 Multiplizieren (`tm-3`), 6 Zwei Wege (`tm-6`), 7 Ausmultiplizieren (`tm-7`), 8 Ausklammern (`tm-8`), 9 Einsetzen (`tm-4`), 10 Klammern auflösen (neu), 11 ZA Variablen vor der Klammer (neu), 12 ZA zwei Minus (neu), Prüfung aus 1 bis 10. Alle mit Lernkarte, `lp:true`.
+- **Im Lernplan genannte GoodNotes-Seiten:** «Legen und schreiben», «Ausklammern Schritt für Schritt», «ZA: Variablen vor der Klammer». **Theorieblatt:** Teile 1 bis 8 = Lernziele 1 bis 8 (Teil 1 gehört zu den Bohnen in Block 1).
 - **Einstieg Block 1:** Sack A x, B 6 mehr, C doppelt so viele (zusammen 4x + 6, bei x = 5 sind es 26). Dann 4 Teller mit je 1 Becher und 3 Bohnen: 4(x + 3) oder 4x + 12? Bleibt bis Block 5 offen.
 - **GoodNotes** (nochmals bestätigt, 28.12.2026): Alles, was besprochen wird, kommt als Seite hinein, siehe 4ab.
 - **Prüfung** `8a_Prüfung_neu` und `_Lösungen` abgelegt (`Prüfungsunterlagen/8a`): ohne Taschenrechner, eine Aufgabe pro Lernziel, 32 + 8 Punkte, Noten wie bei Kapitel 6. LZ 6 zählt am meisten (7). Prüfungszahlen stehen in `_werkzeuge/pr/mkp8a.py`, nicht als Beispiele verwenden (auch nicht Badi und Kiosk). Die Lehrperson schaut sie noch an.
