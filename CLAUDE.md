@@ -10,7 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 |---|---|---|
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
-| **8a** | **in Arbeit** (die Klasse macht 8 vor 7), Konzept beschlossen, Prüfung, Lernplan, Blättchen, Partnerauftrag, Tresore, Theorieblatt und Ablauf erstellt (28.12.2026, Abschnitt 4ae) | GoodNotes, Übersicht |
+| **8a** | die Klasse macht 8 vor 7; alle Unterlagen erstellt (28.12.2026, Abschnitt 4ae) | Durchsicht durch die Lehrperson; danach alte Dateien zum Löschen vorschlagen |
 | 8b | Grundidee steht (Abschnitt 4ae) | alles; erst nach 8a |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4ab) | Durchsicht durch die Lehrperson |
@@ -510,7 +510,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - Teil 3: Wie viel Aufwand pro Beruf ist für die Lehrperson machbar?
 - Wie wird die Arbeit beurteilt?
 
-## 4ae. Kapitel 8 (Konzept beschlossen am 28.12.2026, 8a in Arbeit)
+## 4ae. Kapitel 8 (Konzept beschlossen am 28.12.2026, 8a erstellt)
 
 - Unterlagen gelesen, Arbeitsheft und Lösungen sind Heft III (AH S. 160–173, TB S. 80–83). Früher zwei Teile mit zwei Prüfungen, jetzt **eine Prüfung**. **Zeit: 12 Lektionen und 1 Reserve** (Planung; sie lässt sich nachher von den Lernenden leiten).
 - **Roter Faden: Bohnen.** Teller = Sack, Becher = Variable, **rote Bohnen im Becher, Borlotti offen** (gemäss GoodNotes; das Grobkonzept 2b sagt es umgekehrt). Zusammenschieben = ausmultiplizieren (4 Teller mit je 1 Becher und 3 Bohnen: 4(x + 3) = 4x + 12), gleichmässig verteilen = ausklammern (6x + 12 auf 2, 3 oder 6 Teller). Die Rechteck-Kärtchen (TB 6) braucht es nicht, höchstens Wahl.
@@ -539,7 +539,8 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Tresore gebaut am 28.12.2026** (Nummern wie oben, alle mit Lernkarte `LK.ts`, `t1` bis `t8`, `tk`, `tz`, `tm`): neu `tm-s` Situation und Term (`gSit`, Restaurant und Bohnen), `tm-k` Klammern auflösen (`gKlam`, nach dem Minus nie ein zweites Minus), `tm-z` ZA Variable vor der Klammer (`gVkl`; a² auch als a^2, aa oder a2), `tm-m` ZA zwei Minus (`gKlZ`). Prüfung `tm-ex` aus `T8A`, Ausmultiplizieren und Ausklammern kommen öfter vor.
 - Geändert: `tm-4` ohne n(x + m) − kx, dafür negative Zahlen und «Kommt das Gleiche heraus?»; `tm-7` ohne Variable vor der Klammer; `tm-2` mit «Kann man 4x + 3 noch zusammenfassen?»; `tm-6` mit Bohnen. Figuren `bohnSvg([[Becher, Bohnen], …])`. `sameTerm` vergleicht jetzt Terme mit allen Buchstaben. `GOALS` und `GNOT` nachgeführt (8a.1 bis 8a.10).
 - **Theorieblatt** `8a_Theorieblatt` und `_Lösung` (3 Seiten, Teile 1 bis 8) und **Ablauf** `Planung/8a_Ablauf` (5 Seiten) abgelegt am 28.12.2026, noch nicht durchgesehen. Zahlen daraus stehen in `_werkzeuge/pr/u8at.py`.
-- **GoodNotes-Seiten, im Ablauf genannt (genau so bauen, Beispiele und Lösungen stehen im Ablauf):** Block 1 «Drei Säcke», «Vier Teller, zwei Terme?» (kommt in Block 5 wieder), «Legen und schreiben»; Block 2 «Was heisst 3k?», «Drei Abmachungen»; Block 3 «Wofür steht x?»; Block 4 «Was darf man zusammenfassen?»; Block 5 «Zwei Wege im Restaurant» (TB 4); Block 6 «Von den Tellern zur Rechnung», «Ausklammern Schritt für Schritt», «Einsetzen und prüfen», «ZA: Variablen vor der Klammer»; Block 7 «Klammer mit Plus oder Minus davor».
+- **GoodNotes** `8a_Kapitel.pdf` (42 Seiten) und `8a_Kapitel_L.pdf` (17 Seiten) und `Prüfungsunterlagen/Übersicht Lernziele 8` abgelegt am 28.12.2026, noch nicht durchgesehen. Zusätzliche Seiten, auch im Ablauf ergänzt: «Im Restaurant» (TB S. 80), «Vier Teller, zwei Terme? Auflösung» (Block 5), «ZA: Klammern mit zwei Minus», «Selbstcheck und Rückblick». Lösungen auch zum Themenbuch, Partnerauftrag und Theorieblatt. 8b später in der Übersicht ergänzen.
+- **GoodNotes-Seiten, im Ablauf genannt:** Block 1 «Drei Säcke», «Vier Teller, zwei Terme?» (kommt in Block 5 wieder), «Legen und schreiben»; Block 2 «Was heisst 3k?», «Drei Abmachungen»; Block 3 «Wofür steht x?»; Block 4 «Was darf man zusammenfassen?»; Block 5 «Zwei Wege im Restaurant» (TB 4); Block 6 «Von den Tellern zur Rechnung», «Ausklammern Schritt für Schritt», «Einsetzen und prüfen», «ZA: Variablen vor der Klammer»; Block 7 «Klammer mit Plus oder Minus davor».
 - Fehler im Lösungsheft: AH 5.1e, letzte Zeile, richtig ist z + 1 statt z + 2 (steht im Ablauf).
 - **8b, Grundidee** (von der Lehrperson gutgeheissen, erst nach 8a planen): bisher immer wieder gescheitert. Kurz mit Bohnen (zwei Teller mit gleich vielen Bohnen, auf beiden Seiten das Gleiche wegnehmen: 3x + 4 = x + 10), dann als Hauptteil formal üben (gleiche Form mit Strich rechts, kleine Zahlen, kleine Stufen, immer mit Probe), Texte erst am Schluss: zuerst nur die Gleichung aufstellen, dann auch lösen. Offene Frage an sie: Scheiterten die Lernenden eher am Aufstellen oder am Lösen?
 
