@@ -28,7 +28,7 @@ Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müs
 
 | Modul | öffnet sich zusammen mit |
 |---|---|
-| Symmetrie und Spiegeln (1: Achsen-, Dreh- und Punktsymmetrie, Spiegeln im Häuschengitter) | nur mit Code |
+| Symmetrie und Spiegeln (1: Achsen- und Punktsymmetrie, Symmetrie im Alltag, Spiegeln im Häuschengitter, Achse oder Punkt?; ZA: Achse und Zentrum finden, Drehsymmetrie) | nur mit Code |
 | Teiler und Teilbarkeit (2c) | nur mit Code |
 | ggT, kgV, Primfaktoren (2c) | nur mit Code (gleicher Code wie «Teiler und Teilbarkeit») |
 | Prozente (einfache Prozente, Prozent und Brüche, Bruchteile) | Grössen umrechnen |

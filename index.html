@@ -1922,17 +1922,17 @@ function aSymQ(){const r=Math.random(),rot=rotR();
   if(r<.5){const F=pick(SYM.filter(f=>f.ax.length<=6)),n=F.ax.length;return S('Wie viele Symmetrieachsen hat diese Figur?',n,[],n?`Faltest du entlang der Achse, liegen beide Hälften genau aufeinander. Die Figur hat <b>${axN(n)}</b>.${symSvg(F,{rot,ax:F.ax})}`:`Egal, wie du faltest: Die Hälften passen nie genau aufeinander. Die Figur hat <b>${axN(0)}</b>, also 0.`,symSvg(F,{rot}))}
   const yes=r<.72,F=pick(SYM.filter(f=>yes?f.ax.length:f.no.length)),w=pick(yes?F.ax:F.no);
   return JN('Ist die gestrichelte Linie eine Symmetrieachse?',yes,yes?'<b>Ja</b>. Faltest du entlang der Linie, liegen beide Hälften genau aufeinander.':`<b>Nein</b>. Faltest du entlang der Linie, passen die Hälften nicht aufeinander. ${F.ax.length?`Richtig sind diese Achsen:${symSvg(F,{rot,ax:F.ax})}`:'Diese Figur hat gar keine Symmetrieachse.'}`,symSvg(F,{rot,ax:[w]}))}
-/* 2 Drehsymmetrie */
+/* 8 ZA Drehsymmetrie */
 function dSymQ(){const r=Math.random(),rot=rotR();
   if(r<.35){const yes=Math.random()<.5,F=pick(SYM.filter(f=>(f.n>1)===yes));return JN('Ist diese Figur drehsymmetrisch?',yes,yes?`<b>Ja</b>. Nach einer Drehung um ${360/F.n}° sieht sie wieder gleich aus.`:'<b>Nein</b>. Erst nach einer ganzen Drehung (360°) sieht sie wieder gleich aus.',symSvg(F,{rot,ct:true}))}
   if(r<.8){const n=pick([2,3,4,5,6,8]),F=pick(SYM.filter(f=>f.n===n));return S('Wie gross ist der kleinste Drehwinkel (in °)?',360/n,[],`Bei einer ganzen Drehung passt die Figur ${n}-mal auf sich selbst: 360° : ${n} = <b>${360/n}°</b>${symSvg(F,{rot,w:360/n})}`,symSvg(F,{rot,ct:true}))}
   const n=pick([2,3,4,5,6,8,9,10,12]);return S(`Der kleinste Drehwinkel einer Figur ist ${360/n}°. Wie oft passt sie bei einer ganzen Drehung auf sich selbst?`,n,[],`Eine ganze Drehung hat 360°: 360 : ${360/n} = <b>${n}</b>`)}
-/* 3 Punktsymmetrie und Vergleich */
+/* 2 Punktsymmetrie und Vergleich */
 function pSymQ(){const rot=rotR();
-  if(Math.random()<.5){const yes=Math.random()<.5,F=pick(SYM.filter(f=>(f.n%2===0)===yes));return JN('Ist diese Figur punktsymmetrisch?',yes,yes?'<b>Ja</b>. Nach einer halben Drehung (180°) sieht sie wieder gleich aus.':`<b>Nein</b>. Auf den Kopf gestellt (180° gedreht) sieht sie anders aus.${F.n>1?` Sie ist aber drehsymmetrisch mit ${360/F.n}°.`:''}`,symSvg(F,{rot,ct:true}))}
+  if(Math.random()<.5){const yes=Math.random()<.5,F=pick(SYM.filter(f=>(f.n%2===0)===yes));return JN('Ist diese Figur punktsymmetrisch?',yes,yes?'<b>Ja</b>. Nach einer halben Drehung (180°) sieht sie wieder gleich aus.':`<b>Nein</b>. Auf den Kopf gestellt (180° gedreht) sieht sie anders aus.`,symSvg(F,{rot,ct:true}))}
   const L=['nur achsensymmetrisch','nur punktsymmetrisch','beides','keines von beidem'],k=R(0,3),F=pick(SYM.filter(f=>(f.ax.length?f.n%2===0?2:0:f.n%2===0?1:3)===k));
-  return C('Ist diese Figur achsensymmetrisch, punktsymmetrisch oder beides?',L[k],L,`Achsen: ${F.ax.length?axN(F.ax.length):'keine'}. Halbe Drehung (180°): ${F.n%2?'passt nicht':'passt'}. Also <b>${L[k]}</b>.${F.n%2&&F.n>1?` Drehsymmetrisch ist sie trotzdem, mit ${360/F.n}°.`:''}${F.ax.length?symSvg(F,{rot,ax:F.ax}):''}`,true,symSvg(F,{rot}))}
-/* 4 Begriffe und Merkmale */
+  return C('Ist diese Figur achsensymmetrisch, punktsymmetrisch oder beides?',L[k],L,`Achsen: ${F.ax.length?axN(F.ax.length):'keine'}. Halbe Drehung (180°): ${F.n%2?'passt nicht':'passt'}. Also <b>${L[k]}</b>.${F.ax.length?symSvg(F,{rot,ax:F.ax}):''}`,true,symSvg(F,{rot}))}
+/* Begriffe und Merkmale: kommen in den Tresoren 4 (Achse) und 5 (Zentrum) vor */
 function begSvg(z,m){const T=(x,y,t,h)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="18" fill="${h?WG:'currentColor'}">${t}</text>`,tri=(p,h)=>`<polygon points="${p.map(v=>v.join(',')).join(' ')}" fill="${h?WG:'currentColor'}" fill-opacity="${h?.45:.12}" stroke="${h?WG:'currentColor'}" stroke-width="2.5" stroke-linejoin="round"/>`;
   const A=[[60,150],[125,130],[80,50]],f=z?([x,y])=>[340-x,200-y]:([x,y])=>[340-x,y],B=A.map(f),dot=(p,h)=>`<circle cx="${p[0]}" cy="${p[1]}" r="${h?8:5}" fill="${h?WG:'currentColor'}"/>`;
   return `<svg viewBox="0 0 340 206" ${SVGF} aria-hidden="true">${z?'':`<path d="M170 8V196" stroke="${m==='ax'?WG:'currentColor'}" stroke-width="${m==='ax'?6:2.5}" stroke-dasharray="${m==='ax'?'':'8 5'}"/>`}${tri(A,m==='of')}${tri(B,m==='bf')}${z?`<path d="M${A[2]}L${B[2]}" stroke="currentColor" stroke-width="1.5" stroke-dasharray="4 4"/>`+dot([170,100],m==='z')+T(186,94,'Z',m==='z'):''}${dot(A[2],m==='op')}${dot(B[2],m==='bp')}${T(64,44,'A',m==='op')}${T(B[2][0]+18,B[2][1]+(z?18:-4),"A'",m==='bp')}</svg>`}
@@ -1950,8 +1950,8 @@ const BGT=[ /* [Bild: 0 Achse, 1 Punkt, null keines, Frage, Antwort, falsche, Er
   [null,'Original und Bild haben die gleiche Form und die gleiche Grösse. Wie heisst das?','kongruent',['senkrecht','parallel','drehsymmetrisch'],'Kongruent heisst deckungsgleich: Die Figuren passen genau aufeinander.'],
   [null,'Welches Wort bedeutet das Gleiche wie «kongruent»?','deckungsgleich',['spiegelverkehrt','rechtwinklig','gleich gefärbt'],'Kongruente Figuren decken sich genau, wenn man sie aufeinanderlegt.'],
   [null,'Was bleibt beim Spiegeln immer gleich?','Längen und Winkel',['der Ort der Figur','die Farbe der Achse'],'Original und Bild sind kongruent, also gleich gross und gleich geformt.']];
-function begQ(){if(Math.random()<.45){const[z,m,a,h]=pick(BGQ)(Math.random()<.5),no=shuf(MB.filter(x=>x!==a&&x!==(z?'Spiegelachse':'Spiegelzentrum')));return C('Was ist gelb markiert?',a,no.slice(0,3),`Das ist: <b>${a}</b>. ${h}`,false,begSvg(z,m))}
-  const[b,q,a,no,h]=pick(BGT);return C(q,a,no,`<b>${a}</b>. ${h}`,false,b===null?undefined:begSvg(!!b))}
+function begQ(zt){if(Math.random()<.5){const[z,m,a,h]=pick([BGQ[zt?1:0],...BGQ.slice(2)])(zt),no=shuf(MB.filter(x=>x!==a&&x!==(z?'Spiegelachse':'Spiegelzentrum')));return C('Was ist gelb markiert?',a,no.slice(0,3),`Das ist: <b>${a}</b>. ${h}`,false,begSvg(z,m))}
+  const[b,q,a,no,h]=pick(BGT.filter(x=>x[0]===null||!!x[0]===zt));return C(q,a,no,`<b>${a}</b>. ${h}`,false,b===null?undefined:begSvg(!!b))}
 /* Spiegeln im Häuschengitter, ohne Koordinaten (Kapitel 6b kommt später). Achse [typ, m]: v x = m, h y = m, d y = x + m, e y = −x + m */
 const AXF={v:(p,m)=>[2*m-p[0],p[1]],h:(p,m)=>[p[0],2*m-p[1]],d:(p,m)=>[p[1]-m,p[0]+m],e:(p,m)=>[m-p[1],m-p[0]]};
 const axL=([t,m])=>t==='v'?[[m,-5],[m,5]]:t==='h'?[[-5,m],[5,m]]:t==='d'?[[Math.max(-5,-5-m),Math.max(-5,-5-m)+m],[Math.min(5,5-m),Math.min(5,5-m)+m]]:[[Math.max(-5,m-5),m-Math.max(-5,m-5)],[Math.min(5,m+5),m-Math.min(5,m+5)]];
@@ -1962,26 +1962,97 @@ const inG=ps=>ps.every(p=>Math.abs(p[0])<=5&&Math.abs(p[1])<=5),eqP=(p,q)=>p[0]=
 const area2=(a,b,c)=>Math.abs((b[0]-a[0])*(c[1]-a[1])-(c[0]-a[0])*(b[1]-a[1]));
 const triG=()=>{let T;do{const a=gPt();T=[a,[a[0]+R(1,3),a[1]+R(-2,2)],[a[0]+R(-2,2),a[1]+R(1,3)]]}while(!inG(T)||area2(...T)<3);return T};
 const ptsL=(T,s='',ok)=>T.map((p,i)=>({x:p[0],y:p[1],l:LABC[i]+s,ok})),GT=(q,a,gp,h,sol)=>({...TP(q,a,gp,h+gridSvg({...gp,...sol,pts:[...(gp.pts||[]),...(sol?.pts||[{x:a[0],y:a[1],ok:true}])]})),sol:'Schau dir das Bild an'});
-/* 5 an der Achse */
-function achsQ(){const t=pick(['v','v','h','h','d','e']),f=p=>AXF[t](p,m);let m;const r=Math.random();
+/* 4 an der Achse */
+function achsQ(){if(Math.random()<.25)return begQ(false);const t=pick(['v','v','h','h','d','e']),f=p=>AXF[t](p,m);let m;const r=Math.random();
   const how=t==='v'||t==='h'?'Gehe von jedem Punkt senkrecht zur Achse und auf der anderen Seite gleich viele Häuschen weiter.':'Gehe von jedem Punkt senkrecht zur schrägen Achse, also diagonal durch die Häuschen, und auf der anderen Seite gleich weit.';
   if(r<.35){let a;do{m=t==='v'||t==='h'?R(-2,2):R(-2,2);a=gPt()}while(!inG([f(a)])||eqP(a,f(a)));const b=f(a);return GT("Spiegle A an der gestrichelten Achse. Tippe dort, wo A' liegt.",b,{plain:true,ln:axL([t,m]),pts:[{x:a[0],y:a[1],l:'A'}]},how,{pts:[{x:b[0],y:b[1],l:"A'",ok:true}]})}
   if(r<.75){let T,B;do{m=R(-1,1);T=triG();B=T.map(f)}while(!inG(B)||!oneS(T,t,m));const i=R(0,2);return GT(`Das Dreieck wird an der Achse gespiegelt. Tippe dort, wo ${LABC[i]}' liegt.`,B[i],{plain:true,ln:axL([t,m]),poly:T,pts:ptsL(T)},how,{poly2:B,pts:ptsL(B,"'",true)})}
   /* Figur ergänzen: zwei Punkte auf der Achse (senkrecht oder waagrecht), zwei Paare daneben, eine Ecke fehlt */
   m=R(-1,1);const u=R(1,3),v=R(1,4),fl=Math.random()<.5,P=[[0,4],[-u,R(1,2)],[-v,R(-2,-1)],[0,-4],[v,0],[u,0]];P[4][1]=P[2][1];P[5][1]=P[1][1];const k=pick([1,2,4,5]),Q=P.map(([x,y])=>fl?[y,x+m]:[x+m,y]),a=Q[k],ln=axL([fl?'h':'v',m]),open=[1,2,3,4,5].map(i=>Q[(k+i)%6]);
   return GT('Die Figur soll achsensymmetrisch werden. Tippe dort, wo die fehlende Ecke liegt.',a,{plain:true,ln,open},'Suche die Ecke gegenüber. Die fehlende Ecke ist auf der anderen Seite der Achse gleich weit weg.',{poly2:Q})}
-/* 6 am Zentrum */
-function zentQ(){const r=Math.random(),how='Verbinde den Punkt mit Z und gehe über Z hinaus gleich weit: gleich viele Häuschen zur Seite und gleich viele nach oben oder unten.';let z;const f=p=>[2*z[0]-p[0],2*z[1]-p[1]],Zp=()=>({x:z[0],y:z[1],l:'Z',z:true});
+/* 5 am Zentrum */
+function zentQ(){if(Math.random()<.25)return begQ(true);const r=Math.random(),how='Verbinde den Punkt mit Z und gehe über Z hinaus gleich weit: gleich viele Häuschen zur Seite und gleich viele nach oben oder unten.';let z;const f=p=>[2*z[0]-p[0],2*z[1]-p[1]],Zp=()=>({x:z[0],y:z[1],l:'Z',z:true});
   if(r<.35){let a;do{z=[R(-2,2),R(-2,2)];a=gPt()}while(!inG([f(a)])||eqP(a,z)||Math.hypot(a[0]-z[0],a[1]-z[1])<2);const b=f(a);return GT("Spiegle A am Zentrum Z. Tippe dort, wo A' liegt.",b,{plain:true,pts:[Zp(),{x:a[0],y:a[1],l:'A'}]},how,{pts:[{x:b[0],y:b[1],l:"A'",ok:true}],seg:[a,b]})}
   if(r<.75){let T,B;do{z=[R(-1,1),R(-1,1)];T=triG();B=T.map(f)}while(!inG(B)||!zOut(T,z));const i=R(0,2);return GT(`Das Dreieck wird am Zentrum Z gespiegelt. Tippe dort, wo ${LABC[i]}' liegt.`,B[i],{plain:true,poly:T,pts:[Zp(),...ptsL(T)]},how,{poly2:B,pts:ptsL(B,"'",true),seg:[T[i],B[i]]})}
   z=[R(-1,1),R(-1,1)];const H=[[R(3,4),R(0,1)],[R(1,2),R(2,3)],[-R(1,3),R(2,4)]],P=[...H,...H.map(p=>[-p[0],-p[1]])].map(p=>[p[0]+z[0],p[1]+z[1]]),k=R(0,5);
   return GT('Die Figur soll punktsymmetrisch werden. Tippe dort, wo die fehlende Ecke liegt.',P[k],{plain:true,open:[1,2,3,4,5].map(i=>P[(k+i)%6]),pts:[Zp()]},'Die fehlende Ecke liegt der Ecke gegenüber, auf der anderen Seite von Z und gleich weit weg.',{poly2:P,seg:[P[k],P[(k+3)%6]]})}
-/* 7 Achse oder Zentrum finden */
+/* 7 ZA Achse oder Zentrum finden */
 function findQ(){if(Math.random()<.5){let T,B,z;do{z=[R(-1,1),R(-1,1)];T=triG();B=T.map(p=>[2*z[0]-p[0],2*z[1]-p[1]])}while(!inG(B)||!zOut(T,z));
     return GT('Das grüne Dreieck ist das Bild einer Punktspiegelung. Tippe dort, wo das Spiegelzentrum Z liegt.',z,{plain:true,poly:T,poly2:B,pts:[...ptsL(T),...ptsL(B,"'",true)]},"Verbinde A mit A' und B mit B'. Wo sich die Verbindungen kreuzen, genau in der Mitte, liegt Z.",{pts:[{x:z[0],y:z[1],l:'Z',z:true}],seg:[T[0],B[0]],seg2:[T[1],B[1]]})}
   let T,B,m,t;do{t=pick(['v','h','d','e']);m=t==='v'||t==='h'?R(-1,1):R(-2,2);T=triG();B=T.map(p=>AXF[t](p,m))}while(!inG(B)||!oneS(T,t,m));
   const alt=t==='v'||t==='h'?[[t,m+pick([-1,1])],[t==='v'?'h':'v',m]]:[[t,m+pick([-2,2])],[t==='d'?'e':'d',m]],ord=shuf([[t,m],...alt]),L=['g','h','k'],a=L[ord.findIndex(x=>x[0]===t&&x[1]===m)];
   const base={plain:true,poly:T,poly2:B};return C('Das grüne Dreieck ist das Spiegelbild. Welche Linie ist die Spiegelachse?',a,L,`Die Achse liegt genau in der Mitte zwischen jedem Punkt und seinem Bildpunkt und steht senkrecht auf der Verbindung. Das ist <b>${a}</b>.${gridSvg({...base,ln:axL([t,m]),seg:[T[0],B[0]],seg2:[T[1],B[1]]})}`,true,gridSvg({...base,lns:ord.map((x,i)=>[axL(x),L[i]])}))}
+
+/* 3 Symmetrie im Alltag: Buchstaben als Linien gezeichnet (genau symmetrisch, anders als in einer Schrift). [Breite, Pfad], Höhe 6 */
+const GLY={A:[4,'M0 6L2 0L4 6M.8 3.6H3.2'],B:[3.7,'M0 0V6M0 0H2.2A1.5 1.5 0 0 1 2.2 3H0M2.2 3A1.5 1.5 0 0 1 2.2 6H0'],C:[4,'M4 1.2C3.4 -.4 0 -.6 0 3C0 6.6 3.4 6.4 4 4.8'],D:[4,'M0 0V6H1.2C5 6 5 0 1.2 0Z'],E:[3.4,'M3.4 0H0V6H3.4M0 3H2.8'],F:[3.4,'M3.4 0H0V6M0 3H2.8'],G:[4,'M4 1.2C3.4 -.4 0 -.6 0 3C0 6.6 3.4 6.4 4 4.8V3.4H2.4'],H:[4,'M0 0V6M4 0V6M0 3H4'],I:[0,'M0 0V6'],J:[3,'M3 0V4.2C3 6.6 0 6.6 0 4.4'],K:[3.8,'M0 0V6M3.8 0L0 3L3.8 6'],L:[3.2,'M0 0V6H3.2'],M:[4.8,'M0 6V0L2.4 3.6L4.8 0V6'],N:[4,'M0 6V0L4 6V0'],O:[4.4,'M2.2 0C5.1 0 5.1 6 2.2 6C-.7 6 -.7 0 2.2 0Z'],P:[3.8,'M0 6V0H2.2A1.6 1.6 0 0 1 2.2 3.2H0'],R:[3.8,'M0 6V0H2.2A1.6 1.6 0 0 1 2.2 3.2H0M1.8 3.2L3.8 6'],S:[4,'M4 1.2C4 -.4 0 -.4 0 1.5C0 3.4 4 2.6 4 4.5C4 6.4 0 6.4 0 4.8'],T:[4,'M0 0H4M2 0V6'],U:[4,'M0 0V3.8C0 6.7 4 6.7 4 3.8V0'],V:[4,'M0 0L2 6L4 0'],W:[5.4,'M0 0L1.4 6L2.7 1.5L4 6L5.4 0'],X:[4,'M0 0L4 6M4 0L0 6'],Y:[4,'M0 0L2 3L4 0M2 3V6'],Z:[4,'M0 0H4L0 6H4']};
+/* Wort um den Nullpunkt; h = Buchstabenhöhe, f = 'v' seitlich oder 'h' nach unten gespiegelt */
+function wordG(w,h=60,f=''){const L=[...w],W=L.reduce((s,c)=>s+GLY[c][0],0)+1.8*(L.length-1),k=Math.min(h/6,290/(W+1));let x=-W/2;
+  return `<g transform="scale(${(f==='v'?-k:k).toFixed(3)} ${(f==='h'?-k:k).toFixed(3)})" fill="none" stroke="currentColor" stroke-width=".8" stroke-linecap="round" stroke-linejoin="round">${L.map(c=>{const g=`<path transform="translate(${x.toFixed(2)} -3)" d="${GLY[c][1]}"/>`;x+=GLY[c][0]+1.8;return g}).join('')}</g>`}
+const FR='#d52b1e',FB='#2458a6',FY='#f2c230',rct=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`,frm=(w,h)=>`<rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" fill="none" stroke="#777" stroke-width="1.5"/>`,trn=(s,n)=>Array.from({length:n},(_,i)=>`<g transform="rotate(${i*360/n})">${s}</g>`).join(''),both=s=>s+`<g transform="scale(-1 1)">${s}</g>`;
+const CC='currentColor';
+const herz=(x,y,k,c)=>`<path transform="translate(${x} ${y}) scale(${k})" d="M0 10C-14 0 -10 -10 -4.5 -10C-1.5 -10 0 -7.5 0 -6C0 -7.5 1.5 -10 4.5 -10C10 -10 14 0 0 10Z" fill="${c}"/>`;
+const ALS=['nur achsensymmetrisch','nur punktsymmetrisch','beides','keines von beidem'];
+/* Bilder um den Nullpunkt: [Name, Zeichnung, Stand in ALS, Winkel der Achsen (0 = waagrecht), Zusatz]. Neue Bilder: Symmetrie genau zeichnen, nicht von Auge */
+const ALT=[
+  ['Schweizer Flagge',rct(-60,-60,120,120,FR)+rct(-38,-12,76,24,'#fff')+rct(-12,-38,24,76,'#fff'),2,[0,45,90,135]],
+  ['Flagge von Österreich',rct(-75,-50,150,100,'#fff')+rct(-75,-50,150,33.33,FR)+rct(-75,16.67,150,33.33,FR)+frm(150,100),2,[0,90]],
+  ['Flagge von Japan',rct(-75,-50,150,100,'#fff')+`<circle r="30" fill="${FR}"/>`+frm(150,100),2,[0,90]],
+  ['Flagge von Frankreich',rct(-75,-50,50,100,FB)+rct(-25,-50,50,100,'#fff')+rct(25,-50,50,100,FR)+frm(150,100),0,[0],'Links ist Blau, rechts ist Rot: Darum ist die senkrechte Linie keine Achse.'],
+  ['Flagge von Schweden',rct(-80,-50,160,100,FB)+rct(-30,-50,20,100,FY)+rct(-80,-10,160,20,FY),0,[0],'Das Kreuz ist nicht in der Mitte: Darum ist die senkrechte Linie keine Achse.'],
+  ['Flagge von Dänemark',rct(-66,-50,132,100,FR)+rct(-30,-50,14,100,'#fff')+rct(-66,-7,132,14,'#fff'),0,[0],'Das Kreuz ist nicht in der Mitte: Darum ist die senkrechte Linie keine Achse.'],
+  ['Flagge von Deutschland',rct(-83,-50,166,33.33,'#111')+rct(-83,-16.67,166,33.34,FR)+rct(-83,16.67,166,33.33,FY)+frm(166,100),0,[90],'Oben ist Schwarz, unten ist Gold: Darum ist die waagrechte Linie keine Achse.'],
+  ['Flagge von Polen',rct(-80,-50,160,50,'#fff')+rct(-80,0,160,50,FR)+frm(160,100),0,[90],'Oben ist Weiss, unten ist Rot: Darum ist die waagrechte Linie keine Achse.'],
+  ['Flagge von Trinidad und Tobago',rct(-83,-50,166,100,FR)+'<polygon points="-83,-50 -28,-50 83,50 28,50" fill="#fff"/><polygon points="-74,-50 -37,-50 74,50 37,50" fill="#111"/>',1,[]],
+  ['Flagge von Tschechien',rct(-75,-50,150,50,'#fff')+rct(-75,0,150,50,FR)+`<polygon points="-75,-50 0,0 -75,50" fill="${FB}"/>`+frm(150,100),3,[],'Faltest du waagrecht, liegt Weiss auf Rot.'],
+  ['Schild «Einfahrt verboten»',`<circle r="66" fill="${FR}"/>`+rct(-46,-11,92,22,'#fff'),2,[0,90]],
+  ['Schild «Kein Vortritt»',`<polygon points="-76,-62 76,-62 0,70" fill="${FR}" stroke="${FR}" stroke-width="6" stroke-linejoin="round"/><polygon points="-51,-48 51,-48 0,41" fill="#fff"/>`,0,[90]],
+  ['Schild «Hauptstrasse»','<polygon points="0,-72 72,0 0,72 -72,0" fill="#fff" stroke="#777" stroke-width="1.5"/>'+`<polygon points="0,-54 54,0 0,54 -54,0" fill="${FY}"/>`,2,[0,45,90,135]],
+  ['Schild «Parkieren verboten»',`<circle r="66" fill="${FR}"/><circle r="52" fill="${FB}"/><path d="M-41 -41L41 41" stroke="${FR}" stroke-width="13"/>`,2,[45,135],'Die Achsen sind hier schräg.'],
+  ['Schild «Halten verboten»',`<circle r="66" fill="${FR}"/><circle r="52" fill="${FB}"/><path d="M-41 -41L41 41M-41 41L41 -41" stroke="${FR}" stroke-width="13"/>`,2,[0,45,90,135]],
+  ['Schild «Einbahnstrasse»',rct(-60,-60,120,120,FB)+'<polygon points="0,-48 30,-12 11,-12 11,48 -11,48 -11,-12 -30,-12" fill="#fff"/>',0,[90]],
+  ['Schild «Kreisverkehr»',`<circle r="66" fill="${FB}"/>`+trn('<path d="M-35 -8A36 36 0 0 1 10 -34.5" fill="none" stroke="#fff" stroke-width="11"/><polygon points="8,-50 31,-27 3,-19" fill="#fff"/>',3),3,[],'Drei Pfeile passen nach 120° wieder aufeinander, aber nicht nach 180°.'],
+  ['Schild «Rechts abbiegen»',`<circle r="66" fill="${FB}"/><path d="M-18 42V-2Q-18 -12 -8 -12H18" fill="none" stroke="#fff" stroke-width="14"/><polygon points="16,-34 46,-12 16,10" fill="#fff"/>`,3,[]],
+  ['Prozentzeichen',`<circle cx="-34" cy="-34" r="17" fill="none" stroke="${CC}" stroke-width="10"/><circle cx="34" cy="34" r="17" fill="none" stroke="${CC}" stroke-width="10"/><path d="M34 -52L-34 52" stroke="${CC}" stroke-width="10" stroke-linecap="round"/>`,1,[]],
+  ['Symbol «Aktualisieren»',trn(`<path d="M-50 -6A50 50 0 0 1 34 -36.7" fill="none" stroke="${CC}" stroke-width="11"/><polygon points="52,-62 54,-20 14,-30" fill="${CC}"/>`,2),1,[]],
+  ['Symbol «Tauschen»',trn(`<path d="M-60 -22H34" stroke="${CC}" stroke-width="12"/><polygon points="32,-44 66,-22 32,0" fill="${CC}"/>`,2),1,[]],
+  ['Propeller',trn(`<path d="M0 0C6 -34 40 -44 84 -22C70 8 30 14 0 0Z" fill="${WG}"/>`,2)+`<circle r="10" fill="${CC}"/>`,1,[]],
+  ['Windrad',trn(`<path d="M0 0L0 -68L38 -34Z" fill="${WG}"/>`,4)+`<circle r="7" fill="${CC}"/>`,1,[]],
+  ['Spielkarte',`<rect x="-52" y="-78" width="104" height="156" rx="9" fill="#fff" stroke="#777" stroke-width="1.5"/>`+trn(`<g color="${FR}" transform="translate(-34 -58)">${wordG('K',20)}</g>`+herz(-34,-30,1,FR)+herz(8,-24,2.2,FR),2),1,[]],
+  ['Herz',herz(0,0,6.5,FR),0,[90]],
+  ['Schmetterling',both(`<path d="M-3 -6C-20 -62 -78 -66 -76 -34C-75 -8 -34 -2 -3 2Z" fill="${WG}"/><path d="M-3 4C-34 6 -58 20 -48 44C-38 62 -10 44 -3 12Z" fill="${WG}" fill-opacity=".6"/><path d="M-1 -26Q-8 -48 -20 -56" fill="none" stroke="${CC}" stroke-width="3"/>`)+`<ellipse rx="5" ry="32" fill="${CC}"/>`,0,[90]],
+  ['Berge, gespiegelt im See',(s=>s+`<g transform="scale(1 -1)">${s}</g>`)('<polygon points="-140,0 -92,-46 -66,-24 -18,-84 34,-20 62,-42 140,0" fill="#5b7f95"/><polygon points="-18,-84 -36,-61 -22,-66 -12,-58 0,-62" fill="#fff"/>'+rct(70,-14,16,14,FR)),0,[0],'Die Achse ist das Ufer.'],
+  ['Schneeflocke',`<g stroke="${CC}" stroke-width="6" stroke-linecap="round" fill="none">${trn('<path d="M0 0V-72M0 -46L-16 -62M0 -46L16 -62M0 -24L-11 -35M0 -24L11 -35"/>',6)}</g>`,2,[0,30,60,90,120,150]],
+  ['Fussballfeld',rct(-100,-65,200,130,'#2f7d4a')+'<g fill="none" stroke="#fff" stroke-width="3"><rect x="-92" y="-57" width="184" height="114"/><path d="M0 -57V57"/><circle r="20"/><rect x="-92" y="-32" width="32" height="64"/><rect x="60" y="-32" width="32" height="64"/></g>',2,[0,90]],
+  ['Schlüssel',`<circle cx="-52" r="24" fill="none" stroke="${WG}" stroke-width="13"/><path d="M-26 0H80M52 0V26M72 0V20" stroke="${WG}" stroke-width="12" fill="none"/>`,3,[]],
+  ['Musiknote',`<ellipse cx="-14" cy="46" rx="20" ry="14" transform="rotate(-18 -14 46)" fill="${CC}"/><path d="M4 42V-60Q10 -34 36 -26" fill="none" stroke="${CC}" stroke-width="7"/>`,3,[]],
+  ['Haus mit Kamin',rct(24,-66,16,34,FR)+`<polygon points="-62,-10 0,-66 62,-10" fill="${FR}"/>`+rct(-48,-10,96,72,WG)+rct(-34,18,24,44,'#5a3d1e'),3,[],'Kamin und Türe sind nur auf einer Seite.'],
+  ['Wort SOS',wordG('SOS'),1,[]],['Wort OTTO',wordG('OTTO'),0,[90]],['Wort UHU',wordG('UHU'),0,[90]],['Wort HEXE',wordG('HEXE'),0,[0]],['Wort DECKE',wordG('DECKE'),0,[0]],['Wort OHO',wordG('OHO'),2,[0,90]]];
+const ALB=[...'AMTUVWY'].map(c=>[c,0,[90]]).concat([...'BCDEK'].map(c=>[c,0,[0]]),[...'SNZ'].map(c=>[c,1,[]]),[...'HIOX'].map(c=>[c,2,[0,90]]),[...'FGJLPR'].map(c=>[c,3,[]])).map(([c,k,ax])=>['Buchstabe '+c,wordG(c,110),k,ax]);
+const altSvg=(s,ax=[],z)=>`<svg viewBox="-170 -105 340 210" ${SVGF} aria-hidden="true">${s}${ax.map(w=>{const[x,y]=pol(w%180?98:160,w);return `<path d="M${x.toFixed(1)} ${(-y).toFixed(1)}L${(-x).toFixed(1)} ${y.toFixed(1)}" stroke="#ff9f43" stroke-width="4" stroke-dasharray="9 6"/>`}).join('')}${z?'<circle r="6" fill="#ff9f43" stroke="#000" stroke-opacity=".5"/>':''}</svg>`;
+const SPW=[['FEUER',['FEIER','FEDER']],['HALLO',['HALLE','HALMA']],['POLIZEI',['POLITIK','POLEN']],['SCHULE',['SCHALE','SCHERE']],['PARIS',['PREIS','PAAR']],['GARAGE',['GARTEN','GITARRE']],['LEHRE',['LEERE','LEHNE']],['SPORT',['SPOTT','SPUR']],['FERIEN',['FERSEN','FELSEN']],['BERLIN',['BERGE','BEEREN']]];
+function gAlltag(){const r=Math.random();
+  if(r<.7){const k=R(0,3),[n,s,,ax,z]=pick((Math.random()<.3?ALB:ALT).filter(x=>x[2]===k)),a=ALS[k];
+    return C(`${n}: Welche Symmetrie hat das Bild? Form und Farben zählen.`,a,ALS,`<b>${cap(a)}</b>. ${ax.length?`Faltest du an ${ax.length>1?'einer der Linien':'der Linie'}, passen die Hälften genau aufeinander.`:'Es gibt keine Linie zum Falten, bei der die Hälften aufeinanderpassen.'} Nach einer halben Drehung (180°) sieht es ${k===1||k===2?'gleich':'anders'} aus.${z?' '+z:''}${altSvg(s,ax,k===1||k===2)}`,true,altSvg(s))}
+  if(r<.92){const[w,no]=pick(SPW),f=Math.random()<.6?'v':'h';return C(`Welches Wort wurde hier ${f==='v'?'seitlich':'nach unten'} gespiegelt?`,w,no,`Es heisst <b>${w}</b>. Halte einen Spiegel ${f==='v'?'neben':'unter'} das Wort, dann kannst du es lesen.${altSvg(wordG(w))}`,false,altSvg(wordG(w,60,f)))}
+  return C('Vorne auf manchen Rettungswagen steht AMBULANZ in Spiegelschrift. Warum?','Im Rückspiegel ist es richtig zu lesen.',['So sieht man es von weitem besser.','Es wurde von innen aufgeklebt.'],`Der Rückspiegel spiegelt die Schrift nochmals. So lesen die Leute im Auto davor: <b>AMBULANZ</b>.${altSvg(wordG('AMBULANZ'))}`,false,altSvg(wordG('AMBULANZ',60,'v')))}
+/* 6 Achse oder Punkt? Ungleichseitige Dreiecke, damit das Bild eindeutig ist */
+const triU=()=>{let T,d;do{T=triG();d=[0,1,2].map(i=>Math.hypot(T[i][0]-T[(i+1)%3][0],T[i][1]-T[(i+1)%3][1]))}while(uniq(d.map(x=>x.toFixed(3))).length<3);return T};
+const apart=(T,B)=>[0,1].some(k=>Math.max(...T.map(p=>p[k]))<Math.min(...B.map(p=>p[k]))||Math.max(...B.map(p=>p[k]))<Math.min(...T.map(p=>p[k])));
+const ART=['an einer Achse','an einem Punkt','gar nicht, nur verschoben'];
+const ARM=[['Original und Bild passen aufeinander, wenn du das Blatt faltest.',0],['Du drehst das Original um 180° und erhältst das Bild.',1],['Alle Verbindungen von Punkt und Bildpunkt gehen durch einen einzigen Punkt.',1],['Alle Verbindungen von Punkt und Bildpunkt sind parallel zueinander.',0],['Das Bild ist seitenverkehrt.',0],['Original und Bild sind gleich gross.',2],['Original und Bild haben die gleiche Form.',2]];
+function gArt(){const r=Math.random();
+  if(r<.15){const[q,i]=pick(ARM),L=['Achsenspiegelung','Punktspiegelung','bei beiden'];return C(`Zu welcher Spiegelung passt der Satz? «${q}»`,L[i],L,i===2?'<b>Bei beiden</b>. Original und Bild sind immer kongruent, also deckungsgleich.':i?'<b>Punktspiegelung</b>. Sie ist eine halbe Drehung um das Zentrum Z. Alle Verbindungen gehen durch Z.':'<b>Achsenspiegelung</b>. Sie ist wie Falten: Das Bild ist seitenverkehrt, und alle Verbindungen stehen senkrecht auf der Achse.',true)}
+  let T,B,z,m,t;const P=(B,ok)=>[...ptsL(T),...ptsL(B,"'",ok)],mZ=p=>[2*z[0]-p[0],2*z[1]-p[1]],Z=()=>({x:z[0],y:z[1],l:'Z',z:true});
+  if(r<.6){const k=pick([0,0,1,1,2]);do{t=pick(['v','h']);m=R(-1,1);z=[R(-1,1),R(-1,1)];const v=[R(-7,7),R(-7,7)];T=triU();B=T.map(k===0?p=>AXF[t](p,m):k===1?mZ:p=>[p[0]+v[0],p[1]+v[1]])}while(!inG(B)||!apart(T,B));
+    const base={plain:true,poly:T,poly2:B,pts:P(B,true)};
+    return{...C('Das grüne Dreieck ist das Bild. Wie wurde gespiegelt?',ART[k],ART,(k===0?"<b>An einer Achse</b>. Fahre A, B, C nach und dann A', B', C': Beim Bild geht es in die andere Richtung herum. Das Bild ist seitenverkehrt.":k===1?"<b>An einem Punkt</b>. Das Bild ist um 180° gedreht, aber nicht seitenverkehrt. Die Verbindungen gehen alle durch Z.":'<b>Gar nicht</b>. Das Bild ist weder gedreht noch seitenverkehrt. Jeder Punkt wurde gleich weit verschoben.')+gridSvg({...base,...(k===0?{ln:axL([t,m])}:k===1?{pts:[...base.pts,Z()]}:{}),seg:[T[0],B[0]],seg2:[T[1],B[1]]}),true,gridSvg(base)),bk:true}}
+  /* Stimmt das Bild? why = was falsch ist */
+  const ax=Math.random()<.5,yes=Math.random()<.5,far=Math.random()<.5;let W,why='';
+  do{t=pick(['v','h']);m=R(-1,1);z=ax?(t==='v'?[m,R(-1,1)]:[R(-1,1),m]):[R(-1,1),R(-1,1)];T=triU();const mA=p=>AXF[t](p,t==='v'?z[0]:z[1]);B=T.map(ax?mA:mZ);
+    const s=pick([-1,1]),dx=ax?(t==='v'?[s,0]:[0,s]):pick([[s,0],[0,s]]);W=yes?B:far?B.map(p=>[p[0]+dx[0],p[1]+dx[1]]):T.map(ax?mZ:mA)}while(!inG(B)||!inG(W)||!apart(T,B)||!apart(T,W)||ax&&(!oneS(T,t,m)||!oneS(W,t,m)));
+  if(!yes)why=far?`Das Bild ist um ein Häuschen verschoben: Die Abstände ${ax?'zur Achse':'zu Z'} sind nicht gleich.`:ax?'Das Bild wurde gedreht statt an der Achse gespiegelt. Es müsste seitenverkehrt sein.':'Das Bild ist seitenverkehrt. Bei einer Punktspiegelung wird es nur um 180° gedreht.';
+  const g=ax?{ln:axL([t,m])}:{},zp=ax?[]:[Z()];
+  return JN(`Das Dreieck wurde ${ax?'an der Achse':'am Zentrum Z'} gespiegelt. Stimmt das grüne Bild?`,yes,(yes?`<b>Ja</b>. Jeder Punkt und sein Bildpunkt sind gleich weit von ${ax?'der Achse':'Z'} entfernt, auf der anderen Seite.`:`<b>Nein</b>. ${why} So ist es richtig:`)+gridSvg({plain:true,poly:T,poly2:B,...g,pts:[...zp,...P(B,true)],seg:[T[0],B[0]],seg2:[T[1],B[1]]}),gridSvg({plain:true,poly:T,poly2:W,...g,pts:[...zp,...P(W,true)]}))}
 
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 /* Bild wie das laminierte Blättchen «Masse Abfolge» der Lehrperson: Vorsilben, darunter die Einheiten, dazwischen die Stellen (rot).
@@ -2586,35 +2657,48 @@ const LK={
     <div class="lfig">${symSvg(SYM[24],{w:120})}</div>
     <div class="lex"><b>Kleinster Drehwinkel</b><br>Das Windrad passt bei einer ganzen Drehung 3-mal auf sich selbst.<br>360° : 3 = <b>120°</b></div>
     <h3>So prüfst du eine Figur</h3><ol><li>Pause die Figur ab.</li><li>Halte das Papier im Drehpunkt fest und drehe es.</li><li>Zähle, wie oft die Figuren aufeinanderpassen.</li></ol>
-    <p class="mut"><b>Achtung:</b> Nach 360° sieht jede Figur wieder gleich aus. Das zählt nicht als Drehsymmetrie.</p>`,
+    <p class="mut"><b>Achtung:</b> Nach 360° sieht jede Figur wieder gleich aus. Das zählt nicht als Drehsymmetrie.</p>
+    <p>Die <b>Punktsymmetrie</b> ist ein Spezialfall: Die Figur passt schon nach 180° auf sich selbst.</p>`,
   k3:`<h2>Punktsymmetrie</h2>
-    <p>Eine Figur ist <b>punktsymmetrisch</b>, wenn sie nach einer <b>halben Drehung (180°)</b> wieder gleich aussieht. Punktsymmetrie ist also ein Spezialfall der Drehsymmetrie.</p>
+    <p>Eine Figur ist <b>punktsymmetrisch</b>, wenn sie nach einer <b>halben Drehung (180°)</b> wieder gleich aussieht. Sie dreht sich dabei um den Punkt in der Mitte.</p>
     <div class="lfig">${symSvg(SYM[11],{ct:true})}</div>
     <div class="lex"><b>Beispiele</b><br>Parallelogramm wie im Bild: nur punktsymmetrisch<br>Rechteck: achsensymmetrisch und punktsymmetrisch<br>gleichseitiges Dreieck: achsensymmetrisch, aber nicht punktsymmetrisch</div>
     <p class="mut"><b>Tipp:</b> Stell das Blatt auf den Kopf. Sieht die Figur gleich aus, ist sie punktsymmetrisch.</p>`,
-  k4:`<h2>Begriffe beim Spiegeln</h2>
-    <h3>Achsenspiegelung</h3><div class="lfig">${begSvg(false)}</div>
-    <p>Das <b>Original</b> wird an der <b>Spiegelachse</b> (Symmetrieachse) gespiegelt. Es entsteht das <b>Bild</b>. Der Bildpunkt von A heisst A'.</p>
-    <div class="lex"><b>Merkmale</b><br>Die Verbindung von A nach A' steht senkrecht auf der Achse.<br>A und A' sind gleich weit von der Achse entfernt.<br>Punkte auf der Achse bleiben am Ort.</div>
-    <h3>Punktspiegelung</h3><div class="lfig">${begSvg(true)}</div>
-    <div class="lex"><b>Merkmale</b><br>Das <b>Spiegelzentrum Z</b> (Symmetriezentrum) liegt genau in der Mitte zwischen A und A'.<br>Die Punktspiegelung ist eine Drehung um 180°.<br>Eine Strecke und ihre Bildstrecke sind parallel.</div>
-    <p>Original und Bild sind immer <b>kongruent</b>, das heisst deckungsgleich: gleiche Form, gleiche Grösse.</p>`,
+  ka:`<h2>Symmetrie im Alltag</h2>
+    <p>Symmetrie findest du überall: bei Buchstaben, Flaggen, Schildern und Spielkarten. Prüfe immer beides:</p>
+    <ol><li><b>Falten:</b> Gibt es eine Linie, bei der die Hälften genau aufeinanderpassen? Dann ist es <b>achsensymmetrisch</b>.</li><li><b>Auf den Kopf stellen:</b> Sieht es nach einer halben Drehung (180°) gleich aus? Dann ist es <b>punktsymmetrisch</b>.</li></ol>
+    <div class="lex"><b>A: nur achsensymmetrisch</b>${altSvg(wordG('A',90),[90])}</div>
+    <div class="lex"><b>Z: nur punktsymmetrisch</b>${altSvg(wordG('Z',90),[],true)}</div>
+    <div class="lex"><b>H: beides</b>${altSvg(wordG('H',90),[0,90],true)}</div>
+    <div class="lex"><b>F: keines von beidem</b>${altSvg(wordG('F',90))}</div>
+    <p class="mut"><b>Achtung:</b> Auch die Farben müssen passen. Bei einer Flagge muss Rot auf Rot liegen.</p>
+    <p><b>Für unterwegs (freiwillig):</b> Suche zu Hause oder auf dem Schulweg je ein Beispiel für Achsensymmetrie und für Punktsymmetrie.</p>`,
   k5:`<h2>An der Achse spiegeln</h2>
+    <p>Bei der <b>Achsenspiegelung</b> wird das <b>Original</b> an der <b>Spiegelachse</b> (Symmetrieachse) gespiegelt, wie beim Falten. Es entsteht das <b>Bild</b>. Der <b>Bildpunkt</b> von A heisst A'.</p>
     <div class="lfig">${gridSvg({plain:true,ln:[[0,-5],[0,5]],poly:[[-4,-1],[-1,0],[-3,3]],poly2:[[4,-1],[1,0],[3,3]],pts:[{x:-4,y:-1,l:'A'},{x:4,y:-1,l:"A'",ok:true}],seg:[[-4,-1],[4,-1]]})}</div>
     <ol><li>Gehe von A senkrecht zur Achse und zähle die Häuschen.</li><li>Gehe auf der anderen Seite gleich viele Häuschen weiter. Dort liegt A'.</li><li>Mach das Gleiche mit jeder Ecke und verbinde die Bildpunkte.</li></ol>
     <div class="lex"><b>Beispiel:</b> A ist 4 Häuschen links der Achse, also ist A' <b>4 Häuschen rechts</b> der Achse.</div>
+    <div class="lex"><b>Das gilt immer</b><br>Die Verbindung von A nach A' steht senkrecht auf der Achse.<br>A und A' sind gleich weit von der Achse entfernt.<br>Punkte auf der Achse bleiben am Ort.<br>Original und Bild sind <b>kongruent</b>, das heisst deckungsgleich.</div>
     <p class="mut"><b>Schräge Achse:</b> Geht die Achse diagonal durch die Häuschen, gehst du auch diagonal, aber quer zur Achse.</p>`,
   k6:`<h2>Am Zentrum spiegeln</h2>
+    <p>Bei der <b>Punktspiegelung</b> wird das Original am <b>Spiegelzentrum Z</b> (Symmetriezentrum) gespiegelt. Das ist das Gleiche wie eine <b>halbe Drehung (180°)</b> um Z.</p>
     <div class="lfig">${gridSvg({plain:true,poly:[[-4,1],[-1,2],[-3,4]],poly2:[[4,-1],[1,-2],[3,-4]],pts:[{x:0,y:0,l:'Z',z:true},{x:-4,y:1,l:'A'},{x:4,y:-1,l:"A'",ok:true}],seg:[[-4,1],[4,-1]]})}</div>
     <ol><li>Zähle, wie du von A zu Z kommst.</li><li>Gehe von Z aus nochmals genau gleich weiter. Dort liegt A'.</li><li>Mach das Gleiche mit jeder Ecke.</li></ol>
     <div class="lex"><b>Beispiel:</b> Von A zu Z: 4 nach rechts, 1 nach unten.<br>Von Z zu A': nochmals <b>4 nach rechts, 1 nach unten</b>.</div>
+    <div class="lex"><b>Das gilt immer</b><br>Z liegt genau in der Mitte zwischen A und A'.<br>Eine Strecke und ihre Bildstrecke sind parallel.<br>Original und Bild sind <b>kongruent</b>, das heisst deckungsgleich.</div>
     <p class="mut"><b>Tipp:</b> Zur Kontrolle: Z liegt genau in der Mitte zwischen A und A'.</p>`,
+  ku:`<h2>Achse oder Punkt?</h2>
+    <p>Du siehst Original und Bild. Wie wurde gespiegelt? Fahre beim Original <b>A, B, C</b> nach und dann beim Bild <b>A', B', C'</b>.</p>
+    <h3>Achsenspiegelung: wie falten</h3><div class="lfig">${gridSvg({plain:true,ln:[[0,-5],[0,5]],poly:[[-4,-2],[-1,-1],[-3,3]],poly2:[[4,-2],[1,-1],[3,3]],pts:[...ptsL([[-4,-2],[-1,-1],[-3,3]]),...ptsL([[4,-2],[1,-1],[3,3]],"'",true)]})}</div>
+    <div class="lex">Beim Bild geht es in die <b>andere Richtung</b> herum. Das Bild ist <b>seitenverkehrt</b>.</div>
+    <h3>Punktspiegelung: wie drehen</h3><div class="lfig">${gridSvg({plain:true,poly:[[-4,-2],[-1,-1],[-3,3]],poly2:[[4,2],[1,1],[3,-3]],pts:[{x:0,y:0,l:'Z',z:true},...ptsL([[-4,-2],[-1,-1],[-3,3]]),...ptsL([[4,2],[1,1],[3,-3]],"'",true)]})}</div>
+    <div class="lex">Beim Bild geht es in die <b>gleiche Richtung</b> herum. Das Bild ist um <b>180° gedreht</b>, aber nicht seitenverkehrt.</div>
+    <p class="mut"><b>Achtung:</b> Bei einer waagrechten Achse steht das Bild auch auf dem Kopf, wie Berge im See. Es ist aber zusätzlich seitenverkehrt. Schau darum immer auf die Richtung.</p>`,
   k7:`<h2>Achse und Zentrum finden</h2>
     <p>Original und Bild sind da, aber die Achse oder das Zentrum fehlt.</p>
     <h3>Spiegelachse</h3><ol><li>Verbinde A mit A'.</li><li>Die Achse geht durch die Mitte und steht senkrecht auf der Verbindung.</li></ol>
     <div class="lfig">${gridSvg({plain:true,ln:[[1,-5],[1,5]],poly:[[-3,-2],[-1,-1],[-2,2]],poly2:[[5,-2],[3,-1],[4,2]],pts:[{x:-3,y:-2,l:'A'},{x:5,y:-2,l:"A'",ok:true}],seg:[[-3,-2],[5,-2]]})}</div>
-    <h3>Spiegelzentrum</h3><ol><li>Verbinde A mit A' und B mit B'.</li><li>Wo sich die Verbindungen kreuzen, liegt Z.</li></ol>
-    <p class="mut"><b>Auf Papier:</b> Die Achse konstruierst du als Mittelsenkrechte der Verbindung von A und A'.</p>`,
+    <h3>Spiegelzentrum</h3><ol><li>Verbinde A mit A' und B mit B'.</li><li>Wo sich die Verbindungen kreuzen, liegt Z.</li></ol>`,
   o1:`<h2>Volumen von Quader und Würfel</h2>
     <p>Das <b>Volumen V</b> sagt, wie viel <b>innen</b> Platz hat. Man misst es mit kleinen Würfeln, zum Beispiel cm³.</p>
     <div class="lfig">${boxSvg(5,3,2,'a','b','c')}</div>
@@ -2659,6 +2743,7 @@ const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.inc
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
 const T8A=['tm-s','tm-1','tm-5','tm-2','tm-3','tm-6','tm-7','tm-8','tm-4','tm-k']; /* 8a: gleich wie Z6A */
 const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
+const K1=['ks-1','ks-3','ks-a','ks-5','ks-6','ks-u']; /* Kapitel 1: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
 
@@ -2701,14 +2786,15 @@ const AREAS=[
     {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
   ]},
   {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,pre:'SYMM',len:6,levels:[ /* freiwillig; öffnet nur mit dem Code */
-    {id:'ks-1',t:'Achsensymmetrie',              nb:true,lk:LK.k1,g:aSymQ},
-    {id:'ks-2',t:'Drehsymmetrie und Drehwinkel', nb:true,lk:LK.k2,g:dSymQ},
+    {id:'ks-1',t:'Achsensymmetrie',              nb:true,lk:LK.k1,g:aSymQ}, /* 28.12.2026: neu ks-a und ks-u, ZA ks-7 und ks-2; ks-4 (Begriffe) ist in ks-5 und ks-6 aufgegangen, die id nicht neu vergeben */
     {id:'ks-3',t:'Punktsymmetrie',               nb:true,lk:LK.k3,g:pSymQ},
-    {id:'ks-4',t:'Begriffe beim Spiegeln',       nb:true,lk:LK.k4,g:begQ},
+    {id:'ks-a',t:'Symmetrie im Alltag',          nb:true,len:8,lk:LK.ka,g:gAlltag},
     {id:'ks-5',t:'An der Achse spiegeln',        nb:true,lk:LK.k5,g:achsQ},
     {id:'ks-6',t:'Am Zentrum spiegeln',          nb:true,lk:LK.k6,g:zentQ},
-    {id:'ks-7',t:'Achse und Zentrum finden',     nb:true,lk:LK.k7,g:findQ},
-    {id:'ks-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,nb:true,g:exam('kong')},
+    {id:'ks-u',t:'Achse oder Punkt?',            nb:true,len:8,lk:LK.ku,g:gArt},
+    {id:'ks-7',t:'ZA: Achse und Zentrum finden', za:true,nb:true,lk:LK.k7,g:findQ},
+    {id:'ks-2',t:'ZA: Drehsymmetrie und Drehwinkel',za:true,nb:true,lk:LK.k2,g:dSymQ},
+    {id:'ks-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:K1,nb:true,g:exam('kong',K1)},
   ]},
   {id:'vari',n:'Variablen 1: Terme und Einsetzen',kap:'2b',after:true,pre:'VARI',len:7,levels:[
     {id:'v-1', t:'Einsetzen: 3 · x + 5 für x = 4',g:gVar1},
@@ -3344,7 +3430,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
 let RD=null,LAST=null,timerI=null,busy=false;
 /* Keine doppelten Aufgaben: Pro Platz werden bis zu 60 Aufgaben ausprobiert, und die mit den wenigsten Wiederholungen gewinnt.
    Am stärksten zählt dieselbe Aufgabe samt Bild, dann gleiche Frage mit gleicher Antwort (3 · 4 gilt wie 4 · 3), zuletzt nur der gleiche Fragetext. */
-const simKey=q=>{const m=/^(\d+) · (\d+)$/.exec(q.q);return m?[+m[1],+m[2]].sort((x,y)=>x-y).join('·'):q.q+'|'+(q.ch?.includes('Ja')?q.img||'':JSON.stringify(q.a))}; /* Ja/Nein: das Bild zählt, sonst würden sich Ja und Nein durchschaubar abwechseln */
+const simKey=q=>{const m=/^(\d+) · (\d+)$/.exec(q.q);return m?[+m[1],+m[2]].sort((x,y)=>x-y).join('·'):q.q+'|'+(q.bk||q.ch?.includes('Ja')?q.img||'':JSON.stringify(q.a))}; /* Ja/Nein und bk: das Bild zählt, sonst würden sich Ja und Nein durchschaubar abwechseln */
 const fullKey=q=>simKey(q)+'|'+(q.gp?JSON.stringify(q.gp):q.img||'');
 function dupScore(q,prev){const s=simKey(q),f=fullKey(q);let v=0;prev.forEach((p,i)=>{const near=i>=prev.length-2;if(fullKey(p)===f)v+=1000;if(simKey(p)===s)v+=near?200:100;if(p.q===q.q)v+=near?2:1});return v}
 function freshQ(g,prev){let best=null,bv=Infinity;for(let t=0;t<60&&bv>0;t++){const q=g(),v=dupScore(q,prev);if(v<bv){best=q;bv=v}}return best}
@@ -3470,31 +3556,15 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=
    Die Nummer (z.B. 6a.3) ergibt sich aus der Reihenfolge. Neuer Tresor: hier beim passenden Lernziel die id eintragen. */
 const GST={s:['Im Spiel','#46f08c'],t:['Teilweise','#ffb454'],u:['Im Unterricht','#7db8f0'],o:['Noch offen','#ff7a7a']};
 const GOALS=[
-  {k:'1a',n:'Die Achsensymmetrie',z:[
-    ['t','Ich weiss, was Achsensymmetrie ist, kann achsensymmetrische Figuren erkennen und die Achsen einzeichnen.',['ks-1'],'Erkennen und Achsen zählen ja, einzeichnen nein.'],
-    ['u','Ich kenne Mittel zur Überprüfung von achsensymmetrischen Figuren und kann sie richtig benützen.',[],'Falten und Spiegel: nur kurz in der Lernkarte.'],
-    ['t','Ich kann Figuren achsensymmetrisch ergänzen oder geschickt verändern, damit sie achsensymmetrisch werden.',['ks-5'],'Nur eine fehlende Ecke ergänzen.'],
-    ['u','Ich kann achsensymmetrische Figuren herstellen und skizzieren (Tangram).',[],'Herstellen und skizzieren.']]},
-  {k:'1b',n:'Die Drehsymmetrie',z:[
-    ['t','Ich weiss, was Drehsymmetrie ist, kann drehsymmetrische Figuren erkennen und den Drehpunkt D einzeichnen.',['ks-2'],'Erkennen ja, Drehpunkt einzeichnen nein.'],
-    ['t','Ich kenne Mittel zur Überprüfung von drehsymmetrischen Figuren und kann den Drehwinkel messen.',['ks-2'],'Der Drehwinkel wird berechnet, nicht gemessen.'],
-    ['t','Ich kann Figuren drehsymmetrisch ergänzen.',['ks-6'],'Nur punktsymmetrisch (180°), eine fehlende Ecke.'],
-    ['u','Ich kann drehsymmetrische Figuren herstellen und skizzieren (Tangram).',[],'Herstellen und skizzieren.'],
-    ['t','Ich erkenne die Punktsymmetrie als Spezialfall der Drehsymmetrie und kann den Drehpunkt konstruieren.',['ks-3'],'Erkennen ja, konstruieren nein.']]},
-  {k:'1c',n:'Die Achsenspiegelung',z:[
-    ['u','Ich kann mit Lineal und Geodreieck parallel verschieben und rechte Winkel konstruieren und die zugehörigen Zeichen machen.',[],'Konstruieren.'],
-    ['s','Ich kann die Konstruktionsmerkmale der Achsenspiegelung benennen.',['ks-4']],
-    ['s','Ich kenne die Begriffe Spiegelachse oder Symmetrieachse, Bildfigur, Originalfigur, Bildpunkt, Originalpunkt, kongruent oder deckungsgleich.',['ks-4']],
-    ['s','Ich erkenne Original- und Bildfigur zusammen als achsensymmetrische Gesamtfigur.',['ks-5','ks-7']],
-    ['t','Ich kann einen Punkt oder eine Figur an der Spiegelachse spiegeln.',['ks-5'],'Im Häuschengitter, nicht mit dem Geodreieck.'],
-    ['t','Ich kann die Spiegelachse anhand von Original- und Bildfigur konstruieren.',['ks-7'],'Erkennen ja, konstruieren nein.'],
-    ['u','Ich kann die Grundkonstruktionen Mittelsenkrechte, Winkelhalbierende und Mittelparallele korrekt ausführen.',[],'Konstruieren.']]},
-  {k:'1d',n:'Die Punktspiegelung',z:[
-    ['s','Ich kann die Konstruktionsmerkmale der Punktspiegelung benennen.',['ks-4']],
-    ['s','Ich kenne die Begriffe Symmetriezentrum oder Spiegelzentrum, Bildfigur, Originalfigur, Bildpunkt, Originalpunkt, kongruent oder deckungsgleich.',['ks-4']],
-    ['s','Ich erkenne Original- und Bildfigur zusammen als punktsymmetrische Gesamtfigur.',['ks-6','ks-7']],
-    ['t','Ich kann einen Punkt oder eine Figur am Spiegelzentrum spiegeln.',['ks-6'],'Im Häuschengitter, nicht mit dem Geodreieck.'],
-    ['t','Ich kann das Spiegelzentrum anhand von Original- und Bildfigur konstruieren.',['ks-7'],'Im Häuschengitter finden ja, konstruieren nein.']]},
+  {k:'1',n:'Symmetrie und Spiegeln',z:[ /* neu beschlossen am 28.12.2026: nur im Spiel, für schnelle Lernende und beim Niveauwechsel; ohne Konstruieren */
+    ['t','Ich kann erklären, was achsensymmetrisch heisst, und alle Symmetrieachsen einer Figur finden.',['ks-1'],'Achsen zählen und prüfen ja, selbst erklären nein.'],
+    ['t','Ich kann erklären, was punktsymmetrisch heisst, und solche Figuren erkennen.',['ks-3'],'Erkennen ja, selbst erklären nein.'],
+    ['s','Ich kann im Alltag Achsen- und Punktsymmetrie erkennen und unterscheiden.',['ks-a']],
+    ['s','Ich kann Punkte und Figuren an einer Achse spiegeln.',['ks-5'],'Im Häuschengitter.'],
+    ['s','Ich kann Punkte und Figuren an einem Zentrum spiegeln.',['ks-6'],'Im Häuschengitter.'],
+    ['s','Ich kann erkennen, ob eine Figur an einer Achse oder an einem Punkt gespiegelt wurde und ob das Bild stimmt.',['ks-u']],
+    ['s','ZA: Ich kann die Spiegelachse oder das Spiegelzentrum finden, wenn Original und Bild gegeben sind.',['ks-7'],'Im Häuschengitter, ohne Konstruieren.'],
+    ['s','ZA: Ich kann drehsymmetrische Figuren erkennen und den kleinsten Drehwinkel berechnen.',['ks-2']]]},
   {k:'2a',n:'Operationen und Potenzen',z:[
     ['s','Ich kenne alle Begriffe für die Addition, Subtraktion, Multiplikation, Division und die Potenzen.',['p-b1','p-b2','p-b3']],
     ['u','Ich kann schriftlich addieren, subtrahieren, multiplizieren und dividieren.',[],'Schriftliche Rechenwege gehören aufs Papier.'],
@@ -3666,7 +3736,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'mit Dezimalzahlen und Dreisatz rechnen',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'die Gleichung selbst aufschreiben'};
