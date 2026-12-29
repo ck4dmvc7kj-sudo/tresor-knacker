@@ -11,7 +11,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
 | **8a** | die Klasse macht 8 vor 7; alle Unterlagen erstellt und von der Lehrperson durchgearbeitet (29.12.2026, Abschnitt 4ae) | neue formative Lernkontrolle anschauen; noch nicht mit der Klasse durchgeführt |
-| 8b | Grundidee steht (Abschnitt 4ae) | alles; erst nach 8a |
+| 8b | alle Unterlagen selbstständig erstellt, Tresore umgebaut (29.12.2026, Abschnitt 4af) | die Lehrperson schaut alles noch an; danach Rückmeldungen; noch nicht mit der Klasse durchgeführt |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -24,7 +24,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 **Kapitel 8, Ausgangslage:**
 - Die Lehrperson legt zuerst den Ordner mit Lehrmittel (Arbeitsheft **III**), Lernzielen und alter Prüfung an. Fehlt er, darum bitten und nicht anderswo suchen.
 - Dann wie immer: Heft prüfen, alles lesen, **Lernziele**, **Prüfung**, erst danach der Rest. Zeit pro Teilkapitel erfragen.
-- Das Stockwerk `term` (8a, Code TERM) ist seit 28.12.2026 umgebaut, siehe 4ae. Bei 8b beachten: `gl-5` hat **keine Lernkarte**; `glei` hat keinen eigenen Code und öffnet mit `term`.
+- Das Stockwerk `term` (8a, Code TERM) ist seit 28.12.2026 umgebaut, siehe 4ae. 8b (`glei`) siehe 4af.
 - `term` öffnet sich nach 6c (`nach:'ganzc'`), nicht mehr nach dem Baubüro. Das Baubüro öffnet sich weiterhin auch nach 6c, `koer` (9b) nach `term`. Offen: Soll das Baubüro (Kapitel 7, 2. Sek) erst später aufgehen?
 - Ihr offener Wunsch zu den Aufgaben steht unten bei «Erinnerung Kapitel 8»: beim Start von selbst ansprechen.
 
@@ -207,7 +207,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - Tresore: Abmachungen (b · 9 · a = 9ab, Faktor 1, Malpunkt vor Klammer), Zusammenfassen, Multiplizieren/Dividieren, Einsetzen mit Klammern, Variable beschreiben (`SIT`), Zwei Wege (`TWO`: n(x + m) und nx + nm), Ausmultiplizieren, Ausklammern und gleichwertige Terme.
 - **Term-Eingabe** `TM` (`term:true`, Wortfeld): Leerzeichen und Reihenfolge der Summanden egal (`canonT`), **Gross/Klein zählt** (Grossbuchstaben sind falsch, der Tipp sagt es), Faktoren müssen in der Reihenfolge der Abmachungen stehen. Term-Tresore haben `nb:true`.
 - **Weggelassen:** Rechteckmodell mit Kärtchen, Sachsituation selbst erzählen.
-- **8b freiwillig** als Weiterbildungsmodul `glei` «Gleichungen» (`with:'term'`, `neg:true`, `len:6`, Zertifikat `b-z6`): Lösung prüfen, Was wurde gemacht?, einfache Gleichungen, Klammern, negative Zahlen, x auf beiden Seiten, Textgleichungen.
+- *Überholt seit 29.12.2026, siehe 4af:* **8b freiwillig** als Weiterbildungsmodul `glei` «Gleichungen» (`with:'term'`, `neg:true`, `len:6`, Zertifikat `b-z6`): Lösung prüfen, Was wurde gemacht?, einfache Gleichungen, Klammern, negative Zahlen, x auf beiden Seiten, Textgleichungen.
 - `term` braucht einen Code in CONFIG: Die Lehrperson schickt die neue CONFIG-Zeile.
 - Koordinaten (6b) seit 19.12.2026 `len:6`, Prüfung 10.
 
@@ -560,6 +560,20 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **GoodNotes-Seiten, im Ablauf genannt:** Block 1 «Drei Säcke», «Vier Teller, zwei Terme?» (kommt in Block 5 wieder), «Legen und schreiben»; Block 2 «Was heisst 3k?», «Drei Abmachungen»; Block 3 «Wofür steht x?»; Block 4 «Was darf man zusammenfassen?»; Block 5 «Zwei Wege im Restaurant» (TB 4); Block 6 «Von den Tellern zur Rechnung», «Ausklammern Schritt für Schritt», «Einsetzen und prüfen», «ZA: Variablen vor der Klammer»; Block 7 «Klammer mit Plus oder Minus davor».
 - Fehler im Lösungsheft: AH 5.1e, letzte Zeile, richtig ist z + 1 statt z + 2 (steht im Ablauf).
 - **8b, Grundidee** (von der Lehrperson gutgeheissen, erst nach 8a planen): bisher immer wieder gescheitert. Kurz mit Bohnen (zwei Teller mit gleich vielen Bohnen, auf beiden Seiten das Gleiche wegnehmen: 3x + 4 = x + 10), dann als Hauptteil formal üben (gleiche Form mit Strich rechts, kleine Zahlen, kleine Stufen, immer mit Probe), Texte erst am Schluss: zuerst nur die Gleichung aufstellen, dann auch lösen. Die Lernenden scheiterten bisher «ein bisschen an allem» (Lehrperson, 28.12.2026), also am Aufstellen und am Lösen: beides in kleinen Stufen und getrennt üben.
+
+## 4af. Kapitel 8b (selbstständig erstellt am 29.12.2026, von der Lehrperson noch nicht durchgesehen)
+
+- Auftrag der Lehrperson: selbstständig planen, sie schaut es an, wenn sie Zeit hat. **Alle Entscheide unten sind von Claude**, bei Rückmeldungen also offen ändern. Grundidee siehe 4ae.
+- **12 Lektionen und 1 Reserve:** 1 Zwei Teller, gleich viele Bohnen (1½), 2 Probe und Strich (1), 3 Gleichungen lösen (2), Treffpunkt 1, 4 x auf beiden Seiten (1½), 5 Klammern (1½), Treffpunkt 2, 6 Partnerauftrag «Geschichten und Gleichungen» (1½), 7 Textaufgaben (1½), Treffpunkt 3, 8 Abschluss mit formativer Lernkontrolle (1½).
+- **Lösen und Aufstellen getrennt:** Block 2 bis 5 nur lösen, Block 6 nur aufstellen, Block 7 beides.
+- **Lernziele** (Wortlaut im Lernplan und in `GOALS`): 1 zwei Teller erklären, 2 Probe, 3 Strich, 4 Gleichungen wie 4x + 12 = 56 lösen **(wichtigstes Ziel)**, 5 x auf beiden Seiten, 6 Klammern, 7 x beschreiben und Gleichung aufstellen, 8 Textaufgaben, ZA 9 Minus vor der Klammer und negative Lösungen, ZA 10 mehrere Grössen mit x.
+- **Schreibweise:** Gleichheitszeichen untereinander, rechts der Strich mit dem Schritt für beide Seiten, `T` = Termumformung. Zuerst die kleinere Anzahl x weg, x darf rechts stehen. Klammern zuerst ausmultiplizieren (Böglein), nie Böglein beim Minus.
+- **Prüfung ohne Taschenrechner** (32 + 8 Punkte, Noten wie 8a). Im Arbeitsheft bei Textaufgaben mit Taschenrechner. Eigenes **Übungsblatt**, weil das Heft wenig Gleichungen zum Üben hat. TB 5 weggelassen, x : a = … kommt nicht vor.
+- **Spiel:** Stockwerk `glei` ist kein Weiterbildungsmodul mehr, sondern Folgeauftrag in der Bank (2. Stock), `mit:'term'`: öffnet mit dem Code TERM, kein eigener Code. Als Auftrag gemeldet wird es erst, wenn die Terme fertig sind (`folNew`). `koer` hat darum `nach:'term'`. Tresore: 1 `gl-b`, 2 `gl-1`, 3 `gl-2`, 4 `gl-3`, 5 `gl-6`, 6 `gl-4`, 7 `gl-a`, 8 `gl-7`, ZA 9 `gl-5`, 10 `gl-m`, 11 `gl-z`, Prüfung `gl-ex` aus `T8B`. Werkzeug «Waage» (`w-waage`).
+- Code: `UNG('3x + 5 = 26 | − 5', …)` zeigt Gleichungen untereinander, `gWeg(a,b,c,d)` rechnet den Lösungsweg zu ax + b = cx + d, `TXG`/`TXZ` = Textaufgaben (Grundteil/ZA), `bohnSvg(…, true)` = zwei Teller mit Gleichheitszeichen.
+- **Unterlagen** (OneDrive, «8 Rechnen mit Variablen»): Lernplan, Blättchen, Partnerauftrag, Übungsblatt, Theorieblatt, Ablauf, GoodNotes (39 und 19 Seiten), Prüfung, formative Lernkontrolle, je mit Lösung, 8b in `Übersicht Lernziele 8`. Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp8b.py`, aus der Lernkontrolle in `lk8b.py`, aus dem Partnerauftrag in `pa8b.py`: nicht als Beispiele verwenden.
+- **Offen:** ihre Rückmeldungen; alte 8b-Dateien löschen (erst fragen): `Lernziele 8.docx`, `Prüfungsunterlagen/8b/Prüfung 8b 2023.docx`, `form LK 2023.docx`, `8b/alt`, `Planung/Grobkonzept 8b.docx`, `GoodNotes/Dossier/M1G; K8b; 24_25.pdf`.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 

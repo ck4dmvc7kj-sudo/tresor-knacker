@@ -98,6 +98,8 @@ button.chip:hover{color:var(--ink)}
 .lfig{margin:10px 0;text-align:center}.lfig svg{max-width:360px!important;width:100%;height:auto}
 .lex{background:color-mix(in srgb,var(--lc) 10%,transparent);border-left:4px solid var(--lc);border-radius:8px;padding:10px 14px;margin:12px 0;font-variant-numeric:tabular-nums}
 .uu{display:block;margin:6px 0 2px;font-variant-numeric:tabular-nums;line-height:1.55}
+.ug{display:grid;grid-template-columns:auto auto auto 1fr;width:max-content;max-width:100%;column-gap:.42em;margin:6px 0 4px;font-variant-numeric:tabular-nums;line-height:1.55;align-items:baseline} /* Gleichungen untereinander, siehe UNG */
+.ug span:nth-child(4n+1){text-align:right}.ug .op{margin-left:.7em;padding-left:.55em;border-left:2px solid currentColor;color:#6fb3f2}
 .bg0{display:inline-block;padding-top:.85em;font-style:normal;white-space:nowrap} /* Böglein von der Zahl zu jedem Teil in der Klammer, siehe BOG */
 .bg0 i{font-style:normal;position:relative;display:inline-block}
 .bg0 u{position:absolute;left:.28em;border:2px solid #6fb3f2;border-bottom:0;border-radius:50% 50% 0 0/100% 100% 0 0;text-decoration:none}
@@ -1726,17 +1728,17 @@ const TM=(q,a,h,alt=[])=>({q,a,k:[],h,s:true,word:true,term:true,alt});
 const mono=(c,v)=>!v?String(c).replace('-','−'):c===1?v:c===-1?'−'+v:c+v; /* 1x → x */
 const sumT=ts=>ts.filter(([c])=>c!==0).map(([c,v],i)=>i===0?mono(c,v):(c<0?' − ':' + ')+mono(Math.abs(c),v)).join('');
 const srt=vs=>[...vs].sort().join('');
-/* Teller mit Bechern (x) und offenen Bohnen: ts=[[Becher,Bohnen],…] */
+/* Teller mit Bechern (x) und offenen Bohnen: ts=[[Becher,Bohnen],…]; eq = zwei Teller mit Gleichheitszeichen dazwischen */
 /* Strategien der Lehrperson: BOG = Böglein, nur beim Ausmultiplizieren (vor = Zahl oder Variable vor der Klammer), nie bei einem Minus vor der Klammer, MK = Leuchtstift: [gelb] {grün} */
 const BOG=(vor,a,op,b)=>{const u=(t,h)=>`<u style="right:${(String(t).length*.28).toFixed(2)}em;top:-${h}em;height:${h}em"></u>`;
   return `<i class="bg0"><i><i>${vor}(${a}${u(a,.38)}</i> ${op} ${b}${u(b,.72)}</i>)</i>`};
 const MK=t=>t.replace(/\[(.+?)\]/g,'<i class="mk1">$1</i>').replace(/\{(.+?)\}/g,'<i class="mk2">$1</i>');
 const MKT='<b>Gelb:</b> steckt in beiden Teilen, kommt vor die Klammer. <b>Grün:</b> der Rest, kommt in die Klammer.';
-function bohnSvg(ts){let x=2,b='';const cols=k=>Math.min(k,k>4?Math.ceil(k/2):k);
-  ts.forEach(([c,k])=>{const w=c*32+(k?cols(k)*14+8:0)+20;b+=`<rect x="${x}" y="2" width="${w}" height="54" rx="12" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6"/>`;
+function bohnSvg(ts,eq){let x=2,b='';const cols=k=>Math.min(k,k>4?Math.ceil(k/2):k);
+  ts.forEach(([c,k],n)=>{const w=c*32+(k?cols(k)*14+8:0)+20;if(eq&&n){b+=`<text x="${x+10}" y="38" text-anchor="middle" font-size="26" font-weight="700" fill="currentColor">=</text>`;x+=28}b+=`<rect x="${x}" y="2" width="${w}" height="54" rx="12" fill="currentColor" fill-opacity=".06" stroke="currentColor" stroke-opacity=".6" stroke-width="1.6"/>`;
     for(let i=0;i<c;i++){const m=x+26+i*32;b+=`<path d="M${m-13} 14h26l-4 31h-18Z" fill="#6fa8dc" fill-opacity=".25" stroke="#6fa8dc" stroke-width="1.8" stroke-linejoin="round"/><text x="${m}" y="35" text-anchor="middle" font-size="16" font-weight="700" fill="currentColor">x</text>`}
     const C0=cols(k),z=k>4?2:1;for(let i=0;i<k;i++)b+=`<ellipse cx="${x+c*32+(c?21:17)+(i%C0)*14}" cy="${z===1?40:28+Math.floor(i/C0)*12}" rx="5.2" ry="3.9" fill="#d08a52" stroke="currentColor" stroke-opacity=".5"/>`;x+=w+8});
-  return `<svg viewBox="0 0 ${x-4} 58" style="width:100%;max-width:${Math.min(520,(x-4)*1.5)}px" role="img" aria-label="${ts.map(([c,k])=>`Teller mit ${c} ${c===1?'Becher':'Bechern'} und ${k} ${k===1?'Bohne':'Bohnen'}`).join(', ')}">${b}</svg>`}
+  return `<svg viewBox="0 0 ${x-4} 58" style="width:100%;max-width:${Math.min(520,(x-4)*1.5)}px" role="img" aria-label="${ts.map(([c,k])=>`Teller mit ${c} ${c===1?'Becher':'Bechern'} und ${k} ${k===1?'Bohne':'Bohnen'}`).join(eq?', gleich viel wie ':', ')}">${b}</svg>`}
 /* Situation und Term: im Restaurant (Lernplan 8a, Tresor 1). Die Variable ist immer der Preis, nie das Ding selbst. */
 const REST={b:['Brötchen','ein Brötchen','eines Brötchens'],k:['Kaffee','einen Kaffee','eines Kaffees'],s:['Suppen','eine Suppe','einer Suppe'],t:['Tee','einen Tee','eines Tees']};
 function gSit(){const t=pick([0,0,1,1,2,2,3,4,5,6,6]),[u,v]=shuf(Object.keys(REST)).slice(0,2).sort();let n,m;do{n=R(2,8);m=R(2,7)}while(n===m);
@@ -1864,40 +1866,91 @@ function gKlZ(){const t=R(0,3),v=pick(['a','b','x','y']);let a,b,m;do{a=R(2,9);b
   if(t===2){const c=R(2,9),T=`${A} + ${c} − (${B} − ${m})`,e=sumT([[a-b,v],[c+m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} + ${c} − ${B} + ${m}`,`${A} − ${B} + ${c} + ${m}`,e)}`)}
   const T=`${A} − (${m} − ${B})`,e=`${A} − ${m} + ${B}`;return C(`Welcher Term ist gleichwertig wie ${T}?`,e,[`${A} − ${m} − ${B}`,`${A} + ${m} − ${B}`,`${A} + ${m} + ${B}`],`${W} Richtig ist <b>${e}</b>`)}
 
-/* ---------- Kapitel 8b: Gleichungen (Weiterbildungsmodul) ---------- */
-const GL=(g,s)=>`${g} &nbsp;&nbsp;| ${s}`; /* Zeile einer Gleichung mit dem Schritt hinter dem Strich */
+/* ---------- Kapitel 8b: Gleichungen (Bank, Folgeauftrag) ----------
+   Reihenfolge und Lernziele wie im Lernplan 8b (29.12.2026). Schreibweise der Lehrperson: Gleichheitszeichen untereinander, rechts vom Strich der Schritt für beide Seiten, T = Termumformung */
+const UNG=(...z)=>`<span class="ug">${z.map((r,i)=>{const[g,op]=String(r).split(' | '),[l,q]=g.split(' = '),B=t=>i===z.length-1?`<b>${t}</b>`:t;return `<span>${B(l)}</span><span>=</span><span>${B(q)}</span><span${op?' class="op"':''}>${op||''}</span>`}).join('')}</span>`; /* Zeilen «links = rechts | Schritt» */
 const sgn=n=>n<0?'−'+(-n):String(n),pm=n=>n<0?` − ${-n}`:` + ${n}`;
-function gGl1(){const a=R(2,9),x=R(2,10),b=R(1,20),c=a*x+b,ok=Math.random()<.5,x0=ok?x:x+pick([-2,-1,1,2]),v=a*x0+b;
-  return JN(`Ist x = ${x0} eine Lösung von ${a}x + ${b} = ${c}?`,ok,`Einsetzen:${UNT(`${a}x + ${b}`,`${a} · ${x0} + ${b}`,`${a*x0} + ${b}`,v)}${ok?`Das gibt ${c}: <b>Ja</b>.`:`${v} ist nicht ${c}: <b>Nein</b>.`}`,null)}
-function gGl2(){const t=R(0,4),a=R(2,9),x=R(2,10),b=R(2,20);
-  if(t===0)return C(`${a}x + ${b} = ${a*x+b} ⟶ ${a}x = ${a*x}. Was wurde auf beiden Seiten gemacht?`,`− ${b}`,[`+ ${b}`,`: ${a}`,`· ${a}`],`Das + ${b} verschwindet links, also wurde auf beiden Seiten <b>− ${b}</b> gerechnet: ${a*x+b} − ${b} = ${a*x}.`);
-  if(t===1)return C(`${a}x = ${a*x} ⟶ x = ${x}. Was wurde auf beiden Seiten gemacht?`,`: ${a}`,[`− ${a}`,`· ${a}`,`+ ${a}`],`Aus ${a}x wird x, also <b>: ${a}</b> auf beiden Seiten: ${a*x} : ${a} = ${x}.`);
-  if(t===2)return C(`x − ${b} = ${x} ⟶ x = ${x+b}. Was wurde auf beiden Seiten gemacht?`,`+ ${b}`,[`− ${b}`,`· ${b}`,`: ${b}`],`Das − ${b} verschwindet, also <b>+ ${b}</b> auf beiden Seiten.`);
-  if(t===3)return C(`x : ${a} = ${x} ⟶ x = ${a*x}. Was wurde auf beiden Seiten gemacht?`,`· ${a}`,[`: ${a}`,`+ ${a}`,`− ${a}`],`Aus x : ${a} wird x, also <b>· ${a}</b> auf beiden Seiten: ${x} · ${a} = ${a*x}.`);
-  const c=R(1,a-1);return C(`${a}x = ${mono(c,'x')} + ${(a-c)*x} ⟶ ${mono(a-c,'x')} = ${(a-c)*x}. Was wurde auf beiden Seiten gemacht?`,`− ${mono(c,'x')}`,[`− ${c}`,`: ${a}`,`+ ${mono(c,'x')}`],`Rechts verschwindet ${mono(c,'x')}, also <b>− ${mono(c,'x')}</b> auf beiden Seiten.`)}
-function gGl3(){const t=R(0,2),a=R(2,9),x=R(2,10),b=R(2,Math.min(20,a*x-1));
-  if(t===0)return S(`Löse: ${a}x + ${b} = ${a*x+b}`,x,fk(a,x),`${UNT(GL(`${a}x + ${b} = ${a*x+b}`,`− ${b}`),GL(`${a}x = ${a*x}`,`: ${a}`),`x = ${x}`)}Probe: ${a} · ${x} + ${b} = ${a*x+b}`);
-  if(t===1)return S(`Löse: ${a}x − ${b} = ${a*x-b}`,x,fk(a,x),`${UNT(GL(`${a}x − ${b} = ${a*x-b}`,`+ ${b}`),GL(`${a}x = ${a*x}`,`: ${a}`),`x = ${x}`)}Probe: ${a} · ${x} − ${b} = ${a*x-b}`);
-  return S(`Löse: x : ${a} + ${b} = ${x+b}`,a*x,fk(a,x),UNT(GL(`x : ${a} + ${b} = ${x+b}`,`− ${b}`),GL(`x : ${a} = ${x}`,`· ${a}`),`x = ${a*x}`))}
-function gGl4(){const a=R(2,9),x=R(1,9),b=R(1,8),neg=Math.random()<.4&&x>b,y=neg?x-b:x+b,c=a*y,T=`${a}(x ${neg?'−':'+'} ${b})`;
-  return S(`Löse: ${T} = ${c}`,x,fk(a,y),`${UNT(GL(`${T} = ${c}`,`: ${a}`),GL(`x ${neg?'−':'+'} ${b} = ${y}`,`${neg?'+':'−'} ${b}`),`x = ${x}`)}Oder zuerst ausmultiplizieren: ${a}x ${neg?'−':'+'} ${a*b} = ${c}.`)}
+const lx=(a,b)=>b?`${mono(a,'x')}${pm(b)}`:mono(a,'x'); /* ax + b */
+/* Lösungsweg für ax + b = cx + d (c = 0 möglich), kleinere Anzahl x zuerst weg */
+function gWeg(a,b,c,d){const Z=[],l=()=>a?lx(a,b):sgn(b),r=()=>c?lx(c,d):sgn(d),add=op=>Z.push(`${l()} = ${r()}${op?' | '+op:''}`);
+  if(a&&c){const m=Math.min(a,c);add('− '+mono(m,'x'));a-=m;c-=m}
+  const k=a?b:d;if(k){add(k>0?`− ${k}`:`+ ${-k}`);b-=k;d-=k}
+  const q=a||c;if(q>1){add(': '+q);a=a?1:0;c=c?1:0;b/=q;d/=q}add('');return Z}
+const prb=(l,r,v)=>`Probe: links ${l} = ${sgn(v)}${r?`, rechts ${r} = ${sgn(v)}`:''}`;
+/* 1 Zwei Teller mit gleich vielen Bohnen */
+function gTel(){let a,b,c,d,x;do{a=R(2,4);c=R(0,a-1);x=R(2,6);b=R(1,6);d=(a-c)*x+b}while(d>14||a+c>6);
+  const F=Math.random()<.5,G=F?`${lx(a,b)} = ${c?lx(c,d):d}`:`${c?lx(c,d):d} = ${lx(a,b)}`,im=bohnSvg(F?[[a,b],[c,d]]:[[c,d],[a,b]],true),W=F?gWeg(a,b,c,d):gWeg(c,d,a,b),t=pick([0,0,1,1,1,2,3]),V='Auf beiden Tellern liegen gleich viele Bohnen. In jedem Becher sind x Bohnen.';
+  if(t===0){const f=(p,q,r,u)=>{const A=lx(p,q),B=r?lx(r,u):String(u);return F?`${A} = ${B}`:`${B} = ${A}`};return C(`${V} Welche Gleichung passt?`,G,uniq([f(b,a,c,d),f(a,d,c,b),f(a+c,b,0,d),f(a+1,b,c,d)]).filter(z=>z!==G),`Becher zählen gibt die Zahl vor dem x, offene Bohnen kommen dazu: <b>${G}</b>`,false,im)}
+  if(t===1)return S(`${V} Wie viele Bohnen sind in einem Becher?`,x,fk(a-c,x),`Nimm auf beiden Tellern immer das Gleiche weg.${UNG(...W)}In jedem Becher sind <b>${x}</b> Bohnen.`,im);
+  if(t===2){const k=b>1?R(1,b):1,ok=Math.random()<.5,m=ok?k:k+pick([-1,1]);if(m<1||m>d)return gTel();const w=n=>`${n} ${n===1?'Bohne':'Bohnen'}`;
+    return JN(`Links ${k===1?'wird':'werden'} ${w(F?k:m)} weggenommen, rechts ${w(F?m:k)}. Liegen danach noch auf beiden Tellern gleich viele?`,ok,ok?'Auf beiden Seiten kommt gleich viel weg: <b>Ja</b>, es bleibt gleich viel.':'Auf beiden Seiten muss <b>gleich viel</b> wegkommen. Hier nicht: <b>Nein</b>.',im)}
+  if(!c)return gTel();const w=c===1?'1 Becher':`${c} Becher`;
+  return C(`Links ${c===1?'wird':'werden'} ${w} weggenommen. Was muss rechts passieren, damit es gleich viel bleibt?`,`${w} wegnehmen`,[`${c===1?'1 Bohne':c+' Bohnen'} wegnehmen`,`${w} dazulegen`,'nichts'],`Auf beiden Seiten das Gleiche: rechts auch <b>${w} wegnehmen</b>. In jedem Becher sind gleich viele Bohnen.`,false,im)}
+/* 2 Probe: einsetzen, mit x auf einer oder auf beiden Seiten */
+function gGl1(){const t=Math.random(),x=R(2,9);
+  if(t<.3){const c=R(1,3),a=c+R(1,4),b=R(1,9),d=(a-c)*x+b,ok=Math.random()<.5,x0=ok?x:x+pick(x>2?[-1,1]:[1,2]),L=a*x0+b,Z=c*x0+d;
+    return JN(`Ist x = ${x0} die Lösung von ${lx(a,b)} = ${lx(c,d)}?`,ok,`Beide Seiten ausrechnen.<br>Links:${UNT(`${a} · ${x0} + ${b}`,`${a*x0} + ${b}`,L)}Rechts:${UNT(`${c===1?'':c+' · '}${x0} + ${d}`,`${c*x0} + ${d}`,Z)}${ok?'Beide Seiten sind gleich: <b>Ja</b>.':'Die Seiten sind verschieden: <b>Nein</b>.'}`)}
+  const a=R(2,9),m=Math.random()<.35&&a*x>3,b=m?-R(1,Math.min(9,a*x-1)):R(1,20),c=a*x+b;
+  if(t<.55)return C(`Welche Zahl ist die Lösung von ${lx(a,b)} = ${c}?`,String(x),[String(x+1),String(x-1),String(x+2)],`Setze die Zahlen ein, bis es stimmt.${UNT(`${a} · ${x}${pm(b)}`,`${a*x}${pm(b)}`,c)}Die Lösung ist <b>${x}</b>.`);
+  const ok=Math.random()<.5,x0=ok?x:x+pick(x>2?[-1,1,2]:[1,2]),v=a*x0+b;
+  return JN(`Ist x = ${x0} die Lösung von ${lx(a,b)} = ${c}?`,ok,`Einsetzen:${UNT(`${a} · ${x0}${pm(b)}`,`${a*x0}${pm(b)}`,sgn(v))}${ok?`Das gibt ${c}: <b>Ja</b>.`:`${sgn(v)} ist nicht ${c}: <b>Nein</b>.`}`)}
+/* 3 Der Strich: Was wurde gemacht? Was ist der nächste Schritt? */
+function gGl2(){const t=R(0,5),a=R(2,9),x=R(2,9),b=R(2,20),was='Was wurde auf beiden Seiten gemacht?';
+  if(t===0)return C(`Aus ${a}x + ${b} = ${a*x+b} wird ${a}x = ${a*x}. ${was}`,`− ${b}`,[`+ ${b}`,`: ${a}`,`− ${a}`],`Links verschwindet + ${b}.${UNG(`${a}x + ${b} = ${a*x+b} | − ${b}`,`${a}x = ${a*x}`)}`);
+  if(t===1)return C(`Aus ${a}x = ${a*x} wird x = ${x}. ${was}`,`: ${a}`,[`− ${a}`,`· ${a}`,`+ ${a}`],`${a}x heisst ${a} mal x. Das Umgekehrte ist geteilt.${UNG(`${a}x = ${a*x} | : ${a}`,`x = ${x}`)}`);
+  if(t===2){const m=R(1,Math.min(20,a*x-1));return C(`Aus ${a}x − ${m} = ${a*x-m} wird ${a}x = ${a*x}. ${was}`,`+ ${m}`,[`− ${m}`,`: ${a}`,`+ ${a*x}`],`Links verschwindet − ${m}.${UNG(`${a}x − ${m} = ${a*x-m} | + ${m}`,`${a}x = ${a*x}`)}`)}
+  if(t===3){const c=R(1,a-1),e=(a-c)*x;return C(`Aus ${a}x = ${mono(c,'x')} + ${e} wird ${mono(a-c,'x')} = ${e}. ${was}`,`− ${mono(c,'x')}`,[`− ${c}`,`: ${a}`,`+ ${mono(c,'x')}`],`Rechts verschwindet ${mono(c,'x')}.${UNG(`${a}x = ${mono(c,'x')} + ${e} | − ${mono(c,'x')}`,`${mono(a-c,'x')} = ${e}`)}`)}
+  if(t===4){const c=R(2,6),y=R(2,5),z=(a+c)*y+b;return C(`Aus ${a}x + ${c}x + ${b} = ${z} wird ${a+c}x + ${b} = ${z}. Was wurde gemacht?`,'T (zusammengefasst)',[`− ${c}x`,`+ ${c}x`,`− ${b}`],`Links wurde nur zusammengefasst: ${a}x + ${c}x = ${a+c}x. Die rechte Seite bleibt gleich. Das heisst Termumformung: <b>T</b>`)}
+  const m=Math.random()<.5&&a*x>b;return C(`${a}x ${m?'−':'+'} ${b} = ${a*x+(m?-b:b)}. Welcher Schritt ist als Erstes am besten?`,`${m?'+':'−'} ${b}`,[`${m?'−':'+'} ${b}`,`: ${a}`,`− ${a}`],`Zuerst Plus oder Minus weg, dann Mal.${UNG(`${a}x ${m?'−':'+'} ${b} = ${a*x+(m?-b:b)} | ${m?'+':'−'} ${b}`,`${a}x = ${a*x} | : ${a}`,`x = ${x}`)}`)}
+/* 4 Gleichungen mit einem x-Teil, auch rechts, oder zuerst zusammenfassen */
+function gGl3(){const x=R(2,9);
+  if(Math.random()<.25){const a=R(2,5),c=R(1,4),b=R(1,12),z=(a+c)*x+b,T=`${a}x + ${mono(c,'x')} + ${b}`;return S(`Löse: ${T} = ${z}`,x,fk(a+c,x),`Fasse zuerst zusammen (T).${UNG(`${T} = ${z} | T`,...gWeg(a+c,b,0,z))}${prb(`${a} · ${x} + ${c===1?'':c+' · '}${x} + ${b}`,'',z)}`)}
+  const a=R(2,9),b=Math.random()<.4?-R(1,Math.min(20,a*x-1)):R(1,20),z=a*x+b,re=Math.random()<.25;
+  return S(`Löse: ${re?`${z} = ${lx(a,b)}`:`${lx(a,b)} = ${z}`}`,x,fk(a,x),`${UNG(...(re?gWeg(0,z,a,b):gWeg(a,b,0,z)))}${prb(`${a} · ${x}${pm(b)}`,'',z).replace('links ','')}`)}
+/* 5 x auf beiden Seiten */
+function gGl6(){const c=R(1,5),m=R(2,6),a=c+m,x=R(2,9),t=R(0,3);let b=R(1,12);
+  if(t===0)b=0;else if(t===1)b=-R(1,Math.min(9,m*x-1));
+  const d=m*x+b,L=lx(a,b),Z=lx(c,d),re=Math.random()<.35,s=(k,n)=>`${k===1?'':k+' · '}${x}${n?pm(n):''}`,W=re?gWeg(c,d,a,b):gWeg(a,b,c,d);
+  return S(`Löse: ${re?`${Z} = ${L}`:`${L} = ${Z}`}`,x,fk(m,x),`Zuerst die kleinere Anzahl x weg.${UNG(...W)}${re?prb(s(c,d),s(a,b),a*x+b):prb(s(a,b),s(c,d),a*x+b)}`)}
+/* 6 Klammern: zuerst ausmultiplizieren (Böglein) */
+function gGl4(){const a=R(2,6),neg=Math.random()<.4,x=neg?R(3,9):R(2,9),b=neg?R(1,Math.min(5,x-1)):R(1,8),y=neg?x-b:x+b,o=neg?'−':'+',K=`${a}(x ${o} ${b})`,B=BOG(a,'x',o,b);
+  const es=[1,2,3,4,5].filter(k=>a*b%k===0&&a*b/k>1&&a*b/k<10);
+  if(!neg&&es.length&&Math.random()<.35){const e=pick(es),v=a*b/e;return S(`Löse: ${K} = ${a+e}x`,v,fk(e,v),`Zuerst ausmultiplizieren (T).${UNG(`${B} = ${a+e}x | T`,...gWeg(a,a*b,a+e,0))}${prb(`${a} · ${v+b}`,`${a+e} · ${v}`,a*(v+b))}`)}
+  const c=a*y;return S(`Löse: ${K} = ${c}`,x,fk(a,x),`Zuerst ausmultiplizieren (T).${UNG(`${B} = ${c} | T`,...gWeg(a,neg?-a*b:a*b,0,c))}Kürzer geht es auch: zuerst : ${a}, dann heisst es x ${o} ${b} = ${y}.`)}
+/* 9 ZA: negative Lösungen */
 function gGl5(){const a=R(2,9),x=-R(1,9),t=R(0,1); /* ohne −ax (Wunsch der Lehrperson, 19.12.2026) */
-  if(t===0){const b=R(a+1,40);let c=a*x+b;return S(`Löse: ${a}x + ${b} = ${sgn(c)}`,x,fk(a,-x),UNT(GL(`${a}x + ${b} = ${sgn(c)}`,`− ${b}`),GL(`${a}x = ${sgn(a*x)}`,`: ${a}`),`x = ${sgn(x)}`))}
-  const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),UNT(GL(`${a}x − ${b} = ${sgn(c)}`,`+ ${b}`),GL(`${a}x = ${sgn(a*x)}`,`: ${a}`),`x = ${sgn(x)}`))}
-function gGl6(){const c=R(1,6),a=c+R(2,7),x=R(1,9),b=R(1,15),d=(a-c)*x+b;
-  return S(`Löse: ${a}x + ${b} = ${mono(c,'x')} + ${d}`,x,fk(a-c,x),UNT(GL(`${a}x + ${b} = ${mono(c,'x')} + ${d}`,`− ${mono(c,'x')}`),GL(`${mono(a-c,'x')} + ${b} = ${d}`,`− ${b}`),GL(`${mono(a-c,'x')} = ${d-b}`,`: ${a-c}`),`x = ${x}`))}
-/* Textgleichungen: T Text, F Frage, X was x ist, x Lösung, G passende Gleichung, W falsche Gleichungen, L Lösungsweg.
-   Entweder die passende Gleichung auswählen oder die Aufgabe ganz lösen */
+  if(t===0){const b=R(a+1,40);let c=a*x+b;return S(`Löse: ${a}x + ${b} = ${sgn(c)}`,x,fk(a,-x),UNG(...gWeg(a,b,0,c)))}
+  const b=R(2,20),c=a*x-b;return S(`Löse: ${a}x − ${b} = ${sgn(c)}`,x,fk(a,-x),UNG(...gWeg(a,-b,0,c)))}
+/* 10 ZA: Minus vor der Klammer; nach dem Minus kein Böglein */
+function gGlM(){const a=R(4,9),c=R(1,a-2),m=R(1,9),x=R(2,8),neg=Math.random()<.4,s=neg?1:-1,k=a-c,z=k*x+s*m;if(z<1)return gGlM();const K=`${a}x − (${mono(c,'x')} ${neg?'−':'+'} ${m})`,o=neg?'+':'−';
+  return S(`Löse: ${K} = ${z}`,x,fk(k,x),`Das Minus gilt für jeden Teil in der Klammer.${UNG(`${K} = ${z} | T`,`${a}x − ${mono(c,'x')} ${o} ${m} = ${z} | T`,...gWeg(k,s*m,0,z))}`)}
+/* Textaufgaben: T Text, F Frage, X was x ist, Y ungenaue oder falsche Beschreibungen, x Lösung, G passende Gleichung, W falsche Gleichungen, L Lösungsweg, E Erklärung.
+   TXG = Grundteil (Tresor 7 auswählen, Tresor 8 lösen), TXZ = ZA mit mehreren Grössen */
+const kla=(n,o,m,c)=>[`${BOG(n,'x',o,m)} = ${c} | T`,...gWeg(n,o==='+'?n*m:-n*m,0,c)];
 const TXG=[
-  ()=>{const a=R(2,9),b=R(2,20),x=R(2,12),c=a*x+b;return{T:`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${c}.`,F:'Welche Zahl habe ich gedacht?',X:'die gedachte Zahl',x,k:fk(a,x),G:`${a}x + ${b} = ${c}`,W:[`${a}(x + ${b}) = ${c}`,`${b}x + ${a} = ${c}`,`${a}x − ${b} = ${c}`],L:[GL(`${a}x + ${b} = ${c}`,`− ${b}`),GL(`${a}x = ${a*x}`,`: ${a}`),`x = ${x}`],E:`Zuerst mal ${a}, dann plus ${b}`}},
-  ()=>{const n=R(3,8),x=R(2,5),m=R(2,6),c=n*x+m;return{T:`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${c} Fr.`,F:'Wie viel kostet ein Heft (in Fr.)?',X:'Preis eines Hefts in Fr.',x,k:fk(n,x),G:`${n}x + ${m} = ${c}`,W:[`${n}(x + ${m}) = ${c}`,`${m}x + ${n} = ${c}`,`${n}x − ${m} = ${c}`],L:[GL(`${n}x + ${m} = ${c}`,`− ${m}`),GL(`${n}x = ${n*x}`,`: ${n}`),`x = ${x}`],E:`${n} Hefte kosten ${n}x, dazu einmal der Stift`}},
-  ()=>{const g=R(5,15),h=R(3,6),x=R(4,9),c=h*x+g;return{T:`Ein Velo kostet pro Stunde gleich viel Miete und einmal ${g} Fr. Grundgebühr. Für ${h} Stunden bezahlt man ${c} Fr.`,F:'Wie viel kostet eine Stunde (in Fr.)?',X:'Preis pro Stunde in Fr.',x,k:fk(h,x),G:`${h}x + ${g} = ${c}`,W:[`${h}(x + ${g}) = ${c}`,`${g}x + ${h} = ${c}`,`${h}x − ${g} = ${c}`],L:[GL(`${h}x + ${g} = ${c}`,`− ${g}`),GL(`${h}x = ${h*x}`,`: ${h}`),`x = ${x}`],E:`${h} Stunden kosten ${h}x, dazu einmal die Grundgebühr`}},
-  ()=>{const b=pick([2,4,5,6,7,8,9]),c=6*b;return{T:`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${c} cm.`,F:'Wie breit ist es (in cm)?',X:'Breite in cm',x:b,k:fk(6,b),G:`x + 2x + x + 2x = ${c}`,W:[`x + 2x = ${c}`,`x · 2x = ${c}`,`x + 2 + x + 2 = ${c}`],L:[`x + 2x + x + 2x = ${c}`,GL(`6x = ${c}`,': 6'),`x = ${b}`],E:'Die Länge ist 2x, und der Umfang besteht aus allen vier Seiten'}},
-  ()=>{const x=R(5,30),c=3*x+3;return{T:`Drei aufeinanderfolgende Zahlen ergeben zusammen ${c}.`,F:'Wie heisst die kleinste?',X:'die kleinste Zahl',x,k:[],G:`x + (x + 1) + (x + 2) = ${c}`,W:[`x + 2x + 3x = ${c}`,`x + x + x = ${c}`,`x + 1 + 2 = ${c}`],L:[`x + (x + 1) + (x + 2) = ${c}`,GL(`3x + 3 = ${c}`,'− 3'),GL(`3x = ${3*x}`,': 3'),`x = ${x}`],E:'Die nächste Zahl ist um 1 grösser, die übernächste um 2'}},
-  ()=>{const x=R(8,16),d=R(2,6),c=2*x+d;return{T:`Mia ist ${d} Jahre älter als Noah. Zusammen sind sie ${c} Jahre alt.`,F:'Wie alt ist Noah?',X:'Alter von Noah in Jahren',x,k:fk(2,x),G:`x + (x + ${d}) = ${c}`,W:[`x + ${d} = ${c}`,`x + ${d}x = ${c}`,`x + (x − ${d}) = ${c}`],L:[`x + (x + ${d}) = ${c}`,GL(`2x + ${d} = ${c}`,`− ${d}`),GL(`2x = ${2*x}`,': 2'),`x = ${x}`],E:`Noah ist x, Mia ist x + ${d} Jahre alt`}}];
-function gGl7(){const A=pick(TXG)();
-  if(Math.random()<.5)return C(`${A.T} x\u00a0=\u00a0${A.X}${A.X.endsWith('.')?'':'.'} Welche Gleichung passt?`,A.G,A.W,`${A.E}: <b>${A.G}</b>`);
-  return S(`${A.T} ${A.F}`,A.x,A.k,`x = ${A.X}${A.X.endsWith('.')?'':'.'} Gleichung:${UNT(...A.L)}`)}
+  ()=>{const n=R(3,8),x=R(2,6),m=R(2,6),c=n*x+m;return{T:`Lea kauft ${n} gleiche Hefte und einen Stift für ${m} Fr. Sie bezahlt ${c} Fr.`,F:'Wie viel kostet ein Heft (in Fr.)?',X:'Preis eines Hefts in Fr.',Y:['Heft','Anzahl Hefte','Preis von allen Heften'],x,k:fk(n,x),G:`${n}x + ${m} = ${c}`,W:[`${n}(x + ${m}) = ${c}`,`${m}x + ${n} = ${c}`,`${n}x − ${m} = ${c}`],L:gWeg(n,m,0,c),E:`${n} Hefte kosten ${n}x, dazu kommt einmal der Stift`}},
+  ()=>{const g=R(5,15),h=R(3,6),x=R(4,9),c=h*x+g;return{T:`Ein Mietvelo kostet einmal ${g} Fr. Grundgebühr und dazu einen festen Preis pro Stunde. Für ${h} Stunden bezahlt Tim ${c} Fr.`,F:'Wie viel kostet eine Stunde (in Fr.)?',X:'Preis pro Stunde in Fr.',Y:['Stunden','Anzahl Stunden','Preis für alle Stunden'],x,k:fk(h,x),G:`${h}x + ${g} = ${c}`,W:[`${h}(x + ${g}) = ${c}`,`${g}x + ${h} = ${c}`,`${h}x − ${g} = ${c}`],L:gWeg(h,g,0,c),E:`${h} Stunden kosten ${h}x, dazu kommt einmal die Grundgebühr`}},
+  ()=>{const n=R(3,6),x=R(5,12),m=R(2,4),c=n*(x+m);return{T:`${n} Freunde gehen ins Hallenbad. Jede Person bezahlt den Eintritt und ${m} Fr. für ein Getränk. Zusammen bezahlen sie ${c} Fr.`,F:'Wie viel kostet ein Eintritt (in Fr.)?',X:'Preis eines Eintritts in Fr.',Y:['Eintritt','Anzahl Eintritte','Preis von allen Eintritten'],x,k:fk(n,x),G:`${n}(x + ${m}) = ${c}`,W:[`${n}x + ${m} = ${c}`,`${n}(x − ${m}) = ${c}`,`x + ${n} · ${m} = ${c}`],L:kla(n,'+',m,c),E:`Jede Person bezahlt x + ${m}, und das ${n}-mal`}},
+  ()=>{const n=R(3,6),x=R(11,16),m=R(2,4),c=n*(x-m);return{T:`${n} Kinder gehen ins Kino. Mit einem Gutschein ist jedes Billett ${m} Fr. billiger als normal. Zusammen bezahlen sie ${c} Fr.`,F:'Wie viel kostet ein Billett normal (in Fr.)?',X:'normaler Preis eines Billetts in Fr.',Y:['Billett','Anzahl Billette','Preis mit dem Gutschein in Fr.'],x,k:fk(n,x),G:`${n}(x − ${m}) = ${c}`,W:[`${n}x − ${m} = ${c}`,`${n}(x + ${m}) = ${c}`,`x − ${n} · ${m} = ${c}`],L:kla(n,'−',m,c),E:`Jedes Billett kostet x − ${m}, und das ${n}-mal`}},
+  ()=>{const x=R(8,16),d=R(2,6),c=2*x+d;return{T:`Mia ist ${d} Jahre älter als Noah. Zusammen sind sie ${c} Jahre alt.`,F:'Wie alt ist Noah?',X:'Alter von Noah in Jahren',Y:['Noah','Jahre','Alter von beiden zusammen'],x,k:fk(2,x),G:`x + x + ${d} = ${c}`,W:[`x + ${d} = ${c}`,`x + ${d}x = ${c}`,`x + x − ${d} = ${c}`],L:[`x + x + ${d} = ${c} | T`,...gWeg(2,d,0,c)],E:`Noah ist x Jahre alt, Mia ist x + ${d} Jahre alt`}},
+  ()=>{const a=R(2,9),b=R(2,20),x=R(2,9),c=a*x+b;return{T:`Ich denke mir eine Zahl. Ich multipliziere sie mit ${a} und addiere ${b}. Ich erhalte ${c}.`,F:'Welche Zahl habe ich gedacht?',X:'die gedachte Zahl',Y:[`die Zahl ${c}`,`${a}-mal die gedachte Zahl`,'das Resultat'],x,k:fk(a,x),G:`${a}x + ${b} = ${c}`,W:[`${a}(x + ${b}) = ${c}`,`${b}x + ${a} = ${c}`,`${a}x − ${b} = ${c}`],L:gWeg(a,b,0,c),E:`Zuerst mal ${a}, dann plus ${b}`}}];
+const TXZ=[
+  ()=>{const x=pick([2,4,5,6,7,8,9]),c=6*x;return{T:`Ein Rechteck ist doppelt so lang wie breit. Sein Umfang ist ${c} cm.`,F:'Wie breit ist es (in cm)?',X:'Breite in cm',x,k:fk(6,x),G:`x + 2x + x + 2x = ${c}`,W:[`x + 2x = ${c}`,`x · 2x = ${c}`,`x + 2 + x + 2 = ${c}`],L:[`x + 2x + x + 2x = ${c} | T`,...gWeg(6,0,0,c)],E:'Die Länge ist 2x, und der Umfang besteht aus allen vier Seiten'}},
+  ()=>{const x=R(3,9),d=R(2,5),c=4*x+2*d;return{T:`Ein Rechteck ist ${d} cm länger als breit. Sein Umfang ist ${c} cm.`,F:'Wie breit ist es (in cm)?',X:'Breite in cm',x,k:fk(4,x),G:`x + x + ${d} + x + x + ${d} = ${c}`,W:[`x + x + ${d} = ${c}`,`x + ${d}x + x + ${d}x = ${c}`,`4x + ${d} = ${c}`],L:[`x + x + ${d} + x + x + ${d} = ${c} | T`,...gWeg(4,2*d,0,c)],E:`Die Länge ist x + ${d}, und der Umfang besteht aus allen vier Seiten`}},
+  ()=>{const x=R(5,20),c=3*x+3;return{T:`Drei aufeinanderfolgende Zahlen (wie 5, 6, 7) ergeben zusammen ${c}.`,F:'Wie heisst die kleinste?',X:'die kleinste Zahl',x,k:[],G:`x + x + 1 + x + 2 = ${c}`,W:[`x + 2x + 3x = ${c}`,`x + x + x = ${c}`,`x + 1 + 2 = ${c}`],L:[`x + x + 1 + x + 2 = ${c} | T`,...gWeg(3,3,0,c)],E:'Die nächste Zahl ist um 1 grösser, die übernächste um 2'}},
+  ()=>{const n=R(2,3),x=R(3,10),d=R(2,9),q=n+2,c=q*x+d;return{T:`Ali, Bea und Cem haben zusammen ${c} Karten. Bea hat ${n===2?'doppelt':'dreimal'} so viele wie Ali. Cem hat ${d} mehr als Ali.`,F:'Wie viele Karten hat Ali?',X:'Anzahl Karten von Ali',x,k:fk(q,x),G:`x + ${n}x + x + ${d} = ${c}`,W:[`x + ${n}x + ${d} = ${c}`,`x + x + ${n} + x + ${d} = ${c}`,`x + ${n}x + ${d}x = ${c}`],L:[`x + ${n}x + x + ${d} = ${c} | T`,...gWeg(q,d,0,c)],E:`Ali hat x, Bea hat ${n}x, Cem hat x + ${d}`}},
+  ()=>{const a=R(2,4),m=R(2,3),b=a+m,x=R(3,9),e=R(2,8),d=m*x+e;return{T:`Zwei Abos kosten im Monat einen festen Betrag und dazu einen Preis pro Stunde. Abo A: ${d} Fr. und ${a} Fr. pro Stunde. Abo B: ${e} Fr. und ${b} Fr. pro Stunde.`,F:'Bei wie vielen Stunden kosten beide gleich viel?',X:'Anzahl Stunden',x,k:fk(m,x),G:`${a}x + ${d} = ${b}x + ${e}`,W:[`${d}x + ${a} = ${e}x + ${b}`,`${a}x + ${d} + ${b}x = ${e}`,`${a}x + ${e} = ${b}x + ${d}`],L:gWeg(a,d,b,e),E:'Links steht der Preis von Abo A, rechts der Preis von Abo B'}}];
+const isX=A=>`x\u00a0=\u00a0${A.X}${A.X.endsWith('.')?'':'.'}`;
+const txWahl=A=>C(`${A.T} ${isX(A)} Welche Gleichung passt?`,A.G,A.W,`${A.E}: <b>${A.G}</b>`);
+const txLos=A=>S(`${A.T} ${A.F}`,A.x,A.k,`${isX(A)} ${A.E}.${UNG(...A.L)}`);
+/* 7 Vom Text zur Gleichung: Wofür steht x? Welche Gleichung passt? Welche Geschichte passt? */
+function gTxA(){const A=pick(TXG)(),t=Math.random();
+  if(t<.3)return C(`${A.T} ${A.F} Wofür steht x am besten?`,A.X,A.Y,`Gesucht ist eine Zahl. Sag genau, welche: <b>${A.X}</b>`);
+  if(t<.55){const n=R(3,6),m=pick([2,3,4,5].filter(k=>k!==n)),x=R(9,15),je=Math.random()<.5,c=je?n*(x+m):n*x+m,g=je?`${n}(x + ${m}) = ${c}`:`${n}x + ${m} = ${c}`,J=`${n} Personen essen je eine Pizza und trinken je ein Getränk für ${m} Fr. Sie bezahlen ${c} Fr.`,E=`${n} Pizzas und ein Getränk für ${m} Fr. kosten zusammen ${c} Fr.`;
+    return C(`x = Preis einer Pizza in Fr. Welche Geschichte passt zu ${g}?`,je?J:E,[je?E:J,`${m} Pizzas und ein Getränk für ${n} Fr. kosten zusammen ${c} Fr.`],je?`Die Klammer sagt: Jede Person bezahlt x + ${m}, und das ${n}-mal.`:`${n}x sind ${n} Pizzas. Die ${m} Fr. kommen nur einmal dazu.`)}
+  return txWahl(A)}
+const gGl7=()=>txLos(pick(TXG)()); /* 8 Textaufgaben lösen */
+const gTxZ=()=>{const A=pick(TXZ)();return Math.random()<.35?txWahl(A):txLos(A)}; /* 11 ZA */
 
 /* ---------- Kapitel 9b: Volumen und Oberfläche (Baubüro, Folgeauftrag) ---------- */
 /* Körper aus Quadern: Vorderseite P (Ecken gegen den Uhrzeigersinn, y nach oben), t = Tiefe.
@@ -2490,38 +2543,65 @@ const LK={
     <ol><li>Eine <b>Ecke</b> ist ein Punkt, an dem Kanten zusammenkommen.</li><li>Eine <b>Kante</b> ist eine Linie, an der zwei Flächen zusammenstossen.</li><li>Die <b>Grundfläche</b> ist die Fläche, auf der der Körper steht. Die <b>Deckfläche</b> liegt oben, gegenüber.</li><li>Die <b>Seitenflächen</b> sind rundherum dazwischen.</li></ol>
     <div class="lex"><b>Beispiel: Quader zählen</b><br>Ecken: 4 oben + 4 unten = <b>8</b><br>Kanten: 4 oben + 4 unten + 4 senkrechte = <b>12</b><br>Flächen: oben, unten, vorne, hinten, links, rechts = <b>6</b></div>
     <p class="mut"><b>Tipp:</b> Verdeckte Kanten sind gestrichelt. Zähle sie mit!</p>`,
-  gl1:`<h2>Gleichungen und Lösungen</h2>
-    <p>Eine <b>Gleichung</b> ist wie eine <b>Waage im Gleichgewicht</b>: Links und rechts ist gleich viel.</p>
-    <p>Die <b>Lösung</b> ist die Zahl für x, bei der beide Seiten gleich sind.</p>
-    <h3>So prüfst du eine Lösung</h3><ol><li>Setze die Zahl für x ein.</li><li>Rechne die linke Seite aus.</li><li>Ist das Ergebnis gleich wie rechts? Dann ist es eine Lösung.</li></ol>
-    <div class="lex"><b>Beispiel: 3x + 2 = 14</b><br>Ist x = 4 eine Lösung?<br>3 · 4 + 2<br>12 + 2<br>14 ✓ <b>Lösung</b></div>
-    <div class="lex">Ist x = 5 eine Lösung?<br>3 · 5 + 2<br>15 + 2<br>17 ✗ <b>keine Lösung</b></div>`,
-  gl2:`<h2>Auf beiden Seiten das Gleiche</h2>
-    <p>Bei einer Waage darfst du auf beiden Seiten das Gleiche wegnehmen oder dazutun. Sie bleibt im Gleichgewicht. Genauso bei einer Gleichung.</p>
-    <p>Mit der <b>Umkehroperation</b> machst du eine Zahl weg:</p>
-    <div class="lex">steht + 5 → rechne <b>− 5</b><br>steht − 5 → rechne <b>+ 5</b><br>steht 3x (3 · x) → rechne <b>: 3</b><br>steht x : 3 → rechne <b>· 3</b></div>
-    <p>Was du rechnest, schreibst du rechts hinter einen Strich:</p>
-    <div class="lex"><b>Beispiel</b><br>4x + 7 = 27 &nbsp;&nbsp;| − 7<br>4x = 20</div>`,
+  glb:`<h2>Zwei Teller, gleich viele Bohnen</h2>
+    <p>Auf beiden Tellern liegen <b>gleich viele</b> Bohnen. In jedem Becher sind x Bohnen. Das ist eine <b>Gleichung</b>: Links und rechts vom Gleichheitszeichen ist gleich viel.</p>
+    <div class="lfig">${bohnSvg([[3,1],[1,7]],true)}</div><div class="lex"><b>3x + 1 = x + 7</b></div>
+    <h3>So findest du x</h3><ol><li>Nimm auf <b>beiden</b> Tellern gleich viele Becher weg.</li><li>Nimm auf <b>beiden</b> Tellern gleich viele offene Bohnen weg.</li><li>Verteile den Rest auf die Becher.</li></ol>
+    <div class="lex">${UNG('3x + 1 = x + 7 | − x','2x + 1 = 7 | − 1','2x = 6 | : 2','x = 3')}</div>
+    <p class="mut"><b>Wichtig:</b> Immer auf beiden Seiten das Gleiche machen. Sonst ist es nicht mehr gleich viel.</p>`,
+  gl1:`<h2>Die Probe: Stimmt die Lösung?</h2>
+    <p>Die <b>Lösung</b> ist die Zahl für x, bei der links und rechts gleich viel herauskommt.</p>
+    <h3>So prüfst du</h3><ol><li>Setze die Zahl für x ein.</li><li>Rechne jede Seite für sich aus.</li><li>Sind beide Seiten gleich? Dann ist es die Lösung.</li></ol>
+    <div class="lex"><b>Beispiel: 3x + 2 = 14</b><br>Ist x = 4 die Lösung?${UNT('3 · 4 + 2','12 + 2','14')}Ja, 14 = 14 ✓</div>
+    <div class="lex"><b>Beispiel: 4x + 1 = 2x + 7</b><br>Ist x = 2 die Lösung?<br>Links:${UNT('4 · 2 + 1','8 + 1','9')}Rechts:${UNT('2 · 2 + 7','4 + 7','11')}Nein, 9 ist nicht 11 ✗</div>
+    <p class="mut"><b>Tipp:</b> Mach die Probe bei jeder Gleichung. So weisst du sicher, dass du richtig gerechnet hast.</p>`,
+  gl2:`<h2>Der Strich: Das mache ich auf beiden Seiten</h2>
+    <p>Rechts von der Gleichung machst du einen Strich. Dahinter schreibst du, was du auf <b>beiden</b> Seiten machst. Die neue Gleichung kommt auf die nächste Zeile.</p>
+    <div class="lex"><b>Beispiel</b>${UNG('4x + 7 = 27 | − 7','4x = 20 | : 4','x = 5')}</div>
+    <h3>Immer das Umgekehrte</h3>
+    <div class="lex">steht <b>+ 7</b>, dann rechne − 7<br>steht <b>− 7</b>, dann rechne + 7<br>steht <b>4x</b> (4 · x), dann rechne : 4</div>
+    <h3>T wie Termumformung</h3><p>Manchmal schreibst du nur eine Seite kürzer oder anders. Dann schreibst du <b>T</b>.</p>
+    <div class="lex">${UNG('3x + 2x = 30 | T','5x = 30')}</div>`,
   gl3:`<h2>Gleichungen lösen</h2>
-    <p>Ziel: x steht am Schluss allein auf einer Seite.</p>
-    <h3>So gehst du vor</h3><ol><li>Mach Plus und Minus weg (Umkehroperation).</li><li>Mach Mal und Geteilt weg.</li><li>Mach die Probe: Lösung in die Gleichung einsetzen.</li></ol>
-    <div class="lex"><b>Beispiel</b><br>3x + 5 = 26 &nbsp;&nbsp;| − 5<br>3x = 21 &nbsp;&nbsp;| : 3<br>x = <b>7</b><br>Probe: 3 · 7 + 5 = 26 ✓</div>
-    <p class="mut"><b>Tipp:</b> Bei 3x = 21 hilft das 1×1: 3 mal wie viel gibt 21?</p>`,
-  gl4:`<h2>Gleichungen mit Klammern</h2>
-    <p>Für Klammern gibt es zwei Wege. Beide führen zur gleichen Lösung.</p>
-    <div class="lex"><b>Weg 1: zuerst teilen</b><br>4(x + 3) = 28 &nbsp;&nbsp;| : 4<br>x + 3 = 7 &nbsp;&nbsp;| − 3<br>x = <b>4</b></div>
-    <div class="lex"><b>Weg 2: zuerst ausmultiplizieren</b><br>4(x + 3) = 28<br>4x + 12 = 28 &nbsp;&nbsp;| − 12<br>4x = 16 &nbsp;&nbsp;| : 4<br>x = <b>4</b></div>
-    <p class="mut"><b>Tipp:</b> Geht die Zahl rechts glatt durch die Zahl vor der Klammer, ist Weg 1 kürzer.</p>`,
+    <p>Ziel: x steht am Schluss <b>allein</b> auf einer Seite.</p>
+    <h3>So gehst du vor</h3><ol><li>Wenn nötig: zusammenfassen (T).</li><li>Plus oder Minus wegmachen.</li><li>Mal wegmachen, also teilen.</li><li>Probe.</li></ol>
+    <div class="lex"><b>Beispiel</b>${UNG('3x + 5 = 26 | − 5','3x = 21 | : 3','x = 7')}Probe: 3 · 7 + 5 = 26 ✓</div>
+    <div class="lex"><b>Mit Zusammenfassen</b>${UNG('2x + 4x − 3 = 27 | T','6x − 3 = 27 | + 3','6x = 30 | : 6','x = 5')}</div>
+    <p class="mut"><b>Gut zu wissen:</b> x darf auch rechts stehen. 7 = x ist gleich wie x = 7.<br><b>Tipp:</b> Schreib jeden Schritt auf ein Blatt, Gleichheitszeichen unter Gleichheitszeichen.</p>`,
   gl6:`<h2>x auf beiden Seiten</h2>
-    <p>Steht x links und rechts, bringst du zuerst alle x auf eine Seite. Nimm dazu auf beiden Seiten die <b>kleinere Anzahl x</b> weg.</p>
-    <h3>So gehst du vor</h3><ol><li>Nimm die x auf der Seite mit weniger x weg.</li><li>Löse weiter wie gewohnt: zuerst Plus/Minus, dann Mal/Geteilt.</li><li>Probe: auf beiden Seiten einsetzen.</li></ol>
-    <div class="lex"><b>Beispiel</b><br>5x + 3 = 2x + 18 &nbsp;&nbsp;| − 2x<br>3x + 3 = 18 &nbsp;&nbsp;| − 3<br>3x = 15 &nbsp;&nbsp;| : 3<br>x = <b>5</b><br>Probe: 5 · 5 + 3 = 28 und 2 · 5 + 18 = 28 ✓</div>`,
-  gl7:`<h2>Textgleichungen</h2>
-    <p>Mit einer Gleichung kannst du eine unbekannte Zahl aus einem Text finden.</p>
-    <h3>So gehst du vor</h3><ol><li>Lege fest, was x ist.</li><li>Schreibe die Gleichung auf.</li><li>Löse die Gleichung.</li><li>Prüfe die Lösung am Text.</li></ol>
-    <div class="lex"><b>Beispiel</b><br>Lea kauft 4 gleiche Hefte und einen Stift für 3 Fr. Sie bezahlt 23 Fr.<br>x = Preis eines Hefts in Fr.<br>4x + 3 = 23 &nbsp;&nbsp;| − 3<br>4x = 20 &nbsp;&nbsp;| : 4<br>x = 5. Ein Heft kostet <b>5 Fr.</b><br>Probe: 4 · 5 Fr. + 3 Fr. = 23 Fr. ✓</div>
-    <h3>Welche Gleichung passt?</h3><p>Übersetze den Text Stück für Stück. Was mehrmals vorkommt, gehört zu x. Was nur einmal vorkommt, steht ohne x.</p>
-    <p class="mut"><b>Tipp:</b> «doppelt so viel» heisst 2x, «3 mehr» heisst x + 3.</p>`,
+    <p>Steht links und rechts ein x, bringst du zuerst alle x auf eine Seite. Nimm auf beiden Seiten die <b>kleinere Anzahl x</b> weg, wie bei den Bechern.</p>
+    <h3>So gehst du vor</h3><ol><li>Kleinere Anzahl x weg.</li><li>Plus oder Minus weg.</li><li>Teilen.</li><li>Probe auf beiden Seiten.</li></ol>
+    <div class="lex"><b>Beispiel</b>${UNG('5x + 3 = 2x + 18 | − 2x','3x + 3 = 18 | − 3','3x = 15 | : 3','x = 5')}Probe: links 5 · 5 + 3 = 28, rechts 2 · 5 + 18 = 28 ✓</div>
+    <div class="lex"><b>Weniger x auf der linken Seite</b>${UNG('2x + 12 = 6x | − 2x','12 = 4x | : 4','3 = x')}</div>`,
+  gl4:`<h2>Gleichungen mit Klammern</h2>
+    <p>Mach zuerst die Klammer weg: <b>ausmultiplizieren</b>, zu jedem Teil ein Böglein. Danach geht es weiter wie immer.</p>
+    <div class="lex"><b>Beispiel</b>${UNG(BOG(4,'x','+',3)+' = 28 | T','4x + 12 = 28 | − 12','4x = 16 | : 4','x = 4')}Probe: 4 · (4 + 3) = 4 · 7 = 28 ✓</div>
+    <div class="lex"><b>Mit x auf beiden Seiten</b>${UNG(BOG(2,'x','+',6)+' = 5x | T','2x + 12 = 5x | − 2x','12 = 3x | : 3','4 = x')}</div>
+    <p class="mut"><b>Achtung:</b> Die Zahl vor der Klammer multipliziert <b>jeden</b> Teil. 4(x + 3) ist nicht 4x + 3.</p>`,
+  gla:`<h2>Vom Text zur Gleichung</h2>
+    <p>Hier löst du noch nichts. Du übersetzt nur den Text in eine Gleichung.</p>
+    <h3>So gehst du vor</h3><ol><li>Was ist gesucht? Das ist x. Schreib genau auf, welche <b>Zahl</b> gemeint ist.</li><li>Schreib mit x auf, was im Text passiert.</li><li>Setz es gleich wie das Total.</li></ol>
+    <div class="lex"><b>Beispiel:</b> 4 gleiche Hefte und ein Stift für 3 Fr. kosten zusammen 23 Fr.<br>x = Preis eines Hefts in Fr.<br>4 Hefte: 4x<br>dazu der Stift: 4x + 3<br><b>4x + 3 = 23</b></div>
+    <div class="lex"><b>Mit Klammer:</b> 4 Kinder kaufen <b>je</b> ein Heft und einen Stift für 3 Fr. Zusammen bezahlen sie 32 Fr.<br>ein Kind: x + 3<br><b>4(x + 3) = 32</b></div>
+    <p class="mut"><b>Achtung:</b> «x = Heft» ist zu ungenau. Anzahl oder Preis? Beim Wort «je» braucht es oft eine Klammer.</p>`,
+  gl7:`<h2>Textaufgaben lösen</h2>
+    <h3>In vier Schritten</h3><ol><li><b>x aufschreiben:</b> Was ist gesucht?</li><li><b>Gleichung</b> aufstellen.</li><li><b>Lösen</b>, Schritt für Schritt.</li><li><b>Prüfen</b> am Text und einen Schlusssatz schreiben.</li></ol>
+    <div class="lex"><b>Beispiel:</b> 5 Personen mieten je ein Kajak. Dazu kommen einmal 20 Fr. für den Transport. Zusammen kostet es 95 Fr.<br>x = Miete für ein Kajak in Fr.${UNG('5x + 20 = 95 | − 20','5x = 75 | : 5','x = 15')}Probe: 5 · 15 Fr. = 75 Fr., mit dem Transport 95 Fr. ✓<br>Ein Kajak kostet <b>15 Fr.</b></div>
+    <p class="mut"><b>Tipp:</b> Mach dir Notizen auf einem Blatt. Im Kopf gehen schnell Zahlen verloren.</p>`,
+  gl5:`<h2>ZA: Negative Lösungen</h2>
+    <p>Der Weg ist genau gleich. Nur gibt es beim Rechnen negative Zahlen.</p>
+    <div class="lex"><b>Beispiel</b>${UNG('3x + 14 = 2 | − 14','3x = −12 | : 3','x = −4')}Probe: 3 · (−4) + 14 = −12 + 14 = 2 ✓</div>
+    <h3>Zwei Dinge sind wichtig</h3><ol><li>2 − 14 geht über die Null: −12.</li><li>Minus geteilt durch Plus gibt Minus: −12 : 3 = −4.</li></ol>`,
+  glm:`<h2>ZA: Minus vor der Klammer</h2>
+    <p>Steht ein Minus vor der Klammer, wird <b>jeder Teil</b> weggenommen. Darum wechselt jedes Zeichen in der Klammer. Hier gibt es keine Böglein.</p>
+    <div class="lex"><b>Beispiel</b>${UNG('7x − (2x + 3) = 22 | T','7x − 2x − 3 = 22 | T','5x − 3 = 22 | + 3','5x = 25 | : 5','x = 5')}</div>
+    <div class="lex"><b>Mit zwei Minus</b>${UNG('6x − (2x − 5) = 17 | T','6x − 2x + 5 = 17 | T','4x + 5 = 17 | − 5','4x = 12 | : 4','x = 3')}</div>
+    <p class="mut"><b>Tipp:</b> Mach die Probe mit der ersten Gleichung, nicht mit der zweiten. So findest du Fehler bei der Klammer.</p>`,
+  glz:`<h2>ZA: Mehrere Grössen mit x beschreiben</h2>
+    <p>Manchmal sind mehrere Zahlen gesucht. Du brauchst trotzdem nur <b>ein</b> x. Alles andere beschreibst du mit diesem x.</p>
+    <h3>So gehst du vor</h3><ol><li>x ist die Grösse, mit der die anderen verglichen werden. Sie steht oft nach «als» oder «wie».</li><li>Schreib die anderen Grössen mit x auf.</li><li>Stell die Gleichung auf und löse sie.</li></ol>
+    <div class="lex"><b>Beispiel:</b> Lia, Max und Eva sind zusammen 40 Jahre alt. Max ist doppelt so alt wie Lia, Eva ist 4 Jahre älter als Lia.<br>Lia: x<br>Max: 2x<br>Eva: x + 4${UNG('x + 2x + x + 4 = 40 | T','4x + 4 = 40 | − 4','4x = 36 | : 4','x = 9')}Lia ist 9, Max 18 und Eva 13 Jahre alt. Zusammen 40 ✓</div>
+    <p class="mut"><b>Tipp:</b> Bei einem Rechteck machst du zuerst eine Skizze und schreibst alle vier Seiten mit x an.</p>`,
   r1:`<h2>Rechteck: Fläche und Umfang</h2>
     <p>Die <b>Fläche A</b> sagt, wie viel Platz die Figur bedeckt (in cm², m²). Der <b>Umfang u</b> ist der Weg einmal rundherum (in cm, m).</p>
     <h3>Fläche: Grundlinie mal Höhe</h3>
@@ -2849,6 +2929,7 @@ let LEARN={};
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
 const T8A=['tm-s','tm-1','tm-5','tm-2','tm-3','tm-6','tm-7','tm-8','tm-4','tm-k']; /* 8a: gleich wie Z6A */
+const T8B=['gl-b','gl-1','gl-2','gl-3','gl-6','gl-4','gl-a','gl-7']; /* 8b: gleich wie Z6A */
 const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
 const FLT=['gr-1','gr-s','f-2','gr-3']; /* Aren und Hektaren, Grundteil */
 const PZT=['pz-s','pz-3','pz-4','pz-1','pz-2']; /* Prozente, Grundteil */
@@ -3063,17 +3144,22 @@ const AREAS=[
     {id:'tm-m',t:'ZA: Klammern mit zwei Minus',  nb:true,za:true,len:6,lk:LK.tm,g:gKlZ},
     {id:'tm-ex',t:'Abschlussprüfung 8a, 10 Aufgaben',len:10,ex:true,of:T8A,g:()=>Math.random()<.2?pick([gTm7,gTm8])():exam('term',T8A)()}, /* Ausmultiplizieren und Ausklammern kommen öfter vor */
   ]},
-  {id:'glei',n:'Gleichungen',kap:'8b',after:true,extra:true,with:'term',neg:true,len:6,levels:[
-    {id:'gl-1',t:'Ist das eine Lösung?',         lk:LK.gl1,g:gGl1},
-    {id:'gl-2',t:'Was wurde gemacht?',           lk:LK.gl2,g:gGl2},
-    {id:'gl-3',t:'Gleichungen: 3x + 5 = 26',     lk:LK.gl3,g:gGl3},
-    {id:'gl-4',t:'Mit Klammern',                 lk:LK.gl4,g:gGl4},
-    {id:'gl-5',t:'Mit negativen Zahlen',         g:gGl5},
-    {id:'gl-6',t:'x auf beiden Seiten',          lk:LK.gl6,g:gGl6},
-    {id:'gl-7',t:'Textgleichungen',              nb:true,lk:LK.gl7,g:gGl7},
-    {id:'gl-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('glei')},
+  {id:'glei',n:'Gleichungen',kap:'8b',lp:true,after:true,fol:true,mit:'term',neg:true,len:6, /* Folgeauftrag in der Bank, öffnet mit dem Code von 8a (mit). Reihenfolge wie im Lernplan 8b (29.12.2026); bis dahin freiwilliges Modul in der Zentrale */
+   ft:'Bei den letzten Tresoren der Bank ist der Code als Gleichung versteckt. Finde heraus, für welche Zahl x steht, und mach immer die Probe.',levels:[
+    {id:'gl-b',t:'Zwei Teller im Gleichgewicht', lk:LK.glb,g:gTel},
+    {id:'gl-1',t:'Ist das die Lösung?',          lk:LK.gl1,g:gGl1},
+    {id:'gl-2',t:'Der Strich: Was wurde gemacht?',len:8,lk:LK.gl2,g:gGl2},
+    {id:'gl-3',t:'Gleichungen lösen: 3x + 5 = 26',len:10,lk:LK.gl3,g:gGl3},
+    {id:'gl-6',t:'x auf beiden Seiten',          len:8,lk:LK.gl6,g:gGl6},
+    {id:'gl-4',t:'Mit Klammern: 4(x + 3) = 28',  len:8,lk:LK.gl4,g:gGl4},
+    {id:'gl-a',t:'Vom Text zur Gleichung',       nb:true,len:8,lk:LK.gla,g:gTxA},
+    {id:'gl-7',t:'Textaufgaben lösen',           nb:true,lk:LK.gl7,g:gGl7},
+    {id:'gl-5',t:'ZA: Negative Lösungen',        za:true,lk:LK.gl5,g:gGl5},
+    {id:'gl-m',t:'ZA: Minus vor der Klammer',    za:true,lk:LK.glm,g:gGlM},
+    {id:'gl-z',t:'ZA: Mehrere Grössen mit x',    nb:true,za:true,lk:LK.glz,g:gTxZ},
+    {id:'gl-ex',t:'Abschlussprüfung 8b, 10 Aufgaben',len:10,ex:true,of:T8B,g:()=>Math.random()<.2?gGl3():exam('glei',T8B)()}, /* Gleichungen lösen kommt öfter vor */
   ]},
-  {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
+  {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,nach:'term',fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
    ft:'Das Baubüro meldet sich nochmals: Jetzt geht es um ganze Räume. Prüfe, wie viel hineinpasst und wie gross die Flächen aussen herum sind.',levels:[
     {id:'o-1',t:'Volumen: Quader und Würfel',    len:5,lk:LK.o1,g:volQ},
     {id:'o-2',t:'Zusammengesetzte Körper',       lk:LK.o2,g:kompQ},
@@ -3091,9 +3177,9 @@ const ai=x=>typeof x==='string'?AREAS.findIndex(A=>A.id===x):x;
 /* Gebäude = Aufträge der Firma. Jedes Gebäude fasst Stockwerke zusammen (feste ids in AREAS).
    Die Stockwerke werden pro Gebäude ab dem Erdgeschoss gezählt. */
 const BUILDS=[
-  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','kong','teil','teilx','proz','flur','werk','glei'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
+  {id:'zent',n:'Zentrale',  c:'#d9a441',d:'1×1, Begriffe, Rechenregeln',areas:['grund','pvs','kong','teil','teilx','proz','flur','werk'], /* Weiterbildungsmodule (extra) liegen in der Zentrale */
    t:'In der Zentrale der Firma lernst du das Handwerk: das 1×1, die Begriffe und die Rechenregeln. Später warten hier freiwillige Weiterbildungsmodule auf dich.'},
-  {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Terme',areas:['vari','term'],
+  {id:'bank',n:'Bank',      c:'#6fa8dc',d:'Variablen, Terme, Gleichungen',areas:['vari','term','glei'],
    t:'Die Bank will wissen, ob ihre Schliessfächer sicher sind. Hier knackst du die Tresore mit Variablen und Termen.'},
   {id:'lager',n:'Lagerhaus',c:'#d08a52',d:'Grössen, Flächen, Volumen',areas:['groe','flvo'],
    t:'Im Lagerhaus wird gemessen, gewogen und umgerechnet. Wer die Einheiten im Griff hat, kommt an jeden Tresor.'},
@@ -3112,7 +3198,7 @@ const modsTxt=n=>n===1?'1 Modul':`${n} Module`;
 const bOpen=(P,b)=>bAreas(b).some(a=>areaOpen(P,a));
 const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&!AREAS[a].fol).every(a=>areaDone(P,a)); /* Folgeaufträge zählen nicht: Titel und Abzeichen bleiben */
 const bAll=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&(!AREAS[a].fol||areaOpen(P,a))).every(a=>areaDone(P,a)); /* ein Folgeauftrag zählt erst, wenn er offen ist */
-const folNew=(P,b)=>bAreas(b).map(a=>AREAS[a]).filter((A,i)=>A.fol&&areaOpen(P,bAreas(b)[i])&&!P.seenB.includes(A.id));
+const folNew=(P,b)=>bAreas(b).map(a=>AREAS[a]).filter((A,i)=>A.fol&&areaOpen(P,bAreas(b)[i])&&!P.seenB.includes(A.id)&&(!A.mit||areaDone(P,ai(A.mit)))); /* Gleichungen (mit) erst als Auftrag melden, wenn die Terme fertig sind */
 function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<rect x="38" y="10" width="44" height="72" rx="3" fill="${c}"/>${[0,1,2,3,4].map(r=>[0,1,2].map(k=>`<rect x="${44+k*12}" y="${17+r*12}" width="7" height="7" fill="${w}"/>`).join('')).join('')}<rect x="54" y="70" width="12" height="12" fill="${w}"/>`,
   `<path d="M22 34 60 12l38 22Z" fill="${c}"/><rect x="24" y="34" width="72" height="6" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${30+k*18}" y="42" width="7" height="30" fill="${c}"/>`).join('')}<rect x="20" y="72" width="80" height="5" fill="${c}"/><rect x="16" y="77" width="88" height="5" fill="${c}"/>`,
@@ -3184,7 +3270,7 @@ const BADGES=[
   {id:'b-a10',  s:'ab', n:'Term-Expertin oder -Experte',       d:'Alle Tresore bei den Termen geöffnet',c:P=>areaDone(P,'term')},
   {id:'b-h2f',  s:'B+', n:'Folgeauftrag Bank',d:'Den Folgeauftrag der Bank (Terme) abgeschlossen',c:P=>areaDone(P,'term')},
   {id:'b-a11',  s:'V',  n:'Körper-Expertin oder -Experte',     d:'Alle Tresore bei Volumen und Oberfläche geöffnet',c:P=>areaDone(P,'koer')},
-  {id:'b-z6',   s:'=',  n:'Zertifikat Gleichungen',d:'Weiterbildung «Gleichungen» abgeschlossen',c:P=>areaDone(P,'glei')},
+  {id:'b-z6',   s:'=',  n:'Gleichungs-Expertin oder -Experte',d:'Alle Tresore bei den Gleichungen geöffnet',c:P=>areaDone(P,'glei')},
   {id:'b-h5',   s:'A',  n:'Pläne geprüft',    d:'Den Auftrag Baubüro abgeschlossen',c:P=>bDone(P,4)},
   {id:'b-a7',   s:'□',  n:'Flächen-Expertin oder -Experte',     d:'Alle Tresore bei den Rechtecken geöffnet',c:P=>areaDone(P,'rech')},
   {id:'b-a8',   s:'◇',  n:'Viereck-Kennerin oder -Kenner',   d:'Alle Tresore bei den Vierecken geöffnet',c:P=>areaDone(P,'vier')},
@@ -3194,7 +3280,7 @@ const BADGES=[
   {id:'b-z5',   s:'ha', n:'Zertifikat Hektare',d:'Weiterbildung «Aren und Hektaren» abgeschlossen',c:P=>areaDone(P,'flur')},
   {id:'b-z1',   s:'◫',  n:'Zertifikat Symmetrie',d:'Weiterbildung «Symmetrie und Spiegeln» abgeschlossen',c:P=>areaDone(P,'kong')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Beide Prüfungen in der «Werkstatt» bestanden',c:P=>areaDone(P,'werk')},
-  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
+  {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk'].some(id=>areaDone(P,id))},
   {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
@@ -3218,6 +3304,7 @@ const SHOP={
      {id:'w-stetho',n:'Stethoskop',p:180,r:3,s:'<path d="M5 3v6a5 5 0 0 0 10 0V3" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M10 14v2a4.5 4.5 0 0 0 9 0v-3" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="19" cy="10.5" r="2.8"/>'},
      {id:'w-drohne',n:'Drohne',p:320,r:4,s:'<rect x="8" y="10" width="8" height="5.5" rx="2"/><path d="M8 12.5H4.5V8M16 12.5h3.5V8" stroke="currentColor" stroke-width="2" fill="none"/><path d="M1.5 7.5h6M16.5 7.5h6" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>'},
      {id:'w-meter',n:'Massband',p:160,a:'groe',s:'<rect x="2" y="6" width="12" height="12" rx="3"/><circle cx="8" cy="12" r="2.4" fill="#000" fill-opacity=".45"/><path d="M14 14h8v4h-8Z"/>'},
+     {id:'w-waage',n:'Waage',p:200,a:'glei',s:'<path d="M11 3h2v16h-2ZM6 19h12v2.5H6ZM3 5.5h18v2H3Z"/><path d="M1.5 14 5 7l3.5 7ZM15.5 14 19 7l3.5 7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 14h8a4 3 0 0 1-8 0ZM15 14h8a4 3 0 0 1-8 0Z"/>'},
      {id:'w-wuerfel',n:'Würfel',p:200,a:'koer',s:'<path d="M12 2l9 5-9 5-9-5Z"/><path d="M2.5 8.8l8.5 4.8V23l-8.5-4.9Z" opacity=".75"/><path d="M21.5 8.8L13 13.6V23l8.5-4.9Z" opacity=".5"/>'},
      {id:'w-kamera',n:'Kamera',p:220,a:'koord',s:'<rect x="2" y="8" width="13" height="9" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5Z"/><circle cx="6" cy="12.5" r="1.8" fill="#000" fill-opacity=".45"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
@@ -3653,6 +3740,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=
   const nmod=AREAS.filter((A,a)=>A.extra&&!a0[a]&&areaOpen(P,a)&&A.levels.length);
   if(nmod.length){info.rows.push([nmod.length>1?'Neue Weiterbildung':'Neues Weiterbildungsmodul',nmod.length>1?nmod.length+' Module':nmod[0].n]);info.btns.push(['Zur Weiterbildung','bld',0,'alt']);info.cheer=true}
   AREAS.forEach((A,a)=>{if(A.extra)return;
+    if(!a0[a]&&areaOpen(P,a)&&A.fol&&A.mit)return; /* gleicher Auftrag wie «mit», nicht doppelt melden */
     if(!a0[a]&&areaOpen(P,a)&&A.fol){const b=bOf(a);info.rows.push(['Folgeauftrag',BUILDS[b].n]);info.btns.unshift([`Folgeauftrag: ${BUILDS[b].n}`,'bld',b]);info.cheer=true;return}
     if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
   BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)&&bAreas(b).some(a=>AREAS[a].levels.length)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
@@ -3814,14 +3902,17 @@ const GOALS=[
     ['s','Ich kann Klammern nach Plus und Minus auflösen, z.B. 5x − (2x + 3).',['tm-k']],
     ['s','ZA: Ich kann mit einer Variablen vor der Klammer ausmultiplizieren und ausklammern, z.B. a² + 4a = a(a + 4).',['tm-z']],
     ['s','ZA: Ich kann Klammern mit zwei Minus auflösen, z.B. 4a − (3 − 2a).',['tm-m']]]},
-  {k:'8b',n:'Gleichungen',z:[
-    ['t','Ich kann Sachsituationen mit Hilfe von Variablen und Termen als Gleichungen darstellen.',['gl-7'],'Die passende Gleichung auswählen ja, selbst aufschreiben nein.'],
-    ['u','Ich sehe bei einfachen Gleichungsauflösungen den Zusammenhang der Schritte mit der Sachsituation.',[],'Gespräch im Unterricht.'],
-    ['s','Ich kann die Lösung einer Gleichung durch Einsetzen in die Ausgangsgleichung überprüfen.',['gl-1']],
-    ['s','Ich kann zeigen, was bei einer Äquivalenzumformung gemacht wird.',['gl-2']],
-    ['s','Ich kenne ein zweckmässiges Verfahren zum Lösen von Gleichungen.',['gl-3']],
-    ['s','Ich kann lineare Gleichungen lösen (mit Klammern, mit negativen Zahlen, mit Variablen auf beiden Seiten).',['gl-3','gl-4','gl-5','gl-6']],
-    ['s','Ich kann Textgleichungen lösen.',['gl-7']]]},
+  {k:'8b',n:'Gleichungen',z:[ /* neu am 29.12.2026, Wortlaut wie im Lernplan 8b */
+    ['t','Ich kann mit zwei Tellern erklären, was eine Gleichung ist und warum ich auf beiden Seiten das Gleiche mache.',['gl-b'],'Selbst erklären nicht.'],
+    ['s','Ich kann durch Einsetzen prüfen, ob eine Zahl die Lösung ist (Probe).',['gl-1']],
+    ['t','Ich kann mit einem Strich aufschreiben, was ich auf beiden Seiten mache.',['gl-2'],'Der Schritt wird ausgewählt, nicht selbst aufgeschrieben.'],
+    ['s','Ich kann Gleichungen wie 4x + 12 = 56 Schritt für Schritt lösen (wichtigstes Ziel).',['gl-3']],
+    ['s','Ich kann Gleichungen lösen, bei denen auf beiden Seiten ein x steht.',['gl-6']],
+    ['s','Ich kann Gleichungen mit Klammern lösen.',['gl-4']],
+    ['t','Ich kann zu einer Situation aufschreiben, wofür x steht, und die passende Gleichung aufstellen.',['gl-a'],'Beides wird ausgewählt, nicht selbst aufgeschrieben.'],
+    ['t','Ich kann Textaufgaben mit einer Gleichung lösen, die Lösung am Text prüfen und einen Schlusssatz schreiben.',['gl-7'],'Probe und Schlusssatz nicht.'],
+    ['s','ZA: Ich kann Gleichungen lösen, bei denen ein Minus vor der Klammer steht oder die Lösung negativ ist.',['gl-5','gl-m']],
+    ['s','ZA: Ich kann schwierige Textaufgaben lösen und dabei mehrere Grössen mit x beschreiben.',['gl-z']]]},
   {k:'9a',n:'Körper untersuchen und skizzieren',z:[
     ['u','Ich kann Würfel und Würfelkörper auf Punktpapier (isometrisch) und auf Häuschenpapier korrekt skizzieren.',[],'Skizzieren.'],
     ['u','Ich kann Würfelkörper mit Hilfe von ebenen Bauplänen oder schrittweisen Bauanleitungen herstellen.',[],'Bauen.'],
@@ -3864,7 +3955,7 @@ const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']]
 const GNOT={'3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
-  '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'die Gleichung selbst aufschreiben'};
+  '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
 const gLevel=(P,z)=>{const ids=gCount(z);if(!ids.some(id=>P.stars[id]!=null))return -1;return Math.max(0,Math.min(...ids.map(id=>P.stars[id]||0))-1)};
