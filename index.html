@@ -1225,7 +1225,7 @@ function gBT(){const[z,n]=pick([[1,2],[1,3],[1,4],[3,4],[2,3],[1,5],[2,5],[3,5]]
   return S(`Wie viel sind ${z}/${n} von ${g} ${pick(PEH)}?`,e*z,fk(n,e),`Durch ${n} teilen gibt ${n===2?'die Hälfte':n===3?'ein Drittel':n===4?'ein Viertel':'ein Fünftel'}${z>1?`, dann mal ${z}`:''}.${z>1?UNT(`${g} : ${n} · ${z}`,`${e} · ${z}`,e*z):UNT(`${g} : ${n}`,e)}`)}
 
 /* ---------- Flächen und Volumen (Lernziele 3c) ---------- */
-const gFl=()=>conv(UN.fl,1e6), gFla=()=>conv(UN.fla,1e4), gFla1=()=>conv(UN.fla.slice(0,3),1e4), gVol=()=>conv(UN.vol,1e9); /* bis mm³ ↔ m³ und m³ ↔ km³ (Code 9) */
+const gFl=()=>conv(UN.fl,1e6), gFla=()=>conv(UN.fla,1e4), gVol=()=>conv(UN.vol,1e9); /* bis mm³ ↔ m³ und m³ ↔ km³ (Code 9) */
 function gVL(){const t=R(0,7);
   if(t===5){const x=R(2,40);return Q(`${x} dm³ = □ dl`,x*10,[],`1 dm³ = 1 l = 10 dl. Also <b>${x*10} dl</b>`)}
   if(t===6){const x=R(2,9);return Math.random()<.5?Q(`${x} hl = □ dm³`,x*100,[],`1 hl = 100 l = 100 dm³. Also <b>${x*100} dm³</b>`):Q(`${x*100} dm³ = □ hl`,x,[],`100 dm³ = 100 l = 1 hl. Also <b>${x} hl</b>`)}
@@ -1249,10 +1249,26 @@ function gQuader(){const u=pick(['cm','m','dm']);
   if(Math.random()<.3){const s=R(2,6);return S(`Ein Würfel hat die Kante ${s} ${u}. Wie gross ist das Volumen in ${u}³?`,s**3,fk(s,s),UNA('Volumen',`${s} · ${s} · ${s}`,`${s*s} · ${s}`,`${s**3} ${u}³`),boxSvg(s,s,s,`${s} ${u}`,`${s} ${u}`,`${s} ${u}`))}
   const a=R(2,10),b=R(2,6),c=R(2,5);
   return S(`Wie gross ist das Volumen des Quaders in ${u}³?`,a*b*c,fk(a,b),UNA('Volumen','Länge · Breite · Höhe',`${a} · ${b} · ${c}`,`${a*b} · ${c}`,`${a*b*c} ${u}³`),boxSvg(a,b,c,`${a} ${u}`,`${b} ${u}`,`${c} ${u}`))}
+/* Aren und Hektaren (Modul flur, neu geordnet am 29.12.2026, für Lernende, die das Niveau wechseln): Grundteil gr-1, gr-s, f-2, gr-3; ZA gr-2 */
+const FLQ=[['1 a','10 m'],['1 ha','100 m'],['1 km²','1000 m']];
+const FLB=[['ein Fussballfeld',70,'a'],['ein Schulzimmer',70,'m²'],['ein Parkplatz für ein Auto',12,'m²'],['eine Turnhalle',4,'a'],['ein Schwimmbecken, 50 m lang und 25 m breit,',12,'a'],['ein mittlerer Bauernhof in der Schweiz',20,'ha'],['ein grosser Golfplatz',60,'ha'],['der Kanton Appenzell Ausserrhoden',240,'km²'],['der Bodensee',540,'km²'],['der Zürichsee',90,'km²']];
+function gGross(){const r=Math.random(),n=R(0,2),[f,s]=FLQ[n];
+  if(r<.2)return C(`Ein Quadrat hat die Fläche ${f}. Wie lang ist eine Seite?`,s,['1 m','10 m','100 m','1000 m'],`${f} ist ein Quadrat mit der Seite <b>${s}</b>.${n===2?' 1000 m sind 1 km.':''}`,true,rectSvg(1,1,'? m',''));
+  if(r<.4)return C(`Ein Quadrat ist ${s} lang und ${s} breit. Wie gross ist seine Fläche?`,f,['1 m²','1 a','1 ha','1 km²'],`${s} · ${s}: Das ist <b>${f}</b>.`,true,rectSvg(1,1,s,s));
+  if(r<.6){const[k,g]=[['1 m²','1 a'],['1 a','1 ha'],['1 ha','1 km²']][n];return S(`Wie viele Quadrate von ${k} haben in ${g} Platz?`,100,[],`10 Reihen mit je 10 Quadraten: 10 · 10 = <b>100</b>. Also ${g} = 100 ${k.slice(2)}`)}
+  const[w,z,u]=pick(FLB),v={'m²':'1 m² ist ein Quadrat mit der Seite 1 m.','a':'1 a ist ein Quadrat mit der Seite 10 m, etwa ein Viertel einer Turnhalle.','ha':'1 ha ist ein Quadrat mit der Seite 100 m, etwas mehr als ein Fussballfeld.','km²':'1 km² ist ein Quadrat mit der Seite 1 km.'}[u];
+  return C(`Wie gross ist ${w} ungefähr?`,`${z} ${u}`,['m²','a','ha','km²'].map(e=>`${z} ${e}`),`${v} Also passt <b>${z} ${u}</b>`,true)}
+/* Umrechnen von x in der grösseren Einheit g zu y in der kleineren k, in beide Richtungen */
+function flUm(x,g,k,n){const y=+(x*10**n).toFixed(6),down=Math.random()<.5,[v,u1,a,u2]=down?[x,g,y,k]:[y,k,x,g];
+  return D(`${nf(v)} ${u1} = □ ${u2}`,a,[],`${codeWhy(u1,u2,n,!down)} ${shiftWhy(v,n,!down)} Also ${nf(v)} ${u1} = <b>${nf(a)} ${u2}</b>`)}
+/* eine Stufe, nur ganze Zahlen */
+const gStufe=()=>flUm(pick([R(2,9),R(2,9),R(11,40),R(2,9)*10]),...pick([['a','m²'],['ha','a'],['km²','ha']]),2);
+/* m², a und ha: meistens zwei Stufen, höchstens eine Stelle nach dem Komma */
+const gFla1=()=>{const x=pick([R(2,9),R(11,30),R(1,9)+.5,R(1,9)+.5,R(11,49)/10]);return Math.random()<.7?flUm(x,'ha','m²',4):flUm(x,...pick([['a','m²'],['ha','a']]),2)};
 /* Grundstück: Seiten in Zehnern (→ Aren) oder Hundertern (→ Hektaren), Kern im 1×1 */
 function gPlot(){const ha=Math.random()<.4,z=ha?100:10,[a,b]=[R(2,9),R(2,9)].sort((x,y)=>y-x),A=a*z,B=b*z,m2=A*B,r=a*b,u=ha?'ha':'a';
   return S(`Ein Grundstück ist ${A} m lang und ${B} m breit. Wie gross ist es in ${u}?`,r,fk(a,b),
-    `Fläche = ${A} m · ${B} m = ${fmt(m2)} m². ${ha?'1 ha = 10 000 m², Code ← 4':'1 a = 100 m², Code ← 2'}: <b>${r} ${u}</b>`,rectSvg(a,b,`${A} m`,`${B} m`))}
+    `${UNA('Fläche',`${A} m · ${B} m`,`${fmt(m2)} m²`,`${r} ${u}`)}${ha?'1 ha = 10 000 m², Code ← 4':'1 a = 100 m², Code ← 2'}`,rectSvg(a,b,`${A} m`,`${B} m`))}
 /* ---------- Werkstatt: Körper und Ansichten (Lernziele 4, freiwillig) ---------- */
 const WG='#d9a441',WR='#e5534b',WPAIR=['#d9a441','#5aa9e6','#7bd389'];
 /* Würfelnetz prüfen: Würfel über die Quadrate rollen. Ein Netz ist gut, wenn jedes Quadrat eine andere Würfelfläche trifft. */
@@ -2106,6 +2122,9 @@ function unitSvg(k,von,bis){const L=UEH[k],w=n=>n===3?66:38,x=n=>3+n*38+(n>3?28:
   return `<svg viewBox="0 0 338 ${von?134:108}" role="img" aria-label="${von?`Von ${von} bis ${bis}: ${sum.length>1?sum.join(' + ')+' = ':''}${st(tot)}`:'Vorsilben m, c, d, Grundmasseinheit, da, h, k, M. Einheiten: '+L.filter(Boolean).join(', ')}">${UVS.map((v,n)=>`<rect x="${x(n)}" y="3" width="${w(n)}" height="28" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="${x(n)}" y="31" width="${w(n)}" height="32" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.5:L[n]?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${n===3?T(cx(n),15,'Grundmass-',10.5)+T(cx(n),26,'einheit',10.5):T(cx(n),22,v,14)}${L[n]?T(cx(n),53,L[n],16,'font-weight="700"'):''}`).join('')}${UST.map((z,n)=>{const on=!von||n>=i&&n<j,a=cx(n)+3,b=cx(n+1)-3;return `<g opacity="${on?1:.3}"><path d="M${a} 67Q${(a+b)/2} 87 ${b} 67" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><text x="${(a+b)/2}" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="${WR}">${z}</text></g>`}).join('')}${von?T(169,126,(sum.length>1?sum.join(' + ')+' = ':'')+st(tot),16,'font-weight="700"'):''}</svg>`}
 /* Zeit-Reihe: s, min, h, d mit den Zahlen dazwischen (60, 60, 24). Bei der Zeit gilt der Komma-Code nicht. */
 const zeitSvg=()=>{const x=n=>6+n*84,c='#d9a441';return `<svg viewBox="0 0 332 104" role="img" aria-label="s, min, h, d. Dazwischen 60, 60 und 24.">${['s','min','h','d'].map((u,n)=>`<rect x="${x(n)}" y="3" width="68" height="36" rx="4" fill="${c}" fill-opacity=".18" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/><text x="${x(n)+34}" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${u}</text>`).join('')}${[60,60,24].map((z,n)=>`<path d="M${x(n)+38} 44Q${x(n)+76} 72 ${x(n)+114} 44" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><text x="${x(n)+76}" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="${WR}">${z}</text>`).join('')}</svg>`};
+/* Flächenmasse: Quadrat mit 10 · 10 Häuschen, und die Treppe m², a, ha, km² (von/bis hebt den Weg hervor) */
+const hunSvg=(f,s,k)=>`<svg viewBox="0 0 130 172" role="img" aria-label="${f}: Quadrat mit der Seite ${s}, ein Häuschen ist ${k}"><rect x="10" y="4" width="110" height="110" fill="#d9a441" fill-opacity=".16"/><rect x="10" y="4" width="11" height="11" fill="#d9a441"/>${[...Array(11)].map((_,i)=>`<path d="M${10+i*11} 4v110M10 ${4+i*11}h110" stroke="currentColor" stroke-opacity="${i%10?.35:.9}" stroke-width="${i%10?.8:1.8}"/>`).join('')}<text x="65" y="133" text-anchor="middle" font-size="15" fill="currentColor">${s}</text><text x="65" y="153" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${f}</text><text x="65" y="169" text-anchor="middle" font-size="13" fill="currentColor">Häuschen = ${k}</text></svg>`;
+const stufSvg=(von,bis)=>{const U=['m²','a','ha','km²'],x=n=>6+n*84,c='#d9a441',[i,j]=von?[U.indexOf(von),U.indexOf(bis)].sort((a,b)=>a-b):[0,3];return `<svg viewBox="0 0 332 92" role="img" aria-label="m², a, ha, km². Dazwischen immer 2 Stellen.">${U.map((u,n)=>`<rect x="${x(n)}" y="3" width="68" height="36" rx="4" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.5:.18}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/><text x="${x(n)+34}" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${u}</text>`).join('')}${[0,1,2].filter(n=>n>=i&&n<j).map(n=>`<path d="M${x(n)+38} 44Q${x(n)+76} 72 ${x(n)+114} 44" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><text x="${x(n)+76}" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="${WR}">2</text>`).join('')}</svg>`};
 const LK={
   z1:`<h2>Rechnen an der Zahlengeraden</h2>
     <p>Die Zahlengerade geht links von der Null weiter. Dort stehen die <b>negativen Zahlen</b>, rechts die positiven.</p>
@@ -2429,18 +2448,37 @@ const LK={
     <h3>So gehst du vor</h3><ol><li>Teile durch die untere Zahl. So erhältst du einen Teil.</li><li>Rechne mal die obere Zahl.</li></ol>
     <div class="lex"><b>Beispiel: ¾ von 48</b><br>48 : 4 · 3<br>12 · 3 &nbsp; (12 ist ein Viertel)<br><b>36</b></div>
     <p class="mut"><b>Tipp:</b> Steht oben eine 1, bist du nach dem ersten Schritt fertig: ⅓ von 27 = 27 : 3 = 9.</p>`,
-  ar:`<h2>Aren und Hektaren</h2>
-    <p>Für Grundstücke, Felder und Wälder braucht man grössere Flächenmasse:</p>
-    <div class="lex"><b>1 a</b> (Are) = 10 m · 10 m = <b>100 m²</b><br><b>1 ha</b> (Hektare) = 100 m · 100 m = <b>10 000 m²</b><br><b>1 km²</b> = <b>100 ha</b></div>
-    <p>Die Treppe: m² → a → ha → km². Jede Stufe ist <b>mal 100</b>, also Code 2.</p>
-    <h3>So gehst du vor</h3><ol><li>Zähle die Stufen und bilde den Code: m² → ha sind 2 Stufen, also Code 4.</li><li>Einheit wird grösser → Zahl wird kleiner: Komma nach links <b>←</b>. Sonst nach rechts <b>→</b>.</li></ol>
-    <div class="lex"><b>Beispiel: 35 000 m² = □ ha</b><br>m² → ha: Code 4, Einheit wird grösser: <b>← 4</b><br>35 000 m² = <b>3.5 ha</b></div>
-    <p class="mut"><b>Tipp:</b> Ein Fussballfeld ist ungefähr 0.7 ha gross.</p>`,
+  fg:`<h2>Wie gross ist das?</h2>
+    <p>Für Grundstücke, Felder und Wälder braucht man grössere Flächenmasse: die <b>Are (a)</b>, die <b>Hektare (ha)</b> und den <b>Quadratkilometer (km²)</b>. Stell dir jedes Mass als Quadrat vor.</p>
+    <div class="lbod">${hunSvg('1 a','10 m','1 m²')}${hunSvg('1 ha','100 m','1 a')}${hunSvg('1 km²','1 km','1 ha')}</div>
+    <p>In jedem Quadrat haben 10 · 10 = <b>100</b> kleinere Quadrate Platz.</p>
+    <div class="lex"><b>1 a</b> = 10 m · 10 m = <b>100 m²</b><br><b>1 ha</b> = 100 m · 100 m = <b>10 000 m²</b><br><b>1 km²</b> = 1000 m · 1000 m = <b>1 000 000 m²</b></div>
+    <h3>Zum Vergleichen</h3><ol><li><b>1 a:</b> etwa ein Viertel einer Turnhalle.</li><li><b>1 ha:</b> etwas mehr als ein Fussballfeld.</li><li><b>1 km²:</b> Wer rundherum geht, läuft 4 km, etwa eine Stunde.</li></ol>
+    <p class="mut"><b>Tipp:</b> Zimmer gibt man in m² an, Felder und Wälder in a oder ha, Seen und Kantone in km².</p>`,
+  fs:`<h2>Eine Stufe umrechnen</h2>
+    <div class="lfig">${stufSvg()}</div>
+    <p>Von einer Einheit zur nächsten sind es immer <b>2 Stellen</b>, weil 100 kleine Quadrate in das nächstgrössere passen. Der Code hat also die Zahl 2.</p>
+    <h3>So gehst du vor</h3><ol><li>Wird die Einheit grösser oder kleiner?</li><li>Einheit wird grösser, Zahl wird kleiner: <b>← 2</b><br>Einheit wird kleiner, Zahl wird grösser: <b>2 →</b></li></ol>
+    <div class="lex"><b>Beispiel: 6 ha = □ a</b><br>Einheit wird kleiner: <b>2 →</b><br>6 ha = <b>600 a</b></div>
+    <div class="lex"><b>Beispiel: 1500 m² = □ a</b><br>Einheit wird grösser: <b>← 2</b><br>1500 m² = <b>15 a</b></div>`,
+  ar:`<h2>m², a und ha</h2>
+    <p>Von m² bis ha sind es <b>2 Stufen</b>. Jede Stufe hat 2 Stellen.</p>
+    <div class="lfig">${stufSvg('m²','ha')}</div>
+    <h3>So gehst du vor</h3><ol><li>Zähle die Stellen: m² → ha sind 2 + 2 = 4 Stellen, also hat der Code die Zahl 4.</li><li>Einheit wird grösser, Zahl wird kleiner: Komma nach links <b>←</b>. Sonst nach rechts <b>→</b>.</li></ol>
+    <div class="lex"><b>Beispiel: 35 000 m² = □ ha</b><br>m² → ha, Einheit wird grösser: <b>← 4</b><br>35 000 m² = <b>3.5 ha</b></div>
+    <div class="lex"><b>Beispiel: 1.2 ha = □ m²</b><br>ha → m², Einheit wird kleiner: <b>4 →</b><br>1.2 ha = <b>12 000 m²</b></div>
+    <p class="mut"><b>Tipp:</b> Schau zuerst genau, ob es eine oder zwei Stufen sind.</p>`,
   gr:`<h2>Grundstück: Fläche in a und ha</h2>
     <p>Ein rechteckiges Grundstück hat die Fläche <b>Länge · Breite</b>. Die Masse sind in m, die Fläche also zuerst in m².</p>
     <h3>So gehst du vor</h3><ol><li>Rechne Länge · Breite in m². Kernaufgabe aus dem 1×1, dann die Nullen anhängen.</li><li>Rechne in a (Code ← 2) oder ha (Code ← 4) um.</li></ol>
-    <div class="lex"><b>Beispiel: 300 m lang, 200 m breit</b><br>300 m · 200 m = 60 000 m² (Kernaufgabe 3 · 2 = 6)<br>m² → ha: <b>← 4</b>, also <b>6 ha</b></div>
-    <div class="lex"><b>Beispiel: 60 m lang, 40 m breit</b><br>60 m · 40 m = 2400 m²<br>m² → a: <b>← 2</b>, also <b>24 a</b></div>`,
+    <div class="lex"><b>Beispiel: 60 m lang, 40 m breit, in a</b><br>Fläche = 60 m · 40 m<br>Fläche = 2400 m² &nbsp; (6 · 4 = 24, zwei Nullen)<br>Fläche = <b>24 a</b> &nbsp; (← 2)</div>
+    <div class="lex"><b>Beispiel: 300 m lang, 200 m breit, in ha</b><br>Fläche = 300 m · 200 m<br>Fläche = 60 000 m² &nbsp; (3 · 2 = 6, vier Nullen)<br>Fläche = <b>6 ha</b> &nbsp; (← 4)</div>`,
+  fk:`<h2>ZA: Von m² bis km²</h2>
+    <div class="lfig">${stufSvg('a','km²')}</div>
+    <p>Jetzt kommt km² dazu, und die Zahlen haben mehr Stellen nach dem Komma. Der Weg bleibt gleich: Stellen zählen, Richtung bestimmen, Komma verschieben.</p>
+    <div class="lex"><b>Beispiel: 0.45 km² = □ ha</b><br>1 Stufe, Einheit wird kleiner: <b>2 →</b><br>0.45 km² = <b>45 ha</b></div>
+    <div class="lex"><b>Beispiel: 730 a = □ km²</b><br>2 Stufen, Einheit wird grösser: <b>← 4</b><br>Mit Nullen auffüllen: 00730.<br>730 a = <b>0.073 km²</b></div>
+    <p class="mut"><b>Tipp:</b> Schreib die Zahl auf ein Blatt und zeichne für jede Stelle einen Bogen. Fehlen Ziffern, füllst du mit Nullen auf.</p>`,
   kr:`<h2>Körper erkennen</h2>
     <div class="lbod">${['wuerfel','quader','prisma','hex','pyr4','pyr3'].map(t=>`<div>${bodySvg(BODY[t])}${capF(BODY[t].n)}</div>`).join('')}</div>
     <p><b>Prisma:</b> Unten und oben ist die gleiche Fläche, dazwischen sind Rechtecke.</p>
@@ -2812,6 +2850,7 @@ const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.inc
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
 const T8A=['tm-s','tm-1','tm-5','tm-2','tm-3','tm-6','tm-7','tm-8','tm-4','tm-k']; /* 8a: gleich wie Z6A */
 const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
+const FLT=['gr-1','gr-s','f-2','gr-3']; /* Aren und Hektaren, Grundteil */
 const PZT=['pz-s','pz-3','pz-4','pz-1','pz-2']; /* Prozente, Grundteil */
 const K1=['ks-1','ks-3','ks-a','ks-5','ks-6','ks-u']; /* Kapitel 1: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
@@ -2922,11 +2961,13 @@ const AREAS=[
     {id:'f-6', t:'Quader und Würfel',           g:gQuader},
     {id:'f-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flvo')},
   ]},
-  {id:'flur',n:'Grundstücke: Aren und Hektaren',kap:'3c',after:true,extra:true,with:'flvo',len:8,levels:[ /* freiwillig, auf Wunsch der Lehrperson aus «Flächen und Volumen» ausgelagert */
+  {id:'flur',n:'Aren und Hektaren',kap:'3c',after:true,extra:true,with:'flvo',pre:'HEKTAR',len:8,levels:[ /* öffnet mit 3c oder mit dem eigenen Code (für Lernende, die das Niveau wechseln) */
+    {id:'gr-1',t:'Wie gross ist das?',          lk:LK.fg,g:gGross},
+    {id:'gr-s',t:'Eine Stufe umrechnen',        lk:LK.fs,g:gStufe},
     {id:'f-2', t:'m², a und ha',                lk:LK.ar,g:gFla1},
-    {id:'gr-2',t:'Hektaren und km²',            g:gFla},
     {id:'gr-3',t:'Grundstück: Fläche in a und ha',lk:LK.gr,g:gPlot},
-    {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flur')},
+    {id:'gr-2',t:'ZA: Von m² bis km²',          za:true,lk:LK.fk,g:gFla},
+    {id:'gr-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:FLT,g:exam('flur',FLT)},
   ]},
   {id:'werk',n:'Werkstatt: Körper und Ansichten',kap:'4',lp:true,after:true,extra:true,with:'flvo',pre:'WERK',len:6,levels:[ /* Reihenfolge wie im Unterricht (4a: Tresore 1 bis 4, 4b: Tresore 5 bis 7, ZA: 8 und 9). of = so viele Tresore braucht es für die Prüfung; za = für die Prüfung nicht nötig */
     {id:'w-3',t:'Ecken, Kanten, Flächen',       nb:true,lk:LK.ekf,g:gEKF},
@@ -3150,7 +3191,7 @@ const BADGES=[
   {id:'b-a9',   s:'△',  n:'Dreieck-Kennerin oder -Kenner',   d:'Alle Tresore bei den Dreiecken geöffnet',c:P=>areaDone(P,'drei')},
   {id:'b-z2',   s:'ggT',n:'Zertifikat ggT/kgV',d:'Weiterbildung «ggT, kgV, Primfaktoren» abgeschlossen',c:P=>areaDone(P,'teilx')},
   {id:'b-z3',   s:'%',  n:'Zertifikat Prozent',d:'Weiterbildung «Prozente» abgeschlossen',c:P=>areaDone(P,'proz')},
-  {id:'b-z5',   s:'ha', n:'Zertifikat Grundstücke',d:'Weiterbildung «Grundstücke» abgeschlossen',c:P=>areaDone(P,'flur')},
+  {id:'b-z5',   s:'ha', n:'Zertifikat Hektare',d:'Weiterbildung «Aren und Hektaren» abgeschlossen',c:P=>areaDone(P,'flur')},
   {id:'b-z1',   s:'◫',  n:'Zertifikat Symmetrie',d:'Weiterbildung «Symmetrie und Spiegeln» abgeschlossen',c:P=>areaDone(P,'kong')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Beide Prüfungen in der «Werkstatt» bestanden',c:P=>areaDone(P,'werk')},
   {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk','glei'].some(id=>areaDone(P,id))},
@@ -3683,9 +3724,14 @@ const GOALS=[
     ['s','ZA: Ich kann berechnen, wie viele Prozent ein Teil vom Ganzen ist, z.B. 9 von 30.',['pz-p']]]},
   {k:'3c',n:'Flächen und Volumen',z:[
     ['u','Ich kann die Flächen und Volumen von Gegenständen abschätzen und eine geeignete Masseinheit wählen.',[],'Schätzen an echten Gegenständen.'],
-    ['s','Ich kann Volumen und Flächen umrechnen.',['f-c','f-1','f-3','f-2','gr-2']],
+    ['s','Ich kann Volumen und Flächen umrechnen.',['f-c','f-1','f-3']],
     ['s','Ich kann Volumen in Hohlmasse umrechnen und umgekehrt.',['f-4']],
-    ['s','Ich kann Volumen und Flächen aus den zugehörigen Seitenlängen berechnen.',['f-5','f-6','gr-3']]]},
+    ['s','Ich kann Volumen und Flächen aus den zugehörigen Seitenlängen berechnen.',['f-5','f-6']],
+    ['t','Ich kann erklären, wie gross 1 a, 1 ha und 1 km² sind, und eine passende Einheit wählen.',['gr-1'],'Vorstellung und Einheit ja, selbst erklären nein.'], /* 3c.5 bis 3c.9: Aren und Hektaren, neu am 29.12.2026 */
+    ['s','Ich kann Flächen in die nächste Einheit umrechnen, z.B. 7 ha = 700 a.',['gr-s']],
+    ['s','Ich kann zwischen m², a und ha umrechnen, z.B. 28 000 m² = 2.8 ha.',['f-2']],
+    ['s','Ich kann die Fläche eines rechteckigen Grundstücks in a oder ha berechnen.',['gr-3']],
+    ['s','ZA: Ich kann auch mit km² und mit schwierigeren Dezimalzahlen umrechnen.',['gr-2'],'Im Kopf lösbar, ohne Taschenrechner.']]},
   {k:'4a',n:'Körper und ihre Netze',z:[ /* Kapitel 4 am 21.12.2026 neu geplant. ZA = Zusatzanforderung */
     ['s','Ich kann bei einem Körper Ecken, Kanten und Flächen zeigen und zählen.',['w-3']],
     ['s','Ich kann Grund-, Deck- und Seitenflächen unterscheiden.',['w-3']],
@@ -3815,7 +3861,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'die Gleichung selbst aufschreiben'};
