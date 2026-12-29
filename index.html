@@ -1790,19 +1790,19 @@ function gTm5(){let s;do s=pick(SIT)();while(s.tw.some(w=>sameTerm(w,s.t))||uniq
   return C(`${s.c} x = ${dot(s.v)} Welcher Term beschreibt: ${s.m}?`,s.t,s.tw,`Richtig ist <b>${s.t}</b>.`)}
 /* Zwei Wege: n(x + m) oder nx + n·m */
 const TWO=[
-  (n,m)=>[`${n} Freunde gehen ins Kino. Jede Person zahlt x Fr. Eintritt und ${m} Fr. für Popcorn. Wie viel bezahlen alle zusammen?`,'was eine Person bezahlt','alle Eintritte'],
-  (n,m)=>[`${n} Wanderer bestellen im Bergrestaurant je eine Suppe für x Fr. und ein Mineral für ${m} Fr. Wie viel kostet alles?`,'was eine Person bezahlt','alle Suppen'],
+  (n,m)=>[`${n} Freunde gehen ins Kino. Jede Person zahlt x Fr. Eintritt und ${m} Fr. für Popcorn. Wie viel bezahlen alle zusammen?`,'das, was eine Person bezahlt','alle Eintritte'],
+  (n,m)=>[`${n} Wanderer bestellen im Bergrestaurant je eine Suppe für x Fr. und ein Mineral für ${m} Fr. Wie viel kostet alles?`,'das, was eine Person bezahlt','alle Suppen'],
   (n,m)=>[`In ${n} Kisten sind je x Äpfel und ${m} Birnen. Wie viele Früchte sind es zusammen?`,'die Früchte in einer Kiste','alle Äpfel'],
   (n,m)=>[`Mia rennt ${n} Runden. Eine Runde ist x m auf der Bahn und ${m} m über den Platz. Wie weit rennt sie?`,'die Länge einer Runde','alle Meter auf der Bahn'],
-  (n,m)=>[`${n} Lernende kaufen je ein Heft für x Fr. und einen Stift für ${m} Fr. Wie viel bezahlen alle zusammen?`,'was eine Person bezahlt','alle Hefte'],
+  (n,m)=>[`${n} Lernende kaufen je ein Heft für x Fr. und einen Stift für ${m} Fr. Wie viel bezahlen alle zusammen?`,'das, was eine Person bezahlt','alle Hefte'],
 ];
 function gTm6(){const n=R(3,9),m=R(2,9),[txt,per,all]=pick(TWO)(n,m),A=`${n}(x + ${m})`,B=`${n}x + ${n*m}`,t=R(0,4),W=[`${n}x + ${m}`,`x + ${n*m}`,`${n}x + ${n+m}`,`${n} + x + ${m}`];
   if(t===4){const a=R(2,4),b=pick([2,3,4].filter(z=>z!==a)),K=`${a}(x + ${b})`,L=`${a}x + ${a*b}`,z=Math.random()<.5,im=bohnSvg(Array(a).fill([1,b]));
-    return z?C('In jedem Becher sind x Bohnen. Welcher Term rechnet zuerst aus, was auf einem Teller liegt?',K,[L,`${a}x + ${b}`,`${b}(x + ${a})`],`Auf jedem Teller liegt x + ${b}, und es sind ${a} Teller: <b>${K}</b>`,false,im)
+    return z?C(`In jedem Becher sind x Bohnen. Wie viele Bohnen sind es zusammen? Welcher Term rechnet so: zuerst ein Teller, dann mal ${a}?`,K,[L,`${a}x + ${b}`,`${b}(x + ${a})`],`Auf einem Teller liegen x + ${b} Bohnen. Es sind ${a} Teller, also mal ${a}: <b>${K}</b>`,false,im)
       :C('In jedem Becher sind x Bohnen. Alles kommt auf einen Haufen. Welcher Term passt?',L,[`${a}x + ${b}`,`x + ${a*b}`,`${a+a*b}x`],`${a} Becher und ${a} mal ${b} Bohnen: <b>${L}</b>`,false,im)}
   if(t===0)return C(`${txt} Ein Term ist ${A}. Welcher Term passt auch?`,B,W,`${A}: zuerst ${per}, dann mal ${n}. ${B}: zuerst ${all}, dann ${n} · ${m} = ${n*m} dazu. Beide Terme sind gleichwertig: <b>${B}</b>`);
   if(t===1)return C(`${txt} Ein Term ist ${B}. Welcher Term passt auch?`,A,[`${n}(x + ${n*m})`,`${n}x + ${m}`,`x(${n} + ${m})`],`${B} = ${n} · x + ${n} · ${m}. Mit Klammer: <b>${A}</b>. Zuerst ${per}, dann mal ${n}.`);
-  if(t===2)return C(`${txt} Welcher Term rechnet zuerst aus: ${per}?`,A,[B,`${n}x + ${m}`,`x + ${n*m}`],`<b>${A}</b>: In der Klammer steht ${per}, das nimmt man ${n}-mal.`);
+  if(t===2)return C(`${txt} Welcher Term rechnet so: zuerst ${per}, dann mal ${n}?`,A,[B,`${n}x + ${m}`,`x + ${n*m}`],`Zuerst ${per}: x + ${m}<br>Dann mal ${n}: <b>${A}</b>`);
   return C(`${txt} Welcher Term passt?`,pick([A,B]),W,`Passend sind ${A} und ${B}. Sie sind gleichwertig.`)}
 function gTm7(){const t=R(0,4),[n,m]=fact(CORE,[2,3,4,5,6,7,8,9]),v=pick(['a','x','y']);
   if(t===0)return TM(`Multipliziere aus: ${n}(${v} + ${m})`,`${n}${v} + ${n*m}`,`Jeden Summanden in der Klammer mal ${n}.${UNT(`${n}(${v} + ${m})`,`${n} · ${v} + ${n} · ${m}`,`${n}${v} + ${n*m}`)}`);
