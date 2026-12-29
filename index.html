@@ -1711,9 +1711,9 @@ const mono=(c,v)=>!v?String(c).replace('-','−'):c===1?v:c===-1?'−'+v:c+v; /*
 const sumT=ts=>ts.filter(([c])=>c!==0).map(([c,v],i)=>i===0?mono(c,v):(c<0?' − ':' + ')+mono(Math.abs(c),v)).join('');
 const srt=vs=>[...vs].sort().join('');
 /* Teller mit Bechern (x) und offenen Bohnen: ts=[[Becher,Bohnen],…] */
-/* Strategien der Lehrperson: BOG = Böglein (vor = was vor der Klammer steht, z.B. 5 oder −; pre = Term davor), MK = Leuchtstift: [gelb] {grün} */
-const BOG=(vor,a,op,b,pre='')=>{const u=(t,h)=>`<u style="right:${(String(t).length*.28).toFixed(2)}em;top:-${h}em;height:${h}em"></u>`;
-  return `<i class="bg0">${pre}<i><i>${vor}${vor==='−'?' ':''}(${a}${u(a,.38)}</i> ${op} ${b}${u(b,.72)}</i>)</i>`};
+/* Strategien der Lehrperson: BOG = Böglein, nur beim Ausmultiplizieren (vor = Zahl oder Variable vor der Klammer), nie bei einem Minus vor der Klammer, MK = Leuchtstift: [gelb] {grün} */
+const BOG=(vor,a,op,b)=>{const u=(t,h)=>`<u style="right:${(String(t).length*.28).toFixed(2)}em;top:-${h}em;height:${h}em"></u>`;
+  return `<i class="bg0"><i><i>${vor}(${a}${u(a,.38)}</i> ${op} ${b}${u(b,.72)}</i>)</i>`};
 const MK=t=>t.replace(/\[(.+?)\]/g,'<i class="mk1">$1</i>').replace(/\{(.+?)\}/g,'<i class="mk2">$1</i>');
 const MKT='<b>Gelb:</b> steckt in beiden Teilen, kommt vor die Klammer. <b>Grün:</b> der Rest, kommt in die Klammer.';
 function bohnSvg(ts){let x=2,b='';const cols=k=>Math.min(k,k>4?Math.ceil(k/2):k);
@@ -1831,8 +1831,8 @@ function gTm8(){const t=R(0,3),v=pick(['a','x','y']);
 function gKlam(){const t=pick([0,0,1,2,2,2,3,4]),v=pick(['a','b','x','y']);let a,b,m;do{a=R(3,9);b=R(1,8);m=R(1,9)}while(a-b<1);const B=mono(b,v),A=mono(a,v);
   if(t===0){const T=`${A} + (${B} + ${m})`;return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,`${a+b}${v} + ${m}`,`Plus vor der Klammer: Die Klammer fällt einfach weg.${UNT(T,`${A} + ${B} + ${m}`,`${a+b}${v} + ${m}`)}`)}
   if(t===1){const T=`${A} + (${m} − ${B})`,e=sumT([[a-b,v],[m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Plus vor der Klammer: Die Klammer fällt einfach weg.${UNT(T,`${A} + ${m} − ${B}`,`${A} − ${B} + ${m}`,e)}`)}
-  if(t===2){const T=`${A} − (${B} + ${m})`,e=sumT([[a-b,v],[-m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Minus vor der Klammer: Alles in der Klammer wird weggenommen.${UNT(BOG('−',B,'+',m,`${A} `),`${A} − ${B} − ${m}`,e)}`)}
-  if(t===3){const c=m+R(2,9),T=`${A} + ${c} − (${B} + ${m})`,e=sumT([[a-b,v],[c-m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Minus vor der Klammer: Alles in der Klammer wird weggenommen.${UNT(BOG('−',B,'+',m,`${A} + ${c} `),`${A} + ${c} − ${B} − ${m}`,`${A} − ${B} + ${c} − ${m}`,e)}`)}
+  if(t===2){const T=`${A} − (${B} + ${m})`,e=sumT([[a-b,v],[-m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Minus vor der Klammer: Alles in der Klammer wird weggenommen.${UNT(T,`${A} − ${B} − ${m}`,e)}`)}
+  if(t===3){const c=m+R(2,9),T=`${A} + ${c} − (${B} + ${m})`,e=sumT([[a-b,v],[c-m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`Minus vor der Klammer: Alles in der Klammer wird weggenommen.${UNT(T,`${A} + ${c} − ${B} − ${m}`,`${A} − ${B} + ${c} − ${m}`,e)}`)}
   const T=`${A} − (${B} + ${m})`,e=`${A} − ${B} − ${m}`;return C(`Welcher Term ist gleichwertig wie ${T}?`,e,[`${A} − ${B} + ${m}`,`${A} + ${B} + ${m}`,`${A} + ${B} − ${m}`],`Beides wird weggenommen, ${B} und ${m}: <b>${e}</b>`)}
 /* ZA 9: Variable vor der Klammer */
 function gVkl(){const t=pick([0,0,1,2,2,3,4]),v=pick(['a','b','x','y']),m=R(2,9),[p,q]=pick([['a','b'],['x','y']]),Q=`${v}² + ${m}${v}`,al=[`${v}2 + ${m}${v}`],tip=` (${v}² darfst du als ${v}^2 oder ${v}${v} eintippen)`;
@@ -1843,9 +1843,9 @@ function gVkl(){const t=pick([0,0,1,2,2,3,4]),v=pick(['a','b','x','y']),m=R(2,9)
   return C(`Welcher Term ist gleichwertig wie ${v}(${v} + ${m})?`,Q,[`2${v} + ${m}${v}`,`${v}² + ${m}`,`${m}${v}²`],`${v} · ${v} ist ${v}², nicht 2${v}. Richtig ist <b>${Q}</b>`)}
 /* ZA 10: Minus vor der Klammer und Minus in der Klammer */
 function gKlZ(){const t=R(0,3),v=pick(['a','b','x','y']);let a,b,m;do{a=R(2,9);b=R(1,7);m=R(1,9)}while(a-b<1);const A=mono(a,v),B=mono(b,v),W='Zuerst alles wegnehmen. Was in der Klammer ein Minus hat, kommt wieder dazu.';
-  if(t===0){const T=`${A} − (${m} − ${B})`,e=`${a+b}${v} − ${m}`;return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(BOG('−',m,'−',B,`${A} `),`${A} − ${m} + ${B}`,`${A} + ${B} − ${m}`,e)}`)}
-  if(t===1){const T=`${A} − (${B} − ${m})`,e=sumT([[a-b,v],[m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(BOG('−',B,'−',m,`${A} `),`${A} − ${B} + ${m}`,e)}`)}
-  if(t===2){const c=R(2,9),T=`${A} + ${c} − (${B} − ${m})`,e=sumT([[a-b,v],[c+m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(BOG('−',B,'−',m,`${A} + ${c} `),`${A} + ${c} − ${B} + ${m}`,`${A} − ${B} + ${c} + ${m}`,e)}`)}
+  if(t===0){const T=`${A} − (${m} − ${B})`,e=`${a+b}${v} − ${m}`;return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} − ${m} + ${B}`,`${A} + ${B} − ${m}`,e)}`)}
+  if(t===1){const T=`${A} − (${B} − ${m})`,e=sumT([[a-b,v],[m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} − ${B} + ${m}`,e)}`)}
+  if(t===2){const c=R(2,9),T=`${A} + ${c} − (${B} − ${m})`,e=sumT([[a-b,v],[c+m,'']]);return TM(`Löse die Klammer auf und fasse zusammen: ${T}`,e,`${W}${UNT(T,`${A} + ${c} − ${B} + ${m}`,`${A} − ${B} + ${c} + ${m}`,e)}`)}
   const T=`${A} − (${m} − ${B})`,e=`${A} − ${m} + ${B}`;return C(`Welcher Term ist gleichwertig wie ${T}?`,e,[`${A} − ${m} − ${B}`,`${A} + ${m} − ${B}`,`${A} + ${m} + ${B}`],`${W} Richtig ist <b>${e}</b>`)}
 
 /* ---------- Kapitel 8b: Gleichungen (Weiterbildungsmodul) ---------- */
@@ -2667,7 +2667,7 @@ const LK={
   tk:`<h2>Klammern auflösen</h2>
     <p>Schau, welches Zeichen <b>vor</b> der Klammer steht.</p>
     <div class="lex"><b>Plus vor der Klammer:</b> Die Klammer fällt einfach weg.<br>4x + (2x + 6)<br>4x + 2x + 6<br><b>6x + 6</b></div>
-    <div class="lex"><b>Minus vor der Klammer:</b> Alles in der Klammer wird weggenommen. Zeichne Böglein vom Minus zu jedem Teil.<br>${BOG('−','4x','+',2,'9x ')}<br>9x − 4x − 2<br><b>5x − 2</b></div>
+    <div class="lex"><b>Minus vor der Klammer:</b> Alles in der Klammer wird weggenommen.<br>9x − (4x + 2)<br>9x − 4x − 2<br><b>5x − 2</b></div>
     <h3>Warum?</h3><p>Du hast 50 Fr. und bezahlst eine Suppe für 9 Fr. und ein Mineral für 4 Fr.: 50 − (9 + 4). Es wird beides weggenommen: 50 − 9 − 4.</p>
     <p class="mut"><b>Achtung:</b> Das Minus gilt für jeden Teil in der Klammer, nicht nur für den ersten.</p>`,
   tz:`<h2>Variable vor der Klammer</h2>
@@ -2678,7 +2678,7 @@ const LK={
   tm:`<h2>Zwei Minus</h2>
     <p>Steht ein Minus vor der Klammer und eines in der Klammer, nimmst du zuerst zu viel weg. Das kommt wieder dazu.</p>
     <div class="lex"><b>Mit Geld:</b> Du hast 50 Fr. Die Rechnung ist 20 Fr., du bekommst 3 Fr. Rabatt.<br>50 − (20 − 3)<br>50 − 20 + 3<br><b>33</b></div>
-    <div class="lex"><b>Beispiel: ${BOG('−',5,'−','2x','6x ')}</b><br>6x − 5 + 2x<br>6x + 2x − 5<br><b>8x − 5</b></div>
+    <div class="lex"><b>Beispiel: 6x − (5 − 2x)</b><br>6x − 5 + 2x<br>6x + 2x − 5<br><b>8x − 5</b></div>
     <p class="mut"><b>Merke:</b> Beim Minus vor der Klammer wechselt jedes Zeichen in der Klammer: aus Plus wird Minus, aus Minus wird Plus. Kontrolliere mit einer Zahl.</p>`,
   wb:`<h2>Kippen und drehen</h2>
     <p>Ein Körper lässt sich auf sechs Arten bewegen. Jede Bewegung hat einen Buchstaben.</p>
