@@ -504,7 +504,9 @@ function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;delete n.days;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
-  for(const A of AREAS)if(['kong','teil','teilx'].includes(A.id)&&!n.areas.includes(A.id)&&A.levels.some(L=>n.stars[L.id]!=null))n.areas=[...n.areas,A.id]; /* Kapitel 1 und 2c waren früher ohne Code offen: bleiben offen, wenn schon begonnen */n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
+  for(const A of AREAS)if(['kong','teil','teilx'].includes(A.id)&&!n.areas.includes(A.id)&&A.levels.some(L=>n.stars[L.id]!=null))n.areas=[...n.areas,A.id]; /* Kapitel 1 und 2c waren früher ohne Code offen: bleiben offen, wenn schon begonnen */
+  if(!n.areas.includes('rech')&&AREAS.some(A=>['rech','vier','drei'].includes(A.id)&&A.levels.some(L=>n.stars[L.id]!=null)))n.areas=[...n.areas,'rech']; /* Kapitel 7 öffnet seit 30.12.2026 nur mit dem Code */
+  n.badges=n.badges.filter(id=>BADGES.some(b=>b.id===id)); /* Rätsel und Challenges gibt es nicht mehr */
   if(!p.bz)n.blitz=0; /* Rekorde von früher, als die Blitzrunde noch Aufgaben aus allen Tresoren hatte */
   n.eq=Object.assign(newProfile('').eq,p.eq||{});n.looks=Object.assign({},p.looks||{});for(const d of['k-stahl','j-pulli','h-ohne'])if(!n.own.includes(d))n.own.push(d);n.ava=Object.assign({s:1,c:1,h:0,g:0},p.ava||{});if(!p.hist)n.hist.old=n.total>0;stampLooks(n);if(!p.seenB)n.seenB=['zent'].concat(BUILDS.filter((B,b)=>b>0&&bOpen(n,b)).map(B=>B.id)); /* alte Spielstände: offene Gebäude gelten als gesehen */
   if(!p.seenM)n.seenM=AREAS.filter((A,a)=>A.extra&&areaOpen(n,a)).map(A=>A.id); /* alte Spielstände: offene Module gelten als gesehen */
@@ -3103,14 +3105,14 @@ const AREAS=[
     {id:'z-t', t:'ZA: Terme vergleichen',        za:true,len:6,lk:LK.zct,g:gVT},
     {id:'z-exc',t:'Abschlussprüfung 6c, 10 Aufgaben',len:10,ex:true,of:Z6C,g:()=>Math.random()<.25?gRF():exam('ganzc',Z6C)()}, /* Reihenfolge kommt öfter vor */
   ]},
-  {id:'rech',n:'Rechtecke: Fläche und Umfang',kap:'7a',lp:true,after:true,pre:'RECHTECK',len:7,levels:[
+  {id:'rech',n:'Rechtecke: Fläche und Umfang',kap:'7a',lp:true,pre:'RECHTECK',len:7,levels:[ /* ohne after: öffnet nur mit dem Code (Kapitel 7 kommt erst in der 2. Sek) */
     {id:'r-1', t:'Fläche und Umfang',            lk:LK.r1,g:gR1},
     {id:'r-2', t:'Fehlende Seite',               lk:LK.r2,g:gR2},
     {id:'r-3', t:'Quadrat: Seite aus der Fläche', lk:LK.r3,g:gR3},
     {id:'r-4', t:'Zusammengesetzte Figuren',     za:true,lk:LK.r4,g:gR4}, /* Wahl (Niveauwechsel): für die Prüfung nicht nötig */
     {id:'r-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:['r-1','r-2','r-3'],g:exam('rech',['r-1','r-2','r-3'])},
   ]},
-  {id:'vier',n:'Vierecke und Parallelogramme',kap:'7b',lp:true,after:true,mit:'rech',len:7,levels:[
+  {id:'vier',n:'Vierecke und Parallelogramme',kap:'7b',lp:true,mit:'rech',len:7,levels:[
     {id:'q-1', t:'Beschriften: a, b, c, d, α, β …',lk:LK.q1,g:gV1},
     {id:'q-2', t:'Vierecke erkennen',            lk:LK.q2,g:gV2},
     {id:'q-u', t:'Nur Umfang',                   len:5,lk:LK.qu,g:gVU},
@@ -3120,7 +3122,7 @@ const AREAS=[
     {id:'q-3', t:'Winkel im Viereck',            lk:LK.q3,g:gV3},
     {id:'q-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('vier')},
   ]},
-  {id:'drei',n:'Dreiecke',kap:'7b',lp:true,after:true,mit:'rech',len:7,levels:[
+  {id:'drei',n:'Dreiecke',kap:'7b',lp:true,mit:'rech',len:7,levels:[
     {id:'d-1', t:'Beschriften: a, b, c, Höhen',  lk:LK.d1,g:gD1},
     {id:'d-2', t:'Dreiecke benennen',            lk:LK.d2,g:gD2},
     {id:'d-3', t:'Winkel im Dreieck',            lk:LK.d3,g:gD3},
@@ -3161,7 +3163,7 @@ const AREAS=[
     {id:'gl-ex',t:'Abschlussprüfung 8b, 10 Aufgaben',len:10,ex:true,of:T8B,g:()=>Math.random()<.2?gGl3():exam('glei',T8B)()}, /* Gleichungen lösen kommt öfter vor */
   ]},
   {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,nach:'term',fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
-   ft:'Das Baubüro meldet sich nochmals: Jetzt geht es um ganze Räume. Prüfe, wie viel hineinpasst und wie gross die Flächen aussen herum sind.',levels:[
+   ft:'Das Baubüro plant neue Tresorräume. Hier geht es um ganze Räume. Prüfe, wie viel hineinpasst und wie gross die Flächen aussen herum sind.',levels:[
     {id:'o-1',t:'Volumen: Quader und Würfel',    len:5,lk:LK.o1,g:volQ},
     {id:'o-2',t:'Zusammengesetzte Körper',       lk:LK.o2,g:kompQ},
     {id:'o-3',t:'Oberfläche am Netz',            lk:LK.o3,g:netzQ},
@@ -3188,6 +3190,11 @@ const BUILDS=[
    t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
   {id:'arch',n:'Baubüro',c:'#e88c7d',d:'Rechtecke, Vierecke, Dreiecke, Körper',areas:['rech','vier','drei','koer'],
    t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'}];
+/* Text zum Auftrag: Ist im Gebäude erst ein Folgeauftrag offen (9b vor Kapitel 7), gilt dessen Text */
+const nurFol=(P,b)=>{const o=bAreas(b).filter(a=>areaOpen(P,a));return o.length&&o.every(a=>AREAS[a].fol)?o.map(a=>AREAS[a]):null};
+const bText=(P,b)=>(nurFol(P,b)||[])[0]?.ft||BUILDS[b].t;
+/* Zählt das Stockwerk in der Gebäude-Leiste mit? Folgeaufträge und Stockwerke, die nur mit Code aufgehen, erst wenn sie offen sind */
+const bCnt=(P,a)=>{const A=AREAS[a];return!(A.fol||A.mit||!A.after&&!A.open)||areaOpen(P,a)};
 const bOf=x=>{const id=AREAS[ai(x)].id;return BUILDS.findIndex(B=>B.areas.includes(id))};
 const bAreas=b=>BUILDS[b].areas.map(ai);
 const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Modul';const n=bAreas(bOf(a)).filter(i=>i<a&&!AREAS[i].extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
@@ -3198,7 +3205,7 @@ const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.leve
 const modsTxt=n=>n===1?'1 Modul':`${n} Module`;
 const bOpen=(P,b)=>bAreas(b).some(a=>areaOpen(P,a));
 const bDone=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&!AREAS[a].fol).every(a=>areaDone(P,a)); /* Folgeaufträge zählen nicht: Titel und Abzeichen bleiben */
-const bAll=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&(!AREAS[a].fol||areaOpen(P,a))).every(a=>areaDone(P,a)); /* ein Folgeauftrag zählt erst, wenn er offen ist */
+const bAll=(P,b)=>bAreas(b).filter(a=>!AREAS[a].extra&&bCnt(P,a)).every(a=>areaDone(P,a)); /* ein Folgeauftrag zählt erst, wenn er offen ist */
 const folNew=(P,b)=>bAreas(b).map(a=>AREAS[a]).filter((A,i)=>A.fol&&areaOpen(P,bAreas(b)[i])&&!P.seenB.includes(A.id)&&(!A.mit||areaDone(P,ai(A.mit)))); /* Gleichungen (mit) erst als Auftrag melden, wenn die Terme fertig sind */
 function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<rect x="38" y="10" width="44" height="72" rx="3" fill="${c}"/>${[0,1,2,3,4].map(r=>[0,1,2].map(k=>`<rect x="${44+k*12}" y="${17+r*12}" width="7" height="7" fill="${w}"/>`).join('')).join('')}<rect x="54" y="70" width="12" height="12" fill="${w}"/>`,
@@ -3463,11 +3470,11 @@ function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
   let h=`<div class="mission">${weekHtml(P)}${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Vorschau für Lehrpersonen</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
-  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>!AREAS[a].fol||areaOpen(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
+  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>bCnt(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
-  if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
+  if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${bText(P,BLD)}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
   else if(folNew(P,BLD).length){const F=folNew(P,BLD)[0];h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Folgeauftrag</small><h2>${B.n}: ${F.n}</h2><p>${F.ft}</p><button class="btn" data-act="seenb" data-v="${F.id}">Auftrag annehmen</button></div></div>`}
-  else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${B.t}</p></div></div>`;
+  else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${bText(P,BLD)}</p></div></div>`;
   if(BLD===0)h+=ownSafe(P);
   const nm=BLD===0?newMods(P).map(A=>A.id):[];let wb=false;
   h+=AREAS.map((A,a)=>{if(bOf(a)!==BLD)return'';const open=areaOpen(P,a);if(A.fol&&!open)return''; /* Folgeauftrag erst zeigen, wenn er offen ist */const n=A.levels.filter(L=>P.stars[L.id]).length;
@@ -3742,7 +3749,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=
   if(nmod.length){info.rows.push([nmod.length>1?'Neue Weiterbildung':'Neues Weiterbildungsmodul',nmod.length>1?nmod.length+' Module':nmod[0].n]);info.btns.push(['Zur Weiterbildung','bld',0,'alt']);info.cheer=true}
   AREAS.forEach((A,a)=>{if(A.extra)return;
     if(!a0[a]&&areaOpen(P,a)&&A.fol&&A.mit)return; /* gleicher Auftrag wie «mit», nicht doppelt melden */
-    if(!a0[a]&&areaOpen(P,a)&&A.fol){const b=bOf(a);info.rows.push(['Folgeauftrag',BUILDS[b].n]);info.btns.unshift([`Folgeauftrag: ${BUILDS[b].n}`,'bld',b]);info.cheer=true;return}
+    if(!a0[a]&&areaOpen(P,a)&&A.fol&&b0[bOf(a)]){const b=bOf(a);info.rows.push(['Folgeauftrag',BUILDS[b].n]);info.btns.unshift([`Folgeauftrag: ${BUILDS[b].n}`,'bld',b]);info.cheer=true;return}
     if(!a0[a]&&areaOpen(P,a)&&b0[bOf(a)]){ /* Stockwerke eines neuen Gebäudes zeigt «Neuer Auftrag» */info.rows.push(['Neues Stockwerk',A.n.replace('Grundlagen: ','')]);info.cheer=true}});
   BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)&&bAreas(b).some(a=>AREAS[a].levels.length)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
   histB(P);for(const nr of goalsDone(P))if(P.hist.g[nr]==null)P.hist.g[nr]=g0.includes(nr)?'':today();
@@ -4081,7 +4088,7 @@ const ACT={
   map:()=>home('map'),
   floor:v=>goFloor(ai(v)),
   bld:v=>{BLD=+v;home('map')},
-  seenb:v=>{const P=prof();if(!P.seenB.includes(v))P.seenB.push(v);save();renderMap()},
+  seenb:v=>{const P=prof();const b=BUILDS.findIndex(B=>B.id===v);for(const id of[v,...(b<0?[]:nurFol(P,b)||[]).map(A=>A.id)])if(!P.seenB.includes(id))P.seenB.push(id);save();renderMap()},
   level:v=>{GFROM=false;if(LV[v])startRound('lvl',v)},
   glvl:v=>{if(LV[v]&&unlocked(prof(),LV[v])){GFROM=true;startRound('lvl',v)}},
   glk:v=>{GFROM=true;if(LV[v]?.lk)showLearn(v,false)},

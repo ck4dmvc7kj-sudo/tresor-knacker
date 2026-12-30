@@ -14,7 +14,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Museum | Erdgeschoss | Negative Zahlen (6a: Zahlengerade, Temperaturen, vergleichen und ordnen, Eigenschaften, Zahlenfolgen, Konto-Spiel, Terme wie −17 − (−27), Diagramme; ZA: schwierige Zahlenfolgen, fehlende Zahl) | nach dem Lagerhaus oder mit Code |
 | Museum | 1. Stock | Überwachungsraum: Koordinaten (6b: Begriffe, Punkte ablesen und setzen, Spiegeln, Verschieben mit Regel, Massstab 1 : 100 000; ZA: zwei Abbildungen, andere Massstäbe) | nach der Prüfung darunter oder mit Code |
 | Museum | 2. Stock | Ganze Zahlen: Grundoperationen (6c: mehrere Plus und Minus, Saldo-Spiel, Mal, Geteilt, Potenzen, positiv oder negativ, richtige Reihenfolge; ZA: Zahl für x, Terme vergleichen) | nach der Prüfung darunter oder mit Code |
-| Baubüro | Erdgeschoss | Rechtecke: Fläche und Umfang (7a) | nach dem Museum oder mit Code |
+| Baubüro | Erdgeschoss | Rechtecke: Fläche und Umfang (7a) | nur mit Code (Kapitel 7 kommt in der 2. Sek) |
 | Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | zusammen mit den Rechtecken (ein Code für alle drei) |
 | Baubüro | 2. Stock | Dreiecke (7b) | zusammen mit den Rechtecken (ein Code für alle drei) |
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a: Situation und Term, Abmachungen, Variable beschreiben, zusammenfassen, multiplizieren, zwei Wege, ausmultiplizieren, ausklammern, einsetzen, Klammern auflösen; ZA: Variable vor der Klammer, zwei Minus) | nach «Ganze Zahlen: Grundoperationen» (6c) oder mit Code |
@@ -50,7 +50,7 @@ Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag de
 
 Auf der Karte steht bei jedem Stockwerk das Kapitel im Lehrmittel (z.B. «Kapitel 2c»).
 
-Jedes Stockwerk öffnet sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist (Zusatzräume muss man dafür nicht machen). Mit einem Code kann die Lehrperson ein Stockwerk früher öffnen, zum Beispiel wenn jemand unten noch nicht fertig ist, die Klasse aber schon weiter ist.
+Jedes Stockwerk öffnet sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist (Zusatzräume muss man dafür nicht machen). Ausnahme: Kapitel 7 im Baubüro öffnet nur mit dem Code. Mit einem Code kann die Lehrperson ein Stockwerk früher öffnen, zum Beispiel wenn jemand unten noch nicht fertig ist, die Klasse aber schon weiter ist.
 
 Im Lehrerbereich (Link auf der Startseite) legt die Lehrperson einmal ein Passwort fest. Das Spiel zeigt dann eine Zeile `const CONFIG=…` mit Prüfsummen. Diese Zeile ersetzt die gleichnamige Zeile in `index.html`. Danach zeigt der Lehrerbereich alle Codes als Liste (Stockwerk, Kapitel, Code) zum Drucken. QR-Codes gibt es seit 19.12.2026 nicht mehr; früher verteilte QR-Links funktionieren weiterhin.
 

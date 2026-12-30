@@ -24,7 +24,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 - Die Lehrperson legt zuerst den Ordner mit Lehrmittel (Arbeitsheft **III**), Lernzielen und alter Prüfung an. Fehlt er, darum bitten und nicht anderswo suchen.
 - Dann wie immer: Heft prüfen, alles lesen, **Lernziele**, **Prüfung**, erst danach der Rest. Zeit pro Teilkapitel erfragen.
 - Das Stockwerk `term` (8a, Code TERM) ist seit 28.12.2026 umgebaut, siehe 4ae. 8b (`glei`) siehe 4af.
-- `term` öffnet sich nach 6c (`nach:'ganzc'`), nicht mehr nach dem Baubüro. Das Baubüro öffnet sich weiterhin auch nach 6c, `koer` (9b) nach `term`. Offen: Soll das Baubüro (Kapitel 7, 2. Sek) erst später aufgehen?
+- `term` öffnet sich nach 6c (`nach:'ganzc'`), nicht mehr nach dem Baubüro. `koer` (9b) öffnet nach `term`.
+- **Kapitel 7 (`rech`, `vier`, `drei`) öffnet nur noch mit dem Code RECHTECK** (Wunsch der Lehrperson, 30.12.2026), weil die Klasse es erst in der 2. Sek macht. Wer schon begonnen hatte, behält es offen. 9b öffnet das Baubüro also meist vor Kapitel 7: Dann gilt der Text des Folgeauftrags (`nurFol`, `bText`), und die geschlossenen Stockwerke zählen in der Leiste nicht mit (`bCnt`).
 - Ihr offener Wunsch zu den Aufgaben steht unten bei «Erinnerung Kapitel 8»: beim Start von selbst ansprechen.
 
 **Kapitel 7:** Konzept beschlossen und Unterlagen erstellt, siehe 4aa. Als Nächstes folgt Kapitel 8.
