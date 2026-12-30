@@ -573,7 +573,8 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - Code: `UNG('3x + 5 = 26 | − 5', …)` zeigt Gleichungen untereinander, `gWeg(a,b,c,d)` rechnet den Lösungsweg zu ax + b = cx + d, `TXG`/`TXZ` = Textaufgaben (Grundteil/ZA), `bohnSvg(…, true)` = zwei Teller mit Gleichheitszeichen.
 - **Unterlagen** (OneDrive, «8 Rechnen mit Variablen»): Lernplan, Blättchen, Partnerauftrag, Übungsblatt, Theorieblatt, Ablauf, GoodNotes (39 und 19 Seiten), Prüfung, formative Lernkontrolle, je mit Lösung, 8b in `Übersicht Lernziele 8`. Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp8b.py`, aus der Lernkontrolle in `lk8b.py`, aus dem Partnerauftrag in `pa8b.py`: nicht als Beispiele verwenden.
-- **Offen:** ihre Rückmeldungen. Alte 8b-Dateien am 29.12.2026 mit Einverständnis der Lehrperson gelöscht (6 Dateien, auch `Lernziele 8.docx`).
+- **Rückmeldung bis Block 6** (30.12.2026): «einfach nur der Hammer», schön schrittweise, gutes Arbeitsblatt, gute Theorie. **Textaufgaben** (gilt überall): realistische Preise, klar sagen, was gemeinsam und was einzeln bezahlt wird, und am Schluss immer fragen, was gesucht ist («Wie viel kostet …?»), auch wenn nur die Gleichung aufgestellt wird. Umgesetzt bei der Seilbahn (5x + 90 = 170), im Partnerauftrag Teil 2 und in der Prüfung 7a.
+- **Offen:** ihre Rückmeldungen ab Block 6. Alte 8b-Dateien am 29.12.2026 mit Einverständnis der Lehrperson gelöscht (6 Dateien, auch `Lernziele 8.docx`).
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
