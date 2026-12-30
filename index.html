@@ -2436,6 +2436,35 @@ const LK={
     <p><b>Vielfache:</b> 12 ist ein Vielfaches von 3, weil 3 · 4 = 12. Die Vielfachen von 3 sind die 3er-Reihe: 3, 6, 9, 12, 15 …</p>
     <p class="mut">Das hängt zusammen: 3 ist ein Teiler von 12, und 12 ist ein Vielfaches von 3.</p>
     <p class="mut"><b>Tipp:</b> Jede Zahl hat die Teiler 1 und sich selbst. Teiler kommen in Paaren, darum findest du sie mit dem 1×1.</p>`,
+  trz:`<h2>Teilbar durch 2, 5 und 10</h2>
+    <p>Bei diesen drei Zahlen genügt ein Blick auf die <b>letzte Ziffer</b>. Alles davor spielt keine Rolle.</p>
+    <div class="lex">durch <b>2</b>: letzte Ziffer 0, 2, 4, 6 oder 8<br>durch <b>5</b>: letzte Ziffer 0 oder 5<br>durch <b>10</b>: letzte Ziffer 0</div>
+    <div class="lex"><b>Beispiel: 7435</b><br>Die letzte Ziffer ist 5.<br>durch 2: nein<br>durch 5: <b>ja</b><br>durch 10: nein</div>
+    <p class="mut"><b>Warum?</b> 7435 = 7430 + 5. Der Teil 7430 ist eine Zehnerzahl und immer durch 2, 5 und 10 teilbar. Es kommt nur noch auf die 5 an.</p>`,
+  trq:`<h2>Teilbar durch 3 und 9</h2>
+    <p>Hier hilft die <b>Quersumme</b>: Du zählst alle Ziffern der Zahl zusammen.</p>
+    <h3>So gehst du vor</h3><ol><li>Rechne die Quersumme aus.</li><li>Ist sie durch 3 teilbar, dann ist auch die Zahl durch 3 teilbar.</li><li>Ist sie durch 9 teilbar, dann ist auch die Zahl durch 9 teilbar.</li></ol>
+    <div class="lex"><b>Beispiel: 5721</b><br>Quersumme: 5 + 7 + 2 + 1 = 15<br>15 ist in der 3er-Reihe: durch 3 <b>teilbar</b><br>15 ist nicht in der 9er-Reihe: durch 9 <b>nicht teilbar</b></div>
+    <p class="mut"><b>Achtung:</b> Die letzte Ziffer hilft hier nicht. 13 endet auf 3, ist aber nicht durch 3 teilbar.<br><b>Gut zu wissen:</b> Was durch 9 teilbar ist, ist immer auch durch 3 teilbar. Umgekehrt stimmt es nicht.</p>`,
+  trv:`<h2>Teilbar durch 4 und 8</h2>
+    <p>Hier schaust du nur das <b>Ende der Zahl</b> an.</p>
+    <div class="lex">durch <b>4</b>: Die Zahl aus den letzten <b>zwei</b> Ziffern ist durch 4 teilbar.<br>durch <b>8</b>: Die Zahl aus den letzten <b>drei</b> Ziffern ist durch 8 teilbar.</div>
+    <div class="lex"><b>Beispiel: 736 durch 4</b><br>letzte zwei Ziffern: 36<br>36 = 9 · 4, also <b>ja</b></div>
+    <div class="lex"><b>Beispiel: 5042 durch 8</b><br>letzte drei Ziffern: 042, das ist 42<br>42 ist nicht in der 8er-Reihe, also <b>nein</b></div>
+    <p class="mut"><b>Warum?</b> 100 ist durch 4 teilbar und 1000 durch 8. Darum zählt nur, was danach noch übrig bleibt.<br><b>Achtung:</b> Es genügt nicht, dass die Zahl gerade ist.</p>`,
+  trm:`<h2>Alle Regeln auf einen Blick</h2>
+    <div class="lex"><b>Letzte Ziffer</b><br>2: gerade<br>5: 0 oder 5<br>10: 0</div>
+    <div class="lex"><b>Ende der Zahl</b><br>4: letzte zwei Ziffern durch 4 teilbar<br>8: letzte drei Ziffern durch 8 teilbar</div>
+    <div class="lex"><b>Quersumme</b><br>3: Quersumme durch 3 teilbar<br>9: Quersumme durch 9 teilbar</div>
+    <h3>So gehst du vor</h3><ol><li>Welcher Teiler ist gefragt?</li><li>Was schaue ich an: letzte Ziffer, Ende oder Quersumme?</li><li>Prüfen und antworten.</li></ol>
+    <div class="lex"><b>Beispiel: 1620</b><br>letzte Ziffer 0: durch 2, 5 und 10 teilbar<br>letzte zwei Ziffern 20: durch 4 teilbar<br>letzte drei Ziffern 620: durch 8 nicht teilbar<br>Quersumme 9: durch 3 und 9 teilbar</div>
+    <p class="mut"><b>Tipp:</b> Schreib dir die Quersumme als Notiz auf.</p>`,
+  tpr:`<h2>Primzahlen</h2>
+    <p>Eine <b>Primzahl</b> hat genau <b>zwei</b> Teiler: 1 und sich selbst.</p>
+    <div class="lex">17 hat die Teiler 1 und 17: <b>Primzahl</b><br>55 hat die Teiler 1, 5, 11 und 55: <b>keine Primzahl</b><br>1 hat nur einen Teiler: <b>keine Primzahl</b></div>
+    <h3>So prüfst du eine Zahl bis 100</h3><ol><li>Ist sie durch 2 oder 5 teilbar? Schau die letzte Ziffer an.</li><li>Ist sie durch 3 teilbar? Rechne die Quersumme aus.</li><li>Ist sie durch 7 teilbar? Rechne nach.</li><li>Geht nichts auf, ist es eine Primzahl. (2, 3, 5 und 7 sind selbst Primzahlen.)</li></ol>
+    <div class="lex"><b>Beispiel: 73</b><br>letzte Ziffer 3: nicht durch 2 oder 5 teilbar<br>Quersumme 10: nicht durch 3 teilbar<br>73 : 7 geht nicht auf (Rest 3)<br>73 ist eine <b>Primzahl</b>.</div>
+    <p class="mut"><b>Achtung:</b> Die 2 ist die einzige gerade Primzahl. Viele ungerade Zahlen sind keine Primzahlen.</p>`,
   ggt:`<h2>Grösster gemeinsamer Teiler (ggT)</h2>
     <p class="mut"><b>Zur Erinnerung:</b> 3 ist ein Teiler von 12, weil 12 : 3 aufgeht. 12 ist ein Vielfaches von 3, weil es in der 3er-Reihe steht.</p>
     <p>Der <b>ggT</b> von zwei Zahlen ist die grösste Zahl, durch die <b>beide</b> Zahlen teilbar sind.</p>
@@ -3197,12 +3226,12 @@ const AREAS=[
   ]},
   {id:'teil',n:'Teiler und Teilbarkeit',kap:'2c',after:true,extra:true,pre:'TEIL',len:5,levels:[ /* freiwillig; öffnet nur mit dem Code */
     {id:'t-1', t:'Teiler und Vielfache',        lk:LK.tv,g:gTV},
-    {id:'t-2', t:'Welche Zahl ist kein Teiler?',g:gTnot},
-    {id:'t-3', t:'Teilbar durch 2, 5, 10',      g:gT2510},
-    {id:'t-4', t:'Quersumme: teilbar durch 3, 9',g:gT39},
-    {id:'t-5', t:'Teilbar durch 4 und 8',       g:gT48},
-    {id:'t-7', t:'Alle Regeln gemischt',        g:gTmix},
-    {id:'t-8', t:'Primzahlen',                  g:gPrim},
+    {id:'t-2', t:'Welche Zahl ist kein Teiler?',lk:LK.tv,g:gTnot},
+    {id:'t-3', t:'Teilbar durch 2, 5, 10',      lk:LK.trz,g:gT2510},
+    {id:'t-4', t:'Quersumme: teilbar durch 3, 9',lk:LK.trq,g:gT39},
+    {id:'t-5', t:'Teilbar durch 4 und 8',       lk:LK.trv,g:gT48},
+    {id:'t-7', t:'Alle Regeln gemischt',        lk:LK.trm,g:gTmix},
+    {id:'t-8', t:'Primzahlen',                  lk:LK.tpr,g:gPrim},
     {id:'t-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('teil')},
   ]},
   {id:'teilx',n:'ggT, kgV, Primfaktoren',kap:'2c',after:true,extra:true,with:'teil',levels:[ /* gleicher Code wie «Teiler und Teilbarkeit» */
