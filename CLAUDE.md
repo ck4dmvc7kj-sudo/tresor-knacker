@@ -614,7 +614,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Fehler im Lösungsheft** (im Ablauf erwähnt): AH 3.1a und c richtig 11 112, AH 6.2i richtig 1200. Der zweite ist im Lernplan eine Wahlaufgabe: «Findest du ihn?»
 - **Unterlagen** (OneDrive, «2 Die Welt der natürlichen Zahlen»): `2a_Lernplan`, `2a_Blatt vom ersten Tag`, `2a_PA Fehlerdetektive`, `2a_Theorieblatt` (je mit Lösung), `2a_Lernziele`, `2a_Ablauf`, `2a_Prüfung_neu`, `2a_Formative Lernkontrolle`, `2a_Punkte zurückholen`, `Übersicht Lernziele 2`, GoodNotes (50 und 16 Seiten). Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp2a.py`, aus der Lernkontrolle in `lk2a.py`: nicht als Beispiele verwenden.
-- Fünf alte 2a-Prüfungsdateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht, der Rest (schriftliches Rechnen, Merkhefteinträge, Kärtchen) bleibt. 2b siehe 4ai, 2c siehe 4aj.
+- Fünf alte 2a-Prüfungsdateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht. Danach den ganzen Ordner 2 aufgeräumt (16 weitere Dateien, gleiches Datum, mit Einverständnis). Bewusst behalten: schriftliches Rechnen, Kärtchen, TB 5 - 7 A3, Reiskorn-Video, Ablaufdiagramm, ihr Material zu 2c. 2b siehe 4ai, 2c siehe 4aj.
 
 ## 4ai. Kapitel 2b «Variablen» (erstellt am 30.12.2026, noch nicht durchgesehen)
 
@@ -629,7 +629,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Fehler im Lösungsheft** (im Ablauf erwähnt): AH 2.1b ④ richtig 15 + 5 · 48, AH 2.1c ④ richtig 15 + t · 48. Im Lernplan als Suchauftrag. AH 1.5b: «gleich viele oder weniger» stimmt auch.
 - **Unterlagen** (OneDrive, «2 Die Welt der natürlichen Zahlen»): `2b_Lernplan`, `2b_PA Sackrätsel`, `2b_Theorieblatt` (je mit Lösung, ausser Lernplan), `2b_Lernziele`, `2b_Ablauf`, `2b_Prüfung_neu`, `2b_Formative Lernkontrolle`, 2b in `Übersicht Lernziele 2`, GoodNotes (43 und 13 Seiten). Von ihr verwendet: `Kärtchen Telefongespräch`, `TB 3 Kärtchen`. Excel weggelassen. Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp2b.py`, aus der Lernkontrolle in `lk2b.py`: nicht als Beispiele verwenden.
-- Sechs alte 2b-Dateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht. `Lernziele 2.docx` ist noch da.
+- Sechs alte 2b-Dateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht.
 
 ## 4aj. Kapitel 2c «Teiler und Vielfache» (30.12.2026, noch nicht durchgesehen)
 
