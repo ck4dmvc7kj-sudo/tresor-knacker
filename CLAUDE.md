@@ -613,7 +613,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Fehler im Lösungsheft** (im Ablauf erwähnt): AH 3.1a und c richtig 11 112, AH 6.2i richtig 1200. Der zweite ist im Lernplan eine Wahlaufgabe: «Findest du ihn?»
 - **Unterlagen** (OneDrive, «2 Die Welt der natürlichen Zahlen»): `2a_Lernplan`, `2a_Blatt vom ersten Tag`, `2a_PA Fehlerdetektive`, `2a_Theorieblatt` (je mit Lösung), `2a_Lernziele`, `2a_Ablauf`, `2a_Prüfung_neu`, `2a_Formative Lernkontrolle`, `2a_Punkte zurückholen`, `Übersicht Lernziele 2`, GoodNotes (50 und 16 Seiten). Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp2a.py`, aus der Lernkontrolle in `lk2a.py`: nicht als Beispiele verwenden.
-- Alte 2a-Dateien sind noch da: erst nach ihrem Ja löschen. 2b und 2c sind noch nicht neu gemacht.
+- Fünf alte 2a-Prüfungsdateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht, der Rest (schriftliches Rechnen, Merkhefteinträge, Kärtchen) bleibt. 2b und 2c sind noch nicht neu gemacht.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
