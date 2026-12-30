@@ -1950,7 +1950,7 @@ function gTxA(){const A=pick(TXG)(),t=Math.random();
     return C(`x = Preis einer Pizza in Fr. Welche Geschichte passt zu ${g}?`,je?J:E,[je?E:J,`${m} Pizzas und ein Getränk für ${n} Fr. kosten zusammen ${c} Fr.`],je?`Die Klammer sagt: Jede Person bezahlt x + ${m}, und das ${n}-mal.`:`${n}x sind ${n} Pizzas. Die ${m} Fr. kommen nur einmal dazu.`)}
   return txWahl(A)}
 const gGl7=()=>txLos(pick(TXG)()); /* 8 Textaufgaben lösen */
-const gTxZ=()=>{const A=pick(TXZ)();return Math.random()<.35?txWahl(A):txLos(A)}; /* 11 ZA */
+const gTxZ=()=>{const A=pick(TXZ)();return Math.random()<.35?txWahl(A):txLos(A)}; /* 11 Knacknuss */
 
 /* ---------- Kapitel 9b: Volumen und Oberfläche (Baubüro, Folgeauftrag) ---------- */
 /* Körper aus Quadern: Vorderseite P (Ecken gegen den Uhrzeigersinn, y nach oben), t = Tiefe.
@@ -2597,7 +2597,8 @@ const LK={
     <div class="lex"><b>Beispiel</b>${UNG('7x − (2x + 3) = 22 | T','7x − 2x − 3 = 22 | T','5x − 3 = 22 | + 3','5x = 25 | : 5','x = 5')}</div>
     <div class="lex"><b>Mit zwei Minus</b>${UNG('6x − (2x − 5) = 17 | T','6x − 2x + 5 = 17 | T','4x + 5 = 17 | − 5','4x = 12 | : 4','x = 3')}</div>
     <p class="mut"><b>Tipp:</b> Mach die Probe mit der ersten Gleichung, nicht mit der zweiten. So findest du Fehler bei der Klammer.</p>`,
-  glz:`<h2>ZA: Mehrere Grössen mit x beschreiben</h2>
+  glz:`<h2>Knacknuss: Mehrere Grössen mit x</h2>
+    <p class="mut"><b>Freiwillig:</b> In der Prüfung gibt es dazu nur eine Bonusaufgabe. Für eine 6 brauchst du sie nicht.</p>
     <p>Manchmal sind mehrere Zahlen gesucht. Du brauchst trotzdem nur <b>ein</b> x. Alles andere beschreibst du mit diesem x.</p>
     <h3>So gehst du vor</h3><ol><li>x ist die Grösse, mit der die anderen verglichen werden. Sie steht oft nach «als» oder «wie».</li><li>Schreib die anderen Grössen mit x auf.</li><li>Stell die Gleichung auf und löse sie.</li></ol>
     <div class="lex"><b>Beispiel:</b> Lia, Max und Eva sind zusammen 40 Jahre alt. Max ist doppelt so alt wie Lia, Eva ist 4 Jahre älter als Lia.<br>Lia: x<br>Max: 2x<br>Eva: x + 4${UNG('x + 2x + x + 4 = 40 | T','4x + 4 = 40 | − 4','4x = 36 | : 4','x = 9')}Lia ist 9, Max 18 und Eva 13 Jahre alt. Zusammen 40 ✓</div>
@@ -3156,7 +3157,7 @@ const AREAS=[
     {id:'gl-7',t:'Textaufgaben lösen',           nb:true,lk:LK.gl7,g:gGl7},
     {id:'gl-5',t:'ZA: Negative Lösungen',        za:true,lk:LK.gl5,g:gGl5},
     {id:'gl-m',t:'ZA: Minus vor der Klammer',    za:true,lk:LK.glm,g:gGlM},
-    {id:'gl-z',t:'ZA: Mehrere Grössen mit x',    nb:true,za:true,lk:LK.glz,g:gTxZ},
+    {id:'gl-z',t:'Knacknuss: Mehrere Grössen mit x',nb:true,za:true,lk:LK.glz,g:gTxZ},
     {id:'gl-ex',t:'Abschlussprüfung 8b, 10 Aufgaben',len:10,ex:true,of:T8B,g:()=>Math.random()<.2?gGl3():exam('glei',T8B)()}, /* Gleichungen lösen kommt öfter vor */
   ]},
   {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,nach:'term',fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
@@ -3911,8 +3912,8 @@ const GOALS=[
     ['s','Ich kann Gleichungen mit Klammern lösen.',['gl-4']],
     ['t','Ich kann zu einer Situation aufschreiben, wofür x steht, und die passende Gleichung aufstellen.',['gl-a'],'Beides wird ausgewählt, nicht selbst aufgeschrieben.'],
     ['t','Ich kann Textaufgaben mit einer Gleichung lösen, die Lösung am Text prüfen und einen Schlusssatz schreiben.',['gl-7'],'Probe und Schlusssatz nicht.'],
-    ['s','ZA: Ich kann Gleichungen lösen, bei denen ein Minus vor der Klammer steht oder die Lösung negativ ist.',['gl-5','gl-m']],
-    ['s','ZA: Ich kann schwierige Textaufgaben lösen und dabei mehrere Grössen mit x beschreiben.',['gl-z']]]},
+    ['s','ZA: Ich kann Gleichungen lösen, bei denen die Lösung eine negative Zahl ist.',['gl-5']],
+    ['s','ZA: Ich kann Gleichungen lösen, bei denen ein Minus vor der Klammer steht.',['gl-m']]]}, /* gl-z ist eine freiwillige Knacknuss ohne Lernziel */,
   {k:'9a',n:'Körper untersuchen und skizzieren',z:[
     ['u','Ich kann Würfel und Würfelkörper auf Punktpapier (isometrisch) und auf Häuschenpapier korrekt skizzieren.',[],'Skizzieren.'],
     ['u','Ich kann Würfelkörper mit Hilfe von ebenen Bauplänen oder schrittweisen Bauanleitungen herstellen.',[],'Bauen.'],
@@ -3977,6 +3978,7 @@ function renderGoals(){const P=prof();let more=false,any=false;
 const gCountAll=(G,id)=>G.z.some(z=>z[2].includes(id)&&gCount(z).includes(id));
 
 const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Blitzrunde, Ausrüstung …)</summary><ul class="ovx">
+<li>Knacknuss «Mehrere Grössen mit x» (8b, Tresor 11): freiwillig, kein Lernziel, in der Prüfung nur als Bonusaufgabe</li>
     <li><b>Einstufung:</b> erste Kachel beim 1×1, 20 Aufgaben. Danach sind dort alle Tresore offen; was sicher sitzt, hat schon 1 Stern.</li>
     <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Beim 1×1 kommt zuerst die Einstufung. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Wochenziel:</b> an ${WEEKD} Tagen pro Woche (Montag bis Sonntag) geübt. Ein Tag zählt ab ${DAYN} richtigen Antworten, auch im Unterricht. Geschaffte Wochen gehen nie verloren, mehr üben gibt dafür keine zusätzliche Belohnung.</li>

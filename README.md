@@ -18,7 +18,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Baubüro | 1. Stock | Vierecke und Parallelogramme (7b) | zusammen mit den Rechtecken (ein Code für alle drei) |
 | Baubüro | 2. Stock | Dreiecke (7b) | zusammen mit den Rechtecken (ein Code für alle drei) |
 | Bank (Folgeauftrag) | 1. Stock | Variablen 2: Terme (8a: Situation und Term, Abmachungen, Variable beschreiben, zusammenfassen, multiplizieren, zwei Wege, ausmultiplizieren, ausklammern, einsetzen, Klammern auflösen; ZA: Variable vor der Klammer, zwei Minus) | nach «Ganze Zahlen: Grundoperationen» (6c) oder mit Code |
-| Bank (Folgeauftrag) | 2. Stock | Gleichungen (8b: zwei Teller im Gleichgewicht, Probe, der Strich, Gleichungen lösen, x auf beiden Seiten, Klammern, vom Text zur Gleichung, Textaufgaben; ZA: negative Lösungen, Minus vor der Klammer, mehrere Grössen) | zusammen mit «Variablen 2: Terme» (gleicher Code) |
+| Bank (Folgeauftrag) | 2. Stock | Gleichungen (8b: zwei Teller im Gleichgewicht, Probe, der Strich, Gleichungen lösen, x auf beiden Seiten, Klammern, vom Text zur Gleichung, Textaufgaben; ZA: negative Lösungen, Minus vor der Klammer; freiwillige Knacknuss: mehrere Grössen mit x) | zusammen mit «Variablen 2: Terme» (gleicher Code) |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b) | nach «Variablen 2: Terme» oder mit Code |
 
 In einem offenen Stockwerk sind alle Tresore offen. Beim 1×1 kommt zuerst die Einstufung (erste Kachel), und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
