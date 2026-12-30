@@ -2944,7 +2944,7 @@ const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei 
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
    len = Anzahl Aufgaben pro Tresor in diesem Stockwerk (sonst 10).
    pre = Präfix des Freischalt-Codes: Damit öffnet die Lehrperson ein Stockwerk früher, wenn jemand unten noch nicht fertig ist. */
-/* lp:true = zu diesem Stockwerk gibt es einen Lernplan; das Ergebnis erinnert daran */
+/* lp:true = zu diesem Stockwerk gibt es einen Lernplan; das Ergebnis erinnert daran. Ein Text wie 'in der Firmenmappe' ersetzt «im Lernplan» */
 const AREAS=[
   {id:'grund',n:'Grundlagen: 1×1',open:true,seq:true, /* seq: zuerst die Einstufung, danach sind alle Tresore offen */levels:[
     {id:'g-r1',t:'Reihen 1, 2, 5, 10',          g:gMul([1,2,5,10])},
@@ -3162,14 +3162,14 @@ const AREAS=[
     {id:'gl-z',t:'Knacknuss: Mehrere Grössen mit x',nb:true,za:true,lk:LK.glz,g:gTxZ},
     {id:'gl-ex',t:'Abschlussprüfung 8b, 10 Aufgaben',len:10,ex:true,of:T8B,g:()=>Math.random()<.2?gGl3():exam('glei',T8B)()}, /* Gleichungen lösen kommt öfter vor */
   ]},
-  {id:'koer',n:'Volumen und Oberfläche',kap:'9b',after:true,nach:'term',fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro */
+  {id:'koer',n:'Volumen und Oberfläche',kap:'9b',lp:'in der Firmenmappe',after:true,nach:'term',fol:true,pre:'KOERPER',len:6, /* Folgeauftrag im Baubüro. Reihenfolge wie im Unterricht «Die Verpackungsfirma» (30.12.2026) */
    ft:'Das Baubüro plant neue Tresorräume. Hier geht es um ganze Räume. Prüfe, wie viel hineinpasst und wie gross die Flächen aussen herum sind.',levels:[
     {id:'o-1',t:'Volumen: Quader und Würfel',    len:5,lk:LK.o1,g:volQ},
-    {id:'o-2',t:'Zusammengesetzte Körper',       lk:LK.o2,g:kompQ},
     {id:'o-3',t:'Oberfläche am Netz',            lk:LK.o3,g:netzQ},
     {id:'o-4',t:'Volumen oder Oberfläche?',      len:7,lk:LK.o4,g:vosQ},
     {id:'o-5',t:'Würfel: Kante aus dem Volumen', len:5,lk:LK.o5,g:kanteQ},
     {id:'o-6',t:'Quader: fehlende Seite',        lk:LK.o6,g:seiteQ},
+    {id:'o-2',t:'Zusammengesetzte Körper',       lk:LK.o2,g:kompQ},
     {id:'o-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koer')},
   ]},
 ];
@@ -3726,7 +3726,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=
     info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Erfahrung pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
     const nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
     if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die ':''}${lvN(nw)}.`;
-    info.plan=s>0&&!!AREAS[L.a].lp;
+    info.plan=s>0&&AREAS[L.a].lp;
     info.btns.push(['Nochmal','again',null,'alt']);info.btns.push(GFROM?['Zu den Lernzielen','tab','goals']:['Zurück zum Stockwerk','floor',AREAS[L.a].id])}
   else if(rd.mode==='place'){const pass=PLACE.findIndex((g,gi)=>rd.fails.includes(gi)||!rd.qs.some(q=>q.grp===gi)),c=pass<0?PLACE.length:pass;
     const pi=PLACE.slice(0,c).flatMap(G=>G.ids).filter(id=>!P.stars[id]);pi.forEach(id=>{P.stars[id]=1});if(!P.placed)P.hist.pl={d:today(),ok:rd.ok,n:rd.res.filter(Boolean).length,ids:pi};P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
@@ -3754,7 +3754,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=
   BUILDS.forEach((B,b)=>{if(!b0[b]&&bOpen(P,b)&&bAreas(b).some(a=>AREAS[a].levels.length)){info.rows.push(['Neuer Auftrag',B.n]);info.btns.unshift([`Neuer Auftrag: ${B.n}`,'bld',b]);info.cheer=true}});
   histB(P);for(const nr of goalsDone(P))if(P.hist.g[nr]==null)P.hist.g[nr]=g0.includes(nr)?'':today();
   stampLooks(P);info.badges=checkBadges(P);if(info.badges.length)info.cheer=true;save();
-  show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;$('rplan').hidden=!info.plan;
+  show('s-res');$('rtitle').textContent=info.title;$('rsub').textContent=info.sub;$('rplan').hidden=!info.plan;$('rplan').innerHTML=`<b>Schau ${typeof info.plan==='string'?info.plan:'im Lernplan'}, was als Nächstes kommt.</b>`;
   $('rsafe').innerHTML=safeSvg(P.eq.d,false,info.stars??(info.open||info.cheer?2:0));
   if(info.open||info.cheer)setTimeout(()=>$('rsafe').firstChild?.classList.add('open'),60);
   $('rstars').innerHTML=info.stars==null?'':[1,2,3].map(i=>`<span class="${i<=info.stars?'on':''}" style="--d:${.9+i*.25}s">${ic('star')}</span>`).join('');
@@ -3920,19 +3920,21 @@ const GOALS=[
     ['t','Ich kann zu einer Situation aufschreiben, wofür x steht, und die passende Gleichung aufstellen.',['gl-a'],'Beides wird ausgewählt, nicht selbst aufgeschrieben.'],
     ['t','Ich kann Textaufgaben mit einer Gleichung lösen, die Lösung am Text prüfen und einen Schlusssatz schreiben.',['gl-7'],'Probe und Schlusssatz nicht.'],
     ['s','ZA: Ich kann Gleichungen lösen, bei denen die Lösung eine negative Zahl ist.',['gl-5']],
-    ['s','ZA: Ich kann Gleichungen lösen, bei denen ein Minus vor der Klammer steht.',['gl-m']]]}, /* gl-z ist eine freiwillige Knacknuss ohne Lernziel */,
+    ['s','ZA: Ich kann Gleichungen lösen, bei denen ein Minus vor der Klammer steht.',['gl-m']]]}, /* gl-z ist eine freiwillige Knacknuss ohne Lernziel */
   {k:'9a',n:'Körper untersuchen und skizzieren',z:[
     ['u','Ich kann Würfel und Würfelkörper auf Punktpapier (isometrisch) und auf Häuschenpapier korrekt skizzieren.',[],'Skizzieren.'],
     ['u','Ich kann Würfelkörper mit Hilfe von ebenen Bauplänen oder schrittweisen Bauanleitungen herstellen.',[],'Bauen.'],
     ['u','Ich kann Würfelkörper in Gedanken drehen oder kippen und ihre Endlage zeichnerisch festhalten.',[],'Zeichnen.'],
     ['u','Ich kann eine Bauanleitung für einen Körper aus Würfelvierlingen gestalten.',[],'Gestalten.']]},
-  {k:'9b',n:'Volumen und Oberflächeninhalt',z:[
-    ['s','Ich kann das Volumen von Quadern und Würfeln berechnen.',['f-6','o-1']],
-    ['s','Ich kenne verschiedene Methoden zur Volumenberechnung von Körpern, die aus Quadern aufgebaut sind.',['o-2']],
-    ['s','Ich kann den Oberflächeninhalt S von Quader und Würfel als Flächeninhalt des Netzes erkennen und berechnen.',['o-3','o-4']],
-    ['s','Ich kann aus dem Würfelvolumen V die Kantenlänge k des Würfels berechnen.',['o-5']],
-    ['s','Ich kann aus einem Quadervolumen und 2 Seitenlängen die dritte Seitenlänge berechnen.',['o-6']],
-    ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Am Computer.']]}];
+  {k:'9b',n:'Volumen und Oberfläche',z:[ /* neu am 30.12.2026, Wortlaut wie auf dem Blättchen 9b */
+    ['s','Ich kann das Volumen von Quadern und Würfeln berechnen und in Liter angeben.',['f-6','o-1']],
+    ['t','Ich kann am Netz erklären, was die Oberfläche ist, und sie bei Quadern und Würfeln berechnen.',['o-3'],'Selbst erklären nicht.'],
+    ['t','Ich kann entscheiden, ob es um das Volumen oder um die Oberfläche geht, und erklären, warum.',['o-4'],'Selbst erklären nicht.'],
+    ['s','Ich kann aus dem Volumen eines Würfels die Kante finden.',['o-5']],
+    ['s','Ich kann beim Quader die fehlende Seite berechnen.',['o-6']],
+    ['s','Ich kann das Volumen von zusammengesetzten Körpern auf zwei Arten berechnen.',['o-2']],
+    ['u','Ich kann im Team eine Verpackung planen, genau bauen und vorstellen.',[],'Grossauftrag der Verpackungsfirma.'],
+    ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Wird weggelassen.']]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
 const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${G.k}.${i+1}`))));
 const GF={f:'all',k:'all',op:new Set()}; /* op = aufgeklappte Kapitel */
@@ -3963,7 +3965,7 @@ const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']]
 const GNOT={'3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
-  '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben'};
+  '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben','9b.2':'selbst erklären, was die Oberfläche ist','9b.3':'selbst erklären, warum es Volumen oder Oberfläche ist'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
 const gCount=z=>{const m=z[2].filter(id=>!AREAS[LV[id].a].extra);return m.length?m:z[2]};
 const gLevel=(P,z)=>{const ids=gCount(z);if(!ids.some(id=>P.stars[id]!=null))return -1;return Math.max(0,Math.min(...ids.map(id=>P.stars[id]||0))-1)};

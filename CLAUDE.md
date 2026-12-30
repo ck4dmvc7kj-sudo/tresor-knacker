@@ -11,6 +11,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
 | 8a, 8b | fertig, von der Lehrperson durchgearbeitet, «Kapitel 8 abgeschlossen» (30.12.2026, Abschnitte 4ae, 4af) | noch nicht mit der Klasse durchgeführt; danach nach den Erfahrungen fragen |
+| 9b | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ag): «Die Verpackungsfirma», kein Lernplan, keine Prüfung | die Lehrperson schaut es durch; geplant für die letzten zwei Wochen vor den Sommerferien |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -250,10 +251,10 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 ## 4q. Kapitel 9b: Volumen und Oberfläche (20.12.2026)
 
 - Stockwerk `koer` als **Folgeauftrag im Baubüro** (3. Stock, `fol:true`, Code-Präfix `KOERPER`, `len:6`, Prüfung 10). Öffnet nach `term`. Abzeichen `b-a11`, Werkzeug «Würfel» (`w-wuerfel`).
-- Tresore `o-1` Volumen, `o-2` zusammengesetzte Körper (Stufe: zerlegen oder abziehen, Aufsatz: zerlegen, Kerbe: abziehen), `o-3` Oberfläche am Netz, `o-4` Volumen oder Oberfläche (mit Alltagsfragen), `o-5` Kante aus dem Volumen (7³, 8³, 9³ selten), `o-6` fehlende Seite. Alle mit Lernkarte (`LK.o1` bis `LK.o6`). Bezeichnungen der Lehrperson: V, S, k.
+- Reihenfolge seit 30.12.2026 wie im Unterricht: `o-1`, `o-3`, `o-4`, `o-5`, `o-6`, `o-2` (Tresor 1 bis 6). Tresore `o-1` Volumen, `o-2` zusammengesetzte Körper (Stufe: zerlegen oder abziehen, Aufsatz: zerlegen, Kerbe: abziehen), `o-3` Oberfläche am Netz, `o-4` Volumen oder Oberfläche (mit Alltagsfragen), `o-5` Kante aus dem Volumen (7³, 8³, 9³ selten), `o-6` fehlende Seite. Alle mit Lernkarte (`LK.o1` bis `LK.o6`). Bezeichnungen der Lehrperson: V, S, k.
 - Figuren: `extSvg` (Körper aus Quadern), `boxNet` (Quadernetz, gleiche Farbe = gleiche Fläche), `boxSvg`.
 - **Weggelassen:** 9a (skizzieren, bauen, Bauanleitung) und Excel. 9a wird auch im Unterricht weggelassen (Entscheid der Lehrperson, 30.12.2026).
-- **Unterlagen 9b (in Planung, 30.12.2026):** Sie möchte bewusst einen anderen Ablauf als bei den bisherigen Kapiteln, zur Abwechslung. Zuerst zwei Vorschläge, erst nach ihrem Entscheid bauen.
+- **Unterlagen 9b:** siehe 4ag.
 - Code für `koer` ist seit 20.12.2026 in CONFIG eingetragen.
 
 ## 4r. Kapitel 1: Symmetrie und Spiegeln (20.12.2026)
@@ -284,7 +285,7 @@ Die Lehrperson baut die Bereiche 3–7 «vorzu» ein, also nach und nach. Die er
 - **Einstufung** (`placeTile`): erste Kachel im 1×1, kein Tresor in `levels` (die Nummern bleiben). Solange `P.placed` fehlt, ist das 1×1 zu; 2a und Module mit Code (Werkstatt, Symmetrie) gehen trotzdem. Bestandene Gruppen geben weiterhin 1 Stern. Sie lässt sich wiederholen (dann nur 1 Erfahrung pro Aufgabe, keine Goldbarren). So können schnelle Lernende selbstständig an den Grundlagen arbeiten.
 - `pvs` (2a) ist von Anfang an offen (`open:true`), weil das 1×1 das ganze Jahr über geübt wird und `pvs` keinen Code hat. Stockwerke öffnen sich sonst weiterhin der Reihe nach oder mit Code.
 - **Kein Knopf direkt zum nächsten Tresor** (Wunsch der Lehrperson, 23.12.2026): Die Lernenden würden sonst durchspielen und den Lernplan aus den Augen verlieren. Nach einem Tresor, nach der Einstufung, beim Abbrechen und beim Schliessen der Lernkarte geht es zurück zum Stockwerk (`goFloor`, springt hin und lässt es kurz aufleuchten). Aus den Lernzielen gestartet: zurück zu den Lernzielen. Der Knopf «Weiter» beim Wochenziel führt nur zum zuletzt gespielten Stockwerk (`P.last`; ist dort alles gespielt, zum nächsten offenen). Nicht wieder einbauen.
-- **Hinweis «Schau im Lernplan …»** nach einem geknackten Tresor nur bei Stockwerken mit `lp:true` (Werkstatt, 6a bis 6c, Kapitel 7). **Neues Kapitel mit Lernplan: `lp:true` setzen.**
+- **Hinweis «Schau im Lernplan …»** nach einem geknackten Tresor nur bei Stockwerken mit `lp:true` (Werkstatt, 6a bis 6c, Kapitel 7). **Neues Kapitel mit Lernplan: `lp:true` setzen.** Ein Text ersetzt «im Lernplan», z.B. `lp:'in der Firmenmappe'` bei 9b.
 - Markierung «Als Nächstes» (`nextIn`) nur noch beim 1×1 (`seq:true`), sonst gilt der Lernplan.
 - **Reiter «Lernziele»** (`renderGoals`): Lernziele im Wortlaut der Lehrperson (gleich wie auf dem Lernzielblatt), drei Stufen `GLV`: Noch üben (0–1 Stern), Schon gut (2), Sitzt (3). Der schwächste Tresor zählt, freiwillige nur, wenn es keine anderen gibt (`gCount`). Nicht gespielt = keine Farbe.
 - **Stufen sinken nie** (Wunsch der Lehrperson): Rückwirkend wird nicht mehr geübt, sonst sind die Lernenden nur am Üben. Keine Selbsteinschätzung, kein Prüfungs-Check (vorerst).
@@ -579,6 +580,20 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp8b.py`, aus der Lernkontrolle in `lk8b.py`, aus dem Partnerauftrag in `pa8b.py`: nicht als Beispiele verwenden.
 - **Rückmeldung bis Block 6** (30.12.2026): «einfach nur der Hammer», schön schrittweise, gutes Arbeitsblatt, gute Theorie. **Textaufgaben** (gilt überall): realistische Preise, klar sagen, was gemeinsam und was einzeln bezahlt wird, und am Schluss immer fragen, was gesucht ist («Wie viel kostet …?»), auch wenn nur die Gleichung aufgestellt wird. Umgesetzt bei der Seilbahn (5x + 90 = 170), im Partnerauftrag Teil 2 und in der Prüfung 7a.
 - Von der Lehrperson abgeschlossen am 30.12.2026. Alte 8b-Dateien am 29.12.2026 mit Einverständnis der Lehrperson gelöscht (6 Dateien, auch `Lernziele 8.docx`).
+
+## 4ag. Kapitel 9b «Die Verpackungsfirma» (erstellt am 30.12.2026, noch nicht durchgesehen)
+
+- **Entscheide der Lehrperson:** bewusst ein anderer Ablauf als sonst, spielerisch, 10 Lektionen, z.B. in den letzten zwei Wochen vor den Sommerferien. Nur die Verpackung zählt; ob daraus eine Note wird, ist offen. Excel und 9a fallen weg. Keine Prüfung und keine formative Lernkontrolle bauen.
+- **Alles Weitere ist von Claude entschieden**, bei Rückmeldungen also offen ändern.
+- **Aufbau:** Dreierteams sind eine Firma. 1 Firma gründen und Auftrag «24 Würfel», 2 bis 6 vier Kurse (Volumen, Oberfläche und Innen oder aussen, Rückwärts, Zusammengesetzt), 7 Grossauftrag planen, 8 und 9 bauen, 10 Messe mit Mais-Test.
+- **Taler:** für gelöste Kundenaufträge (12 Karten, zusammen 35), Tresore (alle im Team 2 Sterne) und Abschlussprüfung im Spiel. Damit kaufen sie Extras für die Verpackung. Keine Rangliste. Die Taler gibt es nur auf Papier, nicht im Spiel.
+- **Lernziele** (Wortlaut in `GOALS`): 1 Volumen und Liter, 2 Oberfläche am Netz, 3 Volumen oder Oberfläche **(wichtigstes Ziel)**, 4 Kante, 5 fehlende Seite, 6 zusammengesetzte Körper auf zwei Arten, 7 Verpackung planen, bauen, vorstellen. Knacknuss ohne Lernziel: Oberfläche zusammengesetzter Körper.
+- **Grossauftrag:** Quader oder Würfel mit 1 Liter (950 bis 1050 cm³), keine Kante unter 5 cm, Netz mit Laschen auf Karton 50 × 35 cm, Freigabe vor dem Bauen. Mögliche Formen stehen nur im Ablauf.
+- **Beurteilung** im Dreischritt, 16 Punkte: Volumen, Karton, Genau gebaut doppelt (0 / 2 / 4), Form und Produkt, Gestaltung einfach. 8 Punkte = 4, 16 = 6. Notentabelle nur im Ablauf.
+- **Unterlagen** (OneDrive, «9 Körper untersuchen und skizzieren»): Firmenmappe (8 Seiten, ersetzt den Lernplan), Kundenaufträge (Lösung liegt bei der Planung, weil sie nicht aufgelegt wird), Theorieblatt mit Lösung, Blättchen, Ablauf, Übersicht, GoodNotes (38 Seiten, Lösungen separat). Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Zahlen aus den Kundenaufträgen** nicht als Beispiele verwenden (Liste `KA` in `_werkzeuge/pr/u9b.py`).
+- Die Tresor-Nummern stehen in Firmenmappe, Ablauf, Übersicht und GoodNotes.
+- Alte 9er-Dateien liegen noch im Ordner (Grobkonzepte, `Lernziele 9`, zwei Excel-Dateien): nur nach Rückfrage löschen.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
