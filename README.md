@@ -8,7 +8,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 |---|---|---|---|
 | Zentrale | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
 | Zentrale | 1. Stock | Grundlagen: Potenzen, Umkehroperation, Rechenregeln, Begriffe (Lernziele 2a, alle Tresore mit Lernkarte) | von Anfang an |
-| Bank | Erdgeschoss | Variablen 1 (Lernziele 2b) | nach der Zentrale oder mit Code |
+| Bank | Erdgeschoss | Variablen 1 (2b: Säcke und Terme, Text zum Term, Tabelle und Total, einsetzen, Term zum Text, Terme selbst schreiben, fest und veränderlich, zwei Variablen; ZA: Terme mit Klammern) | nach der Zentrale oder mit Code |
 | Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
 | Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |
 | Museum | Erdgeschoss | Negative Zahlen (6a: Zahlengerade, Temperaturen, vergleichen und ordnen, Eigenschaften, Zahlenfolgen, Konto-Spiel, Terme wie −17 − (−27), Diagramme; ZA: schwierige Zahlenfolgen, fehlende Zahl) | nach dem Lagerhaus oder mit Code |

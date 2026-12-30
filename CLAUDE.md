@@ -11,7 +11,8 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
 | 8a, 8b | fertig, von der Lehrperson durchgearbeitet, «Kapitel 8 abgeschlossen» (30.12.2026, Abschnitte 4ae, 4af) | noch nicht mit der Klasse durchgeführt; danach nach den Erfahrungen fragen |
-| 2a | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ah): Potenzen und Rechenregeln, erstes Kapitel der Sek | die Lehrperson schaut es durch; für die nächste neue 1. Sek, wahrscheinlich Sommer 2028. Dann `lp:true` bei `pvs` setzen |
+| 2a | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ah): Potenzen und Rechenregeln, erstes Kapitel der Sek | die Lehrperson schaut es durch; für die nächste neue 1. Sek, wahrscheinlich Sommer 2028. Dann `lp:true` bei `pvs` und `vari` setzen |
+| 2b | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ai): Variablen mit Bechern und Bohnen | die Lehrperson schaut es durch; gleiche Klasse wie 2a |
 | 9b | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ag): «Die Verpackungsfirma», kein Lernplan, keine Prüfung | die Lehrperson schaut es durch; geplant für die letzten zwei Wochen vor den Sommerferien |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
@@ -613,7 +614,22 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Fehler im Lösungsheft** (im Ablauf erwähnt): AH 3.1a und c richtig 11 112, AH 6.2i richtig 1200. Der zweite ist im Lernplan eine Wahlaufgabe: «Findest du ihn?»
 - **Unterlagen** (OneDrive, «2 Die Welt der natürlichen Zahlen»): `2a_Lernplan`, `2a_Blatt vom ersten Tag`, `2a_PA Fehlerdetektive`, `2a_Theorieblatt` (je mit Lösung), `2a_Lernziele`, `2a_Ablauf`, `2a_Prüfung_neu`, `2a_Formative Lernkontrolle`, `2a_Punkte zurückholen`, `Übersicht Lernziele 2`, GoodNotes (50 und 16 Seiten). Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp2a.py`, aus der Lernkontrolle in `lk2a.py`: nicht als Beispiele verwenden.
-- Fünf alte 2a-Prüfungsdateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht, der Rest (schriftliches Rechnen, Merkhefteinträge, Kärtchen) bleibt. 2b und 2c sind noch nicht neu gemacht.
+- Fünf alte 2a-Prüfungsdateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht, der Rest (schriftliches Rechnen, Merkhefteinträge, Kärtchen) bleibt. 2b siehe 4ai, 2c ist noch nicht neu gemacht.
+
+## 4ai. Kapitel 2b «Variablen» (erstellt am 30.12.2026, noch nicht durchgesehen)
+
+- **Vorgaben der Lehrperson:** gleiche Bilder wie in Kapitel 8 (Teller, Becher, Bohnen), mehr mit dem Arbeitsplan, aber immer nah geführt und immer wieder reflektiert. Alles Weitere ist von Claude entschieden, bei Rückmeldungen offen ändern.
+- **Bilder:** Teller = Sack, Becher = Variable, rote Bohnen im Becher, Borlotti offen. Neu nur der Klebezettel «− 2» für «weniger». Wichtigster Satz: x ist nicht der Becher, sondern die Anzahl Bohnen im Becher. Schreibweise 3 · x (3x gilt auch), die drei Abmachungen kommen erst in 8a.
+- **8 Blöcke, 11 Lektionen und 1 Reserve:** 1 Säcke legen (1½), 2 Mehr, weniger, mal so viele (1), 3 Tabelle und Total (1½), Treffpunkt 1, 4 Situationen und Terme (1½), 5 Partnerauftrag Sackrätsel (1), Treffpunkt 2, 6 Fest und veränderlich (1½), 7 Zwei Variablen und Sätze über eine Zahl (1½), Treffpunkt 3, 8 Abschluss (1½).
+- **Nah führen:** Lernplan auf zwei Blättern, das zweite gibt es nach Stopp 4. **Stopp** nach den Blöcken 1 bis 4, 6 und 7: eine kurze Aufgabe ohne Unterlagen, zeigen, Rückblick schreiben, erst dann weiter. Jede Lektion beginnt und endet gemeinsam (GoodNotes-Seite «Jede Lektion»). Im Ablauf eine Liste «Wer ist wo?» für die Lehrperson.
+- **Lernziele** im Wortlaut in `GOALS` (1 bis 8, ZA 9 Klammern und 10 Zahlenkette). Wichtigstes Ziel ist 5 (Situation und Term). Prüfung 32 + 8 Punkte, Noten wie bei 6 und 8.
+- **Spiel** (`vari`, Code VARI, alle mit Lernkarte `LK.vb` bis `LK.vz`): 1 `v-b` Säcke und Terme (`gSack`, neu), 2 `v-4`, 3 `v-t` Tabelle und Total (`gTotal`, neu), 4 `v-1` Einsetzen (jetzt auch rückwärts, `gVarX`; ohne Minus vor einer Multiplikation), 5 `v-3` (jetzt auch Situation zum Term, `SITV`), 6 `v-s`, 7 `v-g` Fest und veränderlich (`gFest`, `FESTV`, neu), 8 `v-2`, 9 `v-5`, 10 `v-z` ZA Terme mit Klammern (`gKlT`, neu), Prüfung `v-ex` aus 1 bis 9 (`T2B`). `bohnSvg` zeichnet bei negativer Bohnenzahl den Klebezettel. Die Nummern stehen auch in Lernplan, Theorieblatt, Ablauf, Übersicht, Lernkontrolle und GoodNotes.
+- `v-s` bleibt bewusst einfach (siehe 4s): Sätze wie «um 3 grösser als das Doppelte von r» nur auf Papier (TB 4).
+- **`lp:true` bei `vari` ist nicht gesetzt**, weil die jetzige Klasse keinen Lernplan zu 2b hat. Beim Start der neuen Klasse zusammen mit `pvs` setzen.
+- **Fehler im Lösungsheft** (im Ablauf erwähnt): AH 2.1b ④ richtig 15 + 5 · 48, AH 2.1c ④ richtig 15 + t · 48. Im Lernplan als Suchauftrag. AH 1.5b: «gleich viele oder weniger» stimmt auch.
+- **Unterlagen** (OneDrive, «2 Die Welt der natürlichen Zahlen»): `2b_Lernplan`, `2b_PA Sackrätsel`, `2b_Theorieblatt` (je mit Lösung, ausser Lernplan), `2b_Lernziele`, `2b_Ablauf`, `2b_Prüfung_neu`, `2b_Formative Lernkontrolle`, 2b in `Übersicht Lernziele 2`, GoodNotes (43 und 13 Seiten). Von ihr verwendet: `Kärtchen Telefongespräch`, `TB 3 Kärtchen`. Excel weggelassen. Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp2b.py`, aus der Lernkontrolle in `lk2b.py`: nicht als Beispiele verwenden.
+- Alte 2b-Dateien (Prüfung, formative Lernkontrolle, `Lösungen 2b.pdf`, `Lernziele 2b.pdf`) noch nicht gelöscht, die Lehrperson ist gefragt. `Lernziele 2.docx` behalten, bis 2c gemacht ist.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
@@ -644,7 +660,7 @@ Die Lehrperson gibt die Lernziele in der Reihenfolge ihres Unterrichts. Stockwer
 - **2a → 1. Stock** (`pvs`): Aufbau seit 30.12.2026 siehe 4ah (Potenzen zuerst, Begriffe nach der Reihenfolge). **Weglassen:** schriftlich rechnen, Operatoren vertauschen.
 - **1. Stock, Tresor 11** (`p-b2`, «Mit Begriffen rechnen»): bewusst kleine Zahlen (Plus/Minus bis ca. 30, mal/geteilt nur mit 2–5), weil es um die Begriffe geht.
 - **1. Stock, Tresor 4** (`p-um`, Umkehroperation): kleinere Zahlen (Plus/Minus bis ca. 60, mal/geteilt nur im 1×1, ohne Nullen).
-- **2b → 2. Stock** (`vari`, «Variablen 1»): Einsetzen, Term zum Text, Text zum Term, zwei Variablen. Spätere Variablen-Kapitel kommen als eigenes Stockwerk.
+- **2b → 2. Stock** (`vari`, «Variablen 1»): Aufbau seit 30.12.2026 siehe 4ai. Spätere Variablen-Kapitel kommen als eigenes Stockwerk.
 - **2c → Zusatzraum** (`teil`, seit 19.12.2026 ganz freiwillig: `extra:true`, seit 21.12.2026 nur mit Code, siehe 4i; Grössen sind dadurch der 3. Stock): Teiler/Vielfache, Teilbarkeitsregeln 2, 3, 4, 5, 8, 9, 10 (durch 6 auf Wunsch der Lehrperson weggelassen), Primzahlen. **ggT, kgV, Primfaktoren nur freiwillig** im Zusatzraum `teilx`. Tresor 5 (`t-5`, 4 und 8) bewusst einfach: die Endzahl liegt in der 4er- bzw. 8er-Reihe bis 10 · 4 / 10 · 8 oder knapp daneben.
 - **3b → 4. Stock** (`groe`): Umrechnen, Vorsilben, gemischte Schreibweise, einfacher Dreisatz. **Einfache Prozente und Bruchteile freiwillig** im Zusatzraum `proz`. Kein eigenes Prozent-Stockwerk.
 - **3c → 5. Stock** (`flvo`): Flächen/Volumen umrechnen, Volumen ↔ Liter, Rechteck, Quader.
