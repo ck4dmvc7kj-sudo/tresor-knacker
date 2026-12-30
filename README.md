@@ -7,7 +7,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Gebäude | Stockwerk | Bereich | Freischaltung |
 |---|---|---|---|
 | Zentrale | Erdgeschoss | Grundlagen: 1×1 (Reihen, Geteilt, Lücken, Nullen, Zerlegen, Rechentricks, Prüfung) | offen |
-| Zentrale | 1. Stock | Grundlagen: Begriffe und Rechenregeln (Lernziele 2a) | von Anfang an |
+| Zentrale | 1. Stock | Grundlagen: Potenzen, Umkehroperation, Rechenregeln, Begriffe (Lernziele 2a, alle Tresore mit Lernkarte) | von Anfang an |
 | Bank | Erdgeschoss | Variablen 1 (Lernziele 2b) | nach der Zentrale oder mit Code |
 | Lagerhaus | Erdgeschoss | Grössen umrechnen (3b, mit Komma-Code) | nach der Bank oder mit Code |
 | Lagerhaus | 1. Stock | Flächen und Volumen (3c, mit Komma-Code) | nach der Prüfung darunter oder mit Code |

@@ -603,14 +603,23 @@ function gPH(){const[a,b]=fact(CORE,CORE),p=a*b*10,T=`${a} · ${b*10}`,t=R(0,2);
   else{const n=Math.ceil((p+10)/100)*100+R(0,3)*100;q=`${n} − ${T}`;v=n-p;h=`${n} − ${p}`}
   return Q(q,v,fk(a,b),`Punkt vor Strich: zuerst ${T} (${a} · ${b} = ${a*b}, eine Null anhängen).${UNT(q,h,v)}`)}
 /* Mehrere oder verschachtelte Klammern, wie in der Prüfung 2a, aber im Kopf lösbar */
-function gKlM(){const t=R(0,2);
+function gKlM(){const t=R(0,3);
+  if(t===3){const c=R(2,6),v=R(2,9),b=R(1,6),d=R(1,6),a=v+b+d; /* Klammer in der Klammer */
+    return Q(`${c} · (${a} − (${b} + ${d}))`,c*v,fk(c,v),`Zuerst die innere Klammer.${UNT(`${c} · (${a} − (${b} + ${d}))`,`${c} · (${a} − ${b+d})`,`${c} · ${v}`,c*v)}`)}
   if(t===0){const s1=R(2,9),s2=R(2,9),a=R(1,s1-1),b=s1-a,d=R(1,9),c=s2+d;
     return Q(`(${a} + ${b}) · (${c} − ${d})`,s1*s2,fk(s1,s2),`Zuerst beide Klammern, dann mal.${UNT(`(${a} + ${b}) · (${c} − ${d})`,`${s1} · ${s2}`,s1*s2)}`)}
   if(t===1){const c=R(2,9),q=R(3,9),p=c*q,b=R(1,9),a=c+b,g=R(2,q-1),e=R(1,g-1),f=g-e;
     return Q(`${p} : (${a} − ${b}) − (${e} + ${f})`,q-g,fk(c,q),`Zuerst die Klammern, dann Punkt vor Strich.${UNT(`${p} : (${a} − ${b}) − (${e} + ${f})`,`${p} : ${c} − ${g}`,`${q} − ${g}`,q-g)}`)}
   const c=R(2,4),a=R(2,5),b=R(2,5),d=R(1,9),v=a*b+d;
   return Q(`${c} · (${a} · ${b} + ${d})`,c*v,fk(a,b),`Zuerst die Klammer. Auch dort gilt Punkt vor Strich.${UNT(`${c} · (${a} · ${b} + ${d})`,`${c} · (${a*b} + ${d})`,`${c} · ${v}`,c*v)}`)}
-function gKl(){if(Math.random()<.25)return gKlM();const t=R(0,2);
+/* Potenz im Term: Klammer vor Potenz vor Punkt vor Strich, kleine Zahlen */
+function gKlP(){const t=R(0,3),a=R(2,5),p=a*a,n=t===1?R(2,4):R(2,9),m=R(2,5);let q,z,v;
+  if(t===0){const x=R(2,20);q=`${a}² + ${x}`;z=[`${p} + ${x}`];v=p+x}
+  else if(t===1){q=`${n} · ${a}²`;z=[`${n} · ${p}`];v=n*p}
+  else if(t===2){q=`${a}² + ${n} · ${m}`;z=[`${p} + ${n} · ${m}`,`${p} + ${n*m}`];v=p+n*m}
+  else{const y=R(1,4),x=a+y;q=`(${x} − ${y})²`;z=[`${a}²`];v=p}
+  return Q(q,v,t===2?[fk(a,a),fk(n,m)]:fk(a,a),`${t===3?'Zuerst die Klammer, dann die Potenz':'Zuerst die Potenz'}: ${a}² = ${a} · ${a} = ${p}.${UNT(q,...z,v)}`)}
+function gKl(){if(Math.random()<.3)return gKlP();const t=R(0,2);
   if(t<2){const[s,c]=fact(CORE,CORE,false);let a,b,inner,op;
     if(t===0){a=R(1,s-1);b=s-a;op='+'}else{b=R(1,9);a=s+b;op='−'}
     inner=`(${a} ${op} ${b})`;
@@ -931,7 +940,7 @@ const OPS={
   sub:{n:'Subtraktion',w:['Minuend','Subtrahend','Differenz'],z:'−',mk:()=>{const b=R(12,59),c=R(12,59);return b===c?null:[b+c,b,c]}},
   mul:{n:'Multiplikation',w:['Faktor','Faktor','Produkt'],z:'·',mk:()=>{const[a,b]=fact(CORE,CORE);return a===b?null:[a,b,a*b]}},
   div:{n:'Division',w:['Dividend','Divisor','Quotient'],z:':',mk:()=>{const[a,b]=fact(CORE,CORE,false);return a===b?null:[a*b,a,b]}},
-  pot:{n:'Potenz',w:['Basis','Exponent'],mk:()=>{const b=R(2,5),e=R(3,4);return[b,e,b**e]}}};
+  pot:{n:'Potenz',w:['Basis','Exponent'],mk:()=>{const b=R(2,5),e=R(3,4);return b===e?null:[b,e,b**e]}}};
 const ALLW=['Summand','Summe','Minuend','Subtrahend','Differenz','Faktor','Produkt','Dividend','Divisor','Quotient','Basis','Exponent'];
 function begTask(){const k=pick(['add','sub','mul','div','pot']),O=OPS[k];let v;do v=O.mk();while(!v);
   const r=R(0,O.w.length-1),ex=k==='pot'?`${v[0]}${sup(v[1])} = ${fmt(v[2])}`:`${fmt(v[0])} ${O.z} ${fmt(v[1])} = ${fmt(v[2])}`;
@@ -2716,6 +2725,93 @@ const LK={
     <div class="lex"><b>Beispiel:</b> Ganzes Rechteck 8 m · 6 m, die fehlende Ecke ist ein Dreieck mit 4 m und 3 m<br>A = 8 · 6 − 4 · 3 : 2<br>A = 48 − 6<br>A = <b>42 m²</b></div>
     <h3>Umfang</h3><p>Zähle nur die Seiten aussen herum zusammen.</p>
     <p class="mut"><b>Achtung:</b> Die Höhe und gestrichelte Linien gehören nicht zum Umfang.</p>`,
+  pps:`<h2>Als Potenz schreiben</h2>
+    <p>Eine <b>Potenz</b> ist die kurze Schreibweise für ein Produkt aus lauter gleichen Faktoren.</p>
+    <div class="lex">6 · 6 · 6 · 6 = <b>6⁴</b><br>Man sagt: «6 hoch 4».</div>
+    <h3>Was bedeuten die zwei Zahlen?</h3>
+    <p>Die grosse Zahl heisst <b>Basis</b>. Sie sagt, welche Zahl multipliziert wird: hier die 6.<br>Die kleine Zahl oben heisst <b>Hochzahl</b> oder <b>Exponent</b>. Sie sagt, wie viele Faktoren es sind: hier 4.</p>
+    <h3>So gehst du vor</h3><ol><li>Sind alle Faktoren gleich? Dann ist das die Basis.</li><li>Zähle die Faktoren. Das ist die Hochzahl.</li></ol>
+    <div class="lex"><b>Beispiel:</b> 2 · 2 · 2 · 2 · 2 · 2 · 2 · 2<br>Die 2 kommt 8-mal vor: <b>2⁸</b></div>
+    <p class="mut"><b>Achtung:</b> 6⁴ ist nicht 6 · 4. Und 6 + 6 + 6 + 6 ist keine Potenz, sondern 4 · 6.</p>`,
+  pq:`<h2>Quadratzahlen</h2>
+    <p>Bei einer <b>Quadratzahl</b> wird eine Zahl mit sich selbst multipliziert. Die Hochzahl ist 2.</p>
+    <div class="lex">8² = 8 · 8 = <b>64</b></div>
+    <p>Bis 10² kennst du alle aus dem 1×1. Diese fünf lernst du neu:</p>
+    <div class="lex">11² = <b>121</b><br>12² = <b>144</b><br>13² = <b>169</b><br>14² = <b>196</b><br>15² = <b>225</b></div>
+    <h3>Rückwärts</h3>
+    <div class="lex"><b>Beispiel: □² = 49</b><br>Welche Zahl mal sich selbst gibt 49?<br>7 · 7 = 49, also □ = <b>7</b></div>
+    <p class="mut"><b>Tipp:</b> Vergessen? Zerlege: 13 · 13 ist 13 · 10 und 13 · 3, also 130 + 39 = 169.</p>`,
+  ppo:`<h2>Potenzen ausrechnen und vergleichen</h2>
+    <h3>So gehst du vor</h3><ol><li>Schreib die Multiplikation aus (im Kopf oder auf ein Blatt).</li><li>Rechne von links nach rechts, immer ein Faktor mehr.</li></ol>
+    <div class="lex"><b>Beispiel: 2⁵</b><br>2 · 2 · 2 · 2 · 2<br>Zwischenschritte: 4, 8, 16, <b>32</b></div>
+    <h3>Besondere Potenzen</h3>
+    <div class="lex">10⁴ = <b>10 000</b>. Die Hochzahl sagt, wie viele Nullen es hat.<br>1⁸ = <b>1</b>. 1 mal 1 bleibt immer 1.<br>7¹ = <b>7</b>. Es gibt nur einen Faktor.</div>
+    <h3>Grösser, kleiner oder gleich?</h3><p>Rechne beide Seiten aus. Erst dann setzt du das Zeichen.</p>
+    <div class="lex"><b>Beispiel: 5² □ 5 · 2</b><br>links: 5 · 5 = 25<br>rechts: 5 · 2 = 10<br><b>5² &gt; 5 · 2</b></div>
+    <p class="mut"><b>Achtung:</b> Der häufigste Fehler ist, Basis mal Hochzahl zu rechnen.</p>`,
+  pum:`<h2>Umkehroperation</h2>
+    <p>Die <b>Umkehroperation</b> macht eine Rechnung rückgängig, wie «Tür auf» und «Tür zu».</p>
+    <div class="lex">plus und minus gehören zusammen.<br>mal und geteilt gehören zusammen.</div>
+    <h3>So gehst du vor</h3><ol><li>Welche Rechenart steht bei der Lücke?</li><li>Rechne mit dem Resultat rückwärts.</li><li>Mach die Probe: Setz deine Zahl ein.</li></ol>
+    <div class="lex"><b>Beispiel: □ + 15 = 40</b><br>rückwärts: 40 − 15 = <b>25</b><br>Probe: 25 + 15 = 40</div>
+    <div class="lex"><b>Beispiel: □ : 6 = 9</b><br>rückwärts: 9 · 6 = <b>54</b><br>Probe: 54 : 6 = 9</div>
+    <p class="mut"><b>Achtung:</b> Steht die Lücke hinter dem Minus, wird nochmals minus gerechnet: 30 − □ = 18, also 30 − 18 = 12.</p>`,
+  p1:`<h2>Punkt vor Strich</h2>
+    <p><b>Punkt</b> heisst mal und geteilt. <b>Strich</b> heisst plus und minus. Punkt kommt immer zuerst, egal wo er steht.</p>
+    <h3>So gehst du vor</h3><ol><li>Such die Punktrechnung.</li><li>Rechne sie aus. Was noch nicht dran ist, schreibst du ab.</li><li>Dann kommt der Strich.</li></ol>
+    <div class="lex"><b>Beispiel:</b>${UNT('20 − 3 · 4','20 − 12','8')}</div>
+    <h3>Warum?</h3><p>Du hast 20 Franken und kaufst 3 Hefte zu 4 Franken. Zuerst rechnest du aus, was die Hefte zusammen kosten.</p>
+    <p class="mut"><b>Achtung:</b> 20 − 3 = 17 und dann mal 4 ist falsch. Dann hättest du nach dem Einkauf 68 Franken, also mehr als vorher.</p>`,
+  p2:`<h2>Punkt vor Strich mit geteilt</h2>
+    <p>Auch <b>geteilt</b> ist eine Punktrechnung. Sie kommt vor plus und minus.</p>
+    <div class="lex"><b>Beispiel:</b>${UNT('15 + 24 : 6','15 + 4','19')}</div>
+    <div class="lex"><b>Beispiel:</b>${UNT('42 : 7 − 2','6 − 2','4')}</div>
+    <p class="mut"><b>Tipp:</b> Lies zuerst den ganzen Term. Fang nicht einfach vorne an.</p>`,
+  p3:`<h2>Zwei Punktrechnungen</h2>
+    <p>Stehen links und rechts vom Strich je eine Punktrechnung, rechnest du beide zuerst aus.</p>
+    <h3>So gehst du vor</h3><ol><li>Rechne die linke Punktrechnung.</li><li>Rechne die rechte Punktrechnung.</li><li>Dann kommt der Strich dazwischen.</li></ol>
+    <div class="lex"><b>Beispiel:</b>${UNT('4 · 9 − 5 · 3','36 − 15','21')}</div>
+    <p class="mut"><b>Tipp:</b> Schreib die zwei Zwischenresultate auf ein Blatt. Im Kopf gehen sie leicht vergessen.</p>`,
+  p4:`<h2>Punkt vor Strich mit Hundertern</h2>
+    <p>Die Regel bleibt gleich: zuerst mal, dann plus oder minus. Bei der Multiplikation hilft das 1×1.</p>
+    <h3>So gehst du vor</h3><ol><li>Rechne die Multiplikation zuerst ohne Null: 7 · 30 ist 7 · 3 = 21, dann eine Null anhängen: 210.</li><li>Dann kommt der Strich.</li></ol>
+    <div class="lex"><b>Beispiel:</b>${UNT('400 − 7 · 30','400 − 210','190')}</div>
+    <p class="mut"><b>Achtung:</b> Nicht zuerst 400 − 7 rechnen, auch wenn es vorne steht.</p>`,
+  p5:`<h2>Die richtige Reihenfolge</h2>
+    <p>Diese Abmachung gilt auf der ganzen Welt:</p>
+    <div class="lex"><b>1. Klammer</b><br><b>2. Potenz</b><br><b>3. Punkt</b> (mal, geteilt)<br><b>4. Strich</b> (plus, minus)</div>
+    <p>Kommt zweimal die gleiche Stufe vor, rechnest du von links nach rechts.</p>
+    <div class="lex"><b>Beispiel mit Klammer:</b>${UNT('(14 − 6) · 5','8 · 5','40')}</div>
+    <div class="lex"><b>Beispiel mit Potenz:</b>${UNT('3² + 2 · 7','9 + 2 · 7','9 + 14','23')}</div>
+    <p class="mut"><b>Tipp:</b> Schreib jeden Schritt auf eine neue Zeile. Was noch nicht dran ist, schreibst du einfach ab.</p>`,
+  pkl:`<h2>Mehrere Klammern</h2>
+    <p>Bei zwei Klammern rechnest du <b>beide zuerst</b> aus. In jeder Klammer gilt wieder: Potenz vor Punkt vor Strich.</p>
+    <div class="lex"><b>Beispiel:</b>${UNT('28 : (9 − 5) − (2 + 3)','28 : 4 − 5','7 − 5','2')}</div>
+    <h3>Punkt und Strich in der Klammer</h3>
+    <div class="lex"><b>Beispiel:</b>${UNT('3 · (2 · 4 + 1)','3 · (8 + 1)','3 · 9','27')}</div>
+    <h3>Klammer in der Klammer</h3><p>Dann kommt die <b>innere</b> Klammer zuerst.</p>
+    <div class="lex"><b>Beispiel:</b>${UNT('2 · (10 − (3 + 4))','2 · (10 − 7)','2 · 3','6')}</div>
+    <p class="mut"><b>Tipp:</b> Mach dir Notizen. Eine Klammer verschwindet erst, wenn nur noch eine Zahl darin steht.</p>`,
+  pb1:`<h2>Die Begriffe</h2>
+    <p>Jede Rechenart hat einen Namen, und jede Zahl darin auch.</p>
+    <div class="lex"><b>Addition</b><br>Summand + Summand = <b>Summe</b></div>
+    <div class="lex"><b>Subtraktion</b><br>Minuend − Subtrahend = <b>Differenz</b></div>
+    <div class="lex"><b>Multiplikation</b><br>Faktor · Faktor = <b>Produkt</b></div>
+    <div class="lex"><b>Division</b><br>Dividend : Divisor = <b>Quotient</b></div>
+    <p>Bei der Potenz 5² heisst die 5 <b>Basis</b> und die 2 <b>Exponent</b> oder Hochzahl.</p>
+    <p class="mut"><b>Tipp:</b> Lerne zuerst die vier Resultate: Summe, Differenz, Produkt, Quotient. Der Divisor ist die Zahl, durch die man teilt.</p>`,
+  pb2:`<h2>Mit Begriffen rechnen</h2>
+    <p>Hier sagt dir ein Fachbegriff, was du rechnen sollst.</p>
+    <div class="lex"><b>Summe:</b> plus<br><b>Differenz:</b> minus<br><b>Produkt:</b> mal<br><b>Quotient:</b> geteilt</div>
+    <div class="lex"><b>Beispiel:</b> Berechne den Quotienten von 32 und 4.<br>32 : 4 = <b>8</b></div>
+    <h3>Eine Zahl fehlt</h3><p>Schreib die Rechnung mit einer Lücke auf. Dann hilft die Umkehroperation.</p>
+    <div class="lex"><b>Beispiel:</b> Das Produkt ist 35, ein Faktor ist 5. Wie heisst der andere?<br>5 · □ = 35<br>35 : 5 = <b>7</b></div>
+    <p class="mut"><b>Achtung:</b> Bei der Differenz und beim Quotienten ist die Reihenfolge wichtig. Die erste Zahl kommt nach vorne.</p>`,
+  pb3:`<h2>Begriffe schreiben</h2>
+    <p>Jetzt schreibst du die Begriffe selbst. Das kommt in der Prüfung vor den Herbstferien.</p>
+    <div class="lex">Summand + Summand = Summe<br>Minuend − Subtrahend = Differenz<br>Faktor · Faktor = Produkt<br>Dividend : Divisor = Quotient</div>
+    <h3>So lernst du sie</h3><ol><li>Schreib alle vier Zeilen auf ein Blatt.</li><li>Decke sie zu und schreib sie nochmals.</li><li>Wiederhole das an mehreren Tagen, immer nur kurz.</li></ol>
+    <p class="mut"><b>Eselsbrücken:</b> Der <b>Mi</b>nuend steht vor dem <b>Mi</b>nus. Dividend steht im Alphabet vor Divisor, in der Rechnung auch.</p>`,
   pw:`<h2>Worte zu Termen</h2>
     <p>Manche Rechnungen stehen in Worten. Die Fachbegriffe sagen dir, welche Rechenart gemeint ist.</p>
     <div class="lex">die Summe von 24 und 12: <b>24 + 12</b><br>die Differenz von 60 und 10: <b>60 − 10</b><br>das Produkt von 2 und 5: <b>2 · 5</b><br>der Quotient von 20 und 4: <b>20 : 4</b></div>
@@ -2931,6 +3027,7 @@ let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
 const K6B=['k-b','k-1','k-2','k-3','k-4','k-5','k-6','k-7','k-m']; /* 6b: gleich wie Z6A */
+const T2A=['p-ps','p-q','p-po','p-um','p-1','p-2','p-3','p-4','p-5','p-b1','p-b2','p-w']; /* 2a: gleich wie Z6A */
 const T8A=['tm-s','tm-1','tm-5','tm-2','tm-3','tm-6','tm-7','tm-8','tm-4','tm-k']; /* 8a: gleich wie Z6A */
 const T8B=['gl-b','gl-1','gl-2','gl-3','gl-6','gl-4','gl-a','gl-7']; /* 8b: gleich wie Z6A */
 const Z6C=['z-p','z-s','z-8','z-d','z-9','z-v','z-10']; /* 6c: gleich wie Z6A */
@@ -2963,20 +3060,21 @@ const AREAS=[
     {id:'g-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('grund')},
   ]},
   {id:'pvs',n:'Grundlagen: Begriffe und Rechenregeln',kap:'2a',open:true, /* von Anfang an offen: das 1×1 wird das ganze Jahr über geübt */levels:[
-    {id:'p-b1',t:'Begriffe auswählen: Summand, Divisor …',g:gBeg1},
-    {id:'p-b2',t:'Mit Begriffen rechnen',       g:gBeg2},
-    {id:'p-b3',t:'Begriffe schreiben',          g:gBeg3,nb:true},
-    {id:'p-q', t:'Quadratzahlen bis 15²',       g:gQuad},
-    {id:'p-po',t:'Potenzen: 2⁵, 10⁴',           g:gPotE},
-    {id:'p-ps',t:'Als Potenz schreiben',        g:gPotS},
-    {id:'p-um',t:'Umkehroperation: □ + 37 = 92',g:gUmk},
-    {id:'p-1', t:'Punkt vor Strich: 3 · 4 + 5', g:gP1(false)},
-    {id:'p-2', t:'Mit geteilt: 36 : 4 + 7',     g:gP1(true)},
-    {id:'p-3', t:'Doppelt: 3 · 4 + 5 · 6',      g:gP2},
-    {id:'p-4', t:'Hunderter: 250 − 6 · 40',     g:gPH},
-    {id:'p-5', t:'Klammern: (3 + 4) · 6',       g:gKl},
+    {id:'p-ps',t:'Als Potenz schreiben',        lk:LK.pps,g:gPotS}, /* Reihenfolge seit 30.12.2026 wie im Lernplan 2a */
+    {id:'p-q', t:'Quadratzahlen bis 15²',       lk:LK.pq,g:gQuad},
+    {id:'p-po',t:'Potenzen: 2⁵, 10⁴',           lk:LK.ppo,g:gPotE},
+    {id:'p-um',t:'Umkehroperation: □ + 37 = 92',lk:LK.pum,g:gUmk},
+    {id:'p-1', t:'Punkt vor Strich: 3 · 4 + 5', lk:LK.p1,g:gP1(false)},
+    {id:'p-2', t:'Mit geteilt: 36 : 4 + 7',     lk:LK.p2,g:gP1(true)},
+    {id:'p-3', t:'Doppelt: 3 · 4 + 5 · 6',      lk:LK.p3,g:gP2},
+    {id:'p-4', t:'Hunderter: 250 − 6 · 40',     lk:LK.p4,g:gPH},
+    {id:'p-5', t:'Klammern und Potenzen: (3 + 4) · 6',lk:LK.p5,g:gKl},
+    {id:'p-b1',t:'Begriffe auswählen: Summand, Divisor …',lk:LK.pb1,g:gBeg1},
+    {id:'p-b2',t:'Mit Begriffen rechnen',       lk:LK.pb2,g:gBeg2},
     {id:'p-w', t:'Worte zu Termen',             lk:LK.pw,g:gWort},
-    {id:'p-ex',t:'Abschlussprüfung, 15 Aufgaben',len:15,ex:true,g:exam('pvs')},
+    {id:'p-kl',t:'ZA: Mehrere Klammern',        za:true,lk:LK.pkl,g:gKlM},
+    {id:'p-b3',t:'Begriffe schreiben',          za:true,lk:LK.pb3,g:gBeg3,nb:true}, /* gehört zur Prüfung vor den Herbstferien, darum nicht in der Abschlussprüfung */
+    {id:'p-ex',t:'Abschlussprüfung 2a, 15 Aufgaben',len:15,ex:true,of:T2A,g:()=>Math.random()<.2?pick([gP2,gKl])():exam('pvs',T2A)()}, /* Reihenfolge kommt öfter vor */
   ]},
   {id:'kong',n:'Symmetrie und Spiegeln',kap:'1',after:true,extra:true,pre:'SYMM',len:6,levels:[ /* freiwillig; öffnet nur mit dem Code */
     {id:'ks-1',t:'Achsensymmetrie',              nb:true,lk:LK.k1,g:aSymQ}, /* 28.12.2026: neu ks-a und ks-u, ZA ks-7 und ks-2; ks-4 (Begriffe) ist in ks-5 und ks-6 aufgegangen, die id nicht neu vergeben */
@@ -3777,15 +3875,19 @@ const GOALS=[
     ['s','Ich kann erkennen, ob eine Figur an einer Achse oder an einem Punkt gespiegelt wurde und ob das Bild stimmt.',['ks-u']],
     ['s','ZA: Ich kann die Spiegelachse oder das Spiegelzentrum finden, wenn Original und Bild gegeben sind.',['ks-7'],'Im Häuschengitter, ohne Konstruieren.'],
     ['s','ZA: Ich kann drehsymmetrische Figuren erkennen und den kleinsten Drehwinkel berechnen.',['ks-2']]]},
-  {k:'2a',n:'Operationen und Potenzen',z:[
-    ['s','Ich kenne alle Begriffe für die Addition, Subtraktion, Multiplikation, Division und die Potenzen.',['p-b1','p-b2','p-b3']],
-    ['u','Ich kann schriftlich addieren, subtrahieren, multiplizieren und dividieren.',[],'Schriftliche Rechenwege gehören aufs Papier.'],
-    ['s','Ich kann Potenzen ausrechnen.',['p-q','p-po']],
-    ['s','Ich kann Produkte aus lauter gleichen Faktoren als Potenz notieren.',['p-ps']],
-    ['s','Ich kann die Umkehroperation nützen, um gewisse Aufgaben zu lösen.',['p-um']],
-    ['u','Ich kenne den Begriff Operator und kann ihn bei Kopfrechnungen vertauschen, damit das Rechnen einfacher wird.',[],'Bewusst weggelassen.'],
-    ['t','Ich kenne die Vertauschungs- und Rechenregeln (Punkt vor Strich, Klammer zuerst) und kann sie anwenden.',['p-1','p-2','p-3','p-4','p-5'],'Das Vertauschen wird nicht geübt.'],
-    ['s','Ich kann mit Worten formulierte Rechnungen als Terme notieren.',['p-w']]]},
+  {k:'2a',n:'Potenzen und Rechenregeln',z:[
+    ['s','Ich kann Produkte aus lauter gleichen Faktoren als Potenz schreiben und Potenzen ausrechnen, z.B. 4 · 4 · 4 = 4³ = 64.',['p-ps','p-q','p-po']],
+    ['u','Ich kann Fehler finden, sagen, was für ein Fehler es ist, und ihn richtig verbessern.',[],'Partnerauftrag Fehlerdetektive und Theorieblatt.'],
+    ['t','Ich kann Potenzen mit anderen Termen vergleichen (<, >, =) und erklären, warum 5² nicht 10 ist.',['p-po'],'Vergleichen ja, erklären auf Papier.'],
+    ['s','Ich kann die Umkehroperation brauchen, um eine fehlende Zahl zu finden.',['p-um']],
+    ['u','Ich kann Operatoren so vertauschen, dass ich gut im Kopf rechnen kann.',[],'Kurz auf Papier: TB 5, AH 5 und 6.'],
+    ['t','Ich kann Terme in der richtigen Reihenfolge ausrechnen (Klammer vor Potenz vor Punkt vor Strich) und jeden Schritt auf eine neue Zeile schreiben (wichtigstes Ziel).',['p-1','p-2','p-3','p-4','p-5'],'Die Schritte aufschreiben auf Papier.'],
+    ['s','Ich kann sagen, was mit Summe, Differenz, Produkt und Quotient gemeint ist.',['p-b1','p-b2']],
+    ['t','Ich kann eine Rechnung, die in Worten steht, als Term schreiben und ausrechnen.',['p-w'],'Den Term auswählen ja, selbst schreiben auf Papier.'],
+    ['u','ZA: Ich kann herausfinden, wie oft man eine Zahl addieren oder multiplizieren muss, bis ein grosses Ergebnis erreicht ist.',[],'Mit Taschenrechner: TB 3, AH 3.1.'],
+    ['s','ZA: Ich kann Terme mit mehreren und mit verschachtelten Klammern ausrechnen.',['p-kl']],
+    ['s','Ich kann alle Begriffe der vier Grundoperationen auswendig schreiben (Prüfung vor den Herbstferien).',['p-b3']],
+    ['u','Ich kann schriftlich addieren, subtrahieren, multiplizieren und dividieren (Prüfung vor den Herbstferien).',[],'Schriftliche Rechenwege gehören aufs Papier.']]},
   {k:'2b',n:'Variablen 1',z:[
     ['u','Ich kenne die beiden Begriffe Term und Variable und kann sie erklären.',[],'Bewusst weggelassen.'],
     ['t','Ich kann für einen einfachen Sachverhalt einen Term mit einer Variablen notieren und zu einem Term einen Text schreiben.',['v-3','v-4','v-s'],'Den Term schreiben ja, den Text nur auswählen.'],
@@ -3963,7 +4065,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
 const GNOT={'3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
-  '2a.7':'Zahlen geschickt vertauschen','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
+  '2a.3':'selbst erklären, warum 5² nicht 10 ist','2a.6':'die Schritte selbst aufschreiben','2a.8':'den Term selbst schreiben','2b.2':'selbst einen Text zu einem Term schreiben','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben','9b.2':'selbst erklären, was die Oberfläche ist','9b.3':'selbst erklären, warum es Volumen oder Oberfläche ist'};
 let GFROM=false; /* Runde aus der Lernziel-Übersicht gestartet: danach dorthin zurück */
