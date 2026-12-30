@@ -10,8 +10,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 |---|---|---|
 | 4a, 4b | fertig, von der Lehrperson sehr gelobt | noch nicht mit der Klasse durchgeführt |
 | 6a, 6b, 6c | fertig, «Kapitel 6 abgeschlossen» (22.12.2026) | noch nicht mit der Klasse durchgeführt; Prüfungen löst sie selbst noch durch; danach formative Lernkontrollen |
-| **8a** | die Klasse macht 8 vor 7; alle Unterlagen erstellt und von der Lehrperson durchgearbeitet (29.12.2026, Abschnitt 4ae) | neue formative Lernkontrolle anschauen; noch nicht mit der Klasse durchgeführt |
-| 8b | alle Unterlagen selbstständig erstellt, Tresore umgebaut (29.12.2026, Abschnitt 4af) | die Lehrperson schaut alles noch an; danach Rückmeldungen; noch nicht mit der Klasse durchgeführt |
+| 8a, 8b | fertig, von der Lehrperson durchgearbeitet, «Kapitel 8 abgeschlossen» (30.12.2026, Abschnitte 4ae, 4af) | noch nicht mit der Klasse durchgeführt; danach nach den Erfahrungen fragen |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -561,7 +560,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - Fehler im Lösungsheft: AH 5.1e, letzte Zeile, richtig ist z + 1 statt z + 2 (steht im Ablauf).
 - **8b, Grundidee** (von der Lehrperson gutgeheissen, erst nach 8a planen): bisher immer wieder gescheitert. Kurz mit Bohnen (zwei Teller mit gleich vielen Bohnen, auf beiden Seiten das Gleiche wegnehmen: 3x + 4 = x + 10), dann als Hauptteil formal üben (gleiche Form mit Strich rechts, kleine Zahlen, kleine Stufen, immer mit Probe), Texte erst am Schluss: zuerst nur die Gleichung aufstellen, dann auch lösen. Die Lernenden scheiterten bisher «ein bisschen an allem» (Lehrperson, 28.12.2026), also am Aufstellen und am Lösen: beides in kleinen Stufen und getrennt üben.
 
-## 4af. Kapitel 8b (selbstständig erstellt am 29.12.2026, von der Lehrperson noch nicht durchgesehen)
+## 4af. Kapitel 8b (selbstständig erstellt am 29.12.2026, abgeschlossen am 30.12.2026)
 
 - Auftrag der Lehrperson: selbstständig planen, sie schaut es an, wenn sie Zeit hat. **Alle Entscheide unten sind von Claude**, bei Rückmeldungen also offen ändern. Grundidee siehe 4ae.
 - **12 Lektionen und 1 Reserve:** 1 Zwei Teller, gleich viele Bohnen (1½), 2 Probe und Strich (1), 3 Gleichungen lösen (2), Treffpunkt 1, 4 x auf beiden Seiten (1½), 5 Klammern (1½), Treffpunkt 2, 6 Partnerauftrag «Geschichten und Gleichungen» (1½), 7 Textaufgaben (1½), Treffpunkt 3, 8 Abschluss mit formativer Lernkontrolle (1½).
@@ -575,7 +574,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Unterlagen** (OneDrive, «8 Rechnen mit Variablen»): Lernplan, Blättchen, Partnerauftrag, Übungsblatt, Theorieblatt, Ablauf, GoodNotes (39 und 19 Seiten), Prüfung, formative Lernkontrolle, je mit Lösung, 8b in `Übersicht Lernziele 8`. Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus der Prüfung** stehen in `_werkzeuge/pr/mkp8b.py`, aus der Lernkontrolle in `lk8b.py`, aus dem Partnerauftrag in `pa8b.py`: nicht als Beispiele verwenden.
 - **Rückmeldung bis Block 6** (30.12.2026): «einfach nur der Hammer», schön schrittweise, gutes Arbeitsblatt, gute Theorie. **Textaufgaben** (gilt überall): realistische Preise, klar sagen, was gemeinsam und was einzeln bezahlt wird, und am Schluss immer fragen, was gesucht ist («Wie viel kostet …?»), auch wenn nur die Gleichung aufgestellt wird. Umgesetzt bei der Seilbahn (5x + 90 = 170), im Partnerauftrag Teil 2 und in der Prüfung 7a.
-- **Offen:** ihre Rückmeldungen ab Block 6. Alte 8b-Dateien am 29.12.2026 mit Einverständnis der Lehrperson gelöscht (6 Dateien, auch `Lernziele 8.docx`).
+- Von der Lehrperson abgeschlossen am 30.12.2026. Alte 8b-Dateien am 29.12.2026 mit Einverständnis der Lehrperson gelöscht (6 Dateien, auch `Lernziele 8.docx`).
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
