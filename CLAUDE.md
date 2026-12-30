@@ -593,7 +593,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Unterlagen** (OneDrive, «9 Körper untersuchen und skizzieren»): Firmenmappe (8 Seiten, ersetzt den Lernplan), Kundenaufträge (Lösung liegt bei der Planung, weil sie nicht aufgelegt wird), Theorieblatt mit Lösung, Blättchen, Ablauf, Übersicht, GoodNotes (38 Seiten, Lösungen separat). Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen aus den Kundenaufträgen** nicht als Beispiele verwenden (Liste `KA` in `_werkzeuge/pr/u9b.py`).
 - Die Tresor-Nummern stehen in Firmenmappe, Ablauf, Übersicht und GoodNotes.
-- Alte 9er-Dateien liegen noch im Ordner (Grobkonzepte, `Lernziele 9`, zwei Excel-Dateien): nur nach Rückfrage löschen.
+- Alte 9er-Dateien am 30.12.2026 mit Einverständnis der Lehrperson gelöscht (5 Dateien).
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
