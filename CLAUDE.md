@@ -16,7 +16,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 2c | nur Spiel und ein Auftragsblatt (30.12.2026, Abschnitt 4aj), freiwillig | die Lehrperson trägt den Code auf dem Blatt ein und schaut es durch |
 | 9b | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ag): «Die Verpackungsfirma», kein Lernplan, keine Prüfung | die Lehrperson schaut es durch; geplant für die letzten zwei Wochen vor den Sommerferien |
 | **2. Sek, Kapitel 1** (1a, 1b, 1c) | Spiel, Übergang «Der Tresor geht auf» und alle Unterlagen erstellt (31.12.2026, Abschnitt 4ak) | die Lehrperson schaut alles zusammen mit dem Spiel an |
-| **2. Sek, Kapitel 2** (Pythagoras) | Lernziele, Prüfung und Probedialog für Brian erstellt (31.12.2026, Abschnitt 4al), **dringend**, die jetzige 2. Sek ist mit Kapitel 1 bald fertig | alle elf Brian-Dialoge sind erstellt, die Lehrperson richtet sie ein und probiert sie aus; danach Lernplan, Merkheft-Aufträge, Ablauf, GoodNotes, Lernkontrolle, Stockwerk |
+| **2. Sek, Kapitel 2** (Pythagoras) | Spiel (Seilbahn) und alle Unterlagen samt elf Brian-Dialogen erstellt (31.12.2026, Abschnitt 4al), **dringend**, die jetzige 2. Sek ist mit Kapitel 1 bald fertig | die Lehrperson schaut alles durch, richtet Brian ein und schickt die neue CONFIG-Zeile (Code PYTHA) |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -663,7 +663,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 
 - **Wunsch der Lehrperson:** wenig Lehrmittel, dafür ihre eigenen Aufgabenblätter 1 bis 4. Die Lernenden lösen sie mit einem Agenten von **Brian**: mit dem Stift aufs Whiteboard zeichnen und skizzieren, die KI gibt Rückmeldung.
 - **Ablauf, von ihr gutgeheissen** («Ja, so beginnen»), rund 15 Lektionen: 1 Satz verstehen, 2 Hypotenuse und Kathete (Blatt 1), 3 Dreiecke in Figuren (Blatt 2), 4 Satzaufgaben (Blatt 4, einfache), 5 im Raum (ZA, Blatt 3 und Rest von Blatt 4, ihr Input mit den Holzwürfeln), 6 Abschluss. Nach jedem Teil eine kurze Aufgabe auf Papier ohne KI. Im Spiel nur ein kleines Stockwerk. Thales fällt weg. Einfache Satzaufgaben gehören zum Grundteil (früher ZA).
-- **Lernziele:** 1 Katheten und Hypotenuse benennen, 2 Satz erklären und als Formel schreiben, 3 Hypotenuse und 4 Kathete berechnen **(wichtigste Ziele)**, 5 rechtwinklige Dreiecke in Figuren, 6 Satzaufgaben, ZA 7 in Körpern, ZA 8 zwei Dreiecke nacheinander. Wortlaut in `2_Lernziele` (`_werkzeuge/pr/lz2.py`), noch nicht in `GOALS`.
+- **Lernziele:** 1 Katheten und Hypotenuse benennen, 2 Satz erklären und als Formel schreiben, 3 Hypotenuse und 4 Kathete berechnen **(wichtigste Ziele)**, 5 rechtwinklige Dreiecke in Figuren, 6 Satzaufgaben, ZA 7 in Körpern, ZA 8 zwei Dreiecke nacheinander. Wortlaut in `2_Lernziele` (`_werkzeuge/pr/lz2.py`) und in `GOALS` (`M2.2`).
 - **Prüfung** `2_Prüfung_neu` und `_Lösungen`: mit Taschenrechner, 32 + 8 Punkte, Noten wie bei 6 und 8, 2 Stellen nach dem Komma. Zahlen in `_werkzeuge/pr/mkp2.py`, nicht als Beispiele verwenden.
 - **Brian, KI-Dialog mit Canvas** (Handbuch help.brian.study): Aufgaben mit Lösungsweg und typischen falschen Resultaten in den internen Anweisungen, Modell «Fortgeschrittenes Denken», kurze Dialoge mit klarem Ende. Probe zu Blatt 1: `Planung/2_Brian Blatt 1.docx` und Bild (`brian2.py`). Offen: ob man direkt auf das Bild zeichnen kann. Hochzahlen dort als Zeichen ² lassen, sonst gehen sie beim Kopieren verloren.
 - **Ein Brian-Kurs pro Thema** (Entscheid der Lehrperson, 31.12.2026, gilt auch für weitere Kapitel): Kurs «Pythagoras», jedes Jahr wieder gebraucht. Pro Klasse ein eigener Kurszeitraum, nicht kopieren, Enddatum vorerst leer. Vorgeschlagene Bereiche mit kurzen Dialogen statt ganzer Blätter: 1 Hypotenuse und Kathete, 2 Figuren, 3 Satzaufgaben, 4 im Raum (ZA), 5 vor der Prüfung. Die Aufgabenblätter bleiben als Ersatz und zum Weiterüben.
@@ -676,6 +676,12 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Körper in Brian:** Die zwei Dreiecke werden einzeln und flach gezeichnet, niemand muss auf das Bild zeichnen.
 - **Blatt 1 übt nur die Hypotenuse:** Für die Kathete braucht es im Teil 2 zusätzliche Aufgaben.
 - Fehler in ihren Lösungen zu Blatt 4 (ihr gemeldet, nicht geändert): 3d Leiter richtig 223.61 cm statt 173.21, 2c Kinoleinwand im Dossier richtig 9.64 m breit.
+
+- **Alles Übrige erstellt am 31.12.2026** («Du kannst direkt alles machen»), noch nicht durchgesehen. Einzelheiten sind von Claude entschieden, bei Rückmeldungen offen ändern.
+- **Zeit:** 14½ Lektionen und ½ Reserve: Block 1 Den Satz verstehen (2½), 2 Hypotenuse und Kathete (2 + 2), 3 Dreiecke in Figuren (2½), 4 Satzaufgaben (2), 5 Im Raum, ZA (2, die anderen vertiefen), 6 Abschluss (1½). Treffpunkte nach Block 2, 3 und 4.
+- **Unterlagen** (OneDrive, `M2G/2 rechtwinkliges Dreieck`): `2_Lernplan`, `2_PA Drei Quadrate`, `2_Aufgaben ohne Brian` (eine Aufgabe pro Block, allein auf Papier), `2_Merkheft-Aufträge` (je mit Lösung, ausser Lernplan), `2_Ablauf`, `2_Formative Lernkontrolle`, `Übersicht Lernziele 2`, GoodNotes (41 und 17 Seiten). Kein Theorieblatt. Ihre Übungsblätter 1 bis 4 sind Wahl und Ersatz, falls Brian ausfällt. Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Spiel:** Stockwerk `pyth` im neuen Gebäude Seilbahn (`seil`, `sek:2`, Code-Präfix `PYTHA`, Prüfsumme fehlt noch in CONFIG). Tresore: 1 `py-1` Kathete oder Hypotenuse?, 2 `py-2` Der Satz, 3 `py-3` Hypotenuse, 4 `py-4` Kathete, 5 `py-5` Figuren, 6 `py-6` Satzaufgaben, 7 `py-7` ZA Zwei Dreiecke, Prüfung `py-ex` aus 1 bis 6 (`T22`). Tresor-, Merkheft- und Brian-Nummern stehen auch in Lernplan, Ablauf, Lernkontrolle, Übersicht und GoodNotes.
+- Zahlen der Lernkontrolle stehen in `_werkzeuge/pr/lk2p.py`: nicht als Beispiele verwenden.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 

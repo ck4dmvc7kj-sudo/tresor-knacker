@@ -2403,6 +2403,99 @@ function gWu2(){const t=pick([0,0,1,1,2]);
   if(t===0)return C(`Zwischen welchen ganzen Zahlen liegt √${v}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${Math.floor(v/2)} und ${Math.floor(v/2)+1}`],`${h}, also liegt √${v} zwischen <b>${n} und ${n+1}</b>`);
   const w=Math.sqrt(v).toFixed(1),un=v-n*n<=n;return C(`Welche Zahl ist etwa √${v}?`,w,[(n+(un?.9:.1)).toFixed(1),(n-1+(un?.2:.7)).toFixed(1),(v/2).toFixed(1)],`${h}, ${un?`näher bei ${n*n}. √${v} ist also etwas mehr als ${n}`:`näher bei ${(n+1)*(n+1)}. √${v} ist also etwas weniger als ${n+1}`}: etwa <b>${w}</b>`)}
 
+/* ========== 2. Sek, Kapitel 2: Satz des Pythagoras (31.12.2026) ==========
+   Im Spiel wird im Kopf gerechnet: Die Resultate gehen auf, oder die Flächen der Quadrate sind gegeben. Der Taschenrechner kommt in Brian und auf Papier vor. */
+/* Rechtwinkliges Dreieck, rechter Winkel in Ecke 0. a, b = Katheten, g = Drehung in Grad, t = Texte [a, Hypotenuse, b], hl = Nummer der hervorgehobenen Seite */
+const pyDr=(a,b,g,t=['','',''],hl=-1)=>{const w=g*Math.PI/180,D=(x,y)=>[x*Math.cos(w)-y*Math.sin(w),x*Math.sin(w)+y*Math.cos(w)];
+  return figSvg({P:[D(0,0),D(a,0),D(0,b)],ang:[{i:0,ra:true}],side:t.map((x,i)=>({i,t:x,hl:i===hl}))})};
+const pyG=()=>pick([0,25,50,90,115,155,180,205,230,270,295,335]);
+/* Dreieck mit den drei Quadraten: q = Texte in den Quadraten [über a, über b, über der Hypotenuse], g = Drehung in Vierteln */
+const pySq=(a,b,q,g=0)=>{const c=Math.hypot(a,b),x=a*a/c,h=a*b/c,A=[0,0],B=[c,0],C=[x,h],Q=[[A,C,[x-h,h+x],[-h,x]],[C,B,[c+h,c-x],[x+h,h+c-x]],[A,B,[c,-c],[0,-c]]];
+  const w=g*Math.PI/2,D=([u,v])=>[u*Math.cos(w)-v*Math.sin(w),u*Math.sin(w)+v*Math.cos(w)],al=[...Q.flat()].map(D),x0=Math.min(...al.map(p=>p[0])),x1=Math.max(...al.map(p=>p[0])),y0=Math.min(...al.map(p=>p[1])),y1=Math.max(...al.map(p=>p[1])),s=Math.min(270/(x1-x0),205/(y1-y0)),T=p=>{const[u,v]=D(p);return[4+(u-x0)*s,4+(y1-v)*s]},pt=l=>l.map(p=>T(p).map(v=>v.toFixed(1)).join(',')).join(' ');
+  const r=.13*c,u1=[-x/a*r,-h/a*r],u2=[(c-x)/b*r,-h/b*r];
+  return `<svg viewBox="0 0 ${((x1-x0)*s+8).toFixed(0)} ${((y1-y0)*s+8).toFixed(0)}" style="max-width:300px" aria-hidden="true">${Q.map((l,i)=>`<polygon points="${pt(l)}" fill="${i===2?'#6fa8dc':WG}" fill-opacity=".3" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`).join('')}<polyline points="${pt([[C[0]+u1[0],C[1]+u1[1]],[C[0]+u1[0]+u2[0],C[1]+u1[1]+u2[1]],[C[0]+u2[0],C[1]+u2[1]]])}" fill="none" stroke="currentColor" stroke-width="2"/>${Q.map((l,i)=>{const m=T([(l[0][0]+l[2][0])/2,(l[0][1]+l[2][1])/2]);return `<text x="${m[0].toFixed(1)}" y="${(m[1]+5).toFixed(1)}" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${q[i]}</text>`}).join('')}</svg>`};
+const PYT=[[3,4,5],[6,8,10],[5,12,13],[9,12,15],[12,16,20],[8,15,17]]; /* Seiten, die aufgehen */
+const PYB=[['a','b','c'],['r','s','t'],['x','y','z'],['e','f','g'],['m','n','p'],['u','v','w']];
+const pyV=()=>{const l=shuf(pick(PYB));return{a:l[0],h:l[1],b:l[2]}}; /* Buchstaben zufällig: Die Hypotenuse heisst nicht immer c */
+const pyU=(x,y)=>[x,y].sort().join(' und ');
+const pyk=(...n)=>kfa(...n.map(v=>[v,v]));
+/* Lösungswege, untereinander */
+const pyH=(a,b,c,e,x='x')=>UNT(`${a}² + ${b}² = ${x}²`,`${a*a} + ${b*b} = ${x}²`,`${a*a+b*b} = ${x}²`,`${x} = ${c} ${e}`);
+const pyK=(c,a,b,e,x='x')=>UNT(`${x}² + ${a}² = ${c}²`,`${x}² = ${c}² − ${a}²`,`${x}² = ${c*c} − ${a*a}`,`${x}² = ${c*c-a*a}`,`${x} = ${b} ${e}`);
+/* 1 Kathete oder Hypotenuse? */
+function gPy1(){const t=pick([0,0,1,1,2,3,4]),a=R(3,6),b=R(3,6)+.6,g=pyG(),v=pyV(),hr='Suche zuerst den rechten Winkel.';
+  if(t===0){const i=R(0,2);return{...C('Wie heisst die markierte Seite?',i===1?'Hypotenuse':'Kathete',['Kathete','Hypotenuse'],`${hr} Die markierte Seite ${i===1?'liegt ihm gegenüber':'liegt am rechten Winkel'}: <b>${i===1?'Hypotenuse':'Kathete'}</b>`,true,pyDr(a,b,g,['','',''],i)),bk:true}}
+  const img=pyDr(a,b,g,[v.a,v.h,v.b]);
+  if(t===1)return{...C('Welche Seite ist die Hypotenuse?',v.h,[v.a,v.b,v.h].sort(),`${hr} Die Hypotenuse liegt gegenüber: <b>${v.h}</b>`,true,img),bk:true};
+  if(t===2)return{...C('Welche zwei Seiten sind die Katheten?',pyU(v.a,v.b),[pyU(v.a,v.h),pyU(v.b,v.h)],`${hr} Die Katheten bilden den rechten Winkel: <b>${pyU(v.a,v.b)}</b>`,false,img),bk:true};
+  if(t===3){const[p,q,r]=pick(PYT),l=shuf([p,q,r]);return S(`Ein rechtwinkliges Dreieck hat die Seiten ${l[0]} cm, ${l[1]} cm und ${l[2]} cm. Wie viele cm ist die Hypotenuse lang?`,r,[],`Die Hypotenuse ist immer die längste Seite: <b>${r} cm</b>`)}
+  const[s,w,h]=pick([['Die Hypotenuse liegt gegenüber vom rechten Winkel.',1,'Genau daran erkennst du sie.'],['Die Hypotenuse ist immer die längste Seite.',1,'Sie liegt gegenüber vom grössten Winkel.'],['Eine Kathete kann länger sein als die Hypotenuse.',0,'Die Hypotenuse ist immer die längste Seite.'],['Die beiden Katheten bilden den rechten Winkel.',1,'Beide Katheten beginnen beim rechten Winkel.'],['Die Hypotenuse liegt immer unten.',0,'Das Dreieck kann gedreht sein. Es zählt nur, wo der rechte Winkel ist.'],['Jedes rechtwinklige Dreieck hat zwei Hypotenusen.',0,'Es gibt zwei Katheten und eine Hypotenuse.'],['Jedes Dreieck hat eine Hypotenuse.',0,'Nur rechtwinklige Dreiecke haben eine Hypotenuse.']]);
+  return C(`Stimmt das? «${s}»`,w?'Ja':'Nein',['Ja','Nein'],h,true)}
+/* 2 Der Satz des Pythagoras */
+function pyFl(){let n,p,q;do{n=R(5,13);p=R(6,n*n-6);q=n*n-p}while(Number.isInteger(Math.sqrt(p))||Number.isInteger(Math.sqrt(q))||p*4<q||q*4<p);return{n,p,q}} /* zwei Flächen, die zusammen eine Quadratzahl ergeben */
+function gPy2(){const t=pick([0,0,1,1,2,3,4]);
+  if(t===0){const v=pyV(),f=(x,y,z)=>`${[x,y].sort().map(u=>u+'²').join(' + ')} = ${z}²`,r=f(v.a,v.b,v.h);return{...C('Welche Formel passt zu diesem Dreieck?',r,[f(v.a,v.h,v.b),f(v.b,v.h,v.a)],`Die Katheten sind ${pyU(v.a,v.b)}, die Hypotenuse ist ${v.h}. Kathete² + Kathete² = Hypotenuse²: <b>${r}</b>`,false,pyDr(R(3,6),R(3,6)+.6,pyG(),[v.a,v.h,v.b])),bk:true}}
+  if(t<3){const p=R(12,60),q=R(12,60);if(p*4<q||q*4<p||p===q)return gPy2();const A=Math.sqrt(p),B=Math.sqrt(q),g=R(0,3),w=R(0,1),l=[p,q,p+q];
+    if(t===1)return{...S('Wie gross ist das blaue Quadrat? (cm²)',p+q,[],`Die zwei Quadrate über den Katheten sind zusammen gleich gross wie das Quadrat über der Hypotenuse.${UNT(`${p} + ${q}`,`${p+q} cm²`)}`,pySq(A,B,[p+' cm²',q+' cm²','?'],g)),bk:true};
+    return{...S('Wie gross ist das Quadrat mit dem Fragezeichen? (cm²)',l[w],[],`Das blaue Quadrat ist so gross wie die beiden anderen zusammen. Nimm das bekannte weg.${UNT(`${p+q} − ${l[1-w]}`,`${l[w]} cm²`)}`,pySq(A,B,l.map((x,i)=>i===w?'?':x+' cm²'),g)),bk:true}}
+  if(t===3){const j=Math.random()<.5;let[a,b,c]=pick(PYT.slice(0,4));if(!j)c+=pick([-1,1]);if(c<=b)c=b+2;const s=a*a+b*b;
+    return C(`Ein Dreieck hat die Seiten ${a} cm, ${b} cm und ${c} cm. Ist es rechtwinklig?`,s===c*c?'Ja':'Nein',['Ja','Nein'],`Rechne nach, die längste Seite kommt allein auf eine Seite: ${a}² + ${b}² = ${s} und ${c}² = ${c*c}. Das ist ${s===c*c?'gleich viel, also <b>Ja</b>':'nicht gleich viel, also <b>Nein</b>'}`,true)}
+  const r='Die Quadrate über den Katheten sind zusammen so gross wie das Quadrat über der Hypotenuse.';
+  return C('Was sagt der Satz des Pythagoras zum rechtwinkligen Dreieck?',r,['Die Katheten sind zusammen so lang wie die Hypotenuse.','Die Quadrate über den Katheten sind immer gleich gross.','Das Quadrat über der Hypotenuse ist doppelt so gross wie das Dreieck.'],'Es geht um die <b>Flächen der Quadrate</b>, nicht um die Längen. Zwei Quadrate zusammen ergeben das dritte.')}
+/* 3 Hypotenuse berechnen */
+const pyT=()=>pick(Math.random()<.8?PYT.slice(0,4):PYT.slice(4));
+const pyM=(x,e)=>`${x} ${e}`;
+function gPy3(){const t=pick([0,0,0,1,1,2,3]),e=pick(['cm','m','mm']);
+  if(t===0){let[a,b,c]=pyT();if(Math.random()<.5)[a,b]=[b,a];return{...S(`Wie lang ist x? (${e})`,c,pyk(a,b),`x ist die Hypotenuse: Quadrate zusammenzählen, dann die Wurzel ziehen.${pyH(a,b,c,e)}`,pyDr(a,b,pyG(),[pyM(a,e),'x',pyM(b,e)])),bk:true}}
+  if(t===1){const{n,p,q}=pyFl();return{...S('Wie lang ist die Hypotenuse c? (cm)',n,[],`Zuerst das blaue Quadrat, dann die Wurzel.${UNT(`${p} + ${q} = c²`,`${n*n} = c²`,`c = ${n} cm`)}`,pySq(Math.sqrt(p),Math.sqrt(q),[p+' cm²',q+' cm²','c²'],0)),bk:true}}
+  let a,b,s;do{a=R(3,9);b=R(3,9);s=a*a+b*b}while(a===b||Number.isInteger(Math.sqrt(s)));const im=pyDr(a,b,pyG(),[pyM(a,'cm'),'x',pyM(b,'cm')]);
+  if(t===2)return{...C('Mit welcher Gleichung findest du x?',`${a}² + ${b}² = x²`,[`x² + ${Math.min(a,b)}² = ${Math.max(a,b)}²`,`${a} + ${b} = x`,`x² + ${Math.max(a,b)}² = ${Math.min(a,b)}²`],`x liegt gegenüber vom rechten Winkel, x ist also die Hypotenuse und steht allein: <b>${a}² + ${b}² = x²</b>`,false,im),bk:true};
+  const n=Math.floor(Math.sqrt(s));return{...C('Zwischen welchen ganzen Zahlen liegt x?',`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${a+b-1} und ${a+b}`],`x ist die Hypotenuse.${UNT(`${a}² + ${b}² = x²`,`${a*a} + ${b*b} = x²`,`${s} = x²`)}<br>${n}² = ${n*n} und ${n+1}² = ${(n+1)*(n+1)}, also liegt x zwischen <b>${n} und ${n+1}</b>.`,false,im),bk:true}}
+/* 4 Kathete berechnen */
+function gPy4(){const t=pick([0,0,0,1,1,2,3,4]),e=pick(['cm','m','mm']);
+  if(t===0||t===4){let[a,b,c]=pyT();if(Math.random()<.5)[a,b]=[b,a];
+    if(t===4){const hy=Math.random()<.4;if(hy)return{...S(`Wie lang ist x? (${e})`,c,pyk(a,b),`Achtung, hier ist x die Hypotenuse. Also zusammenzählen.${pyH(a,b,c,e)}`,pyDr(a,b,pyG(),[pyM(a,e),'x',pyM(b,e)])),bk:true}}
+    return{...S(`Wie lang ist x? (${e})`,b,pyk(a,b),`x ist eine Kathete, die Hypotenuse ist ${c} ${e}. Also wird abgezogen.${pyK(c,a,b,e)}`,pyDr(a,b,pyG(),[pyM(a,e),pyM(c,e),'x'])),bk:true}}
+  if(t===1){let n,q;do{n=R(4,11);q=R(10,60)}while(Number.isInteger(Math.sqrt(q))||Number.isInteger(Math.sqrt(q+n*n))||q*4<n*n||n*n*4<q);return{...S('Wie lang ist die Kathete a? (cm)',n,[],`Vom blauen Quadrat das bekannte wegnehmen, dann die Wurzel.${UNT(`a² = ${q+n*n} − ${q}`,`a² = ${n*n}`,`a = ${n} cm`)}`,pySq(n,Math.sqrt(q),['a²',q+' cm²',q+n*n+' cm²'],0)),bk:true}}
+  let a,c,s;do{c=R(6,12);a=R(3,c-2);s=c*c-a*a}while(Number.isInteger(Math.sqrt(s)));const im=pyDr(a,Math.sqrt(s),pyG(),[pyM(a,'cm'),pyM(c,'cm'),'x']);
+  if(t===2)return{...C('Mit welcher Gleichung findest du x?',`x² = ${c}² − ${a}²`,[`x² = ${a}² + ${c}²`,`x = ${c} − ${a}`,`x² = ${a}² − ${c}²`],`Die Hypotenuse ist ${c} cm. x² + ${a}² = ${c}², also <b>x² = ${c}² − ${a}²</b>`,false,im),bk:true};
+  const n=Math.floor(Math.sqrt(s));return{...C('Zwischen welchen ganzen Zahlen liegt x?',`${n} und ${n+1}`,[n>1?`${n-1} und ${n}`:`${n+2} und ${n+3}`,`${n+1} und ${n+2}`,`${c+1} und ${c+2}`],`x ist eine Kathete.${UNT(`x² = ${c}² − ${a}²`,`x² = ${c*c} − ${a*a}`,`x² = ${s}`)}<br>${n}² = ${n*n} und ${n+1}² = ${(n+1)*(n+1)}, also liegt x zwischen <b>${n} und ${n+1}</b>.`,false,im),bk:true}}
+/* 5 Rechtwinklige Dreiecke in Figuren */
+function gPy5(){const t=pick([0,0,1,1,2,2,3,4]),e=pick(['cm','m']);let[a,b,c]=pyT();if(Math.random()<.5)[a,b]=[b,a];
+  if(t<2){const w=Math.max(a,b),h=Math.min(a,b),P=[[0,0],[w,0],[w,h],[0,h]];
+    if(t===0)return{...S(`Wie lang ist die Diagonale d im Rechteck? (${e})`,c,pyk(a,b),`Die Diagonale teilt das Rechteck in zwei rechtwinklige Dreiecke. d ist die Hypotenuse.${pyH(w,h,c,e,'d')}`,figSvg({P,side:[{i:0,t:pyM(w,e)},{i:1,t:pyM(h,e)}],ang:[{i:1,ra:true}],dg:[[0,2,'d']]})),bk:true};
+    return{...S(`Die Diagonale im Rechteck ist ${c} ${e} lang. Wie lang ist die Seite x? (${e})`,h,pyk(a,b),`Die Diagonale ist die Hypotenuse, x ist eine Kathete.${pyK(c,w,h,e)}`,figSvg({P,side:[{i:0,t:pyM(w,e)},{i:1,t:'x'}],ang:[{i:1,ra:true}],dg:[[0,2,pyM(c,e)]]})),bk:true}}
+  const P=[[0,0],[2*a,0],[a,b]],sd=[{i:0,t:pyM(2*a,e)},{i:1,t:pyM(c,e)},{i:2,t:pyM(c,e)}];
+  if(t===2)return{...S(`Wie lang ist die Höhe h? (${e})`,b,pyk(a,b),`Die Höhe halbiert die Grundlinie: ${2*a} : 2 = ${a} ${e}. Im halben Dreieck ist h eine Kathete.${pyK(c,a,b,e,'h')}`,figSvg({P,side:sd,h:[[a,b],[a,0],'h']})),bk:true};
+  if(t===3)return{...C(`Die Höhe h teilt das Dreieck. Welche Seiten hat das rechtwinklige Dreieck links?`,`${a} ${e}, h und ${c} ${e}`,[`${2*a} ${e}, h und ${c} ${e}`,`${a} ${e}, ${c} ${e} und ${c} ${e}`,`${2*a} ${e}, ${c} ${e} und ${c} ${e}`],`Links liegt nur die halbe Grundlinie: ${2*a} : 2 = ${a}. Dazu kommen die Höhe h und die Seite ${c} ${e}: <b>${a} ${e}, h und ${c} ${e}</b>`,false,figSvg({P,side:sd,h:[[a,b],[a,0],'h']})),bk:true};
+  const s=2*R(3,9);return{...C('Alle Seiten sind gleich lang. Mit welcher Gleichung findest du die Höhe h?',`h² = ${s}² − ${s/2}²`,[`h² = ${s}² + ${s/2}²`,`h² = ${s}² − ${s}²`,`h = ${s} − ${s/2}`],`Die Höhe halbiert die Grundlinie: ${s} : 2 = ${s/2}. Die Seite ${s} cm ist die Hypotenuse: <b>h² = ${s}² − ${s/2}²</b>`,false,figSvg({P:[[0,0],[s,0],[s/2,s*Math.sqrt(3)/2]],side:[0,1,2].map(i=>({i,t:s+' cm'})),h:[[s/2,s*Math.sqrt(3)/2],[s/2,0],'h']})),bk:true}}
+/* 6 Satzaufgaben: [Text, Kathete, Kathete, Hypotenuse, gesucht (0 = zweite Kathete, 1 = Hypotenuse), Einheit, Antwort] */
+const PYX=[
+  ['Du gehst quer über einen rechteckigen Platz. Er ist 80 m lang und 60 m breit. Wie viele Meter ist der Weg von Ecke zu Ecke?',80,60,100,1,'m','Der Weg ist 100 m lang.'],
+  ['Ein Bildschirm ist 40 cm breit und 30 cm hoch. Wie viele Zentimeter ist die Diagonale lang?',40,30,50,1,'cm','Die Diagonale ist 50 cm lang.'],
+  ['Eine Seilbahn überwindet 600 m Höhe. Waagrecht gemessen sind es 800 m. Wie viele Meter ist das gerade gespannte Seil lang?',800,600,1000,1,'m','Das Seil ist 1000 m lang.'],
+  ['Ein gerades Seil ist 130 m lang und führt vom Boden auf einen Turm. Unten ist es 50 m vom Turm entfernt. Wie viele Meter hoch ist es am Turm befestigt?',50,120,130,0,'m','Es ist in 120 m Höhe befestigt.'],
+  ['Ein Brett ist 5 m lang und lehnt an einer Hauswand. Unten steht es 3 m von der Wand entfernt. Wie viele Meter hoch reicht es?',3,4,5,0,'m','Das Brett reicht 4 m hoch.'],
+  ['Eine Leiter ist 10 m lang und reicht 8 m hoch an die Wand. Wie viele Meter ist sie unten von der Wand entfernt?',8,6,10,0,'m','Sie steht 6 m von der Wand entfernt.'],
+  ['Mia läuft 6 km nach Norden und dann 8 km nach Osten. Wie viele Kilometer ist sie in gerader Linie vom Start entfernt?',6,8,10,1,'km','Sie ist 10 km vom Start entfernt.'],
+  ['Ein rechteckiger Garten ist 12 m lang und 9 m breit. Du spannst eine Schnur von Ecke zu Ecke. Wie viele Meter Schnur brauchst du?',12,9,15,1,'m','Du brauchst 15 m Schnur.'],
+  ['Ein rechteckiges Tor hat eine 5 m lange Querstrebe von Ecke zu Ecke. Es ist 4 m breit. Wie viele Meter ist es hoch?',4,3,5,0,'m','Das Tor ist 3 m hoch.'],
+  ['Ein Fahnenmast wird mit einem 13 m langen Seil gehalten. Es ist in 12 m Höhe befestigt. Wie viele Meter vom Mast entfernt ist es am Boden festgemacht?',12,5,13,0,'m','Es ist 5 m vom Mast entfernt.'],
+  ['Eine Rampe ist waagrecht gemessen 12 m lang und führt 5 m hinauf. Wie viele Meter ist die Fahrbahn der Rampe lang?',12,5,13,1,'m','Die Fahrbahn ist 13 m lang.']];
+function gPy6(){const[q,a,b,c,w,e,an]=pick(PYX),sk='Mach eine Skizze und suche den rechten Winkel.';
+  if(Math.random()<.3)return C(`${q.replace(/Wie viele [^?]*\?$/,'')}Was ist hier gesucht?`,w?'die Hypotenuse':'eine Kathete',['eine Kathete','die Hypotenuse'],`${sk} ${w?'Die gesuchte Länge liegt gegenüber vom rechten Winkel':`Bekannt ist die schräge Länge ${c} ${e}, das ist die Hypotenuse. Gesucht ist eine Seite am rechten Winkel`}: <b>${w?'die Hypotenuse':'eine Kathete'}</b>`,true);
+  return S(q,w?c:b,[],`${sk} Gesucht ist ${w?'die Hypotenuse, also zusammenzählen':'eine Kathete, also abziehen'}.${w?pyH(a,b,c,e):pyK(c,a,b,e)}${an}`)}
+/* ZA 7 Zwei Dreiecke nacheinander: Quader [Länge, Breite, Höhe, x] und Dreieck mit Höhe [linke Seite, links unten, h, rechts unten, rechte Seite] */
+const PYQ=[[2,1,2,3],[3,2,6,7],[4,3,12,13],[4,4,7,9],[4,4,2,6],[6,2,3,7],[6,6,7,11],[6,3,6,9],[8,1,4,9],[8,4,8,12],[9,2,6,11],[12,4,6,14],[10,2,11,15],[4,2,4,6]],PYZ=[[13,5,12,9,15],[15,9,12,5,13],[13,5,12,16,20],[20,16,12,5,13],[10,8,6,8,10],[15,9,12,16,20]];
+const pyQd=([l,b,h],t)=>{const s=Math.min(190/(l+b*.6),120/(h+b*.35)),L=l*s,H=h*s,dx=Math.max(b*s*.6,22),dy=Math.max(b*s*.35,14),x=46,y=26+dy+H,p=(u,v,w)=>[x+(u?L:0)+(v?dx:0),y-(v?dy:0)-(w?H:0)],ln=(p,q,o='')=>`<line x1="${p[0].toFixed(1)}" y1="${p[1].toFixed(1)}" x2="${q[0].toFixed(1)}" y2="${q[1].toFixed(1)}" stroke="currentColor" stroke-width="2" ${o}/>`,da='stroke-dasharray="5 5" opacity=".6"',tx=(X,Y,s,c='currentColor',an='middle')=>`<text x="${X.toFixed(1)}" y="${Y.toFixed(1)}" text-anchor="${an}" font-size="15" font-weight="700" fill="${c}" stroke="#0b0d10" stroke-width="4" stroke-opacity=".8" paint-order="stroke">${s}</text>`,A=p(0,0,0),C2=p(1,1,0),G2=p(1,1,1),W=x+L+dx+60;
+  return `<svg viewBox="0 0 ${W.toFixed(0)} ${(y+24).toFixed(0)}" style="max-width:${Math.min(340,W).toFixed(0)}px" aria-hidden="true"><polygon points="${[A,C2,G2].map(q=>q.map(v=>v.toFixed(1)).join(',')).join(' ')}" fill="${WG}" fill-opacity=".22"/>${ln(p(0,0,0),p(1,0,0))+ln(p(1,0,0),p(1,1,0))+ln(p(1,1,0),p(1,1,1))+ln(p(1,1,1),p(0,1,1))+ln(p(0,1,1),p(0,0,1))+ln(p(0,0,1),p(0,0,0))+ln(p(0,0,1),p(1,0,1))+ln(p(1,0,1),p(1,0,0))+ln(p(1,0,1),p(1,1,1))+ln(p(0,1,0),p(0,0,0),da)+ln(p(0,1,0),p(1,1,0),da)+ln(p(0,1,0),p(0,1,1),da)}<line x1="${A[0]}" y1="${A[1]}" x2="${C2[0].toFixed(1)}" y2="${C2[1].toFixed(1)}" stroke="#6fa8dc" stroke-width="3"/><line x1="${A[0]}" y1="${A[1]}" x2="${G2[0].toFixed(1)}" y2="${G2[1].toFixed(1)}" stroke="${WG}" stroke-width="3.4"/>${tx(x+L/2,y+18,t[0])+tx(x+L+dx/2+8,y-dy/2+12,t[1],'currentColor','start')+tx(x+L+dx+7,y-dy-H/2+5,t[2],'currentColor','start')+tx(A[0]+(G2[0]-A[0])*.42-8,A[1]+(G2[1]-A[1])*.42-7,'x',WG)+tx(A[0]+(C2[0]-A[0])*.55,A[1]+(C2[1]-A[1])*.55-6,'d','#6fa8dc')}</svg>`};
+function gPy7(){const t=pick([0,0,0,1,2,3,3]);
+  if(t===3){const[c1,a1,h,a2,c2]=pick(PYZ);return{...S('Wie lang ist x? Berechne zuerst die Höhe h. (cm)',c2,[],`Links ist h eine Kathete.${pyK(c1,a1,h,'cm','h')}<br>Rechts ist x die Hypotenuse.${pyH(h,a2,c2,'cm')}`,figSvg({P:[[0,0],[a1+a2,0],[a1,h]],side:[{i:0,t:a1+' cm',f:a1/(a1+a2)/2},{i:0,t:a2+' cm',f:(a1+a2/2)/(a1+a2)},{i:1,t:'x'},{i:2,t:c1+' cm'}],h:[[a1,h],[a1,0],'h']})),bk:true}}
+  const[l,b,h,x]=pick(PYQ),im=pyQd([l,b,h],[l+' cm',b+' cm',h+' cm']),d=l*l+b*b;
+  if(t===1)return{...S('Das erste Dreieck liegt am Boden. Wie gross ist d²?',d,pyk(l,b),`d ist die Diagonale am Boden, also eine Hypotenuse.${UNT(`${l}² + ${b}² = d²`,`${l*l} + ${b*b} = d²`,`d² = ${d}`)}<br>Die Wurzel brauchst du hier noch nicht.`,im),bk:true};
+  if(t===2)return{...C('Das zweite Dreieck steht senkrecht auf dem Boden. Welche Gleichung passt dazu?',`d² + ${h}² = x²`,[`d² + x² = ${h}²`,`d + ${h} = x`,`x² + ${h}² = d²`],`Der rechte Winkel ist hinten rechts am Boden, zwischen d und der Höhe. x liegt gegenüber: <b>d² + ${h}² = x²</b>`,false,im),bk:true};
+  return{...S('Wie lang ist die Strecke x durch den Quader? (cm)',x,pyk(l,b,h),`Zuerst das Dreieck am Boden.${UNT(`${l}² + ${b}² = d²`,`${l*l} + ${b*b} = d²`,`d² = ${d}`)}<br>Dann das Dreieck im Raum. d² kennst du schon.${UNT(`d² + ${h}² = x²`,`${d} + ${h*h} = x²`,`${x*x} = x²`,`x = ${x} cm`)}`,im),bk:true}}
+
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 /* Bild wie das laminierte Blättchen «Masse Abfolge» der Lehrperson: Vorsilben, darunter die Einheiten, dazwischen die Stellen (rot).
    Es dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
@@ -3476,6 +3569,58 @@ Object.assign(LK,{
 
 const T21A=['br-1','br-2','br-3','br-4','br-5','br-6','br-7'],T21B=['bo-1','bo-2','bo-3','bo-4','bo-5','bo-6','bo-7','bo-8']; /* 2. Sek, Kapitel 1: gleich wie Z6A */
 
+Object.assign(LK,{ /* 2. Sek, Kapitel 2: Pythagoras */
+  py1:`<h2>Kathete oder Hypotenuse?</h2>
+    <p>Diese Namen gibt es nur im <b>rechtwinkligen</b> Dreieck.</p>
+    <div class="lfig">${pyDr(5,3.4,214,['Kathete','Hypotenuse','Kathete'],1)}</div>
+    <p>Die <b>Hypotenuse</b> liegt gegenüber vom rechten Winkel. Sie ist immer die längste Seite.</p>
+    <p>Die beiden <b>Katheten</b> bilden den rechten Winkel.</p>
+    <h3>So gehst du vor</h3><ol><li>Suche den rechten Winkel.</li><li>Schau genau gegenüber: Dort ist die Hypotenuse.</li><li>Die anderen zwei Seiten sind die Katheten.</li></ol>
+    <p class="mut"><b>Achtung:</b> Das Dreieck kann gedreht sein und die Seiten können beliebige Buchstaben haben. Es zählt nur der rechte Winkel.</p>`,
+  py2:`<h2>Der Satz des Pythagoras</h2>
+    <p>In jedem rechtwinkligen Dreieck gilt: Die beiden Quadrate über den Katheten sind <b>zusammen gleich gross</b> wie das Quadrat über der Hypotenuse.</p>
+    <div class="lfig">${pySq(4.6,3.4,['a²','b²','c²'])}</div>
+    <div class="lex"><b>Kathete² + Kathete² = Hypotenuse²</b><br>In diesem Dreieck: a² + b² = c²</div>
+    <p>Heissen die Seiten anders, heisst auch die Formel anders. Die Hypotenuse steht immer allein.</p>
+    <div class="lfig">${pyDr(5,3,205,['m','k','n'])}</div>
+    <div class="lex">Hier ist k die Hypotenuse: <b>m² + n² = k²</b></div>
+    <p class="mut"><b>Achtung:</b> Es geht um die Flächen der Quadrate. Die Längen darfst du nicht einfach zusammenzählen: Quer ist kürzer als aussen herum.</p>`,
+  py3:`<h2>Die Hypotenuse berechnen</h2>
+    <p>Du kennst beide Katheten. Zähle ihre Quadrate <b>zusammen</b> und zieh am Schluss die Wurzel.</p>
+    <div class="lfig">${pyDr(6,5,205,['6 cm','x','5 cm'])}</div>
+    <div class="lex"><b>Beispiel</b>${UNT('5² + 6² = x²','25 + 36 = x²','61 = x²','√61 = x','x ≈ 7.81 cm')}</div>
+    <p>Hier im Spiel gehen die Wurzeln auf, oder du schätzt. Sonst brauchst du den Taschenrechner.</p>
+    <p class="mut"><b>Kontrolle:</b> Die Hypotenuse ist länger als jede Kathete, aber kürzer als beide zusammen.</p>`,
+  py4:`<h2>Eine Kathete berechnen</h2>
+    <p>Du kennst die Hypotenuse und eine Kathete. Schreibe den Satz wie immer auf. Dann bringst du die bekannte Kathete auf die andere Seite: Es wird <b>abgezogen</b>.</p>
+    <div class="lfig">${pyDr(7,8.49,20,['7 cm','11 cm','x'])}</div>
+    <div class="lex"><b>Beispiel</b>${UNT('x² + 7² = 11²','x² = 11² − 7²','x² = 121 − 49','x² = 72','x = √72','x ≈ 8.49 cm')}</div>
+    <p class="mut"><b>Kontrolle:</b> Eine Kathete ist immer kürzer als die Hypotenuse. Ist dein Resultat länger, hast du zusammengezählt statt abgezogen.</p>`,
+  py5:`<h2>Rechtwinklige Dreiecke in Figuren</h2>
+    <p>Suche in der Figur ein rechtwinkliges Dreieck, in dem die gesuchte Strecke eine Seite ist. Zeichne es einzeln heraus.</p>
+    <h3>Rechteck: die Diagonale</h3>
+    <div class="lfig">${figSvg({P:[[0,0],[10,0],[10,3],[0,3]],side:[{i:0,t:'10 cm'},{i:1,t:'3 cm'}],ang:[{i:1,ra:true}],dg:[[0,2,'d']]})}</div>
+    <div class="lex">d ist die Hypotenuse.${UNT('10² + 3² = d²','109 = d²','d ≈ 10.44 cm')}</div>
+    <h3>Gleichseitiges und gleichschenkliges Dreieck: die Höhe</h3>
+    <div class="lfig">${figSvg({P:[[0,0],[10,0],[5,8.66]],side:[0,1,2].map(i=>({i,t:'10 cm'})),h:[[5,8.66],[5,0],'h']})}</div>
+    <div class="lex">Die Höhe halbiert die Grundlinie: 10 : 2 = 5 cm. h ist eine Kathete.${UNT('h² + 5² = 10²','h² = 100 − 25','h² = 75','h ≈ 8.66 cm')}</div>
+    <p class="mut"><b>Achtung:</b> Vergiss das Halbieren nicht. Ohne Halbieren käme hier 0 heraus.</p>`,
+  py6:`<h2>Satzaufgaben</h2>
+    <ol><li><b>Lies</b> den Text zweimal. Was weisst du? Was ist gesucht?</li><li><b>Skizziere</b> ein rechtwinkliges Dreieck. Wo ist der rechte Winkel?</li><li><b>Beschrifte</b> die Längen, die gesuchte heisst x.</li><li><b>Rechne:</b> Ist x die Hypotenuse oder eine Kathete?</li><li><b>Antworte</b> mit einem ganzen Satz.</li></ol>
+    <div class="lex"><b>Beispiel:</b> Eine 4 m lange Leiter lehnt an einer Wand. Unten steht sie 1.2 m davon entfernt. Wie hoch reicht sie?</div>
+    <div class="lfig">${pyDr(1.2,3.816,0,['1.2 m','4 m','x'])}</div>
+    <div class="lex">Die Leiter ist die Hypotenuse.${UNT('x² + 1.2² = 4²','x² = 16 − 1.44','x² = 14.56','x ≈ 3.82 m')}Die Leiter reicht etwa 3.82 m hoch.</div>
+    <p class="mut"><b>Tipp:</b> Der rechte Winkel ist meist zwischen «waagrecht» und «senkrecht». Alles Schräge ist die Hypotenuse.</p>`,
+  py7:`<h2>Zwei Dreiecke nacheinander</h2>
+    <p>Manchmal fehlt dir im ersten Dreieck noch eine Länge. Dann berechnest du sie zuerst in einem anderen Dreieck.</p>
+    <div class="lfig">${pyQd([5,3,4],['5 cm','3 cm','4 cm'])}</div>
+    <div class="lex"><b>1. Dreieck, am Boden</b>${UNT('5² + 3² = d²','25 + 9 = d²','d² = 34')}</div>
+    <div class="lex"><b>2. Dreieck, im Raum</b>${UNT('d² + 4² = x²','34 + 16 = x²','50 = x²','x ≈ 7.07 cm')}</div>
+    <p>Zeichne beide Dreiecke einzeln und flach. Der rechte Winkel im zweiten liegt zwischen d und der Höhe.</p>
+    <p class="mut"><b>Tipp:</b> Zieh beim ersten Dreieck die Wurzel noch nicht. Du brauchst nachher d² und nicht d.</p>`
+});
+const T22=['py-1','py-2','py-3','py-4','py-5','py-6']; /* 2. Sek, Kapitel 2 */
+
 /* ---------- Stockwerke und Tresore ----------
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
    len = Anzahl Aufgaben pro Tresor in diesem Stockwerk (sonst 10).
@@ -3743,6 +3888,16 @@ const AREAS=[
     {id:'wu-1',t:'Quadratzahlen und Wurzeln',     mh:1,lk:LK.wu1,g:gWu1},
     {id:'wu-2',t:'Wurzeln schätzen',              mh:2,lk:LK.wu2,g:gWu2},
   ]},
+  {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:7,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
+    {id:'py-1',t:'Kathete oder Hypotenuse?',      mh:1,lk:LK.py1,g:gPy1},
+    {id:'py-2',t:'Der Satz des Pythagoras',       mh:2,lk:LK.py2,g:gPy2},
+    {id:'py-3',t:'Hypotenuse berechnen',          mh:3,lk:LK.py3,g:gPy3},
+    {id:'py-4',t:'Kathete berechnen',             mh:4,lk:LK.py4,g:gPy4},
+    {id:'py-5',t:'Dreiecke in Figuren',           mh:5,lk:LK.py5,g:gPy5},
+    {id:'py-6',t:'Satzaufgaben',                  mh:6,len:6,lk:LK.py6,g:gPy6},
+    {id:'py-7',t:'ZA: Zwei Dreiecke nacheinander',za:true,len:6,lk:LK.py7,g:gPy7},
+    {id:'py-ex',t:'Abschlussprüfung 2, 10 Aufgaben',len:10,ex:true,of:T22,g:()=>Math.random()<.25?pick([gPy3,gPy4])():exam('pyth',T22)()}, /* Hypotenuse und Kathete kommen öfter vor */
+  ]},
 ];
 const LV={};AREAS.forEach((A,a)=>{let n=0;A.levels.forEach((L,i)=>{L.a=a;L.i=i;L.nr=L.ex?0:++n;LV[L.id]=L})}); /* nr = Nummer des Tresors, Prüfungen zählen nicht */
 const lvN=L=>L.ex?'Prüfung'+(L.kp?' '+L.kp:''):'Tresor '+L.nr;
@@ -3763,7 +3918,9 @@ const BUILDS=[
    t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'},
   /* sek:2 = Auftrag der eigenen Filiale (2. Sek), nur sichtbar mit P.fil */
   {id:'gold',sek:2,n:'Goldschmiede',c:'#e3b53c',d:'Brüche, Prozente, Wurzeln',areas:['bru','brop','wurz'],
-   t:'Deine erste Kundin mischt Gold mit Silber und Kupfer. Auf jedem Stück steht der Anteil: 18 Karat heisst, dass 18 von 24 Teilen reines Gold sind. Wer Brüche beherrscht, kommt hier an jeden Tresor.'}];
+   t:'Deine erste Kundin mischt Gold mit Silber und Kupfer. Auf jedem Stück steht der Anteil: 18 Karat heisst, dass 18 von 24 Teilen reines Gold sind. Wer Brüche beherrscht, kommt hier an jeden Tresor.'},
+  {id:'seil',sek:2,n:'Seilbahn',c:'#5fb8a8',d:'Rechtwinklige Dreiecke, Satz des Pythagoras',areas:['pyth'],
+   t:'Eine Seilbahn bekommt ein neues Seil. Die Höhe und die waagrechte Entfernung sind vermessen, aber wie lang muss das Seil sein? In rechtwinkligen Dreiecken findest du die Antwort.'}];
 /* Text zum Auftrag: Ist im Gebäude erst ein Folgeauftrag offen (9b vor Kapitel 7), gilt dessen Text */
 const nurFol=(P,b)=>{const o=bAreas(b).filter(a=>areaOpen(P,a));return o.length&&o.every(a=>AREAS[a].fol)?o.map(a=>AREAS[a]):null};
 const bText=(P,b)=>(nurFol(P,b)||[])[0]?.ft||BUILDS[b].t;
@@ -3790,7 +3947,8 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<path d="M14 40 34 26v14l20-14v14l20-14v14l20-14v56H14Z" fill="${c}"/><rect x="40" y="52" width="40" height="30" fill="${w}"/>${[0,1,2,3].map(k=>`<rect x="40" y="${56+k*7}" width="40" height="2" fill="${c}"/>`).join('')}`,
   `<path d="M40 30a20 20 0 0 1 40 0Z" fill="${c}"/><rect x="58" y="4" width="4" height="8" fill="${c}"/><rect x="28" y="30" width="64" height="6" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${32+k*13}" y="38" width="5" height="34" fill="${c}"/>`).join('')}<rect x="24" y="72" width="72" height="10" fill="${c}"/>`,
   `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`,
-  `<rect x="22" y="34" width="76" height="48" fill="${c}"/><path d="M16 34 24 16H96L104 34Z" fill="${c}" opacity=".7"/><rect x="28" y="42" width="38" height="28" fill="${w}"/><rect x="74" y="44" width="16" height="38" fill="${w}"/><circle cx="47" cy="60" r="7" fill="none" stroke="${c}" stroke-width="3"/><path d="M41 47h12l-3 6h-6Z" fill="${c}"/><circle cx="60" cy="25" r="5" fill="${w}"/>`][b]||'';
+  `<rect x="22" y="34" width="76" height="48" fill="${c}"/><path d="M16 34 24 16H96L104 34Z" fill="${c}" opacity=".7"/><rect x="28" y="42" width="38" height="28" fill="${w}"/><rect x="74" y="44" width="16" height="38" fill="${w}"/><circle cx="47" cy="60" r="7" fill="none" stroke="${c}" stroke-width="3"/><path d="M41 47h12l-3 6h-6Z" fill="${c}"/><circle cx="60" cy="25" r="5" fill="${w}"/>`,
+  `<path d="M6 82 44 52 62 60 112 26V82Z" fill="${c}" opacity=".55"/><path d="M8 62 112 12" stroke="${c}" stroke-width="3"/><path d="M20 82V56M100 82V18" stroke="${c}" stroke-width="5"/><path d="M58 38V48" stroke="${c}" stroke-width="3"/><rect x="42" y="47" width="32" height="22" rx="4" fill="${c}"/><rect x="46" y="51" width="10" height="9" fill="${w}"/><rect x="60" y="51" width="10" height="9" fill="${w}"/>`][b]||'';
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return ls.length>0&&(ex.length>0&&ex.every(L=>(P.stars[L.id]||0)>=1)||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht (in der Werkstatt beide), auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
@@ -3826,6 +3984,7 @@ const TITLES=['Auszubildende/r','Junior-Prüfer/in','Bank-Prüfer/in','Logistik-
 const titleOf=P=>{if(P.fil)return FTITEL;let i=0;while(i<BUILDS.length&&!BUILDS[i].sek&&bDone(P,i))i++;return TITLES[Math.min(i,TITLES.length-1)]};
 function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],nx=RANKS[i+1]?.[0];return{i,n:RANKS[i][1],next:nx,pct:nx?Math.round((xp-lo)/(nx-lo)*100):100}}
 const ai6=()=>BUILDS.findIndex(B=>B.id==='gold');
+const ai7=()=>BUILDS.findIndex(B=>B.id==='seil');
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
 const BADGES=[
   {id:'b-start',s:'1',  n:'Erster Auftrag',   d:'Den ersten Tresor geprüft',            c:P=>P.rounds>=1},
@@ -3880,6 +4039,8 @@ const BADGES=[
   {id:'b-bo',   s:'+:', n:'Bruch-Expertin oder -Experte',d:'Alle Tresore beim Rechnen mit Brüchen geöffnet',m2:true,c:P=>areaDone(P,'brop')},
   {id:'b-wu',   s:'√',  n:'An der Wurzel',    d:'Beide Tresore bei den Wurzeln geöffnet',m2:true,c:P=>areaDone(P,'wurz')},
   {id:'b-h6',   s:'G',  n:'Goldschmiede geprüft',d:'Den Auftrag Goldschmiede abgeschlossen',m2:true,c:P=>bDone(P,ai6())},
+  {id:'b-py',   s:'⊿',  n:'Pythagoras-Expertin oder -Experte',d:'Alle Tresore beim Satz des Pythagoras geöffnet',m2:true,c:P=>areaDone(P,'pyth')},
+  {id:'b-h7',   s:'S',  n:'Seilbahn geprüft', d:'Den Auftrag Seilbahn abgeschlossen',   m2:true,c:P=>bDone(P,ai7())},
   {id:'b-shop', s:'A',  n:'Neue Ausrüstung',  d:'Etwas mit Goldbarren gekauft',         c:P=>P.own.some(id=>(SHOP[id[0]]?.find(x=>x.id===id)?.p||0)>0)},
 ];
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
@@ -3903,6 +4064,7 @@ const SHOP={
      {id:'w-kamera',n:'Kamera',p:220,a:'koord',s:'<rect x="2" y="8" width="13" height="9" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5Z"/><circle cx="6" cy="12.5" r="1.8" fill="#000" fill-opacity=".45"/>'},
      {id:'w-ring',n:'Ring',p:220,a:'bru',s:'<circle cx="12" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M8 2h8l2 3-6 5-6-5Z"/>'},
      {id:'w-feinw',n:'Goldwaage',p:240,a:'brop',s:'<rect x="4" y="15" width="16" height="6" rx="1.5"/><path d="M12 15V9" stroke="currentColor" stroke-width="2.4"/><path d="M4 7h16l-2 3H6Z"/><path d="M9.5 6l1-3.5h3l1 3.5Z"/>'},
+     {id:'w-geo',n:'Geodreieck',p:240,a:'pyth',s:'<path d="M2 19 12 7l10 12Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 13v5M7 19v-2M17 19v-2" stroke="currentColor" stroke-width="1.8"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
 };
 SHOP.k=[
@@ -4666,7 +4828,16 @@ const GOALS=[
     ['t','Ich kann mit einem Quadrat erklären, was eine Wurzel ist.',['wu-1'],'Selbst erklären nicht.'],
     ['s','Ich kann die Wurzeln der Quadratzahlen bis 225 im Kopf.',['wu-1']],
     ['s','Ich kann schätzen, zwischen welchen ganzen Zahlen eine Wurzel liegt.',['wu-2']],
-    ['t','Ich kann Wurzeln mit dem Taschenrechner berechnen und sinnvoll runden, auch Terme wie √(3² + 4²).',['wu-2'],'Der Taschenrechner wird im Unterricht geübt.']]}];
+    ['t','Ich kann Wurzeln mit dem Taschenrechner berechnen und sinnvoll runden, auch Terme wie √(3² + 4²).',['wu-2'],'Der Taschenrechner wird im Unterricht geübt.']]},
+  {k:'M2.2',kl:'2',n:'Satz des Pythagoras',z:[
+    ['s','Ich kann in einem rechtwinkligen Dreieck die Katheten und die Hypotenuse zeigen und benennen, auch wenn das Dreieck gedreht ist.',['py-1']],
+    ['t','Ich kann den Satz des Pythagoras mit den Quadraten erklären und als Formel aufschreiben, auch mit anderen Buchstaben.',['py-2'],'Selbst erklären nicht.'],
+    ['t','Ich kann die Hypotenuse berechnen.',['py-3'],'Im Spiel im Kopf, mit dem Taschenrechner in Brian und auf Papier. Sehr wichtig.'],
+    ['t','Ich kann eine Kathete berechnen.',['py-4'],'Im Spiel im Kopf, mit dem Taschenrechner in Brian und auf Papier. Sehr wichtig.'],
+    ['t','Ich kann in Figuren rechtwinklige Dreiecke finden und damit Strecken berechnen, z.B. die Diagonale im Rechteck oder die Höhe im gleichseitigen Dreieck.',['py-5'],'Mit dem Taschenrechner in Brian und auf Papier.'],
+    ['t','Ich kann Satzaufgaben lösen: Skizze zeichnen, rechnen, Antwortsatz schreiben.',['py-6'],'Skizze und Antwortsatz in Brian und auf Papier.'],
+    ['t','ZA: Ich kann in Körpern rechtwinklige Dreiecke einzeichnen und Strecken berechnen.',['py-7'],'Selbst einzeichnen nicht.'],
+    ['s','ZA: Ich kann Aufgaben lösen, bei denen ich zwei Dreiecke nacheinander brauche.',['py-7']]]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
 const gKap=G=>G.kl||G.k,gGrp=G=>G.kl?'2. Sek':G.k[0]; /* Anzeige und Gruppe im Filter */
 const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${gKap(G)}.${i+1}`))));
@@ -4695,7 +4866,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||gGrp(G)===GF.k,sts=GOALS.filter(
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'M2.2.2':'den Satz selbst erklären','M2.2.3':'mit dem Taschenrechner rechnen und runden','M2.2.4':'mit dem Taschenrechner rechnen und runden','M2.2.5':'mit dem Taschenrechner rechnen und runden','M2.2.6':'Skizze und Antwortsatz','M2.2.7':'die Dreiecke selbst einzeichnen','M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.3':'selbst erklären, warum 5² nicht 10 ist','2a.6':'die Schritte selbst aufschreiben','2a.8':'den Term selbst schreiben','2b.1':'selbst erklären, was eine Variable und ein Term ist','2b.4':'das Bild zum Total selbst zeichnen','2b.5':'selbst eine Situation zu einem Term erzählen','2b.8':'Sätze mit zwei Schritten, z.B. «um 3 grösser als das Doppelte von r»','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben','9b.2':'selbst erklären, was die Oberfläche ist','9b.3':'selbst erklären, warum es Volumen oder Oberfläche ist'};
