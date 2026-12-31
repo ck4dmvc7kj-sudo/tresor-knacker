@@ -455,7 +455,7 @@ body.fil{background:radial-gradient(80% 60% at 85% -5%,#8a5a4a55 0%,transparent 
 </section>
 </main>
 
-<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><p id="mtext"></p><input id="minp" hidden autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row"><button class="btn alt" data-act="mno" id="mno">Zurück</button><button class="btn" data-act="myes" id="myes">OK</button></div></div></div>
+<div id="modal" class="modal" hidden><div class="mbox" role="dialog" aria-modal="true"><p id="mtext"></p><input id="minp" hidden autocomplete="off" autocapitalize="characters" spellcheck="false"><div class="row"><button class="btn alt" data-act="mno" id="mno">Zurück</button><button class="btn alt" data-act="malt" id="malt" hidden></button><button class="btn" data-act="myes" id="myes">OK</button></div></div></div>
 
 <script>
 {
@@ -3425,7 +3425,8 @@ const LK={
     <div class="lex"><b>Beispiel: V = 60 cm³, a = 5 cm, b = 3 cm</b><br>5 · 3 · c = 60<br>15 · c = 60<br>c = 60 : 15<br>c = <b>4 cm</b><br>Probe: 5 · 3 · 4 = 60</div>
     <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: c = 60 : 5 : 3.</p>`,
 };
-function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=fra(L.lk);$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
+function showLearn(id,play,hilf){const L=LV[id];LEARN={id,play,hilf}; /* hilf: nur lesen, dann den Merkheft-Auftrag selbst schreiben */
+  $('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=(hilf?`<div class="note"><b>So kommst du weiter</b><ol><li>Lies die Karte in Ruhe.</li><li>Schliess sie.</li><li>Schreib die Regel mit eigenen Worten und einem eigenen Beispiel ins Merkheft (Auftrag ${L.mh}).</li></ol></div>`:'')+fra(L.lk);$('lgo').textContent=hilf?'Karte schliessen und schreiben':play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
@@ -3930,9 +3931,10 @@ const bOf=x=>{const id=AREAS[ai(x)].id;return BUILDS.findIndex(B=>B.areas.includ
 const bAreas=b=>BUILDS[b].areas.map(ai);
 const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Modul';const n=bAreas(bOf(a)).filter(i=>i<a&&!AREAS[i].extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
 const fullFloor=x=>`${BUILDS[bOf(x)].n}, ${floorName(x)}`;
-/* Lernkarte erst nach dem eigenen Merkheft-Auftrag (2. Sek): mh = Nummer des Auftrags */
+/* Lernkarte erst nach dem eigenen Merkheft-Auftrag (2. Sek): mh = Nummer des Auftrags.
+   «Ich komme nicht weiter» öffnet die Karte zum Lesen (go(true)). Sie gilt dann nicht als gesehen: Beim nächsten Mal fragt das Spiel wieder, zum Vergleichen. */
 function lkMh(L,go){const P=prof();if(!L.mh||P.seenL.includes(L.id)||P.preview){go();return}
-  dlg({t:`Hast du deinen Merkheft-Auftrag ${L.mh} schon geschrieben? Zuerst kommt deine eigene Regel. Danach vergleichst du sie mit der Lernkarte und verbesserst mit Grün.`,yes:'Ja, vergleichen',no:'Noch nicht',fn:()=>{P.seenL.push(L.id);save();go()}})}
+  dlg({t:`Hast du deinen Merkheft-Auftrag ${L.mh} schon geschrieben? Zuerst kommt deine eigene Regel. Danach vergleichst du sie mit der Lernkarte und verbesserst mit Grün.`,yes:'Ja, vergleichen',no:'Noch nicht',alt:'Ich komme nicht weiter',altFn:()=>go(true),fn:()=>{P.seenL.push(L.id);save();go()}})}
 const newMods=P=>AREAS.filter((A,a)=>A.extra&&A.levels.length&&areaOpen(P,a)&&!P.seenM.includes(A.id));
 /* Stand der Weiterbildungsmodule: fertig, offen (noch nicht fertig), gesperrt */
 const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.levels.length);const d=ms.filter(([A,a])=>areaDone(P,a)).length,o=ms.filter(([A,a])=>areaOpen(P,a)&&!areaDone(P,a)).length;return{n:ms.length,d,o,l:ms.length-d-o}};
@@ -4180,10 +4182,11 @@ const sGood=()=>{tone(880,.06,'square');tone(1320,.1,'sine',.05)}, sBad=()=>tone
 function burst(){if(calm)return;const cols=['#e3b53c','#f2c94c','#c4ced8','#ffffff',getComputedStyle(document.documentElement).getPropertyValue('--lc')];for(let i=0;i<40;i++){const s=document.createElement('i');s.className='cf';s.style.left=Math.random()*100+'vw';s.style.background=pick(cols);s.style.animationDelay=Math.random()*.6+'s';s.style.animationDuration=1.4+Math.random()+'s';document.body.appendChild(s);setTimeout(()=>s.remove(),3200)}}
 let toastT;function toast(t){document.querySelector('.toast')?.remove();const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.appendChild(d);clearTimeout(toastT);toastT=setTimeout(()=>d.remove(),2800)}
 /* Eigene Dialoge (keine Browser-Dialoge) */
-let MF=null;
-function dlg({t,yes=null,fn=null,no='Zurück',input=null,danger=false}){$('mtext').textContent=t;$('myes').hidden=!yes;$('myes').textContent=yes||'';$('myes').className='btn'+(danger?' danger':'');$('mno').textContent=yes?no:'OK';
+let MF=null,MF2=null;
+function dlg({t,yes=null,fn=null,no='Zurück',alt=null,altFn=null,input=null,danger=false}){$('mtext').textContent=t;$('myes').hidden=!yes;$('myes').textContent=yes||'';$('myes').className='btn'+(danger?' danger':'');$('mno').textContent=yes?no:'OK';
+  $('malt').hidden=!alt;$('malt').textContent=alt||'';MF2=altFn; /* alt = dritter Knopf */
   $('minp').hidden=!input;$('minp').value='';$('minp').placeholder=input||'';MF=fn;$('modal').hidden=false;(input?$('minp'):$('mno')).focus()}
-const closeModal=()=>{$('modal').hidden=true;MF=null};
+const closeModal=()=>{$('modal').hidden=true;MF=MF2=null};
 const applyLight=eq=>document.documentElement.style.setProperty('--lc',lightOf(eq||{}));
 
 /* ---------- Bildschirme ---------- */
@@ -4989,8 +4992,8 @@ const ACT={
   gfil:v=>{GF.f=v;renderTeach()},
   gkap:v=>{GF.k=v;if(v!=='all')GOALS.filter(G=>gGrp(G)===v).forEach(G=>GF.op.add(G.k));renderTeach()},
   gopen:v=>document.querySelectorAll('[data-gk]').forEach(d=>{d.open=v==='1'}),
-  learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
-  learn:()=>{if(RD&&RD.mode==='lvl')lkMh(LV[RD.id],()=>showLearn(RD.id,true))},
+  learngo:()=>{const L=LV[LEARN.id];if(!L)return;if(LEARN.hilf)return ACT.learnback();const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
+  learn:()=>{if(RD&&RD.mode==='lvl')lkMh(LV[RD.id],h=>showLearn(RD.id,true,h))},
   learnback:()=>{if(LEARN.play){show('s-play');return}GFROM?home('goals'):goFloor(LV[LEARN.id].a)},
   nora:()=>showNora(),
   wrap:v=>showWrap(v),
@@ -5010,8 +5013,8 @@ const ACT={
   seenb:v=>{const P=prof();const b=BUILDS.findIndex(B=>B.id===v);for(const id of[v,...(b<0?[]:nurFol(P,b)||[]).map(A=>A.id)])if(!P.seenB.includes(id))P.seenB.push(id);save();renderMap()},
   level:v=>{GFROM=false;if(LV[v])startRound('lvl',v)},
   glvl:v=>{if(LV[v]&&unlocked(prof(),LV[v])){GFROM=true;startRound('lvl',v)}},
-  glk:v=>{if(LV[v]?.lk)lkMh(LV[v],()=>{GFROM=true;showLearn(v,false)})},
-  lkcard:v=>{GFROM=false;if(LV[v]?.lk)lkMh(LV[v],()=>showLearn(v,false))},
+  glk:v=>{if(LV[v]?.lk)lkMh(LV[v],h=>{GFROM=true;showLearn(v,false,h)})},
+  lkcard:v=>{GFROM=false;if(LV[v]?.lk)lkMh(LV[v],h=>showLearn(v,false,h))},
   place:()=>startRound('place'),
   blitz:()=>startRound('blitz'),
   fix:()=>startRound('fix'),
@@ -5028,6 +5031,7 @@ const ACT={
   copycfg:()=>{const t=$('cfgt');t.select();(navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject()).then(()=>toast('Kopiert'),()=>toast('Bitte den markierten Text von Hand kopieren'))},
   print:()=>{if(window.top!==window){dlg({t:'In dieser Vorschau kann nicht gedruckt werden. Öffne das Spiel über den Link der Klasse, dort klappt das Drucken.'});return}window.print()},
   mno:()=>closeModal(),
+  malt:()=>{const f=MF2;closeModal();f&&f()},
   myes:()=>{const f=MF,v=$('minp').value;closeModal();f&&f(v)}
 };
 document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(!t||t.disabled)return;ACT[t.dataset.act]?.(t.dataset.v,t)});
