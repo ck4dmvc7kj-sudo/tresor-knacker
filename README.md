@@ -21,6 +21,14 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Bank (Folgeauftrag) | 2. Stock | Gleichungen (8b: zwei Teller im Gleichgewicht, Probe, der Strich, Gleichungen lösen, x auf beiden Seiten, Klammern, vom Text zur Gleichung, Textaufgaben; ZA: negative Lösungen, Minus vor der Klammer; freiwillige Knacknuss: mehrere Grössen mit x) | zusammen mit «Variablen 2: Terme» (gleicher Code) |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b: Volumen, Oberfläche am Netz, Volumen oder Oberfläche, Kante, fehlende Seite, zusammengesetzte Körper) | nach «Variablen 2: Terme» oder mit Code |
 
+**2. Sek, eigene Filiale (nach dem Code FILIALE: der eigene Tresor geht auf, Stadt wählen, Büro einrichten):**
+
+| Auftrag | Stockwerk | Bereich | Öffnet sich |
+|---|---|---|---|
+| Goldschmiede | Erdgeschoss | Brüche (1a: Bruch am Bild, erweitern und kürzen, Bruchteile, vergleichen, Bruch/Dezimalzahl/Prozent, Zahlengerade; ZA: Kreisdiagramm, schwierige Werte) | mit Code |
+| Goldschmiede | 1. Stock | Rechnen mit Brüchen (1b: gemeinsamer Nenner, plus und minus, mal, geteilt, welche Regel, Klammern; ZA: Klammern auflösen, fehlende Zahl) | nach der Prüfung darunter oder mit Code |
+| Goldschmiede | 2. Stock | Wurzeln (1c: Quadratzahlen und Wurzeln, Wurzeln schätzen) | nach der Prüfung darunter oder mit Code |
+
 In einem offenen Stockwerk sind alle Tresore offen. Beim 1×1 kommt zuerst die Einstufung (erste Kachel), und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
 
 Im Reiter «Lernziele» sehen die Lernenden pro Kapitel, was sie noch üben müssen, was schon gut geht und was sitzt, mit den passenden Tresoren und Lernkarten. Sichtbar sind nur Lernziele, deren Tresore schon offen oder begonnen sind.
