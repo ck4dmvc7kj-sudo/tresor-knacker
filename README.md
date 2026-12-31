@@ -21,7 +21,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Bank (Folgeauftrag) | 2. Stock | Gleichungen (8b: zwei Teller im Gleichgewicht, Probe, der Strich, Gleichungen lösen, x auf beiden Seiten, Klammern, vom Text zur Gleichung, Textaufgaben; ZA: negative Lösungen, Minus vor der Klammer; freiwillige Knacknuss: mehrere Grössen mit x) | zusammen mit «Variablen 2: Terme» (gleicher Code) |
 | Baubüro (Folgeauftrag) | 3. Stock | Volumen und Oberfläche (9b: Volumen, Oberfläche am Netz, Volumen oder Oberfläche, Kante, fehlende Seite, zusammengesetzte Körper) | nach «Variablen 2: Terme» oder mit Code |
 
-**2. Sek, eigene Filiale (nach dem Code FILIALE: der eigene Tresor geht auf, Stadt wählen, Büro einrichten):**
+**2. Sek, eigene Filiale (nach dem Code FILIALE: der eigene Tresor geht auf, Stadt wählen, Büro einrichten; wer neu anfängt, gibt den Code gleich bei Noras Begrüssung ein und steigt direkt ein):**
 
 | Auftrag | Stockwerk | Bereich | Öffnet sich |
 |---|---|---|---|

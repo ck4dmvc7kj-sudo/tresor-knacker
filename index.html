@@ -4058,7 +4058,7 @@ function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
   let h=`<div class="mission">${weekHtml(P)}${P.fil&&!bOpen(P,ai6())?'':toPlace&&!P.fil?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Vorschau für Lehrpersonen</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
   if(P.fil){if(BLD==null||!bOpen(P,BLD)&&sekOf(BLD)===1)BLD=ai6()}else if(BLD==null||!bOpen(P,BLD)||sekOf(BLD)===2)BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD],SK=sekOf(BLD);
-  if(P.auf&&!P.fil)h=`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor geht auf</h3><p class="mut">Nora wartet auf dich.</p></div><button class="btn" data-act="filstart">Zum Tresor</button></div>`+h;
+  if(P.auf&&!P.fil)h=`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>${ISTNEU(P)?'Deine Filiale':'Dein Tresor geht auf'}</h3><p class="mut">Nora wartet auf dich.</p></div><button class="btn" data-act="filstart">${ISTNEU(P)?'Weiter':'Zum Tresor'}</button></div>`+h;
   if(P.fil)h=weltNav(P)+(SK===2?filKopf(P):'')+h;
   h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{if(sekOf(b)!==SK)return'';const op=bOpen(P,b),ls=bAreas(b).filter(a=>bCnt(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
@@ -4107,7 +4107,7 @@ function showNora(){const P=prof();if(!P||P.iv)return home('map');P.ivd=P.ivd||{
 function renderNora(){const P=prof(),D=P.ivd,i=D.i,wer='<div class="wer">Nora Brunner, Ausbildnerin</div>';let h;
   const bar=t=>`<div class="pbar"><button class="ghost" data-act="nlater">Später</button><b>${t}</b></div>`;
   if(i<NQ){const S=NORA[i];h=`${bar('Willkommen')}<div class="bild"><svg viewBox="0 0 640 ${S.h||240}" aria-hidden="true">${S.b(P)}</svg></div><div class="txt">${wer}${S.t(P).map(t=>`<p>${t}</p>`).join('')}</div>
-    <div class="row">${i?'<button class="btn alt" data-act="nback">Zurück</button>':'<span></span>'}<button class="btn" data-act="nnext">${i===NQ-1?'Interview starten':'Weiter'}</button></div>`}
+    <div class="row">${i?'<button class="btn alt" data-act="nback">Zurück</button>':'<button class="btn alt" data-act="code">2. Sek: Code eingeben</button>'}<button class="btn" data-act="nnext">${i===NQ-1?'Interview starten':'Weiter'}</button></div>`}
   else if(i<NK){const q=IVQ[i-NQ],v=D.a[q.id]||'';
     h=`${bar(`Frage ${i-NQ+1} von ${IVQ.length}`)}<form class="txt" id="nf" autocomplete="off"><div class="fr"><span class="av fig" style="--c:#d9a441"><svg viewBox="0 0 64 64" aria-hidden="true">${NORA_F}</svg></span><h2><label for="nin">${q.t}</label></h2></div>
       ${q.l?`<textarea id="nin" maxlength="300" placeholder="${q.p}">${esc(v)}</textarea>`:`<input id="nin" maxlength="120" enterkeyhint="next" placeholder="${q.p}" value="${esc(v)}">`}
@@ -4149,10 +4149,10 @@ function briefHtml(P){const a=P.iv.a,h=[`<p>Hallo ${esc(P.name)}</p>`];
   return h.join('')+'<p style="margin:0">Nora</p>'}
 const board=st=>`<div class="grid1x1"><div class="hd">·</div>${TEN.map(n=>`<div class="hd">${n}</div>`).join('')}${TEN.map(a=>`<div class="hd">${a}</div>`+TEN.map(b=>`<div class="s${st(fk(a,b))}">${a*b}</div>`).join('')).join('')}</div>`;
 const noraT=t=>`<div class="txt"><div class="wer">Nora Brunner, Ausbildnerin</div>${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
-const angebot=P=>({t:'Wie geht es weiter?',b:'Ich bin dabei',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true"><rect width="640" height="240" fill="#2b3f55"/><circle cx="560" cy="58" r="24" fill="#f2c94c"/><path d="M0 206V130H60V96H120V206ZM150 206V70H214V206ZM236 206V116H300V206ZM470 206V104H540V206ZM556 206V140H640V206Z" fill="#1d2b3b"/><g fill="#f2c94c" opacity=".75">${[[74,112],[96,112],[74,138],[166,88],[188,88],[166,118],[188,148],[252,134],[274,160],[488,122],[512,122],[488,154],[580,158],[606,158]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="13"/>`).join('')}</g><rect y="204" width="640" height="36" fill="#232b36"/>${at(318,48,192,192,'0 0 64 64',NORA_F)}${at(130,80,160,160,'0 0 64 64',figSvgA(P.eq,P.ava),` style="--c:${lightOf(P.eq)}" fill="none"`)}</svg></div>
-    ${noraT(['Ich habe noch etwas für dich. Wir eröffnen eine Filiale in einer anderen Stadt, und ich möchte, dass du sie leitest.','Das heisst: ein neues Lehrmittel, neue Aufträge, und du arbeitest dich öfter selbst ein. Bald schaust du dir auch Berufe an. Du musst dafür nicht alles schon können. Einen Schritt nach dem anderen, das kennst du.','Traust du dir das zu?'])}`});
-/* Wer erst in der 2. Sek dazukommt, hat keinen Rückblick. Der eigene Tresor bleibt zu. */
-const wrapNeu=P=>[{t:'Willkommen',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true">${NORA[0].b(P)}</svg></div>${noraT([`${esc(P.name)}, schön, bist du dabei. Die anderen haben bei uns schon ein Jahr lang Tresore geprüft.`,'Du steigst jetzt direkt ein. Fehlt dir etwas vom ersten Jahr, findest du es im Spiel unter «Aufträge der 1. Sek».'])}`},angebot(P)];
+const angebot=(P,neu)=>({t:'Wie geht es weiter?',b:'Ich bin dabei',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true"><rect width="640" height="240" fill="#2b3f55"/><circle cx="560" cy="58" r="24" fill="#f2c94c"/><path d="M0 206V130H60V96H120V206ZM150 206V70H214V206ZM236 206V116H300V206ZM470 206V104H540V206ZM556 206V140H640V206Z" fill="#1d2b3b"/><g fill="#f2c94c" opacity=".75">${[[74,112],[96,112],[74,138],[166,88],[188,88],[166,118],[188,148],[252,134],[274,160],[488,122],[512,122],[488,154],[580,158],[606,158]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="13"/>`).join('')}</g><rect y="204" width="640" height="36" fill="#232b36"/>${at(318,48,192,192,'0 0 64 64',NORA_F)}${at(130,80,160,160,'0 0 64 64',figSvgA(P.eq,P.ava),` style="--c:${lightOf(P.eq)}" fill="none"`)}</svg></div>
+    ${noraT([(neu?'':'Ich habe noch etwas für dich. ')+'Wir eröffnen eine Filiale in einer anderen Stadt, und ich möchte, dass du sie leitest.',neu?'Das heisst: Du bekommst eigene Aufträge und arbeitest dich öfter selbst ein. Du musst dafür nicht alles schon können. Einen Schritt nach dem anderen.':'Das heisst: ein neues Lehrmittel, neue Aufträge, und du arbeitest dich öfter selbst ein. Bald schaust du dir auch Berufe an. Du musst dafür nicht alles schon können. Einen Schritt nach dem anderen, das kennst du.','Traust du dir das zu?'])}`});
+/* Direkteinstieg in die 2. Sek (ganze Klasse oder einzelne): kein Interview, kein Rückblick. Der Code FILIALE lässt sich schon auf Noras erstem Bild eingeben. */
+const wrapNeu=P=>[{t:'Willkommen',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true">${NORA[0].b(P)}</svg></div>${noraT([`Hallo ${esc(P.name)}. Ich bin Nora Brunner. Unsere Firma prüft Tresore: Wir öffnen sie, bevor es jemand anderes tut. Dafür muss man rechnen.`,'Du steigst direkt in der 2. Sek ein. Fehlt dir etwas aus der 1. Sek, zum Beispiel das 1×1, findest du es im Spiel unter «Aufträge der 1. Sek».'])}`},angebot(P,true)];
 function wrapPages(P){if(ISTNEU(P))return wrapNeu(P);const H=P.hist,pg=[],nora=t=>`<div class="txt"><div class="wer">Nora Brunner, Ausbildnerin</div>${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
   pg.push({t:'Dein Tresor geht auf',b:P.iv?'Brief lesen':'Weiter',h:`<div class="zu">${safeSvg('d-stahl',false,-1,P.name)}</div>${nora([`${esc(P.name)}, es ist so weit. Das erste Lehrmittel ist abgeschlossen, und dieser Tresor gehört dir.`])}`,open:true});
   if(P.iv)pg.push({t:'Dein Brief',h:`<div class="brief">${briefHtml(P)}</div>`});
@@ -4183,12 +4183,12 @@ function demoP(P){const ms=['01','02','03','04','05','06','08','09','10','11'].m
   H.l['z-6']={d:'2027-08-30',n:5,r:[3,10],o:'2027-09-10',on:4,s3:'2027-09-17'};stars['z-6']=3;
   const iv=P.iv||{d:'2027-01-11',a:{frei:'Fussball und mit Kolleginnen abmachen',gut:'zuhören, Sachen reparieren',beruf:'Köchin',sek:'eine Lehrstelle finden',mathe:'Ich habe oft Mühe',ziel:'Das 1×1, Weniger Fehler machen',mir:'Gib nicht so schnell auf!'}};
   return{...P,name:P.name==='Vorschau'?'Lena':P.name,iv,hist:H,facts,stars,total:2840,weeks:14}}
-function showWrap(){if(!PREV)return;WRAP={P:demoP(PREV),i:0};show('s-nora');renderWrap()} /* Vorschau mit erfundenem Verlauf; die Lernenden kommen über filStart hierher */
+function showWrap(neu){if(!PREV)return;WRAP={P:neu?{...PREV,preview:false,total:0,name:'Lena'}:demoP(PREV),i:0};show('s-nora');renderWrap()} /* Vorschau mit erfundenem Verlauf; die Lernenden kommen über filStart hierher */
 function renderWrap(){const pg=wrapPages(WRAP.P),i=WRAP.i,g=pg[i];
-  $('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="wend">${WRAP.echt?'Später':'Schliessen'}</button><b>${g.t}</b><small>${i+1} von ${pg.length}</small></div>${WRAP.echt?'':`<p class="mut">Vorschau mit erfundenen Beispielzahlen${PREV?.iv?'. Der Brief benützt deine Antworten aus dem Interview':''}.</p>`}${g.h}<div class="row">${i?'<button class="btn alt" data-act="wnav" data-v="-1">Zurück</button>':'<span></span>'}<button class="btn" data-act="${i<pg.length-1?'wnav':'zurwahl'}" data-v="1">${g.b||'Weiter'}</button></div></div>`;scrollTo(0,0);
+  $('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="wend">${WRAP.echt?'Später':'Schliessen'}</button><b>${g.t}</b><small>${i+1} von ${pg.length}</small></div>${WRAP.echt||ISTNEU(WRAP.P)?'':`<p class="mut">Vorschau mit erfundenen Beispielzahlen${PREV?.iv?'. Der Brief benützt deine Antworten aus dem Interview':''}.</p>`}${g.h}<div class="row">${i?'<button class="btn alt" data-act="wnav" data-v="-1">Zurück</button>':'<span></span>'}<button class="btn" data-act="${i<pg.length-1?'wnav':'zurwahl'}" data-v="1">${g.b||'Weiter'}</button></div></div>`;scrollTo(0,0);
   if(g.open)setTimeout(()=>{const e=$('nora').querySelector('.safe');if(e){e.classList.add('open');sWin();burst()}},700)}
 /* Der eigene Tresor in der Zentrale */
-const ownSafe=P=>P.fil&&!P.preview?'':`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}${P.preview?'<button class="btn alt" data-act="wrap">Übergang in die 2. Sek anschauen</button>':''}</div>`;
+const ownSafe=P=>(P.fil||P.auf)&&!P.preview?'':`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}${P.preview?'<button class="btn alt" data-act="wrap">Übergang in die 2. Sek anschauen</button><button class="btn alt" data-act="wrap" data-v="neu">Direkteinstieg anschauen</button>':''}</div>`;
 
 /* Blitzrunde: steht im Reiter «1×1» unter der Tafel */
 const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Erfahrung.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
@@ -4223,7 +4223,7 @@ function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)re
 /* ---------- 2. Sek: Der Tresor geht auf, dann leitet man eine eigene Filiale ----------
    Ablauf: Code FILIALE (XCODES) → P.auf → Brief und Rückblick (wrapPages) → Noras Angebot → Stadt wählen → Umzug → P.fil={d,ort}.
    Danach zeigt die Karte zuerst die Aufträge der Filiale (Gebäude mit sek:2). Die Aufträge der 1. Sek bleiben über den Umschalter erreichbar. */
-const XCODES=[{id:'filiale',pre:'FILIALE',n:'Der Tresor geht auf, die eigene Filiale beginnt',wo:'Übergang in die 2. Sek'}];
+const XCODES=[{id:'filiale',pre:'FILIALE',n:'Der Tresor geht auf, die eigene Filiale beginnt',wo:'Übergang in die 2. Sek oder Direkteinstieg'}];
 const STARTK=200; /* Startkapital für das Büro */
 const sekOf=b=>BUILDS[b]?.sek||1;
 const FHAUS=(l,h=226)=>l.map(([x,w,t,c='#22344a'],i)=>`<rect x="${x}" y="${t}" width="${w}" height="${h-t}" fill="${c}"/><g fill="#f6cf6b" opacity=".85">${[10,w-19].map((d,k)=>`<rect x="${x+d}" y="${t+12+((i+k)%2)*14}" width="7" height="9"/>`).join('')}</g>`).join('');
@@ -4321,7 +4321,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   if(a<0){sBad();dlg({t:`Der Code «${c}» passt zu keinem Stockwerk. Prüfe die Schreibweise.`});return}
   const A=AREAS[a];
   if(areaOpen(P,a)){dlg({t:`${A.extra?'Das Modul':'Das Stockwerk'} «${A.n}» ist für dich schon offen.`});return}
-  if(A.m2&&!P.fil){dlg({t:'Dieser Code gehört zu deiner eigenen Filiale. Dafür brauchst du zuerst den Code, der deinen Tresor öffnet.'});return}
+  if(A.m2&&!P.fil){dlg({t:'Dieser Code gehört zu deiner eigenen Filiale. Dafür brauchst du zuerst den Code, der mit FILIALE beginnt.'});return}
   P.areas.push(A.id);if(A.m2)BLD=bOf(a);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
   dlg({t:`Freigeschaltet: ${AREAS.some(X=>X.mit===A.id)?BUILDS[bOf(a)].n+' mit':fullFloor(a)+','} «${A.n}»${AREAS.filter(X=>A.extra?X.with===A.id:X.mit===A.id).map((X,i,l)=>`${i<l.length-1?',':' und'} «${X.n}»`).join('')}.`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
@@ -4729,7 +4729,7 @@ const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (St
     <li><b>Erfahrung und Stufen:</b> Erfahrung gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
     <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}. In der 2. Sek: ${FTITEL}.</li>
-    <li><b>2. Sek:</b> Der Code FILIALE öffnet den eigenen Tresor (Brief, Rückblick). Danach wählen die Lernenden eine Stadt, richten mit Goldbarren ihr Büro ein und bekommen die Aufträge der 2. Sek. Die Aufträge der 1. Sek bleiben offen.</li>
+    <li><b>2. Sek:</b> Der Code FILIALE öffnet den eigenen Tresor (Brief, Rückblick). Danach wählen die Lernenden eine Stadt, richten mit Goldbarren ihr Büro ein und bekommen die Aufträge der 2. Sek. Die Aufträge der 1. Sek bleiben offen. <b>Direkteinstieg:</b> Wer noch nie gespielt hat, legt ein Profil an und tippt bei Nora auf «2. Sek: Code eingeben». Dann fallen Interview und Rückblick weg.</li>
     <li><b>Abzeichen:</b> ${BADGES.filter(b=>!b.old).length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>
   </ul></details>`;
 
@@ -4788,7 +4788,8 @@ addEventListener('afterprint',()=>{(GF.pr||[]).forEach(d=>{d.open=false});setTim
 function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id),fil:{d:today(),ort:'luz'},gold:1500});
   PREV=P;BLD=null;home('map')}
 function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach();if(TVIEW==='ziele')scrollTo(0,TSCR);TSCR=0}
-function enter(){const P=prof();BLD=null;if(!P.iv&&!P.ivd?.spaeter){showNora();return} /* zuerst das Interview, ein Code wartet solange */
+function enter(){const P=prof();BLD=null;const fc=PEND&&CONFIG.codes.filiale===codeHash(normCode(PEND));
+  if(!P.iv&&!P.ivd?.spaeter&&!P.auf&&!P.fil&&!fc){showNora();return} /* zuerst das Interview, ein Code wartet solange; mit FILIALE direkt in die 2. Sek */
   if(PEND){const c=PEND;PEND=null;home('map');redeem(c);return}
   home('map')}
 const ACT={
@@ -4819,7 +4820,7 @@ const ACT={
   learn:()=>{if(RD&&RD.mode==='lvl')lkMh(LV[RD.id],()=>showLearn(RD.id,true))},
   learnback:()=>{if(LEARN.play){show('s-play');return}GFROM?home('goals'):goFloor(LV[LEARN.id].a)},
   nora:()=>showNora(),
-  wrap:()=>showWrap(),
+  wrap:v=>showWrap(v),
   wnav:v=>{WRAP.i+=+v;renderWrap()},
   wend:()=>{WRAP=null;home('map')},
   nnext:()=>noraGo(1),
