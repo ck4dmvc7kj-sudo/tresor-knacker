@@ -16,7 +16,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 2c | nur Spiel und ein Auftragsblatt (30.12.2026, Abschnitt 4aj), freiwillig | die Lehrperson trägt den Code auf dem Blatt ein und schaut es durch |
 | 9b | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ag): «Die Verpackungsfirma», kein Lernplan, keine Prüfung | die Lehrperson schaut es durch; geplant für die letzten zwei Wochen vor den Sommerferien |
 | **2. Sek, Kapitel 1** (1a, 1b, 1c) | Spiel, Übergang «Der Tresor geht auf» und alle Unterlagen erstellt (31.12.2026, Abschnitt 4ak) | die Lehrperson schaut alles zusammen mit dem Spiel an |
-| **2. Sek, Kapitel 2** (Pythagoras) | Lernziele, Prüfung und Probedialog für Brian erstellt (31.12.2026, Abschnitt 4al), **dringend**, die jetzige 2. Sek ist mit Kapitel 1 bald fertig | die Lehrperson probiert den Dialog zu Blatt 1 aus; danach übrige Dialoge, Lernplan, Ablauf, GoodNotes, Lernkontrolle, Stockwerk |
+| **2. Sek, Kapitel 2** (Pythagoras) | Lernziele, Prüfung und Probedialog für Brian erstellt (31.12.2026, Abschnitt 4al), **dringend**, die jetzige 2. Sek ist mit Kapitel 1 bald fertig | alle elf Brian-Dialoge sind erstellt, die Lehrperson richtet sie ein und probiert sie aus; danach Lernplan, Merkheft-Aufträge, Ablauf, GoodNotes, Lernkontrolle, Stockwerk |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -672,7 +672,8 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
   - **Keine Zwischenfragen und keine Schlussfragen:** Sie unterbrechen den Fluss, die Frustrationstoleranz ist nicht gross. Feedback nur beim Rechnen, am Schluss zwei Sätze, fertig. Das Verstehen bespricht die Lehrperson im Unterricht.
   - Auftrag in zwei kurzen Schritten (skizzieren, dann rechnen) und klar sagen, welche Seite gesucht ist. Das Bild sieht man über das (?), Brian soll es bei jeder Aufgabe sagen.
   - **Rubriken** schlägt Brian selbst vor, nur kontrollieren: Skizze und Berechnung behalten, alles mit «Erklärt» oder «Begründet» löschen.
-  - Vorlage für weitere Dialoge ist `_werkzeuge/pr/brian2.py`.
+- **Alle elf Dialoge erstellt** (31.12.2026, Ordner `Planung/Brian`, `2_Brian Übersicht` und je ein Word-Dokument mit Bild): 1.1 Hypotenuse, 1.2 Kathete (neue Aufgaben), 1.3 Gemischt, 2.1 Rechteck und Quadrat, 2.2 Höhe im Dreieck, 3.1 Leiter und Bildschirm, 3.2 Seilbahn und Balken, 4.1 bis 4.3 ZA (Quader, Würfelkörper, Mehrere Schritte), 5 Vor der Prüfung. Zahlen von ihren Blättern, Lösungen im Skript ausgerechnet (`_werkzeuge/pr/brian_alle.py`, Bilder `figbr.py`). Nur 1.1 ist von ihr ausprobiert. Zahlen aus Dialog 5 nicht in Lernkontrolle und Prüfung verwenden.
+- **Körper in Brian:** Die zwei Dreiecke werden einzeln und flach gezeichnet, niemand muss auf das Bild zeichnen.
 - **Blatt 1 übt nur die Hypotenuse:** Für die Kathete braucht es im Teil 2 zusätzliche Aufgaben.
 - Fehler in ihren Lösungen zu Blatt 4 (ihr gemeldet, nicht geändert): 3d Leiter richtig 223.61 cm statt 173.21, 2c Kinoleinwand im Dossier richtig 9.64 m breit.
 
