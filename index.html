@@ -328,6 +328,25 @@ button.chip:hover{color:var(--ink)}
   #qimg svg{max-height:40vh}
   #qimg svg[data-grid]{max-height:none;max-width:min(400px,42vh)}
 }
+/* 2. Sek: Bruch, Filiale, Büro */
+.fra{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.12;font-size:.8em;margin:0 .14em;font-variant-numeric:tabular-nums}
+.fra i{font-style:normal;padding:0 .2em;white-space:nowrap}.fra i:first-child{border-bottom:max(1.5px,.06em) solid currentColor;padding-bottom:.04em}
+#qtext .fra{text-shadow:none}#qtext.txt .fra{font-size:.95em}.chs .fra{font-size:.95em}#fb .fra{font-size:.9em}
+.lex{line-height:1.9}.learn .uu,#hint .uu{line-height:1.9}
+#ans.bru{padding:6px 10px;border-style:solid;border-color:transparent;line-height:1}
+#ans.bru .fra{font-size:.82em;margin:0}#ans.bru .fra i{min-width:2.4em;padding:.1em .3em;border:2px dashed color-mix(in srgb,currentColor 35%,transparent);border-radius:8px;cursor:pointer;opacity:.6}
+#ans.bru .fra i:first-child{margin-bottom:.1em}#ans.bru .fra i.on{border:2px solid currentColor;opacity:1}#ans.bru .fra::before{content:'';order:1;height:4px;background:currentColor;border-radius:2px;margin:.06em 0 .12em}#ans.bru .fra i:last-child{order:2}
+.pad .xkeys button.wort{font-size:19px}
+body.fil{background:radial-gradient(80% 60% at 85% -5%,#8a5a4a55 0%,transparent 60%),linear-gradient(180deg,#1c2f4d 0%,#141d2c 46%,#0e131c 100%) fixed,#0e131c}
+.fkopf{position:relative;border-radius:16px;overflow:hidden;margin-bottom:14px;border:1px solid var(--line)}.fkopf svg{display:block;width:100%;height:clamp(130px,24vw,230px);overflow:visible}
+.fsch{position:absolute;left:clamp(10px,3vw,26px);top:clamp(10px,2.4vw,22px);background:#0c1015e6;border:2px solid var(--br);border-radius:10px;padding:8px 18px 10px;display:grid;line-height:1.15}.fsch small{letter-spacing:.14em;text-transform:uppercase;font-size:12px}.fsch b{font:700 clamp(24px,4.4vw,38px)/1.05 var(--hd);color:var(--br)}.fsch span{font-size:14px;color:var(--mut)}
+.welt{display:flex;gap:6px;background:var(--pan);border-radius:12px;padding:5px;margin-bottom:14px;width:fit-content;max-width:100%}.welt button{border:0;background:none;border-radius:9px;padding:9px 16px;min-height:44px;color:var(--mut);font-weight:600}.welt button[aria-pressed=true]{background:var(--br);color:#241a05}
+.orte{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px;margin-bottom:16px}.orte button{display:flex;flex-direction:column;padding:0 0 10px;text-align:left;background:var(--pan);border:3px solid var(--line);border-radius:14px;overflow:hidden;color:var(--ink)}.orte button[aria-pressed=true]{border-color:var(--br)}.orte svg{display:block;width:100%;height:auto;margin-bottom:8px}.orte b,.orte small{display:block;padding:0 12px}.orte b{font-family:var(--hd);font-size:20px}
+.umz .wagen{transform:translateX(420px)}@media(prefers-reduced-motion:no-preference){.umz .wagen{animation:fahrt 2.6s cubic-bezier(.2,.7,.3,1)}}@keyframes fahrt{from{transform:translateX(-170px)}}
+.bueb{border-radius:16px;overflow:hidden;border:1px solid var(--line);margin-bottom:12px;max-width:860px}.bueb>svg{display:block;width:100%;height:auto}
+.mob{display:grid;place-items:center;height:78px}.mob svg{height:78px;max-width:100%}.mob i{width:64px;height:48px;border-radius:8px;border:2px solid #fff3}
+.learn .fra{font-size:.95em}.learn .uu:has(.fra),#hint .uu:has(.fra){line-height:2.75}.lfig.kl svg{max-width:200px!important}
+.learn .uu+br{display:none}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 @media print{
   body{background:#fff;color:#000}
@@ -373,12 +392,14 @@ button.chip:hover{color:var(--ink)}
     <button data-act="tab" data-v="tafel" role="tab">1×1</button>
     <button data-act="tab" data-v="badges" role="tab">Abzeichen</button>
     <button data-act="tab" data-v="shop" role="tab">Ausrüstung</button>
+    <button data-act="tab" data-v="buero" role="tab" id="tbu" hidden>Büro</button>
   </nav>
   <div id="p-map" class="panel"></div>
   <div id="p-goals" class="panel" hidden></div>
   <div id="p-tafel" class="panel" hidden></div>
   <div id="p-badges" class="panel" hidden></div>
   <div id="p-shop" class="panel" hidden></div>
+  <div id="p-buero" class="panel" hidden></div>
 </section>
 
 <section id="s-play" class="screen" hidden>
@@ -500,7 +521,7 @@ const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
    l = pro Tresor: d zuerst gespielt, n Runden, r erste Runde [richtig, alle], o zuerst geknackt, on in welcher Runde, s3 zuerst 3 Sterne, u = war schon vor dem Verlauf geknackt,
    g = Lernziel sitzt seit (leer = schon vorher), pl = erste Einstufung */
 const newHist=()=>({d:today(),old:false,e:{},m:{},l:{},g:{},pl:null});
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',hist:newHist(),iv:null,ivd:null,seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',hist:newHist(),iv:null,ivd:null,auf:null,fil:null,bu:{},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;delete n.days;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
@@ -2216,6 +2237,172 @@ function gArt(){const r=Math.random();
   const g=ax?{ln:axL([t,m])}:{},zp=ax?[]:[Z()];
   return JN(`Das Dreieck wurde ${ax?'an der Achse':'am Zentrum Z'} gespiegelt. Stimmt das grüne Bild?`,yes,(yes?`<b>Ja</b>. Jeder Punkt und sein Bildpunkt sind gleich weit von ${ax?'der Achse':'Z'} entfernt, auf der anderen Seite.`:`<b>Nein</b>. ${why} So ist es richtig:`)+gridSvg({plain:true,poly:T,poly2:B,...g,pts:[...zp,...P(B,true)],seg:[T[0],B[0]],seg2:[T[1],B[1]]}),gridSvg({plain:true,poly:T,poly2:W,...g,pts:[...zp,...P(W,true)]}))}
 
+/* ========== 2. Sek (Lehrmittel Mathematik 2), Kapitel 1: Brüche und Wurzeln (31.12.2026) ==========
+   Bruch im Text: {3/4} wird überall als Bruch gezeichnet (Frage, Auswahl, Tipp, Lernkarte), siehe fra. */
+const fra=s=>String(s).replace(/\{([^{}\/|]+)\/([^{}\/|]+)\}/g,'<span class="fra"><i>$1</i><i>$2</i></span>');
+const kgv=(a,b)=>a*b/gcd(a,b), kz1=(z,n)=>{const g=gcd(Math.abs(z),n);return[z/g,n/g]};
+const bt=(z,n)=>n===1?fmt(z):`${z<0?'−':''}{${Math.abs(z)}/${n}}`, bk=(z,n)=>bt(...kz1(z,n)); /* bk = gekürzt */
+/* Bruch als Antwort: fr = [Zähler, Nenner]; kz = muss ganz gekürzt sein, ex = genau dieser Bruch, nf = Hinweis, wenn nur die Form nicht stimmt */
+const FBR=(q,z,n,h,o={})=>{const[a,b]=o.ex?[z,n]:kz1(z,n);return{q,a:bt(a,b),fr:[a,b],k:o.k||[],h,s:!!o.s,img:o.img,bk:!!o.img,kz:!!o.kz,exakt:!!o.ex,nf:o.nf||(o.kz?'Der Wert stimmt. Kürze noch weiter.':'')}};
+const kfa=(...ps)=>ps.filter(([a,b])=>a<=10&&b<=10&&a>1&&b>1).map(([a,b])=>fk(a,b));
+/* ---------- Figuren ---------- */
+const GO='#d9a441',GOF=(k,i)=>`fill="${i<k?GO:'transparent'}" fill-opacity=".8" stroke="currentColor" stroke-width="1.6"`;
+const figR=(c,r,k)=>{const u=Math.min(38,240/c,130/r);return `<svg viewBox="0 0 ${c*u+4} ${r*u+4}" style="max-width:${c*u+4}px" aria-hidden="true">${Array.from({length:c*r},(_,i)=>`<rect x="${2+(i%c)*u}" y="${2+Math.floor(i/c)*u}" width="${u}" height="${u}" ${GOF(k,i)}/>`).join('')}</svg>`};
+const kpk=(a,r=62,m=66)=>`${(m+r*Math.sin(a*2*Math.PI)).toFixed(1)} ${(m-r*Math.cos(a*2*Math.PI)).toFixed(1)}`;
+const figK=(n,k)=>`<svg viewBox="0 0 132 132" style="max-width:150px" aria-hidden="true">${Array.from({length:n},(_,i)=>`<path d="M66 66L${kpk(i/n)}A62 62 0 0 1 ${kpk((i+1)/n)}Z" ${GOF(k,i)} stroke-linejoin="round"/>`).join('')}</svg>`;
+const figS=(n,k,t='')=>`<svg viewBox="0 0 304 ${t?52:34}" style="max-width:330px" aria-hidden="true">${Array.from({length:n},(_,i)=>`<rect x="${2+i*300/n}" y="2" width="${300/n}" height="30" ${GOF(k,i)}/>`).join('')}${t?`<text x="152" y="49" text-anchor="middle" font-size="14" fill="currentColor">${t}</text>`:''}</svg>`;
+/* Strecke von 0 bis 1 in n Teilen, Pfeil bei k */
+const figZ=(n,k)=>`<svg viewBox="0 0 320 66" style="max-width:340px" aria-hidden="true"><path d="M10 40H310" stroke="currentColor" stroke-width="2.4"/>${Array.from({length:n+1},(_,i)=>`<path d="M${10+i*300/n} ${i%n?33:28}V${i%n?47:52}" stroke="currentColor" stroke-width="2"/>`).join('')}<text x="10" y="65" text-anchor="middle" font-size="14" fill="currentColor">0</text><text x="310" y="65" text-anchor="middle" font-size="14" fill="currentColor">1</text><path d="M${10+k*300/n} 28l-7-14h14Z" fill="${GO}"/></svg>`;
+/* Zahlengerade von −1 bis 1 in Zehnteln, Pfeile bei den Werten vs */
+const figG=vs=>`<svg viewBox="0 0 340 66" style="max-width:360px" aria-hidden="true"><path d="M6 40H334" stroke="currentColor" stroke-width="2.4"/>${Array.from({length:21},(_,i)=>`<path d="M${20+i*15} ${i%10?34:28}V${i%10?46:52}" stroke="currentColor" stroke-width="${i%10?1.3:2.4}"/>`).join('')}${['−1','0','1'].map((t,i)=>`<text x="${20+i*150}" y="65" text-anchor="middle" font-size="14" fill="currentColor">${t}</text>`).join('')}${vs.map(v=>`<path d="M${(170+v*150).toFixed(1)} 27l-6-13h12Z" fill="${GO}"/>`).join('')}</svg>`;
+/* Kreisdiagramm: ps = Prozente der Sektoren A, B, C … */
+const TCOL=['#d9a441','#6fa8dc','#7fc08a','#e88c7d'];
+const figT=ps=>{let a=0;return `<svg viewBox="0 0 132 132" style="max-width:190px" aria-hidden="true">${ps.map((p,i)=>{const s=a/100,e=(a+=p)/100,m=kpk((s+e)/2,p<12?46:36).split(' ');return `<path d="M66 66L${kpk(s)}A62 62 0 ${p>50?1:0} 1 ${kpk(e)}Z" fill="${TCOL[i]}" stroke="#0c1015" stroke-width="1.6"/><text x="${m[0]}" y="${+m[1]+5}" text-anchor="middle" font-size="15" font-weight="700" fill="#0c1015">${'ABCD'[i]}</text>`}).join('')}</svg>`};
+/* Malnehmen als Rechteck: a/b der Breite, c/d der Höhe; doppelt gefärbt = Produkt */
+const figM=(a,b,c,d)=>{const w=168/b,h=112/d;return `<svg viewBox="0 0 172 116" style="max-width:200px" aria-hidden="true">${Array.from({length:b*d},(_,i)=>{const x=i%b,y=Math.floor(i/b),n=(x<a)+(y<c);return `<rect x="${2+x*w}" y="${2+y*h}" width="${w}" height="${h}" fill="${GO}" fill-opacity="${[0,.28,.95][n]}" stroke="currentColor" stroke-width="1.4"/>`}).join('')}</svg>`};
+const figQ=t=>`<svg viewBox="0 0 120 112" style="max-width:130px" aria-hidden="true"><rect x="14" y="4" width="84" height="84" fill="${GO}" fill-opacity=".3" stroke="currentColor" stroke-width="2.4"/><text x="56" y="52" text-anchor="middle" font-size="15" font-weight="700" fill="currentColor">${t}</text><text x="56" y="107" text-anchor="middle" font-size="16" fill="currentColor">?</text></svg>`;
+
+/* ---------- 1a: Brüche, Dezimalzahlen, Prozente ---------- */
+const ECHT=(a,b)=>{let z,n;do{n=R(a,b);z=R(1,n-1)}while(gcd(z,n)>1);return[z,n]}; /* gekürzter echter Bruch mit Nenner a bis b */
+/* 1 Bruch am Bild */
+function gBr1(){const t=pick([0,0,1,1,2,3,3,4,4]);
+  if(t===4){const[z,n]=ECHT(3,8),e=R(2,n>5?3:4),g=n*e,c=g%5===0?5:g%6===0?6:g%4===0?4:g%7===0?7:3;
+    return{...S(`Du willst {${z}/${n}} dieser Figur färben. Wie viele Felder sind das?`,z*e,kfa([n,e]),`Die Figur hat ${g} Felder. Der Nenner sagt: in ${n} gleiche Teile teilen. Der Zähler sagt: ${z} davon nehmen.${UNT(`${g} : ${n} · ${z}`,`${e} · ${z}`,`${z*e} Felder`)}`,figR(c,g/c,0)),bk:true}}
+  if(t===3){const n=R(3,10),k=R(1,n-1);return FBR('Welcher Bruch gehört zum Pfeil?',k,n,`Die Strecke von 0 bis 1 hat ${n} gleiche Teile. Zähle die Teile, nicht die Striche. Der Pfeil steht nach ${k} ${k===1?'Teil':'Teilen'}: <b>{${k}/${n}}</b>`,{s:true,img:figZ(n,k)})}
+  const nicht=Math.random()<.25;let n,k,img;
+  if(t===0){n=pick([3,4,5,6,8]);k=R(1,n-1);img=figK(n,k)}else if(t===1){const[c,r]=pick([[3,2],[4,2],[5,2],[4,3],[5,3],[3,3]]);n=c*r;k=R(1,n-1);img=figR(c,r,k)}else{n=R(3,10);k=R(1,n-1);img=figS(n,k)}
+  const m=nicht?n-k:k,[a,b]=kz1(m,n);
+  return FBR(`Welcher Teil der Figur ist ${nicht?'<b>nicht</b> ':''}gefärbt?`,m,n,`Die Figur hat ${n} gleiche Teile, das ist der Nenner. ${m} davon ${m===1?'ist':'sind'} ${nicht?'nicht ':''}gefärbt, das ist der Zähler: <b>{${m}/${n}}</b>${b<n?`, gekürzt {${a}/${b}}`:''}`,{s:true,img})}
+/* 2 Erweitern und kürzen */
+function gBr2(){const[z,n]=ECHT(2,9),f=R(2,n>6?6:9),t=R(0,4),Z=z*f,N=n*f,k=kfa([z,f],[n,f]);
+  const er=`Oben und unten mal ${f}: {${z} · ${f}/${n} · ${f}} = <b>{${Z}/${N}}</b>`,ku=`Oben und unten durch ${f}: {${Z} : ${f}/${N} : ${f}} = <b>{${z}/${n}}</b>`;
+  if(t===0)return Q(`{${z}/${n}} = {□/${N}}`,Z,k,`Von ${n} zu ${N}: mal ${f}. ${er}`);
+  if(t===1)return Q(`{${z}/${n}} = {${Z}/□}`,N,k,`Von ${z} zu ${Z}: mal ${f}. ${er}`);
+  if(t===2)return Q(`{${Z}/${N}} = {□/${n}}`,z,k,`Von ${N} zu ${n}: durch ${f}. ${ku}`);
+  if(t===3)return Q(`{${Z}/${N}} = {${z}/□}`,n,k,`Von ${Z} zu ${z}: durch ${f}. ${ku}`);
+  return FBR(`Erweitere {${z}/${n}} mit ${f}.`,Z,N,er,{s:true,ex:true,k,nf:`Der Wert stimmt. Erweitere genau mit ${f}.`})}
+/* 3 So weit wie möglich kürzen, Schritt für Schritt untereinander */
+const kzWeg=(z,n)=>{const l=[`{${z}/${n}}`];for(let g;(g=gcd(z,n))>1;){const p=[2,3,5,7,11].find(p=>g%p===0)||g;z/=p;n/=p;l.push(`{${z}/${n}}`)}return UNT(...l)};
+function gBr3(){const[z,n]=ECHT(2,9),f=pick(n>7?[2,3,4,5,6]:[2,3,4,5,6,8,9,10,12]);return FBR(`Kürze so weit wie möglich: {${z*f}/${n*f}}`,z,n,`Suche eine Zahl, die oben und unten in der Reihe vorkommt, und teile beide. Wiederhole das, bis es nicht mehr geht.${kzWeg(z*f,n*f)}`,{s:true,kz:true,k:kfa([z,f],[n,f])})}
+/* 4 Bruchteile von Grössen */
+function gBr4(){const[z,n]=ECHT(3,Math.random()<.8?9:5),e=R(2,9),g=n*e,ein=pick(['Fr.','kg','m','l','km','g']);
+  const w=x=>`Durch ${n} teilen${z>1?`, dann mal ${z}`:''}.${z>1?UNT(`${g} : ${n} · ${z}`,`${e} · ${z}`,`${e*z} ${x}`):UNT(`${g} : ${n}`,`${e} ${x}`)}`,k=kfa([n,e]);
+  if(Math.random()<.35){const[q,x]=pick([[`In einer Klasse sind ${g} Lernende. {${z}/${n}} davon kommen mit dem Velo. Wie viele sind das?`,'Lernende',g>=15&&g<=28],[`Ein Film dauert ${g} Minuten. {${z}/${n}} davon sind vorbei. Wie viele Minuten sind das?`,'Minuten',g>=40],[`Ein Goldstück wiegt ${g} g. {${z}/${n}} davon sind reines Gold. Wie viele Gramm sind das?`,'g',g<=40&&z*2>n]].filter(a=>a[2]).concat([[`Du hast ${g} Fr. gespart und gibst {${z}/${n}} davon aus. Wie viele Franken sind das?`,'Fr.']]));return S(q,e*z,k,w(x))}
+  return S(`Wie viel sind {${z}/${n}} von ${g} ${ein}?`,e*z,k,w(ein))}
+/* 5 Vergleichen */
+function gBr5(){const t=pick([0,1,1,2,2,3,4,4]);let a,b,h;const x=(p,q)=>p[0]*q[1]-q[0]*p[1];
+  if(t===0){const n=R(5,12),z=R(1,n-1);let y;do y=R(1,n+2);while(y===z);a=[z,n];b=[y,n];h=`Beide Brüche haben den gleichen Nenner. Die Teile sind gleich gross, also zählt der Zähler.`}
+  else if(t===1){const z=R(1,5),n=R(z+1,9);let m;do m=R(z+1,12);while(m===n);a=[z,n];b=[z,m];h=`Beide Brüche haben gleich viele Teile. Je grösser der Nenner, desto kleiner ist ein Teil: ${Math.max(n,m)}-tel sind kleiner als ${Math.min(n,m)}-tel.`}
+  else if(t===2){const k=n=>{let z;do z=R(1,n-1);while(z*2>=n);return[z,n]},g=n=>{let z;do z=R(1,n-1);while(z*2<=n);return[z,n]};do{a=k(R(5,12));b=g(R(5,12))}while(a[1]===b[1]);if(Math.random()<.5)[a,b]=[b,a];const[u,o]=x(a,b)<0?[a,b]:[b,a];h=`Vergleiche mit der Hälfte: {${u[0]}/${u[1]}} ist weniger als {1/2}, {${o[0]}/${o[1]}} ist mehr als {1/2}.`}
+  else if(t===3){const n=R(3,9),m=R(3,9);a=[n+1,n];b=[m-1,m];if(Math.random()<.5)[a,b]=[b,a];h=`Vergleiche mit 1: Ist der Zähler grösser als der Nenner, ist der Bruch grösser als 1.`}
+  else{const gl=Math.random()<.4;if(gl){const[z,n]=ECHT(2,6),f=R(2,4);a=[z*f,n*f];b=[z,n];if(Math.random()<.5)[a,b]=[b,a]}else do{a=ECHT(2,8);b=ECHT(2,8)}while(a[1]===b[1]||kgv(a[1],b[1])>24||a[0]===b[0]);
+    const N=kgv(a[1],b[1]);h=`Mach die Brüche gleichnamig, der gemeinsame Nenner ist ${N}:<br>{${a[0]}/${a[1]}} = {${a[0]*N/a[1]}/${N}}<br>{${b[0]}/${b[1]}} = {${b[0]*N/b[1]}/${N}}<br>`}
+  const v=x(a,b),r=v<0?'<':v>0?'>':'=';return C(`Welches Zeichen passt? {${a[0]}/${a[1]}} □ {${b[0]}/${b[1]}}`,r,['<','=','>'],`${h} Also <b>{${a[0]}/${a[1]}} ${esc(r)} {${b[0]}/${b[1]}}</b>`,true)}
+/* 6 Bruch, Dezimalzahl, Prozentzahl */
+const WRT=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[3,20],[9,20],[11,20],[1,25],[3,25],[1,100],[7,100]];
+const dz=v=>String(+v.toFixed(4));
+function gBr6(){const[z,n]=pick(Math.random()<.6?WRT.slice(0,11):WRT.slice(11)),p=z*100/n,d=z/n,t=R(0,5),h100=n===100?`{${z}/100}`:`{${z}/${n}} = {${p}/100}`;
+  const er=n===100?'':`Erweitere auf Hundertstel, oben und unten mal ${100/n}: `;
+  if(t===0)return{...S(`Wie viele Prozent sind {${z}/${n}}?`,p,[],`${er}${h100}. Prozent heisst Hundertstel, also <b>${p} %</b>`)};
+  if(t===1)return DS(`Schreibe {${z}/${n}} als Dezimalzahl.`,d,`${er}${h100}. ${p} Hundertstel sind <b>${dz(d)}</b>`);
+  if(t===2)return FBR(`Schreibe ${p} % als Bruch. Kürze so weit wie möglich.`,z,n,`${p} % heisst ${p} Hundertstel.${kzWeg(p,100)}`,{s:true,kz:true});
+  if(t===3){const ze=Number.isInteger(d*10);return FBR(`Schreibe ${dz(d)} als Bruch. Kürze so weit wie möglich.`,z,n,`${ze?`Eine Stelle nach dem Punkt sind Zehntel.${kzWeg(Math.round(d*10),10)}`:`Zwei Stellen nach dem Punkt sind Hundertstel.${kzWeg(p,100)}`}`,{s:true,kz:true})}
+  if(t===4)return S(`Wie viele Prozent sind ${dz(d)}?`,p,[],`${dz(d)===d.toFixed(2)?'Zwei Stellen nach dem Punkt sind Hundertstel':`Schreibe zwei Stellen nach dem Punkt: ${dz(d)} = ${d.toFixed(2)}`}. Das sind ${p} Hundertstel, also <b>${p} %</b>`);
+  return DS(`Schreibe ${p} % als Dezimalzahl.`,d,`${p} % sind ${p} Hundertstel: ${d.toFixed(2)}${dz(d)!==d.toFixed(2)?`, also <b>${dz(d)}</b>`:''}`)}
+/* 7 Zahlengerade und ordnen: v = Wert, t = Schreibweise */
+const WZ=()=>{const s=Math.random()<.4?-1:1,k=R(0,2),m=s<0?'−':'';if(k===0){const[z,n]=pick(WRT.slice(0,11));return{v:s*z/n,t:`${m}{${z}/${n}}`}}if(k===1){const d=R(1,19)/20;return{v:s*d,t:m+dz(d)}}const p=R(1,19)*5;return{v:p/100,t:p+' %'}};
+const wz3=(n=3)=>{const l=[];while(l.length<n){const w=WZ();if(l.every(x=>Math.abs(x.v-w.v)>.04))l.push(w)}return l};
+const dzz=v=>dz(v).replace('-','−');
+function gBr7(){const t=pick([0,0,1,1,1,2,2]);
+  if(t===0){let v;do v=R(-9,9)/10;while(!v);return{...DS('Welche Dezimalzahl gehört zum Pfeil?',v,`Von 0 bis 1 sind es 10 Teile, ein Teil ist 0.1. ${v<0?'Links von der Null sind die Zahlen negativ. ':''}Der Pfeil steht ${Math.abs(Math.round(v*10))} ${Math.abs(Math.round(v*10))===1?'Teil':'Teile'} ${v<0?'links':'rechts'} von der Null: <b>${dzz(v)}</b>`),img:figG([v]),bk:true,neg:true}}
+  const l=wz3(t===1?4:3),so=[...l].sort((a,b)=>a.v-b.v),li=l.map(w=>/^−?[\d.]+$/.test(w.t)?'':`${w.t} = ${dzz(w.v)}`).filter(Boolean).join('<br>');
+  const tip=`Schreibe alles als Dezimalzahl:<br>${li}<br>`;
+  if(t===1){const kl=Math.random()<.6,w=kl?so[0]:so[3];return C(`Welche Zahl ist am ${kl?'kleinsten':'grössten'}?`,w.t,l.map(x=>x.t),`${tip}Am ${kl?'kleinsten ist die Zahl, die am weitesten links':'grössten ist die Zahl, die am weitesten rechts'} liegt: <b>${w.t}</b>`,true)}
+  const o=a=>a.map(x=>x.t).join(' < '),[a,b,c]=so;return C('Welche Reihenfolge stimmt?',o(so),[o([b,a,c]),o([a,c,b]),o([c,b,a])],`${tip}Von links nach rechts: <b>${esc(o(so))}</b>`)}
+/* ZA 8 Kreisdiagramm */
+function gBr8(){const ps=pick([[50,30,20],[25,45,30],[40,25,35],[60,30,10],[25,50,10,15],[40,30,20,10],[45,25,20,10],[35,40,25],[55,25,20]]),i=R(0,ps.length-1),L='ABCD',t=pick([0,1,1,2]),img=figT(ps);
+  if(t===0){const g=ps[i];if(ps.some((p,j)=>j!==i&&Math.abs(p-g)<10))return gBr8();return{...C(`Welcher Sektor zeigt ${g} %?`,L[i],ps.map((_,j)=>L[j]),`Der ganze Kreis ist 100 %, der halbe 50 %, ein Viertel 25 %. ${g} % ist ${g===50?'genau die Hälfte':g===25?'genau ein Viertel':g<25?'weniger als ein Viertel':g<50?'mehr als ein Viertel und weniger als die Hälfte':'mehr als die Hälfte'}. Das ist Sektor <b>${L[i]}</b>.`,true,img),bk:true}}
+  const g=pick([20,40,60,80,200]),a=ps[i]*g/100;
+  if(t===1)return{...S(`Eine Goldschmiede fragt ${g} Personen nach ihrem liebsten Schmuck. Sektor ${L[i]} sind ${ps[i]} %. Wie viele Personen sind das?`,a,[],`${ps[i]} % von ${g}. 10 % sind ${g/10}, 5 % sind ${g/20}.<br>${ps[i]} % sind <b>${a} Personen</b>`,img),bk:true};
+  return{...S(`${a} von ${g} Personen gehören zu Sektor ${L[i]}. Wie viele Prozent sind das?`,ps[i],[],`{${a}/${g}} auf Hundertstel bringen: {${ps[i]}/100}, also <b>${ps[i]} %</b>`,img),bk:true}}
+/* ZA 9 Schwierige Werte */
+const PERI=[[1,3,'0.333…'],[2,3,'0.666…'],[1,6,'0.1666…'],[5,6,'0.8333…'],[1,9,'0.111…'],[4,9,'0.444…'],[1,12,'0.08333…'],[7,12,'0.58333…']];
+function gBr9(){const t=R(0,4),z=pick([1,3,5,7]),d=z/8,w=`{1/8} ist die Hälfte von {1/4}, also 0.125 oder 12.5 %.`,m=z>1;
+  if(t===0)return DS(`Schreibe {${z}/8} als Dezimalzahl.`,d,`${w}${m?` {${z}/8}: ${UNT(`${z} · 0.125`,d)}`:''}`);
+  if(t===1)return DS(`Wie viele Prozent sind {${z}/8}?`,d*100,`${w}${m?` {${z}/8}: ${UNT(`${z} · 12.5 %`,`${d*100} %`)}`:''}`);
+  if(t===2)return FBR(`Schreibe ${d*100} % als Bruch. Kürze so weit wie möglich.`,z,8,`${d*100} % = {${d*1000}/1000}. Oder: ${w}${UNT(`{${d*1000}/1000}`,`{${d*200}/200}`,`{${d*40}/40}`,`{${z}/8}`)}`,{s:true,kz:true});
+  const[a,b,s]=pick(PERI);return C(`Welche Dezimalzahl gehört zu {${a}/${b}}?`,s,shuf([...PERI.filter(x=>x[2]!==s).map(x=>x[2])]).slice(0,2).concat(`0.${a}${b}`),`{${a}/${b}} heisst ${a} : ${b}. Die Division geht nicht auf, die letzte Ziffer wiederholt sich immer: <b>${s}</b>`)}
+
+/* ---------- 1b: Grundoperationen mit Brüchen ---------- */
+const NP=(max,vf)=>{let a,b;do{a=ECHT(2,10);b=ECHT(2,10)}while(a[1]===b[1]||kgv(a[1],b[1])>max||(vf!=null&&(a[1]%b[1]===0||b[1]%a[1]===0)!==vf));return[a,b]};
+const adR=(a,o,b)=>{const N=kgv(a[1],b[1]),x=a[0]*N/a[1],y=b[0]*N/b[1];return[o==='+'?x+y:x-y,N,x,y]};
+const adH=(a,o,b)=>{const[z,N,x,y]=adR(a,o,b),e=bk(z,N);return `${a[1]===b[1]?'Die Nenner sind gleich.':`Zuerst gleichnamig machen, der gemeinsame Nenner ist ${N}.`} Dann nur die Zähler rechnen, der Nenner bleibt.${UNT(`${bt(...a)} ${o} ${bt(...b)}`,`{${x}/${N}} ${o} {${y}/${N}}`,`{${z}/${N}}`,e)}`};
+const muH=(a,b,kurz)=>{const g=gcd(a[0],b[1]),h=gcd(b[0],a[1]),z=a[0]*b[0],n=a[1]*b[1];return UNT(`${bt(...a)} · ${bt(...b)}`,`{${a[0]} · ${b[0]}/${a[1]} · ${b[1]}}`,...(g*h>1?[`{${a[0]/g} · ${b[0]/h}/${a[1]/h} · ${b[1]/g}}`,bt(z/g/h,n/g/h)]:[bt(z,n)]),bk(z,n))};
+const diH=(a,b)=>UNT(`${bt(...a)} : ${bt(...b)}`,`${bt(...a)} · ${bt(b[1],b[0])}`,bt(a[0]*b[1],a[1]*b[0]),bk(a[0]*b[1],a[1]*b[0]));
+const EN='Resultate über 1 schreibst du als Bruch, zum Beispiel {7/6}.';
+/* 1 Gemeinsamer Nenner */
+function gBo1(){const[a,b]=NP(36),N=kgv(a[1],b[1]),t=R(0,2),re=n=>Array.from({length:N/n},(_,i)=>(i+1)*n).join(', ');
+  if(t<2)return S(`Welches ist der kleinste gemeinsame Nenner von {${a[0]}/${a[1]}} und {${b[0]}/${b[1]}}?`,N,[],`Schreibe die Reihen auf, bis eine Zahl in beiden vorkommt:<br>${a[1]}: ${re(a[1])}<br>${b[1]}: ${re(b[1])}<br>Der gemeinsame Nenner ist <b>${N}</b>`);
+  const A=Math.random()<.5?a:b,f=N/A[1];if(f===1)return gBo1();return S(`{${a[0]}/${a[1]}} und {${b[0]}/${b[1]}} haben den gemeinsamen Nenner ${N}. {${A[0]}/${A[1]}} = {□/${N}}`,A[0]*f,kfa([A[0],f]),`Von ${A[1]} zu ${N}: mal ${f}. Oben auch mal ${f}: {${A[0]} · ${f}/${A[1]} · ${f}} = <b>{${A[0]*f}/${N}}</b>`)}
+/* 2 und 3 Plus und Minus; leicht = gleicher Nenner, oder ein Nenner passt schon */
+function gPlM(leicht){let a,b;if(leicht&&Math.random()<.35){const n=R(5,12);a=[R(1,n-1),n];b=[R(1,n-1),n]}else[a,b]=NP(leicht?20:24,leicht);
+  let o=Math.random()<.5?'+':'−';if(o==='−'){const c=a[0]*b[1]-b[0]*a[1];if(!c)return gPlM(leicht);if(c<0)[a,b]=[b,a]}const[z,N]=adR(a,o,b);if(z===N)return gPlM(leicht);
+  return FBR(`${bt(...a)} ${o} ${bt(...b)}`,z,N,adH(a,o,b)+(z>N?`<br>${EN}`:''),{kz:true})}
+const gBo2=()=>gPlM(true),gBo3=()=>gPlM(false);
+/* 4 Mal */
+function gBo4(){const t=pick([0,1,1,2,3]);
+  if(t===0){const[z,n]=ECHT(3,9),m=R(2,5),v=Math.random()<.5;return FBR(v?`${m} · {${z}/${n}}`:`{${z}/${n}} · ${m}`,m*z,n,`${m} · {${z}/${n}} heisst ${m}-mal {${z}/${n}}. Nur der Zähler wird mal ${m} gerechnet.${UNT(`{${m} · ${z}/${n}}`,`{${m*z}/${n}}`,bk(m*z,n))}`,{kz:true,k:kfa([m,z])})}
+  let a,b;do{a=ECHT(2,7);b=ECHT(2,7)}while(t===2&&(a[1]>5||b[1]>5)||gcd(a[0]*b[0],a[1]*b[1])>2);
+  const k=kfa([a[0],b[0]],[a[1],b[1]]),h=`Zähler mal Zähler, Nenner mal Nenner.${muH(a,b)}`;
+  if(t===2)return FBR(`Das Bild zeigt {${a[0]}/${a[1]}} · {${b[0]}/${b[1]}}. Welcher Teil des Rechtecks ist dunkel?`,a[0]*b[0],a[1]*b[1],`Das Rechteck hat ${a[1]} · ${b[1]} = ${a[1]*b[1]} Felder. Dunkel sind ${a[0]} · ${b[0]} = ${a[0]*b[0]}: <b>{${a[0]*b[0]}/${a[1]*b[1]}}</b>`,{s:true,img:figM(...a,...b),k});
+  if(t===3)return FBR(`Wie viel sind {${a[0]}/${a[1]}} von {${b[0]}/${b[1]}}?`,a[0]*b[0],a[1]*b[1],`«Von» heisst mal rechnen. ${h}`,{s:true,kz:true,k});
+  return FBR(`{${a[0]}/${a[1]}} · {${b[0]}/${b[1]}}`,a[0]*b[0],a[1]*b[1],h,{kz:true,k})}
+/* 5 Zuerst kürzen, dann mal */
+function gBo5(){let a,b;do{a=ECHT(3,12);b=ECHT(3,12)}while(gcd(a[0],b[1])*gcd(b[0],a[1])<3||a[1]*b[1]/gcd(a[0]*b[0],a[1]*b[1])>40);
+  return FBR(`{${a[0]}/${a[1]}} · {${b[0]}/${b[1]}}`,a[0]*b[0],a[1]*b[1],`Schreibe alles auf einen Bruchstrich und kürze, bevor du rechnest. Du darfst eine Zahl oben mit einer Zahl unten kürzen.${muH(a,b)}`,{kz:true})}
+/* 6 Geteilt */
+function gBo6(){const t=pick([0,1,1,1,2]);
+  if(t===2){const n=R(2,8),g=R(2,6),st=pick([['Ein Goldschmied hat',' g Gold. Für eine Perle braucht es ',' g. Wie viele Perlen gibt das?'],['Du hast',' l Sirup und füllst Gläser mit je ',' l. Wie viele Gläser gibt das?']]);
+    return S(Math.random()<.5?`${st[0]} ${g}${st[1]}{1/${n}}${st[2]}`:`Wie oft hat {1/${n}} in ${g} Platz?`,g*n,kfa([g,n]),`In 1 Ganzem hat {1/${n}} genau ${n}-mal Platz, in ${g} Ganzen ${g}-mal so oft.${UNT(`${g} : {1/${n}}`,`${g} · ${n}`,g*n)}`)}
+  if(t===0){const[z,n]=ECHT(2,8),m=R(2,5);return FBR(`{${z}/${n}} : ${m}`,z,n*m,`Durch ${m} teilen heisst mal {1/${m}}.${UNT(`{${z}/${n}} : ${m}`,`{${z}/${n}} · {1/${m}}`,`{${z}/${n*m}}`,bk(z,n*m))}`,{kz:true})}
+  let a,b;do{a=ECHT(2,8);b=ECHT(2,8)}while(a[0]*b[1]===a[1]*b[0]||a[1]*b[0]/gcd(a[0]*b[1],a[1]*b[0])>30);
+  return FBR(`{${a[0]}/${a[1]}} : {${b[0]}/${b[1]}}`,a[0]*b[1],a[1]*b[0],`Mal den Kehrbruch rechnen: Aus {${b[0]}/${b[1]}} wird ${b[0]===1?b[1]:`{${b[1]}/${b[0]}}`}.${diH(a,b)}`,{kz:true})}
+/* 7 Alle Rechenarten gemischt */
+const REG=['gleichnamig machen','Zähler mal Zähler, Nenner mal Nenner','mal den Kehrbruch'];
+function gBo7(){if(Math.random()<.3){const[a,b]=NP(30),o=pick(['+','−','·',':']),r=o==='·'?1:o===':'?2:0;return C(`Welche Regel passt zu {${a[0]}/${a[1]}} ${o} {${b[0]}/${b[1]}}?`,REG[r],REG,`${['Bei Plus und Minus müssen die Teile gleich gross sein','Beim Malrechnen braucht es keinen gemeinsamen Nenner','Geteilt durch einen Bruch heisst'][r]}: <b>${REG[r]}</b>`,true)}
+  return pick([()=>gPlM(true),gBo3,gBo4,gBo5,gBo6])()}
+/* 8 Klammern und Reihenfolge: kleine Zahlen, nie ein Minus vor einer Multiplikation */
+function gBo8(){const t=R(0,3);let a,b,c,o,x,s;
+  for(let i=0;;i++){a=ECHT(2,8);[b,c]=NP(12);o=t===3?'·':pick(['+','−']);if(t<3&&o==='−'&&b[0]*c[1]<c[0]*b[1])[b,c]=[c,b];
+    const[kz,kn]=t===3?[b[0]*c[0],b[1]*c[1]]:adR(b,o,c),K=kz1(kz,kn);if(K[1]>12||K[0]<1)continue;
+    if(t===0){if(a[0]*K[1]<=K[0]*a[1])continue;s=adR(a,'−',K)}else if(t===1)s=[a[0]*K[0],a[1]*K[1]];else if(t===2)s=[K[0]*a[1],K[1]*a[0]];else s=adR(a,'+',K);
+    x=K;if(kz1(s[0],s[1])[1]<=24)break}
+  const A=bt(...a),I=`${bt(...b)} ${o} ${bt(...c)}`,X=bt(...x),E=bk(s[0],s[1]);
+  const zw=t===0||t===3?(x[1]===a[1]?null:`{${s[2]}/${s[1]}} ${t?'+':'−'} {${s[3]}/${s[1]}}`):t===2?`${X} · ${a[0]===1?a[1]:`{${a[1]}/${a[0]}}`}`:null;
+  const[q,q2]=[[`${A} − (${I})`,`${A} − ${X}`],[`${A} · (${I})`,`${A} · ${X}`],[`(${I}) : ${A}`,`${X} : ${A}`],[`${A} + ${I}`,`${A} + ${X}`]][t];
+  return FBR(q,s[0],s[1],`${t===3?'Punkt vor Strich.':'Zuerst die Klammer ausrechnen.'} Mach dir Notizen.${UNT(q,q2,zw,E)}`,{kz:true})}
+/* ZA 9 Klammern nach einem Minus */
+function gBo9(){let a,b,c;do{a=ECHT(2,9);[b,c]=NP(12)}while(b[0]*c[1]<=c[0]*b[1]||a[1]===b[1]||a[1]===c[1]);const o=pick(['+','−']),m=Math.random()<.8,A=bt(...a),B=bt(...b),D=bt(...c),e=x=>`${A} ${x[0]} ${B} ${x[1]} ${D}`,r=m?['−',o==='+'?'−':'+']:['+',o];
+  return C(`Welcher Term hat den gleichen Wert wie ${A} ${m?'−':'+'} (${B} ${o} ${D})?`,e(r),[['−','−'],['−','+'],['+','−'],['+','+']].map(e),m?`Vor der Klammer steht ein Minus: Alles in der Klammer wird weggenommen, darum wechseln in der Klammer die Rechenzeichen. <b>${e(r)}</b>`:`Vor der Klammer steht ein Plus: Du darfst die Klammer einfach weglassen. <b>${e(r)}</b>`)}
+/* ZA 10 Fehlende Zahl */
+function gBo10(){const t=R(0,2);if(t===0){const[a,b]=NP(12),[z,n]=kz1(...adR(a,'+',b));return FBR(`□ + ${bt(...a)} = ${bt(z,n)}`,b[0],b[1],`Umkehroperation: minus {${a[0]}/${a[1]}}.${adH([z,n],'−',a)}`,{kz:true})}
+  let a,b;do{a=ECHT(2,6);b=ECHT(2,6)}while(a[0]===b[0]&&a[1]===b[1]);const[z,n]=kz1(a[0]*b[0],a[1]*b[1]);
+  if(t===1)return FBR(`□ · ${bt(...a)} = ${bt(z,n)}`,b[0],b[1],`Umkehroperation: geteilt durch {${a[0]}/${a[1]}}.${diH([z,n],a)}`,{kz:true});
+  return FBR(`□ : ${bt(...a)} = ${bt(...b)}`,z,n,`Umkehroperation: mal {${a[0]}/${a[1]}}.${muH(b,a)}`,{kz:true})}
+
+/* ---------- 1c: Wurzeln (bewusst nur am Rand, Vorbereitung auf Pythagoras) ---------- */
+function gWu1(){const n=R(2,15),q=n*n,t=pick([0,0,0,1,1,2,3]),k=n<=10?fk(n,n):[],h=`Welche Zahl gibt mal sich selbst ${q}? ${n} · ${n} = ${q}, also √${q} = <b>${n}</b>`;
+  if(t===0)return Q(`√${q}`,n,k,h);
+  if(t===1)return{...S(`Ein Quadrat hat die Fläche ${q} cm². Wie viele Zentimeter ist eine Seite lang?`,n,k,`Die Seite ist die Wurzel aus der Fläche. ${h}`,figQ(`${q} cm²`)),bk:false};
+  if(t===2)return S(`Ein Quadrat hat die Seite ${n} cm. Wie viele cm² ist die Fläche gross?`,q,k,`Fläche = Seite · Seite.${UNT(`${n} · ${n}`,`${q} cm²`)}`);
+  return Q(`${n}²`,q,k,`${n}² = ${n} · ${n} = <b>${q}</b>`)}
+function gWu2(){const t=pick([0,0,1,1,2]);
+  if(t===2){const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13],[9,12,15]]),pl=Math.random()<.65,[x,y,z]=pl?[a,b,c]:[c,a,b];return Q(`√(${x*x} ${pl?'+':'−'} ${y*y})`,z,[],`Zuerst alles unter der Wurzel ausrechnen, erst dann die Wurzel ziehen.${UNT(`√(${x*x} ${pl?'+':'−'} ${y*y})`,`√${z*z}`,z)}`)}
+  let n,v;do{n=R(2,11);v=R(n*n+1,(n+1)*(n+1)-1)}while(t===1&&Math.abs(v-n*n-n)<Math.max(1,n*.45));
+  const h=`${n}² = ${n*n} und ${n+1}² = ${(n+1)*(n+1)}. ${v} liegt dazwischen`;
+  if(t===0)return C(`Zwischen welchen ganzen Zahlen liegt √${v}?`,`${n} und ${n+1}`,[`${n-1} und ${n}`,`${n+1} und ${n+2}`,`${Math.floor(v/2)} und ${Math.floor(v/2)+1}`],`${h}, also liegt √${v} zwischen <b>${n} und ${n+1}</b>`);
+  const w=Math.sqrt(v).toFixed(1),un=v-n*n<=n;return C(`Welche Zahl ist etwa √${v}?`,w,[(n+(un?.9:.1)).toFixed(1),(n-1+(un?.2:.7)).toFixed(1),(v/2).toFixed(1)],`${h}, ${un?`näher bei ${n*n}. √${v} ist also etwas mehr als ${n}`:`näher bei ${(n+1)*(n+1)}. √${v} ist also etwas weniger als ${n+1}`}: etwa <b>${w}</b>`)}
+
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 /* Bild wie das laminierte Blättchen «Masse Abfolge» der Lehrperson: Vorsilben, darunter die Einheiten, dazwischen die Stellen (rot).
    Es dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
@@ -3145,7 +3332,7 @@ const LK={
     <div class="lex"><b>Beispiel: V = 60 cm³, a = 5 cm, b = 3 cm</b><br>5 · 3 · c = 60<br>15 · c = 60<br>c = 60 : 15<br>c = <b>4 cm</b><br>Probe: 5 · 3 · 4 = 60</div>
     <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: c = 60 : 5 : 3.</p>`,
 };
-function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=L.lk;$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
+function showLearn(id,play){const L=LV[id];LEARN={id,play};$('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=fra(L.lk);$('lgo').textContent=play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
@@ -3160,6 +3347,134 @@ const PZT=['pz-s','pz-3','pz-4','pz-1','pz-2']; /* Prozente, Grundteil */
 const K1=['ks-1','ks-3','ks-a','ks-5','ks-6','ks-u']; /* Kapitel 1: gleich wie Z6A */
 const Z6A=['z-1','z-2','z-3','z-4','z-5','z-k','z-6','z-7']; /* 6a: diese Tresore zählen für die Prüfung, die ZA nicht */
 const W4A=['w-3','w-2','w-1','w-k'],W4B=['w-b','w-g','w-4']; /* Werkstatt: zwei Prüfungen, weil 4a und 4b getrennt geprüft werden */
+
+/* Lernkarten zur 2. Sek, Kapitel 1. Sie erscheinen nicht von selbst: Zuerst schreiben die Lernenden ihre Regel ins Merkheft (mh = Nummer des Auftrags), dann vergleichen sie. */
+Object.assign(LK,{
+  br1:`<h2>Was ein Bruch sagt</h2>
+    <p>Der <b>Nenner</b> (unten) sagt, in wie viele <b>gleich grosse</b> Teile das Ganze geteilt ist. Der <b>Zähler</b> (oben) zählt, wie viele Teile gemeint sind.</p>
+    <div class="lfig kl">${figK(10,3)}</div>
+    <div class="lex">10 gleiche Teile, 3 sind gefärbt: <b>{3/10}</b><br>Nicht gefärbt: <b>{7/10}</b></div>
+    <h3>Auf einer Strecke</h3><p>Zähle die <b>Teile</b>, nicht die Striche.</p>
+    <div class="lfig">${figZ(5,4)}</div><div class="lex">5 Teile, der Pfeil steht nach 4 Teilen: <b>{4/5}</b></div>
+    <p class="mut"><b>Achtung:</b> Sind die Teile nicht gleich gross, kannst du sie nicht einfach zählen.</p>`,
+  br2:`<h2>Erweitern und kürzen</h2>
+    <p>Beim <b>Erweitern</b> rechnest du oben und unten <b>mal</b> die gleiche Zahl. Beim <b>Kürzen</b> teilst du oben und unten <b>durch</b> die gleiche Zahl. Der Wert bleibt gleich.</p>
+    <div class="lfig">${figS(4,3,'3/4')}</div><div class="lfig">${figS(12,9,'9/12')}</div>
+    <p><b>Warum?</b> Es gibt 3-mal so viele Teile, dafür ist jeder nur ein Drittel so gross. Gefärbt ist gleich viel.</p>
+    <div class="lex"><b>Erweitern mit 3</b><br>{3/4} = {3 · 3/4 · 3} = <b>{9/12}</b></div>
+    <div class="lex"><b>Kürzen mit 3</b><br>{9/12} = {9 : 3/12 : 3} = <b>{3/4}</b></div>
+    <p class="mut"><b>Tipp:</b> Fehlt eine Zahl, schau zuerst, was mit der bekannten Zahl passiert ist. Mach mit der anderen genau das Gleiche.</p>`,
+  br3:`<h2>So weit wie möglich kürzen</h2>
+    <h3>So gehst du vor</h3><ol><li>Suche eine Zahl, durch die sich Zähler und Nenner teilen lassen.</li><li>Teile beide.</li><li>Wiederhole das, bis es keine solche Zahl mehr gibt.</li></ol>
+    <div class="lex"><b>Beispiel: {42/70}</b>${UNT('{42/70}','{21/35} &nbsp; durch 2','{3/5} &nbsp; durch 7')}</div>
+    <h3>Diese Regeln helfen</h3><ol><li>durch <b>2</b>: Beide Zahlen sind gerade.</li><li>durch <b>5</b>: Beide enden mit 0 oder 5.</li><li>durch <b>10</b>: Beide enden mit 0.</li><li>durch <b>3</b>: Beide Quersummen sind in der 3er-Reihe.</li></ol>
+    <p class="mut"><b>Tipp:</b> Du musst nicht sofort die grösste Zahl finden. Viele kleine Schritte sind genauso richtig.</p>`,
+  br4:`<h2>Bruchteile berechnen</h2>
+    <p>Teile durch den <b>Nenner</b>, dann hast du einen Teil. Rechne mal den <b>Zähler</b>, dann hast du alle Teile, die du brauchst.</p>
+    <div class="lfig">${figS(6,5,'42 kg in 6 Teilen, ein Teil ist 7 kg')}</div>
+    <div class="lex"><b>Beispiel: {5/6} von 42 kg</b>${UNT('42 : 6 · 5','7 · 5','35 kg')}</div>
+    <p class="mut"><b>Kontrolle:</b> {5/6} ist weniger als ein Ganzes. Das Resultat muss also kleiner sein als 42 kg.</p>`,
+  br5:`<h2>Brüche vergleichen</h2>
+    <p>Schau zuerst, was für Brüche es sind. Oft geht es ohne Rechnen.</p>
+    <h3>Vier Wege</h3><ol><li><b>Gleicher Nenner:</b> Der grössere Zähler gewinnt. {4/9} &lt; {7/9}</li><li><b>Gleicher Zähler:</b> Der kleinere Nenner gewinnt, weil die Teile grösser sind. {2/5} &gt; {2/11}</li><li><b>Mit {1/2} oder 1 vergleichen:</b> {3/8} ist weniger als {1/2}, {6/11} ist mehr. Also {3/8} &lt; {6/11}</li><li><b>Gleichnamig machen:</b> Geht immer. Bring beide auf den gleichen Nenner.</li></ol>
+    <div class="lex"><b>Beispiel: {3/5} oder {5/8}?</b><br>{3/5} = {24/40}<br>{5/8} = {25/40}<br>Also <b>{3/5} &lt; {5/8}</b></div>
+    <p class="mut"><b>Achtung:</b> Ein grosser Nenner heisst viele, also kleine Teile.</p>`,
+  br6:`<h2>Bruch, Dezimalzahl, Prozent</h2>
+    <p>Alle drei können den gleichen Wert zeigen. Der Schlüssel sind die <b>Hundertstel</b>.</p>
+    <h3>So gehst du vor</h3><ol><li>Erweitere den Bruch, bis unten 100 steht.</li><li>Der Zähler ist die <b>Prozentzahl</b>.</li><li>Als Dezimalzahl sind das zwei Stellen nach dem Punkt.</li></ol>
+    <div class="lex"><b>Beispiel: {13/20}</b><br>{13/20} = {65/100}<br>als Prozentzahl: <b>65 %</b><br>als Dezimalzahl: <b>0.65</b></div>
+    <h3>Diese Werte brauchst du auswendig</h3>
+    <div class="lex">{1/2} &nbsp; 0.5 &nbsp; 50 %<br>{1/4} &nbsp; 0.25 &nbsp; 25 %<br>{3/4} &nbsp; 0.75 &nbsp; 75 %<br>{1/5} &nbsp; 0.2 &nbsp; 20 %<br>{1/10} &nbsp; 0.1 &nbsp; 10 %<br>{1/100} &nbsp; 0.01 &nbsp; 1 %</div>
+    <p class="mut"><b>Achtung:</b> 0.7 sind 7 Zehntel, also 70 % und nicht 7 %.</p>
+    <p class="mut"><b>Beim Gold:</b> Auf einem Ring aus 18 Karat steht oft 750. Von 1000 Teilen sind 750 reines Gold. Das sind {18/24} = {3/4} = 75 %.</p>`,
+  br7:`<h2>Zahlengerade und ordnen</h2>
+    <p>Brüche, Dezimalzahlen und Prozentzahlen liegen alle auf der gleichen Zahlengeraden. Weiter <b>rechts</b> heisst grösser.</p>
+    <div class="lfig">${figG([-.8,.3])}</div><p>Die Pfeile stehen bei <b>−0.8</b> und <b>0.3</b>.</p>
+    <h3>So ordnest du</h3><ol><li>Schreibe alles als Dezimalzahl.</li><li>Zuerst die negativen Zahlen. Die Zahl, die am weitesten links von der Null liegt, ist die kleinste.</li><li>Dann die positiven Zahlen.</li></ol>
+    <div class="lex"><b>Beispiel: {1/5}, −0.6, 15 %, −{3/4}</b><br>{1/5} = 0.2<br>15 % = 0.15<br>−{3/4} = −0.75<br>Geordnet: <b>−{3/4} &lt; −0.6 &lt; 15 % &lt; {1/5}</b></div>
+    <p class="mut"><b>Achtung:</b> 0.4 ist grösser als 0.35. Schreibe 0.40, dann siehst du es sofort.</p>`,
+  br8:`<h2>Anteile im Kreisdiagramm</h2>
+    <p>Der ganze Kreis ist <b>100 %</b>. Der halbe Kreis ist 50 %, ein Viertel ist 25 %.</p>
+    <div class="lfig kl">${figT([50,15,35])}</div>
+    <div class="lex">A ist die Hälfte: <b>50 %</b><br>B ist weniger als ein Viertel: <b>15 %</b><br>C ist mehr als ein Viertel: <b>35 %</b></div>
+    <h3>Vom Anteil zur Anzahl</h3><div class="lex"><b>Beispiel: 35 % von 60 Personen</b><br>10 % sind 6 Personen<br>5 % sind 3 Personen<br>35 % sind 3 · 6 + 3 = <b>21 Personen</b></div>
+    <h3>Von der Anzahl zum Anteil</h3><div class="lex"><b>Beispiel: 9 von 60 Personen</b>${UNT('{9/60}','{3/20}','{15/100}','15 %')}</div>`,
+  br9:`<h2>Schwierige Werte</h2>
+    <h3>Achtel</h3><p>{1/8} ist die Hälfte von {1/4}. Die Hälfte von 0.25 ist 0.125.</p>
+    <div class="lex">{1/8} = <b>0.125</b> = 12.5 %<br>{3/8} ist 3-mal so viel, {5/8} ist 5-mal so viel.</div>
+    <h3>Wenn die Division nicht aufgeht</h3><p>{1/3} heisst 1 : 3. Das hört nie auf: 0.333… Die drei Punkte sagen, dass es immer so weitergeht.</p>
+    <div class="lex">{1/3} = <b>0.333…</b> ≈ 33.3 %<br>{2/3} = <b>0.666…</b> ≈ 66.7 %<br>{2/9} = <b>0.222…</b></div>
+    <h3>Prozentzahl mit Komma als Bruch</h3><div class="lex"><b>Beispiel: 87.5 %</b>${UNT('{875/1000}','{175/200}','{35/40}','{7/8}')}</div>`,
+  bo1:`<h2>Den gemeinsamen Nenner finden</h2>
+    <p>Brüche mit gleichem Nenner heissen <b>gleichnamig</b>. Dann sind alle Teile gleich gross.</p>
+    <h3>So gehst du vor</h3><ol><li>Nimm den <b>grösseren</b> Nenner und geh seine Reihe durch.</li><li>Halt an, sobald die Zahl auch in der Reihe des anderen Nenners vorkommt.</li><li>Erweitere beide Brüche auf diesen Nenner.</li></ol>
+    <div class="lex"><b>Beispiel: {5/6} und {3/8}</b><br>8er-Reihe: 8, 16, <b>24</b> (24 = 4 · 6)<br>{5/6} = <b>{20/24}</b><br>{3/8} = <b>{9/24}</b></div>
+    <p class="mut"><b>Tipp:</b> Findest du nichts, rechne Nenner mal Nenner. Das geht immer, die Zahlen werden nur grösser.</p>`,
+  bo2:`<h2>Plus und minus</h2>
+    <p>Du kannst nur Teile zusammenzählen, die <b>gleich gross</b> sind. Darum zuerst gleichnamig machen.</p>
+    <div class="lfig">${figS(6,3,'3/6')}</div><div class="lfig">${figS(6,2,'2/6')}</div>
+    <h3>So gehst du vor</h3><ol><li>Gleichnamig machen.</li><li>Nur die <b>Zähler</b> zusammenzählen oder abziehen. Der Nenner bleibt.</li><li>Wenn möglich kürzen.</li></ol>
+    <div class="lex"><b>Beispiel: {1/2} + {1/3}</b>${UNT('{1/2} + {1/3}','{3/6} + {2/6}','{5/6}')}</div>
+    <div class="lex"><b>Beispiel: {9/10} − {1/2}</b>${UNT('{9/10} − {1/2}','{9/10} − {5/10}','{4/10}','{2/5}')}</div>
+    <p class="mut"><b>Achtung:</b> Nie die Nenner zusammenzählen. {1/2} + {1/3} kann nicht {2/5} sein, das wäre weniger als {1/2}.</p>`,
+  bo4:`<h2>Malrechnen</h2>
+    <p>{2/3} · {4/5} heisst: {2/3} <b>von</b> {4/5}. Im Rechteck ist das der dunkle Teil.</p>
+    <div class="lfig kl">${figM(2,3,4,5)}</div>
+    <p>Es gibt 3 · 5 = 15 Felder. Dunkel sind 2 · 4 = 8 Felder.</p>
+    <div class="lex"><b>Zähler mal Zähler, Nenner mal Nenner</b>${UNT('{2/3} · {4/5}','{2 · 4/3 · 5}','{8/15}')}</div>
+    <div class="lex"><b>Mit einer ganzen Zahl: 4 · {2/9}</b>${UNT('4 · {2/9}','{4 · 2/9}','{8/9}')}</div>
+    <p class="mut"><b>Achtung:</b> Beim Malrechnen brauchst du keinen gemeinsamen Nenner. Und das Resultat kann kleiner sein als die beiden Brüche.</p>`,
+  bo5:`<h2>Zuerst kürzen, dann mal</h2>
+    <p>Kürze, <b>bevor</b> du rechnest. Dann bleiben die Zahlen klein.</p>
+    <h3>So gehst du vor</h3><ol><li>Schreibe alles auf einen Bruchstrich.</li><li>Suche oben und unten je eine Zahl, die du durch das Gleiche teilen kannst.</li><li>Rechne erst jetzt mal.</li></ol>
+    <div class="lex"><b>Beispiel: {5/12} · {9/10}</b>${UNT('{5/12} · {9/10}','{5 · 9/12 · 10}','{1 · 3/4 · 2}','{3/8}')}<br>5 und 10 durch 5, 9 und 12 durch 3.</div>
+    <p class="mut"><b>Achtung:</b> Das geht nur beim Malrechnen, nie bei plus und minus.</p>`,
+  bo6:`<h2>Geteilt durch einen Bruch</h2>
+    <p>3 : {1/4} fragt: Wie oft hat {1/4} in 3 Platz? In 1 Ganzem 4-mal, in 3 Ganzen 12-mal. Also ist 3 : {1/4} das Gleiche wie 3 · 4.</p>
+    <div class="lfig">${figS(12,1)}</div>
+    <h3>Die Regel</h3><p>Durch einen Bruch teilen heisst: <b>mal den Kehrbruch</b> rechnen. Beim Kehrbruch tauschen Zähler und Nenner den Platz.</p>
+    <div class="lex"><b>Beispiel: {2/5} : {3/4}</b>${UNT('{2/5} : {3/4}','{2/5} · {4/3}','{8/15}')}</div>
+    <div class="lex"><b>Beispiel: {6/7} : 5</b>${UNT('{6/7} : 5','{6/7} · {1/5}','{6/35}')}</div>
+    <p class="mut"><b>Achtung:</b> Nur der <b>zweite</b> Bruch wird umgekehrt.</p>`,
+  bo7:`<h2>Welche Regel gilt?</h2>
+    <p>Schau zuerst auf das Rechenzeichen.</p>
+    <div class="lex"><b>+ und −</b><br>Gleichnamig machen, dann nur die Zähler rechnen.</div>
+    <div class="lex"><b>·</b><br>Zuerst kürzen, dann Zähler mal Zähler, Nenner mal Nenner.</div>
+    <div class="lex"><b>:</b><br>Mal den Kehrbruch des zweiten Bruchs.</div>
+    <p class="mut"><b>Kontrolle:</b> Überlege, ob das Resultat ungefähr stimmen kann. {7/8} + {8/9} ist fast 1 + 1, also fast 2.</p>`,
+  bo8:`<h2>Klammern und Reihenfolge</h2>
+    <p>Es gilt das Gleiche wie bei ganzen Zahlen: <b>Klammer vor Punkt vor Strich</b>. Schreibe auf jeder Zeile den ganzen Term.</p>
+    <div class="lex"><b>Beispiel: {5/6} − ({1/2} − {1/3})</b>${UNT('{5/6} − ({1/2} − {1/3})','{5/6} − {1/6}','{4/6}','{2/3}')}</div>
+    <div class="lex"><b>Beispiel: {1/2} + {1/3} · {3/5}</b>${UNT('{1/2} + {1/3} · {3/5}','{1/2} + {1/5}','{5/10} + {2/10}','{7/10}')}</div>
+    <p class="mut"><b>Tipp:</b> Mach dir Notizen. Das sind zu viele Schritte für den Kopf.</p>`,
+  bo9:`<h2>Klammern auflösen</h2>
+    <p><b>Plus vor der Klammer:</b> Die Klammer darf weg, nichts ändert sich.</p>
+    <p><b>Minus vor der Klammer:</b> Du nimmst alles weg, was in der Klammer steht. Aus plus wird minus, aus minus wird plus.</p>
+    <div class="lex">{8/9} − ({1/3} + {1/6}) hat den gleichen Wert wie<br><b>{8/9} − {1/3} − {1/6}</b></div>
+    <div class="lex">{8/9} − ({1/3} − {1/6}) hat den gleichen Wert wie<br><b>{8/9} − {1/3} + {1/6}</b></div>
+    <p class="mut"><b>Denk an Geld:</b> Du willst 10 Fr. bezahlen und bekommst 2 Fr. Rabatt. Weg sind nur 10 − 2. Du nimmst 10 weg und bekommst 2 zurück.</p>`,
+  bo10:`<h2>Die fehlende Zahl</h2>
+    <p>Rechne rückwärts mit der <b>Umkehroperation</b>.</p>
+    <div class="lex"><b>□ + {1/6} = {1/2}</b>${UNT('{1/2} − {1/6}','{3/6} − {1/6}','{2/6}','{1/3}')}</div>
+    <div class="lex"><b>□ · {2/3} = {5/9}</b>${UNT('{5/9} : {2/3}','{5/9} · {3/2}','{15/18}','{5/6}')}</div>
+    <div class="lex"><b>□ : {1/4} = {2/7}</b>${UNT('{2/7} · {1/4}','{2/28}','{1/14}')}</div>
+    <p class="mut"><b>Probe:</b> Setze deine Zahl ein und rechne nach.</p>`,
+  wu1:`<h2>Quadrat und Wurzel</h2>
+    <p>Kennst du die Seite eines Quadrats, rechnest du die Fläche mit <b>hoch 2</b>. Kennst du die Fläche, findest du die Seite mit der <b>Wurzel</b>.</p>
+    <div class="lfig kl">${figQ('196 m²')}</div>
+    <div class="lex">Seite 14 m: 14² = 14 · 14 = <b>196</b> m²<br>Fläche 196 m²: √196 = <b>14</b> m</div>
+    <p>√196 fragt: Welche Zahl gibt mal sich selbst 196?</p>
+    <p class="mut"><b>Achtung:</b> Die Wurzel ist nicht die Hälfte. √196 ist 14 und nicht 98.</p>`,
+  wu2:`<h2>Wurzeln schätzen</h2>
+    <p>Die meisten Wurzeln gehen nicht auf. Dann suchst du die Quadratzahlen links und rechts davon.</p>
+    <div class="lex"><b>Beispiel: √28</b><br>5² = 25 und 6² = 36<br>√28 liegt zwischen 5 und 6, näher bei 5: <b>etwa 5.3</b></div>
+    <h3>Mit dem Taschenrechner</h3><p>Schätze zuerst, tippe dann. So merkst du, wenn du dich vertippt hast.</p>
+    <h3>Ein Term unter der Wurzel</h3><p>Zuerst <b>alles</b> unter der Wurzel ausrechnen, erst dann die Wurzel ziehen.</p>
+    <div class="lex"><b>Beispiel: √(144 + 256)</b>${UNT('√(144 + 256)','√400','20')}</div>
+    <p class="mut"><b>Achtung:</b> 12 + 16 = 28 wäre falsch. Beim Taschenrechner muss der ganze Term unter der Wurzel stehen.</p>`
+});
+
+const T21A=['br-1','br-2','br-3','br-4','br-5','br-6','br-7'],T21B=['bo-1','bo-2','bo-3','bo-4','bo-5','bo-6','bo-7','bo-8']; /* 2. Sek, Kapitel 1: gleich wie Z6A */
 
 /* ---------- Stockwerke und Tresore ----------
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
@@ -3398,6 +3713,36 @@ const AREAS=[
     {id:'o-2',t:'Zusammengesetzte Körper',       lk:LK.o2,g:kompQ},
     {id:'o-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('koer')},
   ]},
+  /* ---------- 2. Sek: Aufträge der eigenen Filiale (Gebäude mit sek:2). m2 = Kapitel im Lehrmittel Mathematik 2, mh = Nummer des Merkheft-Auftrags ---------- */
+  {id:'bru',n:'Brüche',kap:'1a',m2:true,lp:true,pre:'BRUCH',len:7,levels:[
+    {id:'br-1',t:'Bruch am Bild',                 mh:1,lk:LK.br1,g:gBr1},
+    {id:'br-2',t:'Erweitern und kürzen',          mh:2,lk:LK.br2,g:gBr2},
+    {id:'br-3',t:'So weit wie möglich kürzen',    mh:2,lk:LK.br3,g:gBr3},
+    {id:'br-4',t:'Bruchteile von Grössen',        mh:3,lk:LK.br4,g:gBr4},
+    {id:'br-5',t:'Brüche vergleichen',            mh:4,lk:LK.br5,g:gBr5},
+    {id:'br-6',t:'Bruch, Dezimalzahl, Prozent',   mh:5,len:10,lk:LK.br6,g:gBr6},
+    {id:'br-7',t:'Zahlengerade und ordnen',       mh:6,lk:LK.br7,g:gBr7},
+    {id:'br-8',t:'ZA: Kreisdiagramm',             za:true,len:6,lk:LK.br8,g:gBr8},
+    {id:'br-9',t:'ZA: Schwierige Werte',          za:true,len:6,lk:LK.br9,g:gBr9},
+    {id:'br-ex',t:'Abschlussprüfung 1a, 12 Aufgaben',len:12,ex:true,of:T21A,g:()=>Math.random()<.2?gBr6():exam('bru',T21A)()}, /* Umrechnen kommt öfter vor */
+  ]},
+  {id:'brop',n:'Rechnen mit Brüchen',kap:'1b',m2:true,lp:true,after:true,pre:'NENNER',len:7,levels:[
+    {id:'bo-1',t:'Gemeinsamer Nenner',            mh:1,lk:LK.bo1,g:gBo1},
+    {id:'bo-2',t:'Plus und minus: einfach',       mh:1,lk:LK.bo2,g:gBo2},
+    {id:'bo-3',t:'Plus und minus: alle Nenner',   mh:1,lk:LK.bo2,g:gBo3},
+    {id:'bo-4',t:'Malrechnen',                    mh:2,lk:LK.bo4,g:gBo4},
+    {id:'bo-5',t:'Zuerst kürzen, dann mal',       mh:2,lk:LK.bo5,g:gBo5},
+    {id:'bo-6',t:'Geteilt durch einen Bruch',     mh:3,lk:LK.bo6,g:gBo6},
+    {id:'bo-7',t:'Welche Regel gilt?',            mh:4,len:8,lk:LK.bo7,g:gBo7},
+    {id:'bo-8',t:'Klammern und Reihenfolge',      mh:4,len:6,lk:LK.bo8,g:gBo8},
+    {id:'bo-9',t:'ZA: Klammern auflösen',         za:true,len:6,lk:LK.bo9,g:gBo9},
+    {id:'bo-10',t:'ZA: Fehlende Zahl',            za:true,len:6,lk:LK.bo10,g:gBo10},
+    {id:'bo-ex',t:'Abschlussprüfung 1b, 10 Aufgaben',len:10,ex:true,of:T21B,g:exam('brop',T21B)},
+  ]},
+  {id:'wurz',n:'Wurzeln',kap:'1c',m2:true,after:true,pre:'WURZEL',len:8,levels:[ /* bewusst nur zwei Tresore, keine Prüfung: Vorbereitung auf Pythagoras */
+    {id:'wu-1',t:'Quadratzahlen und Wurzeln',     mh:1,lk:LK.wu1,g:gWu1},
+    {id:'wu-2',t:'Wurzeln schätzen',              mh:2,lk:LK.wu2,g:gWu2},
+  ]},
 ];
 const LV={};AREAS.forEach((A,a)=>{let n=0;A.levels.forEach((L,i)=>{L.a=a;L.i=i;L.nr=L.ex?0:++n;LV[L.id]=L})}); /* nr = Nummer des Tresors, Prüfungen zählen nicht */
 const lvN=L=>L.ex?'Prüfung'+(L.kp?' '+L.kp:''):'Tresor '+L.nr;
@@ -3415,7 +3760,10 @@ const BUILDS=[
   {id:'mus',n:'Museum',     c:'#a98bd9',d:'Negative Zahlen, Koordinaten, Rechnen mit ganzen Zahlen',areas:['ganz','koord','ganzc'],
    t:'Das Museum schützt seine Schätze mit Kameras und Sensoren. Hier rechnest du mit negativen Zahlen und Koordinaten.'},
   {id:'arch',n:'Baubüro',c:'#e88c7d',d:'Rechtecke, Vierecke, Dreiecke, Körper',areas:['rech','vier','drei','koer'],
-   t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'}];
+   t:'Ein Baubüro plant neue Tresorräume. Bevor gebaut wird, prüfst du die Pläne: Flächen, Umfänge und Winkel müssen stimmen.'},
+  /* sek:2 = Auftrag der eigenen Filiale (2. Sek), nur sichtbar mit P.fil */
+  {id:'gold',sek:2,n:'Goldschmiede',c:'#e3b53c',d:'Brüche, Prozente, Wurzeln',areas:['bru','brop','wurz'],
+   t:'Deine erste Kundin mischt Gold mit Silber und Kupfer. Auf jedem Stück steht der Anteil: 18 Karat heisst, dass 18 von 24 Teilen reines Gold sind. Wer Brüche beherrscht, kommt hier an jeden Tresor.'}];
 /* Text zum Auftrag: Ist im Gebäude erst ein Folgeauftrag offen (9b vor Kapitel 7), gilt dessen Text */
 const nurFol=(P,b)=>{const o=bAreas(b).filter(a=>areaOpen(P,a));return o.length&&o.every(a=>AREAS[a].fol)?o.map(a=>AREAS[a]):null};
 const bText=(P,b)=>(nurFol(P,b)||[])[0]?.ft||BUILDS[b].t;
@@ -3425,6 +3773,9 @@ const bOf=x=>{const id=AREAS[ai(x)].id;return BUILDS.findIndex(B=>B.areas.includ
 const bAreas=b=>BUILDS[b].areas.map(ai);
 const floorName=x=>{const a=ai(x);if(AREAS[a].extra)return'Modul';const n=bAreas(bOf(a)).filter(i=>i<a&&!AREAS[i].extra).length;return n===0?'Erdgeschoss':n+'. Stock'};
 const fullFloor=x=>`${BUILDS[bOf(x)].n}, ${floorName(x)}`;
+/* Lernkarte erst nach dem eigenen Merkheft-Auftrag (2. Sek): mh = Nummer des Auftrags */
+function lkMh(L,go){const P=prof();if(!L.mh||P.seenL.includes(L.id)||P.preview){go();return}
+  dlg({t:`Hast du deinen Merkheft-Auftrag ${L.mh} schon geschrieben? Zuerst kommt deine eigene Regel. Danach vergleichst du sie mit der Lernkarte und verbesserst mit Grün.`,yes:'Ja, vergleichen',no:'Noch nicht',fn:()=>{P.seenL.push(L.id);save();go()}})}
 const newMods=P=>AREAS.filter((A,a)=>A.extra&&A.levels.length&&areaOpen(P,a)&&!P.seenM.includes(A.id));
 /* Stand der Weiterbildungsmodule: fertig, offen (noch nicht fertig), gesperrt */
 const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.levels.length);const d=ms.filter(([A,a])=>areaDone(P,a)).length,o=ms.filter(([A,a])=>areaOpen(P,a)&&!areaDone(P,a)).length;return{n:ms.length,d,o,l:ms.length-d-o}};
@@ -3438,14 +3789,16 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<path d="M22 34 60 12l38 22Z" fill="${c}"/><rect x="24" y="34" width="72" height="6" fill="${c}"/>${[0,1,2,3].map(k=>`<rect x="${30+k*18}" y="42" width="7" height="30" fill="${c}"/>`).join('')}<rect x="20" y="72" width="80" height="5" fill="${c}"/><rect x="16" y="77" width="88" height="5" fill="${c}"/>`,
   `<path d="M14 40 34 26v14l20-14v14l20-14v14l20-14v56H14Z" fill="${c}"/><rect x="40" y="52" width="40" height="30" fill="${w}"/>${[0,1,2,3].map(k=>`<rect x="40" y="${56+k*7}" width="40" height="2" fill="${c}"/>`).join('')}`,
   `<path d="M40 30a20 20 0 0 1 40 0Z" fill="${c}"/><rect x="58" y="4" width="4" height="8" fill="${c}"/><rect x="28" y="30" width="64" height="6" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${32+k*13}" y="38" width="5" height="34" fill="${c}"/>`).join('')}<rect x="24" y="72" width="72" height="10" fill="${c}"/>`,
-  `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`][b]||'';
+  `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`,
+  `<rect x="22" y="34" width="76" height="48" fill="${c}"/><path d="M16 34 24 16H96L104 34Z" fill="${c}" opacity=".7"/><rect x="28" y="42" width="38" height="28" fill="${w}"/><rect x="74" y="44" width="16" height="38" fill="${w}"/><circle cx="47" cy="60" r="7" fill="none" stroke="${c}" stroke-width="3"/><path d="M41 47h12l-3 6h-6Z" fill="${c}"/><circle cx="60" cy="25" r="5" fill="${w}"/>`][b]||'';
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return ls.length>0&&(ex.length>0&&ex.every(L=>(P.stars[L.id]||0)>=1)||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht (in der Werkstatt beide), auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
    Ein Weiterbildungsmodul (extra) öffnet sich zusammen mit dem Stockwerk «with», mit «pre» auch über einen eigenen Code (Werkstatt), ohne «with» nur über den Code (Kapitel 1 und 2c). Der Code öffnet ein Stockwerk früher. */
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{if(AREAS[a].nach)return ai(AREAS[a].nach);let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
-const areaOpen=(P,a)=>{const A=AREAS[a];if(A.extra)return P.areas.includes(A.id)||(!!A.with&&areaOpen(P,ai(A.with))); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with); ohne «with» nur mit dem Code */
+const areaOpen=(P,a)=>{const A=AREAS[a];if(P.fil&&!A.m2&&!A.extra)return true; /* mit eigener Filiale sind alle Stockwerke der 1. Sek offen, zum Wiederholen */
+  if(A.extra)return P.areas.includes(A.id)||(!!A.with&&areaOpen(P,ai(A.with))); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with); ohne «with» nur mit dem Code */
   if(A.mit&&areaOpen(P,ai(A.mit)))return true; /* mit = öffnet zusammen mit diesem Stockwerk (Baubüro: ein Code für alle drei) */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
 /* Ist das Stockwerk offen, sind alle Tresore offen. Ausnahmen: im 1×1 (seq) erst nach der Einstufung (P.placed); die Prüfung erst, wenn alle Tresore mindestens 1 Stern haben. */
@@ -3455,7 +3808,7 @@ const unlocked=(P,L)=>{if(P.preview)return true;if(!areaOpen(P,L.a))return false
 const nextIn=(P,a,i=-1)=>{const o=AREAS[a].levels.filter(L=>unlocked(P,L)&&!P.stars[L.id]);const p=o.filter(L=>!L.za);return p.find(L=>L.i>i)||p[0]||o.find(L=>L.i>i)||o[0]}; /* ZA erst, wenn sonst alles fertig ist */
 const starCount=P=>ALL.reduce((s,L)=>s+(P.stars[L.id]||0),0);
 const openLevels=P=>ALL.filter(L=>unlocked(P,L));
-function curLevel(){const P=prof(),o=openLevels(P),la=P.last?AREAS.findIndex(A=>A.id===P.last):-1,n=la>=0&&nextIn(P,la);return n||o.find(L=>!P.stars[L.id]&&!AREAS[L.a].extra)||o.find(L=>!P.stars[L.id])||o[o.length-1]} /* zuerst dort weiter, wo zuletzt gespielt wurde, dann Pflicht vor freiwilligen Modulen */
+function curLevel(){const P=prof(),o=openLevels(P),la=P.last?AREAS.findIndex(A=>A.id===P.last):-1,n=la>=0&&nextIn(P,la);return n||(P.fil&&o.find(L=>!P.stars[L.id]&&AREAS[L.a].m2&&!L.za))||o.find(L=>!P.stars[L.id]&&!AREAS[L.a].extra)||o.find(L=>!P.stars[L.id])||o[o.length-1]} /* zuerst dort weiter, wo zuletzt gespielt wurde, dann Pflicht vor freiwilligen Modulen */
 
 /* Einstufung: je 2 Aufgaben pro Gruppe; bestandene Gruppen von vorne geben ihren Tresoren 1 Stern. Sie steht als erste Kachel im 1×1; danach sind dort alle Tresore offen. */
 const HARD=[3,4,5,6,7,8,9];
@@ -3469,9 +3822,10 @@ const PLACE=[
 /* Stufen der Erfahrung (für Fleiss, schalten Ausrüstung frei). Der Titel hängt an den Aufträgen (TITLES). */
 const RANKS=[[0,'Stufe 1'],[250,'Stufe 2'],[700,'Stufe 3'],[1500,'Stufe 4'],[3000,'Stufe 5'],[5000,'Stufe 6'],[8000,'Stufe 7'],[12000,'Stufe 8']];
 /* Titel: einer am Anfang, dann einer pro abgeschlossenem Auftrag (Gebäude der Reihe nach) */
-const TITLES=['Auszubildende/r','Junior-Prüfer/in','Bank-Prüfer/in','Logistik-Expert/in','Sicherheits-Chef/in','Plan-Prüfer/in'];
-const titleOf=P=>{let i=0;while(i<BUILDS.length&&bDone(P,i))i++;return TITLES[Math.min(i,TITLES.length-1)]};
+const TITLES=['Auszubildende/r','Junior-Prüfer/in','Bank-Prüfer/in','Logistik-Expert/in','Sicherheits-Chef/in','Plan-Prüfer/in'],FTITEL='Filialleiter/in'; /* FTITEL: ab der eigenen Filiale (2. Sek) */
+const titleOf=P=>{if(P.fil)return FTITEL;let i=0;while(i<BUILDS.length&&!BUILDS[i].sek&&bDone(P,i))i++;return TITLES[Math.min(i,TITLES.length-1)]};
 function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],nx=RANKS[i+1]?.[0];return{i,n:RANKS[i][1],next:nx,pct:nx?Math.round((xp-lo)/(nx-lo)*100):100}}
+const ai6=()=>BUILDS.findIndex(B=>B.id==='gold');
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
 const BADGES=[
   {id:'b-start',s:'1',  n:'Erster Auftrag',   d:'Den ersten Tresor geprüft',            c:P=>P.rounds>=1},
@@ -3520,6 +3874,12 @@ const BADGES=[
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
   {id:'b-bl25', s:'25', n:'Blitzschnell',     d:'25 richtige in einer Blitzrunde',      c:P=>P.blitz>=25},
   {id:'b-fix',  s:'R',  n:'Wartung',          d:'Eine Reparatur der 1×1-Tafel gemacht', c:P=>P.repairs>=1},
+  {id:'b-fil',  s:'F',  n:'Eigene Filiale',   d:'Eine Filiale in einer anderen Stadt eröffnet',m2:true,c:P=>!!P.fil},
+  {id:'b-bu',   s:'⌂',  n:'Eingerichtet',     d:'Vier Dinge für das Büro gekauft',      m2:true,c:P=>P.own.filter(id=>id.startsWith('o-')).length>=4},
+  {id:'b-br',   s:'¾',  n:'Bruch-Kennerin oder -Kenner',d:'Alle Tresore bei den Brüchen geöffnet',m2:true,c:P=>areaDone(P,'bru')},
+  {id:'b-bo',   s:'+:', n:'Bruch-Expertin oder -Experte',d:'Alle Tresore beim Rechnen mit Brüchen geöffnet',m2:true,c:P=>areaDone(P,'brop')},
+  {id:'b-wu',   s:'√',  n:'An der Wurzel',    d:'Beide Tresore bei den Wurzeln geöffnet',m2:true,c:P=>areaDone(P,'wurz')},
+  {id:'b-h6',   s:'G',  n:'Goldschmiede geprüft',d:'Den Auftrag Goldschmiede abgeschlossen',m2:true,c:P=>bDone(P,ai6())},
   {id:'b-shop', s:'A',  n:'Neue Ausrüstung',  d:'Etwas mit Goldbarren gekauft',         c:P=>P.own.some(id=>(SHOP[id[0]]?.find(x=>x.id===id)?.p||0)>0)},
 ];
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
@@ -3541,6 +3901,8 @@ const SHOP={
      {id:'w-waage',n:'Waage',p:200,a:'glei',s:'<path d="M11 3h2v16h-2ZM6 19h12v2.5H6ZM3 5.5h18v2H3Z"/><path d="M1.5 14 5 7l3.5 7ZM15.5 14 19 7l3.5 7Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M1 14h8a4 3 0 0 1-8 0ZM15 14h8a4 3 0 0 1-8 0Z"/>'},
      {id:'w-wuerfel',n:'Würfel',p:200,a:'koer',s:'<path d="M12 2l9 5-9 5-9-5Z"/><path d="M2.5 8.8l8.5 4.8V23l-8.5-4.9Z" opacity=".75"/><path d="M21.5 8.8L13 13.6V23l8.5-4.9Z" opacity=".5"/>'},
      {id:'w-kamera',n:'Kamera',p:220,a:'koord',s:'<rect x="2" y="8" width="13" height="9" rx="2"/><path d="M15 10.5l6-3.5v10l-6-3.5Z"/><circle cx="6" cy="12.5" r="1.8" fill="#000" fill-opacity=".45"/>'},
+     {id:'w-ring',n:'Ring',p:220,a:'bru',s:'<circle cx="12" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M8 2h8l2 3-6 5-6-5Z"/>'},
+     {id:'w-feinw',n:'Goldwaage',p:240,a:'brop',s:'<rect x="4" y="15" width="16" height="6" rx="1.5"/><path d="M12 15V9" stroke="currentColor" stroke-width="2.4"/><path d="M4 7h16l-2 3H6Z"/><path d="M9.5 6l1-3.5h3l1 3.5Z"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
 };
 SHOP.k=[
@@ -3663,12 +4025,12 @@ const closeModal=()=>{$('modal').hidden=true;MF=null};
 const applyLight=eq=>document.documentElement.style.setProperty('--lc',lightOf(eq||{}));
 
 /* ---------- Bildschirme ---------- */
-function show(id){for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;scrollTo(0,0)}
+function show(id){document.body.classList.toggle('fil',id!=='s-prof'&&id!=='s-teach'&&!!prof()?.fil); /* Farbwelt der eigenen Filiale */for(const s of document.querySelectorAll('.screen'))s.hidden=s.id!==id;scrollTo(0,0)}
 let TAB='map',BLD=null;
-function home(tab){if(tab)TAB=tab;show('s-home');applyLight(prof().eq);renderTop();
+function home(tab){if(tab)TAB=tab;const fil=!!prof().fil;if(TAB==='buero'&&!fil)TAB='map';$('tbu').hidden=!fil;show('s-home');applyLight(prof().eq);renderTop();
   for(const b of document.querySelectorAll('.tabs button'))b.setAttribute('aria-selected',b.dataset.v===TAB);
   for(const p of document.querySelectorAll('.panel'))p.hidden=p.id!=='p-'+TAB;
-  ({map:renderMap,goals:renderGoals,tafel:renderTafel,badges:renderBadges,shop:renderShop})[TAB]()}
+  ({map:renderMap,goals:renderGoals,tafel:renderTafel,badges:renderBadges,shop:renderShop,buero:renderBuero})[TAB]()}
 
 /* Zum Stockwerk a (Index): zeigt sein Gebäude, springt dorthin und lässt es kurz aufleuchten. Bewusst kein Knopf direkt zum nächsten Tresor, damit der Lernplan führt. */
 function goFloor(a){const b=bOf(a);if(b>=0)BLD=b;home('map');const el=$('fl-'+AREAS[a].id);if(!el)return;
@@ -3686,19 +4048,22 @@ function weekHtml(P){const w=weekOf(P),done=w.d>=WEEKD,pc=done?100:(w.d+(w.ok?0:
   return `<div><b>Wochenziel</b><div class="bar"><i style="width:${pc}%"></i></div><small>${done?'Geschafft! Das reicht für diese Woche.':`${w.d} von ${WEEKD} Übungstagen diese Woche. ${w.ok?'Für heute reicht es.':`Heute: ${Math.min(w.n,DAYN)} von ${DAYN} richtigen Antworten`}`}</small></div>`}
 function renderTop(){const P=prof(),r=rankOf(P.xp);
   $('me').innerHTML=`${avatar(P)}<div style="flex:1"><b>${esc(P.name)}</b><small class="ttl">${titleOf(P)}</small><div class="xpb"><i style="width:${r.pct}%"></i></div><small>${r.n}: ${P.xp} Erfahrung${r.next?' · nächste Stufe bei '+r.next:''}</small></div>`;
-  $('stats').innerHTML=`<span class="chip" title="Goldbarren für die Ausrüstung"><span class="gold">${ic('bar')}</span>${P.gold} Goldbarren</span><span class="chip"><span class="gold">${ic('fl')}</span>${P.weeks} ${P.weeks===1?'Wochenziel':'Wochenziele'} geschafft</span><span class="chip"><span class="gold">${ic('star')}</span>${starCount(P)} / ${ALL.length*3}</span><button class="chip" data-act="code">Code eingeben</button><button class="chip" data-act="export">Spielstand speichern</button><button class="chip" data-act="sound">${DB.sound?'Ton an':'Ton aus'}</button><button class="chip" data-act="switch">Profil wechseln</button>`;
+  $('stats').innerHTML=`<span class="chip" title="Goldbarren für die Ausrüstung"><span class="gold">${ic('bar')}</span>${P.gold} Goldbarren</span><span class="chip"><span class="gold">${ic('fl')}</span>${P.weeks} ${P.weeks===1?'Wochenziel':'Wochenziele'} geschafft</span><span class="chip"><span class="gold">${ic('star')}</span>${starCount(P)} / ${(P.fil?ALL:ALL.filter(L=>!AREAS[L.a].m2)).length*3}</span><button class="chip" data-act="code">Code eingeben</button><button class="chip" data-act="export">Spielstand speichern</button><button class="chip" data-act="sound">${DB.sound?'Ton an':'Ton aus'}</button><button class="chip" data-act="switch">Profil wechseln</button>`;
 }
 const starsHtml=s=>`<span class="stars" aria-label="${s} von 3 Sternen">${[1,2,3].map(i=>ic('star',i<=s?'on':'')).join('')}</span>`;
 /* Einstufung als erste Kachel im 1×1 */
 const placeTile=(P,des)=>`<div class="tw"><button class="tile${P.placed?'':' cur'}" data-act="place"><span class="mini${P.placed?' ok':''}" style="--b:${des}"></span><small>Zum Start</small><b>Einstufung</b><small class="mut">${P.placed?'Erledigt':'20 kurze Aufgaben, danach sind alle Tresore offen'}</small></button>${P.placed?'':'<i class="nxt">Als Nächstes</i>'}</div>`;
 function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
   const toPlace=!P.placed&&!(P.last&&AREAS[cur.a].id===P.last&&!P.stars[cur.id]); /* wer schon in einem anderen Stockwerk arbeitet, macht dort weiter */
-  let h=`<div class="mission">${weekHtml(P)}${toPlace?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
+  let h=`<div class="mission">${weekHtml(P)}${P.fil&&!bOpen(P,ai6())?'':toPlace&&!P.fil?'<button class="btn" data-act="place">Weiter: Einstufung</button>':`<button class="btn" data-act="floor" data-v="${AREAS[cur.a].id}">Weiter: ${esc(AREAS[cur.a].n.replace('Grundlagen: ',''))}</button>`}</div>`;
   if(P.preview)h=`<div class="mission prev"><div><b>Vorschau für Lehrpersonen</b><p class="mut">Alle Gebäude, Stockwerke und Tresore sind offen. Es wird nichts gespeichert, kein Spielstand ändert sich.</p></div><button class="btn" data-act="prevoff">Vorschau beenden</button></div>`+h;
-  if(BLD==null||!bOpen(P,BLD))BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD];
-  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{const op=bOpen(P,b),ls=bAreas(b).filter(a=>bCnt(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
+  if(P.fil){if(BLD==null||!bOpen(P,BLD)&&sekOf(BLD)===1)BLD=ai6()}else if(BLD==null||!bOpen(P,BLD)||sekOf(BLD)===2)BLD=Math.max(0,bOf(cur.a));const B=BUILDS[BLD],SK=sekOf(BLD);
+  if(P.auf&&!P.fil)h=`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor geht auf</h3><p class="mut">Nora wartet auf dich.</p></div><button class="btn" data-act="filstart">Zum Tresor</button></div>`+h;
+  if(P.fil)h=weltNav(P)+(SK===2?filKopf(P):'')+h;
+  h+=`<div class="blds" role="tablist" aria-label="Gebäude">${BUILDS.map((X,b)=>{if(sekOf(b)!==SK)return'';const op=bOpen(P,b),ls=bAreas(b).filter(a=>bCnt(P,a)).flatMap(a=>AREAS[a].levels),k=ls.filter(L=>P.stars[L.id]).length;
     return `<button role="tab" data-act="bld" data-v="${b}" aria-selected="${b===BLD}" style="--bc:${X.c}"${op?'':' disabled'}>${bldSvg(b)}<span><b>${op?'':ic('lock')}${X.n}</b><small>${!op?'Gesperrt':!P.seenB.includes(X.id)?'Neuer Auftrag':folNew(P,b).length?'Folgeauftrag':b===0&&newMods(P).length?'Neues Modul':bAll(P,b)?(b===0&&modStat(P).o?`Erledigt · ${modsTxt(modStat(P).o)} offen`:'Erledigt'):ls.length?`${k} von ${ls.length} Tresoren`:'Im Bau'}</small></span>${op&&(!P.seenB.includes(X.id)||folNew(P,b).length||b===0&&newMods(P).length)?'<i class="newb">Neu</i>':''}</button>`}).join('')}</div>`;
-  if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${bText(P,BLD)}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
+  if(SK===2&&!bOpen(P,BLD))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Dein erster Auftrag</small><h2>${B.n}</h2><p>${B.t}</p><button class="btn" data-act="code">Code eingeben</button></div></div>`;
+  else if(!P.seenB.includes(B.id))h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Neuer Auftrag</small><h2>${B.n}</h2><p>${bText(P,BLD)}</p><button class="btn" data-act="seenb" data-v="${B.id}">Auftrag annehmen</button></div></div>`;
   else if(folNew(P,BLD).length){const F=folNew(P,BLD)[0];h+=`<div class="auftrag" style="--bc:${B.c}">${bldSvg(BLD,'big')}<div><small>Folgeauftrag</small><h2>${B.n}: ${F.n}</h2><p>${F.ft}</p><button class="btn" data-act="seenb" data-v="${F.id}">Auftrag annehmen</button></div></div>`}
   else h+=`<div class="bhead" style="--bc:${B.c}">${bldSvg(BLD)}<div><small>Auftrag</small><h2>${B.n}</h2><p class="mut">${bText(P,BLD)}</p></div></div>`;
   if(BLD===0)h+=ownSafe(P);
@@ -3716,7 +4081,7 @@ function renderMap(){const P=prof(),cur=curLevel(),des=item('d',P.eq.d).b;
 
 /* ---------- Nora: Begrüssung und Interview ----------
    Neues Profil: 3 Bilder, 7 Fragen, Kontrolle, dann werden die Antworten im eigenen Tresor eingeschlossen (P.iv={d:Datum,a:{id:Text}}).
-   P.ivd = noch nicht fertiges Interview. Der Tresor geht erst am Ende der Ausbildung auf (noch nicht gebaut, siehe CLAUDE.md 4ac). */
+   P.ivd = noch nicht fertiges Interview. Der Tresor geht erst am Ende der Ausbildung auf (filStart, siehe CLAUDE.md 4ac und 4ak). */
 const IVQ=[ /* id nie ändern; v = Vorschläge zum Antippen, m = mehrere möglich, l = langes Feld */
   {id:'frei', t:'Was machst du gern, wenn du frei hast?',p:'z.B. Fussball, zeichnen, gamen, kochen'},
   {id:'gut',  t:'Worin bist du gut, auch ausserhalb der Schule?',p:'z.B. zuhören, Sachen reparieren, tanzen'},
@@ -3762,7 +4127,7 @@ function noraZu(){const P=prof();P.iv={d:today(),a:P.ivd.a};P.ivd=null;save();
   $('nora').innerHTML=`<div class="nora"><div class="zu">${safeSvg('d-stahl',true,0,P.name)}<div class="wer">Nora Brunner, Ausbildnerin</div><h2>Eingeschlossen.</h2><p>Ich bin gespannt, was du bei uns alles schaffst. Fangen wir an!</p><div class="row"><button class="btn" data-act="nend">Ausbildung beginnen</button></div></div></div>`;scrollTo(0,0);
   setTimeout(()=>$('nora').querySelector('.safe')?.classList.remove('open'),500);setTimeout(()=>tone(160,.25,'square'),1600)}
 /* ---------- Der Tresor geht auf: Brief, Rückblick, Lernziele, Angebot ----------
-   ENTWURF, nur in der Vorschau (Zentrale, «Dein Tresor»), mit erfundenem Verlauf aus demoP. Die Seiten rechnen mit dem echten Aufbau von P.hist.
+   Lernende kommen mit dem Code FILIALE hierher (filStart). In der Vorschau (Zentrale, «Dein Tresor») mit erfundenem Verlauf aus demoP. Die Seiten rechnen mit dem echten Aufbau von P.hist.
    Grundsatz: nur sagen, was die Zahlen zeigen; ermutigend, nie im Vergleich mit anderen. */
 let WRAP=null; /* {P, i} */
 const rowKeys=r=>CORE.concat(10).map(b=>fk(r,b));
@@ -3783,9 +4148,14 @@ function briefHtml(P){const a=P.iv.a,h=[`<p>Hallo ${esc(P.name)}</p>`];
     if(a.mir)h.push(`<div class="mir"><small>Und das wolltest du dir selbst sagen:</small>${esc(a.mir)}</div>`)}
   return h.join('')+'<p style="margin:0">Nora</p>'}
 const board=st=>`<div class="grid1x1"><div class="hd">·</div>${TEN.map(n=>`<div class="hd">${n}</div>`).join('')}${TEN.map(a=>`<div class="hd">${a}</div>`+TEN.map(b=>`<div class="s${st(fk(a,b))}">${a*b}</div>`).join('')).join('')}</div>`;
-function wrapPages(P){const H=P.hist,pg=[],nora=t=>`<div class="txt"><div class="wer">Nora Brunner, Ausbildnerin</div>${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
-  pg.push({t:'Dein Tresor geht auf',b:'Brief lesen',h:`<div class="zu">${safeSvg('d-stahl',false,-1,P.name)}</div>${nora([`${esc(P.name)}, es ist so weit. Du bist mit dem ersten Lehrmittel fertig, und dieser Tresor gehört dir.`])}`,open:true});
-  pg.push({t:'Dein Brief',h:`<div class="brief">${briefHtml(P)}</div>`});
+const noraT=t=>`<div class="txt"><div class="wer">Nora Brunner, Ausbildnerin</div>${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
+const angebot=P=>({t:'Wie geht es weiter?',b:'Ich bin dabei',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true"><rect width="640" height="240" fill="#2b3f55"/><circle cx="560" cy="58" r="24" fill="#f2c94c"/><path d="M0 206V130H60V96H120V206ZM150 206V70H214V206ZM236 206V116H300V206ZM470 206V104H540V206ZM556 206V140H640V206Z" fill="#1d2b3b"/><g fill="#f2c94c" opacity=".75">${[[74,112],[96,112],[74,138],[166,88],[188,88],[166,118],[188,148],[252,134],[274,160],[488,122],[512,122],[488,154],[580,158],[606,158]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="13"/>`).join('')}</g><rect y="204" width="640" height="36" fill="#232b36"/>${at(318,48,192,192,'0 0 64 64',NORA_F)}${at(130,80,160,160,'0 0 64 64',figSvgA(P.eq,P.ava),` style="--c:${lightOf(P.eq)}" fill="none"`)}</svg></div>
+    ${noraT(['Ich habe noch etwas für dich. Wir eröffnen eine Filiale in einer anderen Stadt, und ich möchte, dass du sie leitest.','Das heisst: ein neues Lehrmittel, neue Aufträge, und du arbeitest dich öfter selbst ein. Bald schaust du dir auch Berufe an. Du musst dafür nicht alles schon können. Einen Schritt nach dem anderen, das kennst du.','Traust du dir das zu?'])}`});
+/* Wer erst in der 2. Sek dazukommt, hat keinen Rückblick. Der eigene Tresor bleibt zu. */
+const wrapNeu=P=>[{t:'Willkommen',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true">${NORA[0].b(P)}</svg></div>${noraT([`${esc(P.name)}, schön, bist du dabei. Die anderen haben bei uns schon ein Jahr lang Tresore geprüft.`,'Du steigst jetzt direkt ein. Fehlt dir etwas vom ersten Jahr, findest du es im Spiel unter «Aufträge der 1. Sek».'])}`},angebot(P)];
+function wrapPages(P){if(ISTNEU(P))return wrapNeu(P);const H=P.hist,pg=[],nora=t=>`<div class="txt"><div class="wer">Nora Brunner, Ausbildnerin</div>${t.map(x=>`<p>${x}</p>`).join('')}</div>`;
+  pg.push({t:'Dein Tresor geht auf',b:P.iv?'Brief lesen':'Weiter',h:`<div class="zu">${safeSvg('d-stahl',false,-1,P.name)}</div>${nora([`${esc(P.name)}, es ist so weit. Das erste Lehrmittel ist abgeschlossen, und dieser Tresor gehört dir.`])}`,open:true});
+  if(P.iv)pg.push({t:'Dein Brief',h:`<div class="brief">${briefHtml(P)}</div>`});
   const L=ALL.filter(l=>P.stars[l.id]>0),z3=L.filter(l=>P.stars[l.id]===3).length;
   pg.push({t:'Dein Rückblick',h:`<div class="txt"><h2>Das hast du gemacht</h2><div class="wzahl"><div><b>${fmt(P.total)}</b>richtige Antworten</div><div><b>${L.length}</b>geknackte Tresore</div><div><b>${z3}</b>davon mit 3 Sternen</div>${P.weeks>1?`<div><b>${P.weeks}</b>geschaffte Wochenziele</div>`:''}</div></div>${nora(['Das hat dir niemand geschenkt. Jede Zahl hier hast du selbst erarbeitet.'])}`});
   /* 1×1 */
@@ -3801,8 +4171,7 @@ function wrapPages(P){const H=P.hist,pg=[],nora=t=>`<div class="txt"><div class=
   if(K.length){const si=K.reduce((n,k)=>n+cn(k,2),0),gt=K.reduce((n,k)=>n+cn(k,1),0);
     pg.push({t:'Deine Lernziele',h:`<div class="txt"><h2>${si===1?'1 Lernziel sitzt':si?`${si} Lernziele sitzen`:'Deine Lernziele'}</h2>${gt?`<p class="mut">Bei ${gt} weiteren steht «Schon gut».</p>`:''}${K.map(k=>`<div class="wz"><span><b>${k.G.k}</b> ${esc(k.G.n)}</span><span class="mut">${cn(k,2)?`${cn(k,2)} von ${k.z.length} ${cn(k,2)===1?'sitzt':'sitzen'}`:cn(k,1)?`${cn(k,1)}-mal schon gut`:'begonnen'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>cn(k,l)?`<i style="width:${cn(k,l)/k.z.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></div>`).join('')}
       <div class="wkey">${[2,1,0].map(l=>`<span><i style="background:${GLV[l][1]}"></i>${GLV[l][0]}</span>`).join('')}</div>${todo.length?`<details><summary>Hier kannst du noch zulegen (${todo.length})</summary><ul>${todo.join('')}</ul></details>`:''}</div>`})}
-  pg.push({t:'Wie geht es weiter?',b:'Ich bin dabei',h:`<div class="bild"><svg viewBox="0 0 640 240" aria-hidden="true"><rect width="640" height="240" fill="#2b3f55"/><circle cx="560" cy="58" r="24" fill="#f2c94c"/><path d="M0 206V130H60V96H120V206ZM150 206V70H214V206ZM236 206V116H300V206ZM470 206V104H540V206ZM556 206V140H640V206Z" fill="#1d2b3b"/><g fill="#f2c94c" opacity=".75">${[[74,112],[96,112],[74,138],[166,88],[188,88],[166,118],[188,148],[252,134],[274,160],[488,122],[512,122],[488,154],[580,158],[606,158]].map(([x,y])=>`<rect x="${x}" y="${y}" width="11" height="13"/>`).join('')}</g><rect y="204" width="640" height="36" fill="#232b36"/>${at(318,48,192,192,'0 0 64 64',NORA_F)}${at(130,80,160,160,'0 0 64 64',figSvgA(P.eq,P.ava),` style="--c:${lightOf(P.eq)}" fill="none"`)}</svg></div>
-    ${nora(['Ich habe noch etwas für dich. Wir eröffnen eine Filiale in einer anderen Stadt, und ich möchte, dass du sie leitest.','Das heisst: ein neues Lehrmittel, neue Aufträge, und du arbeitest dich öfter selbst ein. Bald schaust du dir auch Berufe an. Du musst dafür nicht alles schon können. Einen Schritt nach dem anderen, das kennst du.','Traust du dir das zu?'])}`});
+  pg.push(angebot(P));
   return pg}
 /* Erfundener Verlauf für die Vorschau: 7er-Reihe stark verbessert, 8er-Reihe noch offen */
 function demoP(P){const ms=['01','02','03','04','05','06','08','09','10','11'].map(m=>'2027-'+m),H={...newHist(),d:'2027-01-11'},facts={},stars={};
@@ -3814,12 +4183,12 @@ function demoP(P){const ms=['01','02','03','04','05','06','08','09','10','11'].m
   H.l['z-6']={d:'2027-08-30',n:5,r:[3,10],o:'2027-09-10',on:4,s3:'2027-09-17'};stars['z-6']=3;
   const iv=P.iv||{d:'2027-01-11',a:{frei:'Fussball und mit Kolleginnen abmachen',gut:'zuhören, Sachen reparieren',beruf:'Köchin',sek:'eine Lehrstelle finden',mathe:'Ich habe oft Mühe',ziel:'Das 1×1, Weniger Fehler machen',mir:'Gib nicht so schnell auf!'}};
   return{...P,name:P.name==='Vorschau'?'Lena':P.name,iv,hist:H,facts,stars,total:2840,weeks:14}}
-function showWrap(){if(!PREV)return;WRAP={P:demoP(PREV),i:0};show('s-nora');renderWrap()} /* vorerst nur in der Vorschau */
+function showWrap(){if(!PREV)return;WRAP={P:demoP(PREV),i:0};show('s-nora');renderWrap()} /* Vorschau mit erfundenem Verlauf; die Lernenden kommen über filStart hierher */
 function renderWrap(){const pg=wrapPages(WRAP.P),i=WRAP.i,g=pg[i];
-  $('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="wend">Schliessen</button><b>${g.t}</b><small>${i+1} von ${pg.length}</small></div><p class="mut">Entwurf mit erfundenen Beispielzahlen${PREV?.iv?'. Der Brief benützt deine Antworten aus dem Interview':''}.</p>${g.h}<div class="row">${i?'<button class="btn alt" data-act="wnav" data-v="-1">Zurück</button>':'<span></span>'}<button class="btn" data-act="${i<pg.length-1?'wnav':'wend'}" data-v="1">${g.b||'Weiter'}</button></div></div>`;scrollTo(0,0);
+  $('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="wend">${WRAP.echt?'Später':'Schliessen'}</button><b>${g.t}</b><small>${i+1} von ${pg.length}</small></div>${WRAP.echt?'':`<p class="mut">Vorschau mit erfundenen Beispielzahlen${PREV?.iv?'. Der Brief benützt deine Antworten aus dem Interview':''}.</p>`}${g.h}<div class="row">${i?'<button class="btn alt" data-act="wnav" data-v="-1">Zurück</button>':'<span></span>'}<button class="btn" data-act="${i<pg.length-1?'wnav':'zurwahl'}" data-v="1">${g.b||'Weiter'}</button></div></div>`;scrollTo(0,0);
   if(g.open)setTimeout(()=>{const e=$('nora').querySelector('.safe');if(e){e.classList.add('open');sWin();burst()}},700)}
 /* Der eigene Tresor in der Zentrale */
-const ownSafe=P=>`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}${P.preview?'<button class="btn alt" data-act="wrap">Tresor öffnen (Entwurf)</button>':''}</div>`;
+const ownSafe=P=>P.fil&&!P.preview?'':`<div class="dtr">${safeSvg('d-stahl',false,0,P.name)}<div><h3>Dein Tresor</h3><p class="mut">${P.iv?`Verschlossen seit dem ${dateDe(P.iv.d)}. Er geht auf, wenn deine Ausbildung fertig ist.`:'Noch leer. Nora Brunner, deine Ausbildnerin, möchte dich kennenlernen.'}</p></div>${P.iv?'':`<button class="btn" data-act="nora">${P.ivd?.i?'Interview fortsetzen':'Nora treffen'}</button>`}${P.preview?'<button class="btn alt" data-act="wrap">Übergang in die 2. Sek anschauen</button>':''}</div>`;
 
 /* Blitzrunde: steht im Reiter «1×1» unter der Tafel */
 const blitzCard=P=>`<div class="card blitz"><div><h2>Blitzrunde</h2><p>60 Sekunden, so viele 1×1-Aufgaben wie möglich. Es kommen nur Reihen aus Tresoren, die du schon geknackt hast. Jede richtige Antwort gibt 5 Erfahrung.</p><button class="btn" data-act="blitz">Blitzrunde starten</button></div><div class="rek"><p class="mut">Dein Rekord</p><div class="big">${P.blitz}</div><p class="mut">richtige Antworten</p></div></div>`;
@@ -3831,10 +4200,10 @@ function renderTafel(){const P=prof();let h='<div class="hd">·</div>'+TEN.map(n
 const medal=(b,on)=>`<svg class="medal" viewBox="0 0 64 72" aria-hidden="true"><path d="M16 0h12l8 24H24ZM36 0h12l-8 24H28Z" fill="${on?'#8f6620':'#323c4a'}"/><circle cx="32" cy="46" r="23" fill="${on?'#e3b53c':'#1e252f'}" stroke="${on?'#9c7417':'#323c4a'}" stroke-width="4"/><text x="32" y="53" text-anchor="middle" font-size="${b.s.length>2?15:19}" font-weight="700" font-family="Chakra Petch,sans-serif" fill="${on?'#3a2700':'#56627a'}">${b.s}</text></svg>`;
 const badgeCard=(b,on)=>`<div class="badge${on?'':' off'}">${medal(b,on)}<b>${b.n}</b><small>${b.d}</small></div>`;
 function renderBadges(){const P=prof();
-  const bs=BADGES.filter(b=>!b.old||P.badges.includes(b.id));$('p-badges').innerHTML=`<h2>Abzeichen</h2><p class="mut">${P.badges.length} von ${bs.length} gesammelt</p><div class="bgrid">${bs.map(b=>badgeCard(b,P.badges.includes(b.id))).join('')}</div>`}
+  const bs=BADGES.filter(b=>(!b.old||P.badges.includes(b.id))&&(!b.m2||P.fil));$('p-badges').innerHTML=`<h2>Abzeichen</h2><p class="mut">${P.badges.length} von ${bs.length} gesammelt</p><div class="bgrid">${bs.map(b=>badgeCard(b,P.badges.includes(b.id))).join('')}</div>`}
 
 function renderShop(){const P=prof();
-  const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].filter(it=>inSeason(it)||P.own.includes(it.id)).map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
+  const grp=(k,title)=>`<h3>${title}</h3><div class="shop">${SHOP[k].filter(it=>(inSeason(it)||P.own.includes(it.id))&&(it.a==null||!AREAS[ai(it.a)].m2||P.fil)).map(it=>{const own=P.own.includes(it.id),eq=P.eq[k]===it.id;
     const kp=k==='k'?panelOf({...P.eq,k:it.id}):null;
     const pv=k==='k'?`<span class="sw kp" style="background:${kp.u}">${kp.rb?RBK.map(c=>`<i style="background:${c}"></i>`).join(''):`<i style="background:${kp.kb}"></i>`.repeat(4)}</span>`:k==='d'?`<span class="sw" style="background:${it.b};box-shadow:inset 0 0 0 5px ${it.e}"></span>`:k==='l'?`<span class="sw" style="background:${it.c};box-shadow:0 0 16px ${it.c}"></span>`:k==='w'?toolIcon({...P.eq,w:it.id}):avatar(P,{[k]:it.id});
     const ok=own||avail(P,it);
@@ -3851,16 +4220,109 @@ function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)re
   if(!P.own.includes(id)){if(!avail(P,it)){toast(`Noch gesperrt: ${needText(it)}`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin();burst()}
   P.eq[k]=id;applyLight(P.eq);const nb=checkBadges(P);save();renderTop();renderShop();if(nb.length)toast('Neues Abzeichen: '+nb.map(b=>b.n).join(', '))}
 
+/* ---------- 2. Sek: Der Tresor geht auf, dann leitet man eine eigene Filiale ----------
+   Ablauf: Code FILIALE (XCODES) → P.auf → Brief und Rückblick (wrapPages) → Noras Angebot → Stadt wählen → Umzug → P.fil={d,ort}.
+   Danach zeigt die Karte zuerst die Aufträge der Filiale (Gebäude mit sek:2). Die Aufträge der 1. Sek bleiben über den Umschalter erreichbar. */
+const XCODES=[{id:'filiale',pre:'FILIALE',n:'Der Tresor geht auf, die eigene Filiale beginnt',wo:'Übergang in die 2. Sek'}];
+const STARTK=200; /* Startkapital für das Büro */
+const sekOf=b=>BUILDS[b]?.sek||1;
+const FHAUS=(l,h=226)=>l.map(([x,w,t,c='#22344a'],i)=>`<rect x="${x}" y="${t}" width="${w}" height="${h-t}" fill="${c}"/><g fill="#f6cf6b" opacity=".85">${[10,w-19].map((d,k)=>`<rect x="${x+d}" y="${t+12+((i+k)%2)*14}" width="7" height="9"/>`).join('')}</g>`).join('');
+/* Häuser links und rechts vom Ausschnitt, nur im breiten Kopfbild sichtbar */
+const RAND=()=>FHAUS([[-330,80,150],[-244,70,164],[-168,88,142],[-74,68,158],[646,72,146],[724,84,160],[814,70,140],[890,86,156]]);
+/* Städte: Ausschnitt 640 × 240, vorne Wasser oder Strasse ab y = 200 */
+const ORTE=[
+  {id:'bas',n:'Basel', t:'am Rhein, mit dem roten Münster',s:`${FHAUS([[0,70,150],[78,60,132],[430,74,138],[512,60,120],[580,60,150]])}<g fill="#a8483c"><path d="M262 200V84L278 36 294 84V200ZM330 200V84L346 36 362 84V200Z"/><path d="M294 200V122H330V200Z"/></g><path d="M-640 200H1280V240H-640Z" fill="#2a5876"/><path d="M0 186H240Q250 186 250 200H0Z" fill="#8a6a4d"/><g fill="#2a5876"><path d="M20 200a24 15 0 0 1 48 0ZM88 200a24 15 0 0 1 48 0ZM156 200a24 15 0 0 1 48 0Z"/></g>`},
+  {id:'ber',n:'Bern',  t:'die Bundesstadt an der Aare',s:`${FHAUS([[0,86,142],[92,70,126],[170,76,146],[392,80,136],[478,70,122],[554,86,146]],206)}<g fill="#6d7f73"><path d="M286 206V92H330V206Z"/><path d="M286 92L308 18 330 92Z"/><path d="M330 206V140L372 126V206Z"/></g><g fill="#8c4a37"><path d="M-4 142L43 118 90 142ZM88 126L127 104 166 126ZM166 146L208 124 250 146ZM388 136L432 112 476 136ZM474 122L513 100 552 122ZM550 146L597 122 644 146Z"/></g><path d="M-640 204H0Q320 188 640 204H1280V240H-640Z" fill="#2f6f74"/>`},
+  {id:'gen',n:'Genf',  t:'am See, mit dem Jet d’eau',s:`<path d="M0 176L120 122 230 160 350 108 470 158 560 128 640 160V200H0Z" fill="#2c4763"/>${FHAUS([[0,60,150],[66,54,138],[126,62,154],[452,60,146],[518,56,134],[580,60,150]])}<path d="M330 34Q372 50 392 150Q370 196 330 200Q344 110 330 34Z" fill="#e4f1f8" opacity=".28"/><path d="M322 200Q318 90 328 24Q336 22 340 34Q330 110 330 200Z" fill="#eef6fa" opacity=".95"/><path d="M-640 200H1280V240H-640Z" fill="#2a6488"/>`},
+  {id:'lug',n:'Lugano',t:'im Tessin, mit Palmen am See',s:`<path d="M150 200Q250 40 320 44Q392 48 480 200Z" fill="#274d45"/><path d="M0 200Q60 118 170 160L240 200ZM420 200Q520 104 640 140V200Z" fill="#1f3f3c"/>${FHAUS([[20,52,164,'#b77c54'],[78,46,152,'#c79a6a'],[528,50,160,'#b77c54'],[584,46,150,'#c79a6a']])}<path d="M-640 200H1280V240H-640Z" fill="#2b6f86"/><g stroke="#5b4029" stroke-width="7" fill="none"><path d="M196 214Q204 170 198 128M446 214Q438 176 446 140"/></g><g fill="#2f7a4c"><path d="M198 130q-34-18-46 8 24-10 46-8q-26-34-4-40 10 16 6 40q8-34 34-28-18 10-34 28 34-6 40 14-20-12-42-14ZM446 142q-34-18-46 8 24-10 46-8q-26-34-4-40 10 16 6 40q8-34 34-28-18 10-34 28 34-6 40 14-20-12-42-14Z"/></g>`},
+  {id:'luz',n:'Luzern',t:'mit der Kapellbrücke und dem Pilatus',s:`<path d="M60 200L200 92 246 116 300 46 348 104 384 88 540 200Z" fill="#38536e"/><path d="M300 46L282 74 300 68 316 80 326 78Z" fill="#dfe9f0"/>${FHAUS([[0,60,156],[66,50,144],[540,48,146],[592,48,158]])}<path d="M-640 200H1280V240H-640Z" fill="#2a5f7e"/><path d="M110 176H560V200H110Z" fill="#6f4a2f"/><path d="M102 176L118 160H552L568 176Z" fill="#8f3f2f"/><path d="M356 206V126H404V206Z" fill="#9a8f7f"/><path d="M350 126L380 82 410 126Z" fill="#8f3f2f"/>`},
+  {id:'zue',n:'Zürich',t:'an der Limmat, mit dem Grossmünster',s:`<path d="M0 170Q160 108 330 150T640 136V200H0Z" fill="#2b4a48"/>${FHAUS([[0,72,150],[78,58,138],[142,66,156],[410,62,144],[478,72,132],[556,84,152]])}<g fill="#b3a78f"><path d="M262 200V78H298V200ZM322 200V78H358V200Z"/><path d="M298 200V128H322V200Z"/></g><g fill="#5f7f86"><path d="M258 78Q262 46 280 40Q298 46 302 78ZM318 78Q322 46 340 40Q358 46 362 78Z"/></g><path d="M278 40h4V22h-4ZM338 40h4V22h-4Z" fill="#d9a441"/><path d="M-640 200H1280V240H-640Z" fill="#2b6480"/>`}];
+const ortOf=P=>ORTE.find(o=>o.id===P.fil?.ort)||ORTE[4];
+const himmel=(id,h=240)=>`<defs><linearGradient id="${id}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#20385c"/><stop offset=".55" stop-color="#6b6a8f"/><stop offset="1" stop-color="#e79a6c"/></linearGradient></defs><rect x="-640" width="1920" height="${h}" fill="url(#${id})"/><circle cx="520" cy="62" r="22" fill="#ffe0a0"/>`;
+const stadtSvg=(o,id='hi')=>`<svg viewBox="0 0 640 240" role="img" aria-label="${o.n}">${himmel(id)}${RAND()}${o.s}</svg>`;
+/* Kopf der Karte: Stadt und Firmenschild */
+const filKopf=P=>{const o=ortOf(P);return `<div class="fkopf">${stadtSvg(o,'hk')}<div class="fsch"><small>Filiale</small><b>${o.n}</b><span>Leitung: ${esc(P.name)}</span></div></div>`};
+/* Umschalter zwischen Filiale und den Aufträgen der 1. Sek */
+const weltNav=P=>P.fil?`<div class="welt" role="group" aria-label="Aufträge">${[[2,`Deine Filiale`],[1,'Aufträge der 1. Sek']].map(([s,t])=>`<button data-act="welt" data-v="${s}" aria-pressed="${sekOf(BLD)===s}">${t}</button>`).join('')}</div>`:'';
+
+/* Übergang */
+const ISTNEU=P=>P.total<150&&!P.preview; /* erst in der 2. Sek dazugekommen: kein Rückblick */
+function filStart(){const P=prof();WRAP={P,i:0,echt:true};applyLight(P.eq);show('s-nora');renderWrap()}
+let ORT=null;
+const wbar=t=>`<div class="pbar"><button class="ghost" data-act="wend">${WRAP?.echt?'Später':'Schliessen'}</button><b>${t}</b></div>`;
+function renderOrt(){const o=ORTE.find(x=>x.id===ORT);
+  $('nora').innerHTML=`<div class="nora">${wbar('Deine Stadt')}<div class="txt"><div class="wer">Nora Brunner</div><p>In welcher Stadt möchtest du deine Filiale eröffnen?</p></div>
+    <div class="orte">${ORTE.map((x,i)=>`<button data-act="ort" data-v="${x.id}" aria-pressed="${x.id===ORT}">${stadtSvg(x,'ho'+i)}<b>${x.n}</b><small>${x.t}</small></button>`).join('')}</div>
+    <div class="row"><span></span><button class="btn" data-act="umzug"${o?'':' disabled'}>${o?`Nach ${o.n} umziehen`:'Wähle eine Stadt'}</button></div></div>`}
+function umzug(){const o=ORTE.find(x=>x.id===ORT);if(!o)return;const P=prof(),neu=!P.fil;
+  if(WRAP?.echt||P.preview){P.fil={d:today(),ort:o.id};if(neu)P.gold+=STARTK;if(!P.preview){checkBadges(P);save()}}
+  $('nora').innerHTML=`<div class="nora"><div class="bild umz"><svg viewBox="0 0 640 240" role="img" aria-label="Ein Lieferwagen fährt nach ${o.n}">${himmel('hu')}${o.s}<rect y="214" width="640" height="26" fill="#1b232d"/><path d="M0 227H640" stroke="#e8ecf0" stroke-width="2" stroke-dasharray="26 18" opacity=".6"/><g class="wagen"><rect x="0" y="156" width="104" height="60" rx="5" fill="#d9a441"/><path d="M104 172H134L150 194V216H104Z" fill="#c08c2c"/><path d="M110 178H131L141 194H110Z" fill="#cfe4f2"/><circle cx="28" cy="218" r="12" fill="#0c1015"/><circle cx="122" cy="218" r="12" fill="#0c1015"/><circle cx="28" cy="218" r="5" fill="#8d99a8"/><circle cx="122" cy="218" r="5" fill="#8d99a8"/>${safeAt(34,164,40)}</g></svg></div>
+    <div class="txt"><div class="wer">Nora Brunner</div><p>Willkommen in ${o.n}. Die Büroräume sind noch ziemlich leer. Als Startkapital bekommst du <b>${STARTK} Goldbarren</b>. Damit kannst du dich einrichten, im Reiter «Büro».</p><p>Deine erste Kundin wartet schon: eine Goldschmiede. Dort dreht sich alles um Anteile. Bist du bereit?</p></div>
+    <div class="row"><button class="btn alt" data-act="filan" data-v="buero">Büro anschauen</button><button class="btn" data-act="filan" data-v="map">Zum ersten Auftrag</button></div></div>`;scrollTo(0,0);sWin();burst()}
+function filAn(v){WRAP=null;ORT=null;BLD=BUILDS.findIndex(b=>b.sek===2);home(v)}
+
+/* ---------- Büro: feste Plätze, Einrichtung mit Goldbarren ----------
+   Pro Platz ist immer genau ein Stück ausgewählt (P.bu[Platz]); gekaufte Stücke stehen in P.own. Szene 640 × 340, Boden ab y = 250. */
+const BUERO=[
+  {id:'wa',n:'Wandfarbe',l:[{id:'o-wa0',n:'Grau',p:0,c:'#4a535f'},{id:'o-wa1',n:'Salbei',p:60,c:'#6f8a78'},{id:'o-wa2',n:'Nachtblau',p:60,c:'#2f4666'},{id:'o-wa3',n:'Terrakotta',p:60,c:'#a8644a'},{id:'o-wa4',n:'Sandstein',p:60,c:'#b9a27e'}]},
+  {id:'pu',n:'Pult',l:[
+    {id:'o-pu0',n:'Umzugskisten',p:0,s:'<path d="M250 214H318V272H250ZM326 214H394V272H326Z" fill="#b08a58"/><path d="M250 214H318V224H250ZM326 214H394V224H326Z" fill="#94713f"/><rect x="244" y="206" width="156" height="8" fill="#d8c19a"/>'},
+    {id:'o-pu1',n:'Holzpult',p:90,s:'<rect x="222" y="204" width="200" height="11" rx="2" fill="#a9713f"/><path d="M232 215H242V276H232ZM402 215H412V276H402Z" fill="#7d5029"/><rect x="346" y="215" width="56" height="40" fill="#8f5d32"/><path d="M366 235H382" stroke="#e0b87a" stroke-width="3"/>'},
+    {id:'o-pu2',n:'Glaspult',p:220,s:'<rect x="216" y="204" width="212" height="8" rx="3" fill="#a9dcea" opacity=".85"/><path d="M236 212L226 276M408 212L418 276M236 212L262 276M408 212L382 276" stroke="#c6ced8" stroke-width="5"/>'},
+    {id:'o-pu3',n:'Stehpult',p:320,s:'<rect x="222" y="182" width="200" height="11" rx="3" fill="#e9edf1"/><path d="M258 193H270V270H258ZM374 193H386V270H374Z" fill="#7a8592"/><path d="M240 270H288V277H240ZM356 270H404V277H356Z" fill="#5b6572"/>',y:-22}]},
+  {id:'st',n:'Stuhl',l:[
+    {id:'o-st0',n:'Klappstuhl',p:0,s:'<path d="M148 200H188M148 236H192M152 200L190 286M190 236L150 286" stroke="#9aa5b2" stroke-width="6" stroke-linecap="round" fill="none"/>'},
+    {id:'o-st1',n:'Bürostuhl',p:80,s:'<rect x="142" y="178" width="46" height="52" rx="9" fill="#2f6f8f"/><rect x="142" y="234" width="58" height="12" rx="6" fill="#2f6f8f"/><path d="M170 246V270M148 284L170 270 192 284" stroke="#20262e" stroke-width="6" fill="none"/>'},
+    {id:'o-st2',n:'Sitzball',p:60,s:'<circle cx="170" cy="252" r="34" fill="#c9566a"/><path d="M146 236Q170 222 194 236" stroke="#ffffff66" stroke-width="4" fill="none"/>'},
+    {id:'o-st3',n:'Ledersessel',p:240,s:'<path d="M126 184Q126 170 140 170H186Q200 170 200 184V280H126Z" fill="#6b3f28"/><rect x="118" y="222" width="18" height="60" rx="8" fill="#87522f"/><rect x="190" y="222" width="18" height="60" rx="8" fill="#87522f"/><rect x="136" y="236" width="54" height="20" rx="6" fill="#9b6239"/>'}]},
+  {id:'li',n:'Licht',l:[
+    {id:'o-li0',n:'Glühbirne',p:0,s:'<path d="M322 0V44" stroke="#0c1015" stroke-width="3"/><circle cx="322" cy="54" r="10" fill="#ffe7a8"/>'},
+    {id:'o-li1',n:'Pendelleuchte',p:70,s:'<path d="M322 0V34" stroke="#0c1015" stroke-width="3"/><path d="M286 68Q290 34 322 34T358 68Z" fill="#d9a441"/><ellipse cx="322" cy="69" rx="24" ry="5" fill="#fff0c2"/>'},
+    {id:'o-li2',n:'Lichterkette',p:90,s:`<path d="M20 22Q120 70 220 24T420 24T620 22" stroke="#0c1015" stroke-width="2.5" fill="none"/>${[[60,38],[110,46],[165,40],[260,32],[320,44],[380,36],[470,34],[530,44],[585,34]].map(([x,y],i)=>`<circle cx="${x}" cy="${y+4}" r="6" fill="${['#ffd447','#5fd6ff','#ff8fae'][i%3]}"/>`).join('')}`},
+    {id:'o-li3',n:'Leuchtschrift',p:260,s:'<rect x="226" y="18" width="192" height="50" rx="10" fill="#0c1015"/><text x="322" y="53" text-anchor="middle" font-family="Chakra Petch,sans-serif" font-size="28" font-weight="700" fill="#5ff0ff">OFFEN</text><rect x="231" y="23" width="182" height="40" rx="7" fill="none" stroke="#ff5fd2" stroke-width="2.5"/>'}]},
+  {id:'bi',n:'Wandbild',l:[
+    {id:'o-bi0',n:'Nichts',p:0,s:''},
+    {id:'o-bi1',n:'Bergposter',p:40,s:'<rect x="452" y="84" width="76" height="92" fill="#f0ead8"/><rect x="458" y="90" width="64" height="66" fill="#8ec3dc"/><path d="M458 156L480 112 492 130 504 104 522 156Z" fill="#4e6b7e"/>'},
+    {id:'o-bi2',n:'1×1-Tafel',p:80,s:`<rect x="446" y="86" width="88" height="88" fill="#20262e"/>${Array.from({length:36},(_,i)=>`<rect x="${450+(i%6)*13.5}" y="${90+Math.floor(i/6)*13.5}" width="11.5" height="11.5" fill="${(i*7)%5?'#d9a441':'#5b6878'}"/>`).join('')}`},
+    {id:'o-bi3',n:'Weltkarte',p:140,s:'<rect x="438" y="88" width="108" height="72" fill="#cfe2ea" stroke="#7d5029" stroke-width="4"/><path d="M448 104q14-10 26 0l-6 16-8 22-10-20ZM484 102q22-8 46 4l-8 18-16-4-6 24-10-16Z" fill="#6f9a6a"/>'},
+    {id:'o-bi4',n:'Goldbarren im Rahmen',p:120,a:'bru',s:'<rect x="446" y="92" width="88" height="70" fill="#2b2f36" stroke="#d9a441" stroke-width="5"/><path d="M470 140L478 114H502L510 140Z" fill="#f2c94c"/><path d="M482 122H498" stroke="#fff8" stroke-width="3"/>'}]},
+  {id:'pf',n:'Pflanze',l:[
+    {id:'o-pf0',n:'Nichts',p:0,s:''},
+    {id:'o-pf1',n:'Kaktus',p:40,s:'<path d="M46 256H82L78 288H50Z" fill="#b5653f"/><rect x="54" y="204" width="20" height="54" rx="10" fill="#4d9a5b"/><path d="M54 236H44V220M74 228H86V214" stroke="#4d9a5b" stroke-width="9" stroke-linecap="round" fill="none"/>'},
+    {id:'o-pf2',n:'Monstera',p:110,s:'<path d="M42 250H88L82 290H48Z" fill="#e6e1d6"/><path d="M65 250Q62 206 40 184M65 250Q68 196 92 176M65 250V172" stroke="#2f6f45" stroke-width="4" fill="none"/><path d="M40 186Q14 184 14 160Q44 156 40 186ZM92 178Q118 178 118 150Q86 148 92 178ZM65 174Q44 156 62 128Q88 148 65 174Z" fill="#3f8f58"/>'},
+    {id:'o-pf3',n:'Olivenbaum',p:190,s:'<rect x="40" y="248" width="50" height="42" rx="4" fill="#5b6572"/><path d="M65 248Q58 210 66 176" stroke="#7a5c3c" stroke-width="7" fill="none"/><g fill="#7f9a6b"><circle cx="48" cy="164" r="22"/><circle cx="82" cy="160" r="24"/><circle cx="66" cy="138" r="24"/></g>'}]},
+  {id:'ex',n:'Ecke',l:[
+    {id:'o-ex0',n:'Nichts',p:0,s:''},
+    {id:'o-ex1',n:'Teestation',p:100,s:'<rect x="548" y="214" width="66" height="70" fill="#7d5029"/><rect x="544" y="208" width="74" height="8" fill="#a9713f"/><path d="M558 208V186Q572 176 586 186V208Z" fill="#c9d2dc"/><path d="M586 192q12 0 10 12" stroke="#c9d2dc" stroke-width="4" fill="none"/><rect x="598" y="196" width="12" height="12" fill="#e88c7d"/>'},
+    {id:'o-ex2',n:'Eigener Tresor',p:160,s:'<rect x="542" y="206" width="78" height="78" rx="6" fill="#38414d"/><rect x="549" y="213" width="64" height="64" rx="4" fill="#5b6878"/><circle cx="581" cy="245" r="17" fill="none" stroke="#cfd6de" stroke-width="5"/><path d="M581 232V258M568 245H594" stroke="#cfd6de" stroke-width="4"/>'},
+    {id:'o-ex3',n:'Töggelikasten',p:380,s:'<rect x="530" y="214" width="92" height="28" rx="3" fill="#2f7a4c" stroke="#7d5029" stroke-width="6"/><path d="M540 242V288M612 242V288" stroke="#5b3b20" stroke-width="8"/><path d="M552 206V250M576 206V250M600 206V250" stroke="#cfd6de" stroke-width="3"/><g fill="#d0493f"><rect x="548" y="222" width="8" height="12"/><rect x="596" y="222" width="8" height="12"/></g><rect x="572" y="222" width="8" height="12" fill="#3f74b0"/>'}]}];
+const buItem=(P,B)=>B.l.find(x=>x.id===P.bu?.[B.id])||B.l[0];
+function bueroSvg(P){const g=Object.fromEntries(BUERO.map(B=>[B.id,buItem(P,B)])),o=ortOf(P),y=g.pu.y||0;
+  return `<svg viewBox="0 0 640 340" role="img" aria-label="Dein Büro in ${o.n}"><rect width="640" height="252" fill="${g.wa.c}"/><rect y="250" width="640" height="90" fill="#8a6846"/><path d="M0 268H640M0 292H640M0 320H640" stroke="#0002" stroke-width="2"/><rect y="246" width="640" height="6" fill="#0004"/>
+    <svg x="214" y="82" width="216" height="104" viewBox="60 0 520 240" preserveAspectRatio="xMidYMid slice">${himmel('hb')}${o.s}</svg><path d="M214 82H430V186H214ZM322 82V186" fill="none" stroke="#e8ecf0" stroke-width="6"/>
+    ${g.li.s}${g.bi.s}${g.pf.s}${g.ex.s}${g.st.s}${g.pu.s}<g transform="translate(0 ${y})"><rect x="296" y="164" width="60" height="36" rx="3" fill="#1b222b"/><rect x="300" y="168" width="52" height="28" fill="#46f08c" opacity=".75"/><path d="M286 200H366L372 206H280Z" fill="#a7b0bb"/></g></svg>`}
+function renderBuero(){const P=prof();if(!P.fil)return home('map');
+  $('p-buero').innerHTML=`<h2>Dein Büro in ${ortOf(P).n}</h2><div class="bueb">${bueroSvg(P)}</div><p class="mut">Richte dich ein, wie es dir gefällt. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p>${P.iv&&P.auf?'<p><button class="chip" data-act="brief">Brief aus deinem Tresor nochmals lesen</button></p>':''}
+    ${BUERO.map(B=>`<h3>${B.n}</h3><div class="shop">${B.l.map(it=>{const own=!it.p||P.own.includes(it.id),on=buItem(P,B).id===it.id,ok=own||it.a==null||areaDone(P,it.a);
+      return `<button class="item${on?' eq':''}${ok?'':' lock'}" data-act="moebel" data-v="${B.id}:${it.id}"><span class="mob">${it.c?`<i style="background:${it.c}"></i>`:`<svg viewBox="${{pu:'206 170 232 114',st:'112 162 104 130',li:'200 0 244 80',bi:'430 76 124 108',pf:'4 120 124 176',ex:'520 170 112 124'}[B.id]}" aria-hidden="true">${it.s||''}</svg>`}</span><b>${it.n}</b><small>${on?'Steht im Büro':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+`«${esc(AREAS[ai(it.a)].n)}» fertig`}</small></button>`}).join('')}</div>`).join('')}`}
+function moebel(v){const P=prof(),[b,id]=v.split(':'),it=BUERO.find(B=>B.id===b)?.l.find(x=>x.id===id);if(!it)return;
+  if(it.p&&!P.own.includes(id)){if(it.a!=null&&!areaDone(P,it.a)){toast(`Zuerst «${AREAS[ai(it.a)].n}» fertig machen`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin()}
+  P.bu={...P.bu,[b]:id};const nb=checkBadges(P);save();renderTop();renderBuero();if(nb.length)toast('Neues Abzeichen: '+nb.map(x=>x.n).join(', '))}
+function showBrief(){const P=prof();if(!P.iv)return;show('s-nora');$('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="tab" data-v="buero">Zurück</button><b>Dein Brief</b></div><div class="brief">${briefHtml(P)}</div></div>`;scrollTo(0,0)}
+
 /* ---------- Codes einlösen ---------- */
 let PEND=null;
 function readHash(){const m=location.hash.match(/^#code-([A-Za-z0-9]+)$/);if(!m)return;PEND=m[1].toUpperCase();try{history.replaceState(null,'',location.pathname+location.search)}catch(e){}}
 function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   if(!Object.keys(CONFIG.codes).length){dlg({t:'Die Codes sind noch nicht eingerichtet. Deine Lehrperson muss das zuerst im Lehrerbereich machen.'});return}
-  const h=codeHash(c),a=AREAS.findIndex(A=>A.pre&&CONFIG.codes[A.id]===h);
+  const h=codeHash(c);
+  if(CONFIG.codes.filiale===h){if(P.fil){dlg({t:'Deine Filiale ist schon eröffnet.'});return}P.auf=P.auf||today();save();filStart();return} /* der eigene Tresor geht auf */
+  const a=AREAS.findIndex(A=>A.pre&&CONFIG.codes[A.id]===h);
   if(a<0){sBad();dlg({t:`Der Code «${c}» passt zu keinem Stockwerk. Prüfe die Schreibweise.`});return}
   const A=AREAS[a];
   if(areaOpen(P,a)){dlg({t:`${A.extra?'Das Modul':'Das Stockwerk'} «${A.n}» ist für dich schon offen.`});return}
-  P.areas.push(A.id);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
+  if(A.m2&&!P.fil){dlg({t:'Dieser Code gehört zu deiner eigenen Filiale. Dafür brauchst du zuerst den Code, der deinen Tresor öffnet.'});return}
+  P.areas.push(A.id);if(A.m2)BLD=bOf(a);const nb=checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();
   dlg({t:`Freigeschaltet: ${AREAS.some(X=>X.mit===A.id)?BUILDS[bOf(a)].n+' mit':fullFloor(a)+','} «${A.n}»${AREAS.filter(X=>A.extra?X.with===A.id:X.mit===A.id).map((X,i,l)=>`${i<l.length-1?',':' und'} «${X.n}»`).join('')}.`+(A.levels.length?' Alle Tresore dort sind jetzt offen.':' Die Tresore dort werden bald eingebaut.')+(nb.length?` Neues Abzeichen: ${nb.map(b=>b.n).join(', ')}.`:'')})}
 
 /* ---------- Spielrunde ---------- */
@@ -3879,7 +4341,7 @@ function placeQs(){const qs=[];PLACE.forEach((G,gi)=>makeQs(G.g,2).forEach(q=>{q
 const BLITZ=['g-r1','g-r2','g-r3','g-r4','g-r5','g-d1','g-d2','g-lu'];
 function blitzQ(prev=[]){const P=prof(),g=BLITZ.filter(id=>P.preview||P.stars[id]),ls=g.length?g:BLITZ.slice(0,1);return freshQ(()=>LV[pick(ls)].g(),prev.slice(-15))}
 function startRound(mode,id,skipL){clearInterval(timerI);busy=false;
-  if(mode==='lvl'&&LV[id]?.lk&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
+  if(mode==='lvl'&&LV[id]?.lk&&!LV[id].mh&&!skipL&&!prof().seenL.includes(id)){showLearn(id,false);return} /* Lernkarte beim ersten Mal zuerst zeigen */
   RD={mode,id,i:0,ok:0,streak:0,maxs:0,xp:0,gold:0,extra:0,st:'ask',inp:'',res:[],fails:[]};
   if(mode==='lvl'){const L=LV[id];RD.neg=!!AREAS[L.a].neg;RD.done=(prof().stars[L.id]||0)>=3;RD.qs=makeQs(L.g,L.len||AREAS[L.a].len||10);RD.title=`${fullFloor(L.a)} · ${lvN(L)}: ${L.t}`}
   else if(mode==='fix'){RD.qs=fixQs();RD.title='Wartung der 1×1-Tafel'}
@@ -3893,15 +4355,16 @@ function startPlay(){show('s-play');$('lkb').hidden=!(RD.mode==='lvl'&&LV[RD.id]
 function tick(){const left=RD.end-Date.now();$('tbar').style.width=Math.max(0,left/600)+'%';if(left<=0){clearInterval(timerI);finish()}}
 function renderLeds(){if(RD.mode==='blitz')return;const q=RD.qs[RD.i];
   $('leds').innerHTML=Array.from({length:RD.n},(_,i)=>`<i class="${RD.res[i]||''}${q&&!q.rep&&q.ix===i&&!RD.res[i]?' now':''}"></i>`).join('')}
-function renderQ(){const q=RD.qs[RD.i];$('qtext').innerHTML=esc(q.s||/[=□]/.test(q.q)?q.q:q.q+' =').replace(/&lt;(\/?)b&gt;/g,'<$1b>'); /* nur <b> ist in der Frage erlaubt */$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair;$('negb').hidden=!ng;$('sepb').hidden=$('dotb').hidden=!q.pair;const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
+function renderQ(){const q=RD.qs[RD.i];$('qtext').innerHTML=fra(esc(q.s||/[=□]/.test(q.q)?q.q:q.q+' =').replace(/&lt;(\/?)b&gt;/g,'<$1b>'));RD.fz=['',''];RD.fi=0; /* nur <b> ist in der Frage erlaubt */$('qtext').classList.toggle('txt',!!q.s);RD.tap=null;drawImg();const ng=RD.neg||!!q.pair||!!q.neg;$('negb').hidden=!ng;$('sepb').hidden=!(q.pair||q.fr);$('sepb').classList.toggle('wort',!!q.fr);$('sepb').textContent=q.fr?'↓ Nenner':'|';$('sepb').setAttribute('aria-label',q.fr?'Zwischen Zähler und Nenner wechseln':'Trennstrich zwischen x und y');const dk=!!(q.pair||q.dec);$('dotb').hidden=!dk;$('xkeys').hidden=!ng&&!dk&&!q.fr;$('pad').classList.toggle('tapmode',!!(q.tap||q.word||q.ch));$('pad').classList.toggle('nook',!!q.ch);
   $('ans').hidden=!!(q.ch||q.word||q.tap); /* beim Antippen im Gitter keine Koordinaten anzeigen, sonst verrät es die Lösung */const w=$('winp');w.hidden=!q.word;w.value='';w.placeholder=q.eq?'z.B. 4x + 1':q.term?'Term':'';w.readOnly=false;if(q.word)setTimeout(()=>{if(!w.hidden)w.focus()},50);
-  const cb=$('chs');cb.hidden=!q.ch;cb.classList.toggle('one',!!q.ch&&q.ch.some(o=>o.length>14));cb.innerHTML=q.ch?q.ch.map((o,i)=>`<button data-act="ch" data-v="${i}">${esc(o)}</button>`).join(''):'';
+  const cb=$('chs');cb.hidden=!q.ch;cb.classList.toggle('one',!!q.ch&&q.ch.some(o=>o.replace(/[{}]/g,'').length>14));cb.innerHTML=q.ch?q.ch.map((o,i)=>`<button data-act="ch" data-v="${i}">${fra(esc(o))}</button>`).join(''):'';
   $('card').className='lcd';$('fb').textContent=q.rep?'Nochmals, diesmal klappt’s.':'';$('fb').className='';$('hint').hidden=true;$('okb').textContent='OK';renderAns();renderStreak();renderLeds()}
 const showPart=t=>t===''?'?':t==='-'?'−':t.replace('-','−');
 const ansText=a=>Array.isArray(a)?`(${fmt(a[0])} | ${fmt(a[1])})`:typeof a==='string'?a:nf(a);
 const normW=t=>t.trim().toLowerCase().replace(/[.!]+$/,'');
 function drawImg(){const q=RD.qs[RD.i];$('qimg').innerHTML=q.gp?gridSvg(q.gp,RD.tap,true):(q.img||'')}
-function renderAns(){const q=RD.qs[RD.i],a=$('ans');a.classList.toggle('pair',!!(q.pair||q.tap));
+function renderAns(){const q=RD.qs[RD.i],a=$('ans');a.classList.toggle('pair',!!(q.pair||q.tap));a.classList.toggle('bru',!!q.fr);
+  if(q.fr){a.classList.remove('empty','long','xlong');a.innerHTML=`<span class="fra">${[0,1].map(i=>`<i class="${RD.fi===i?'on':''}" data-act="frf" data-v="${i}">${RD.fz[i]||'?'}</i>`).join('')}</span>`;$('sepb').textContent=RD.fi?'↑ Zähler':'↓ Nenner';return}
   if(q.tap){a.textContent=RD.tap?ansText(RD.tap):'Tippe ins Gitter';a.classList.toggle('empty',!RD.tap);return}
   if(q.pair){const[x='',y]=RD.inp.split('|');a.textContent=RD.inp?`(${showPart(x)} | ${y==null?'?':showPart(y)})`:'( ? | ? )';a.classList.toggle('empty',!RD.inp);return}
   a.textContent=RD.inp==='-'?'−':!RD.inp?'?':RD.inp.includes('.')?(RD.inp[0]==='-'?'−':'')+fmt(+RD.inp.replace('-','').split('.')[0])+'.'+RD.inp.split('.')[1]:fmt(+RD.inp);a.classList.toggle('empty',!RD.inp);a.classList.toggle('long',a.textContent.length>8);a.classList.toggle('xlong',a.textContent.length>11)}
@@ -3914,11 +4377,16 @@ function key(v){if(!RD||busy)return;
   if(q.tap){if(v==='ok'&&RD.tap)check();return}
   if(q.ch)return;
   if(q.word){if(v==='ok'){RD.inp=$('winp').value;if(normW(RD.inp))check()}return}
+  if(v==='ok'&&q.fr){if(!RD.fz[0])return;if(!RD.fz[1]&&!RD.fi){RD.fi=1;sKey();renderAns();return}if(+RD.fz[1]===0&&RD.fz[1])return;check();return}
   if(v==='ok'){if(q.pair?/^[^|]*[0-9][^|]*\|[^|]*[0-9]/.test(RD.inp):RD.inp&&RD.inp!=='-')check();return}
+  if(q.fr){ /* Bruch: zwei Felder. Ganze Zahl: Nenner leer lassen */
+    if(v==='sep')RD.fi=1-RD.fi;else if(v==='del'){if(!RD.fz[RD.fi]&&RD.fi)RD.fi=0;else RD.fz[RD.fi]=RD.fz[RD.fi].slice(0,-1)}
+    else if(/^\d$/.test(v)&&RD.fz[RD.fi].length<4)RD.fz[RD.fi]=RD.fz[RD.fi].replace(/^0$/,'')+v;
+    $('fb').textContent='';sKey();renderAns();return}
   const parts=RD.inp.split('|'),last=parts.length-1;let c=parts[last];
   if(v==='del'){RD.inp=RD.inp.slice(0,-1);sKey();renderAns();return}
   if(v==='sep'){if(!q.pair||last>0||!/[0-9]/.test(c))return;parts.push('')}
-  else if(v==='neg'){if(!RD.neg&&!q.pair)return;parts[last]=c.startsWith('-')?c.slice(1):'-'+c}
+  else if(v==='neg'){if(!RD.neg&&!q.pair&&!q.neg)return;parts[last]=c.startsWith('-')?c.slice(1):'-'+c}
   else if(v==='dot'){if(!(q.pair||q.dec)||c.includes('.'))return;parts[last]=(/[0-9]/.test(c)?c:c+'0')+'.'}
   else if(RD.inp.length<(q.pair?12:q.dec?12:7)) /* Kommazahlen und grosse Umrechnungen brauchen mehr Stellen */parts[last]=c.replace(/^(-?)0$/,'$1')+v;
   RD.inp=parts.join('|');
@@ -3927,14 +4395,17 @@ function choose(i){if(!RD||busy||RD.st!=='ask')return;const q=RD.qs[RD.i];if(!q.
   [...$('chs').children].forEach((b,j)=>{b.disabled=true;if(q.ch[j]===q.a)b.classList.add('right');else if(j===+i)b.classList.add('wrong')});check()}
 function touchDay(P){const t=today(),m=monday();if(P.daily.date!==t)P.daily={date:t,n:0,ok:false};P.daily.n++;
   if(P.daily.n>=DAYN&&!P.daily.ok){P.daily.ok=true;if(P.week.m!==m)P.week={m,d:0};P.week.d++;if(P.week.d===WEEKD){P.weeks++;if(RD)RD.wz=true}}}
-function check(){const q=RD.qs[RD.i],ok=q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q.a):q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);if(!q.rep&&!bl)histQ(P,q.k,ok);
+/* Bruch prüfen: gleicher Wert zählt; stimmt nur die Form nicht (noch nicht gekürzt), gibt es einen Hinweis und einen weiteren Versuch */
+function frOk(q){const z=+RD.fz[0],n=+(RD.fz[1]||1),w=z*q.fr[1]===n*q.fr[0];return{w,f:w&&(q.kz?gcd(z,n)===1:!q.exakt||z===q.fr[0]&&n===q.fr[1])}}
+function check(){const q=RD.qs[RD.i];if(q.fr){const f=frOk(q);if(f.w&&!f.f){$('fb').className='';$('fb').textContent=q.nf;tone(520,.12);return}}
+  const ok=q.fr?frOk(q).f:q.ch?RD.inp===q.a:q.eq?sameTerm(RD.inp,q.a):q.term?[q.a,...q.alt].some(w=>canonT(w)===canonT(RD.inp)):q.word?[q.a,...q.alt].some(w=>normW(w)===normW(RD.inp)):q.tap?RD.tap[0]===q.a[0]&&RD.tap[1]===q.a[1]:q.pair?pairOk(RD.inp,q.a):Math.abs(+RD.inp-q.a)<1e-9*Math.max(1,Math.abs(q.a)),P=prof(),bl=RD.mode==='blitz',pl=RD.mode==='place';rec(q.k,ok);if(!q.rep&&!bl)histQ(P,q.k,ok);
   if(!q.rep&&!bl)RD.res[q.ix]=ok?'ok':'bad';
   if(ok){RD.streak++;RD.maxs=Math.max(RD.maxs,RD.streak);P.best=Math.max(P.best,RD.streak);P.total++;touchDay(P);
     const g=RD.done?1:bl?5:10+(RD.streak>=5?5:0);RD.xp+=g;if(!RD.done)RD.gold+=1;if(!q.rep)RD.ok++;
     $('card').className='lcd good';$('fb').className='good';$('fb').textContent=pick(['Richtig!','Klick!','Genau!','Stark!','Offen!'])+` +${g} Erfahrung`+(RD.streak>=5&&!bl&&!RD.done?' (Serienbonus)':'');
     sGood();busy=true;renderLeds();setTimeout(()=>{busy=false;nextQ()},bl?350:700)}
-  else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').textContent=q.sol?`Nicht ganz. ${q.sol}.`:`Nicht ganz. Richtig ist ${ansText(q.a)}.`;
-    $('hint').innerHTML=(q.term&&(q.eq?sameTerm(RD.inp.toLowerCase(),q.a):[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase())))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+q.h;$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
+  else{RD.streak=0;$('card').className='lcd bad';$('fb').className='bad';$('fb').innerHTML=fra(esc(q.sol?`Nicht ganz. ${q.sol}.`:`Nicht ganz. Richtig ist ${ansText(q.a)}.`));
+    $('hint').innerHTML=(q.term&&(q.eq?sameTerm(RD.inp.toLowerCase(),q.a):[q.a,...q.alt].some(w=>canonT(w.toLowerCase())===canonT(RD.inp.toLowerCase())))?'<b>Achtung: Variablen schreibt man klein.</b> ':'')+fra(q.h);$('hint').hidden=false;sBad();$('pad').classList.remove('nook');$('winp').readOnly=true;renderLeds();
     if(pl&&!RD.fails.includes(q.grp))RD.fails.push(q.grp);
     if(bl){busy=true;setTimeout(()=>{busy=false;nextQ()},1800)}
     else{RD.st='wrong';$('okb').textContent='Weiter';if(!pl&&RD.extra<5){RD.extra++;RD.qs.splice(Math.min(RD.i+4,RD.qs.length),0,{...q,rep:true})}}}
@@ -4170,26 +4641,52 @@ const GOALS=[
     ['s','Ich kann beim Quader die fehlende Seite berechnen.',['o-6']],
     ['s','Ich kann das Volumen von zusammengesetzten Körpern auf zwei Arten berechnen.',['o-2']],
     ['u','Ich kann im Team eine Verpackung planen, genau bauen und vorstellen.',[],'Grossauftrag der Verpackungsfirma.'],
-    ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Wird weggelassen.']]}];
+    ['u','Ich kann Oberfläche und Volumen eines Quaders und Würfels mit Excel berechnen.',[],'Wird weggelassen.']]},
+  /* 2. Sek, Lehrmittel Mathematik 2: k bekommt «M2.» davor, damit sich die Nummern nie mit der 1. Sek überschneiden; kl = Anzeige */
+  {k:'M2.1a',kl:'1a',n:'Brüche',z:[
+    ['t','Ich kann Teile von Figuren und Strecken mit einem Bruch beschreiben und Brüche einzeichnen.',['br-1'],'Beschreiben ja, selbst einzeichnen nein.'],
+    ['t','Ich kann Brüche erweitern und so weit wie möglich kürzen und mit einem Bild erklären, warum der Wert gleich bleibt.',['br-2','br-3'],'Mit einem Bild erklären nicht.'],
+    ['s','Ich kann Bruchteile von Grössen berechnen, z.B. 3/5 von 70 kg.',['br-4']],
+    ['t','Ich kann zwei Brüche vergleichen und meine Antwort begründen.',['br-5'],'Begründen nicht.'],
+    ['s','Ich kann zwischen Bruch, Dezimalzahl und Prozentzahl umrechnen und kann die wichtigsten Werte auswendig.',['br-6'],'Wichtigstes Ziel.'],
+    ['t','Ich kann positive und negative Brüche, Dezimalzahlen und Prozentzahlen auf der Zahlengeraden zeigen und ordnen.',['br-7'],'Selbst einzeichnen nicht.'],
+    ['s','ZA: Ich kann in einem Kreisdiagramm Anteile zuordnen und berechnen.',['br-8']],
+    ['s','ZA: Ich kann schwierige Werte umrechnen, z.B. 5/12 oder 62.5 %.',['br-9']]]},
+  {k:'M2.1b',kl:'1b',n:'Rechnen mit Brüchen',z:[
+    ['s','Ich kann zwei Brüche gleichnamig machen.',['bo-1']],
+    ['s','Ich kann Brüche addieren und subtrahieren.',['bo-2','bo-3'],'Wichtigstes Ziel.'],
+    ['t','Ich kann Brüche multiplizieren, vorher kürzen und mit einem Rechteck zeigen, warum die Regel stimmt.',['bo-4','bo-5'],'Selbst zeichnen und erklären nicht.'],
+    ['t','Ich kann durch einen Bruch dividieren und erklären, was 3 : 1/4 bedeutet.',['bo-6'],'Selbst erklären nicht.'],
+    ['s','Ich kann bei jeder Rechenart die passende Regel wählen.',['bo-7']],
+    ['t','Ich kann Terme mit Klammern Schritt für Schritt ausrechnen.',['bo-8'],'Die Schritte aufschreiben nicht.'],
+    ['u','Ich kann Brüche in den Taschenrechner eingeben und so meine Resultate kontrollieren.',[],'Auf Papier mit dem Taschenrechner.'],
+    ['s','ZA: Ich kann Klammern nach einem Minus auflösen.',['bo-9']],
+    ['s','ZA: Ich kann die fehlende Zahl finden, z.B. □ · 2/3 = 5/9.',['bo-10']]]},
+  {k:'M2.1c',kl:'1c',n:'Wurzeln',z:[
+    ['t','Ich kann mit einem Quadrat erklären, was eine Wurzel ist.',['wu-1'],'Selbst erklären nicht.'],
+    ['s','Ich kann die Wurzeln der Quadratzahlen bis 225 im Kopf.',['wu-1']],
+    ['s','Ich kann schätzen, zwischen welchen ganzen Zahlen eine Wurzel liegt.',['wu-2']],
+    ['t','Ich kann Wurzeln mit dem Taschenrechner berechnen und sinnvoll runden, auch Terme wie √(3² + 4²).',['wu-2'],'Der Taschenrechner wird im Unterricht geübt.']]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
-const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${G.k}.${i+1}`))));
+const gKap=G=>G.kl||G.k,gGrp=G=>G.kl?'2. Sek':G.k[0]; /* Anzeige und Gruppe im Filter */
+const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${gKap(G)}.${i+1}`))));
 const GF={f:'all',k:'all',op:new Set()}; /* op = aufgeklappte Kapitel */
 const GFIL={all:['Alle Lernziele',()=>true],mine:['Was ich unterrichten muss',s=>s!=='s'],s:['Im Spiel',s=>s==='s'],t:['Teilweise',s=>s==='t'],u:['Im Unterricht',s=>s==='u'],o:['Noch offen',s=>s==='o']};
-function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(inK).flatMap(G=>G.z.map(z=>z[0])),cnt=f=>sts.filter(GFIL[f][1]).length;
-  const ks=[...new Set(GOALS.map(G=>G.k[0]))],btn=(act,v,on,t)=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
+function goalsHtml(){const inK=G=>GF.k==='all'||gGrp(G)===GF.k,sts=GOALS.filter(inK).flatMap(G=>G.z.map(z=>z[0])),cnt=f=>sts.filter(GFIL[f][1]).length;
+  const ks=[...new Set(GOALS.map(gGrp))],btn=(act,v,on,t)=>`<button class="chip${on?' on':''}" data-act="${act}" data-v="${v}" aria-pressed="${on}">${t}</button>`;
   const where=id=>{const L=LV[id],a=AREAS.findIndex(A=>A.levels.some(l=>l.id===id)),A=AREAS[a];
     return `<button class="chip" data-act="prevlvl" data-v="${id}" title="In der Vorschau öffnen"><span class="mut">${esc(BUILDS[bOf(a)].n)}, ${A.extra?'Modul '+esc(A.n.split(':')[0]):floorName(a)}, ${lvN(L)}:</span> ${esc(L.t)}</button>`};
   const free=z=>z[2].length&&z[2].every(id=>AREAS.find(A=>A.levels.some(l=>l.id===id)).extra);
   let h=`<h2>Lernziele</h2><p class="mut noprint">Wo deine Lernziele im Spiel vorkommen und was du selbst unterrichtest. Ein Klick auf einen Tresor öffnet ihn in der Vorschau.</p>
-    <p class="gpr">${GF.k==='all'?'Alle Kapitel':'Kapitel '+GF.k}, ${GFIL[GF.f][0]} (${cnt(GF.f)})</p>
+    <p class="gpr">${GF.k==='all'?'Alle Kapitel':(GF.k.length>1?'':'Kapitel ')+GF.k}, ${GFIL[GF.f][0]} (${cnt(GF.f)})</p>
     <div class="gfil noprint" role="group" aria-label="Stand">${Object.keys(GFIL).map(f=>btn('gfil',f,GF.f===f,`${GST[f]?`<i style="background:${GST[f][1]}"></i>`:''}${GFIL[f][0]} <b>${cnt(f)}</b>`)).join('')}</div>
-    <div class="gfil noprint" role="group" aria-label="Kapitel">${btn('gkap','all',GF.k==='all','Alle Kapitel')}${ks.map(k=>btn('gkap',k,GF.k===k,'Kapitel '+k)).join('')}</div>
+    <div class="gfil noprint" role="group" aria-label="Kapitel">${btn('gkap','all',GF.k==='all','Alle Kapitel')}${ks.map(k=>btn('gkap',k,GF.k===k,k.length>1?k:'Kapitel '+k)).join('')}</div>
     <div class="row noprint"><button class="btn alt" data-act="gopen" data-v="1">Alle aufklappen</button><button class="btn alt" data-act="gopen" data-v="0">Alle zuklappen</button><button class="btn alt" data-act="print">Liste drucken</button></div>`;
   let any=false;
   GOALS.filter(inK).forEach(G=>{const rows=G.z.map((z,i)=>({z,i})).filter(({z})=>GFIL[GF.f][1](z[0]));if(!rows.length)return;any=true;let sub=null;
     const num=Object.keys(GST).map(x=>[x,G.z.filter(z=>z[0]===x).length]).filter(([x,n])=>n&&GFIL[GF.f][1](x));
-    h+=`<details class="gk" data-gk="${G.k}"${GF.op.has(G.k)?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gnum">${num.map(([x,n])=>`<span><i style="background:${GST[x][1]}"></i>${n} ${lc(GST[x][0])}</span>`).join('')}</span></summary><div class="glist">${rows.map(({z,i})=>{let s='';if(G.sub){const t=G.sub[Object.keys(G.sub).map(Number).filter(n=>n<=i).pop()];if(t!==sub){sub=t;s=`<h4>${t}</h4>`}}
-      return `${s}<div class="goal" style="--gc:${GST[z[0]][1]}"><b class="gnr">${G.k}.${i+1}</b><div><p>${esc(z[1])}</p>${z[3]?`<p class="mut gnote">${esc(z[3])}</p>`:''}${z[2].length?`<div class="ovt">${z[2].map(where).join('')}</div>`:''}</div><span class="gst">${GST[z[0]][0]}${free(z)?'<small>freiwillig</small>':''}</span></div>`}).join('')}</div></details>`});
+    h+=`<details class="gk" data-gk="${G.k}"${GF.op.has(G.k)?' open':''}><summary><b class="gkn">${gKap(G)}</b><span class="gkt">${esc(G.n)}${G.kl?' <small class="mut">2. Sek</small>':''}</span><span class="gnum">${num.map(([x,n])=>`<span><i style="background:${GST[x][1]}"></i>${n} ${lc(GST[x][0])}</span>`).join('')}</span></summary><div class="glist">${rows.map(({z,i})=>{let s='';if(G.sub){const t=G.sub[Object.keys(G.sub).map(Number).filter(n=>n<=i).pop()];if(t!==sub){sub=t;s=`<h4>${t}</h4>`}}
+      return `${s}<div class="goal" style="--gc:${GST[z[0]][1]}"><b class="gnr">${gKap(G)}.${i+1}</b><div><p>${esc(z[1])}</p>${z[3]?`<p class="mut gnote">${esc(z[3])}</p>`:''}${z[2].length?`<div class="ovt">${z[2].map(where).join('')}</div>`:''}</div><span class="gst">${GST[z[0]][0]}${free(z)?'<small>freiwillig</small>':''}</span></div>`}).join('')}</div></details>`});
   if(!any)h+='<p>In dieser Auswahl gibt es keine Lernziele.</p>';
   return h+`<p class="mut noprint" style="margin-top:18px">«Im Spiel» heisst: Das Lernziel wird dort geübt. «Freiwillig» heisst: Es kommt nur in der Weiterbildung vor, nicht alle machen sie. Das Erdgeschoss der Zentrale (1×1) ist Voraussetzung und hat kein eigenes Lernziel, der Tresor «Nur Umfang» im Baubüro ist eine Ergänzung. Kapitel 5 ist weggelassen.</p>`}
 
@@ -4198,7 +4695,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||G.k[0]===GF.k,sts=GOALS.filter(i
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.3':'selbst erklären, warum 5² nicht 10 ist','2a.6':'die Schritte selbst aufschreiben','2a.8':'den Term selbst schreiben','2b.1':'selbst erklären, was eine Variable und ein Term ist','2b.4':'das Bild zum Total selbst zeichnen','2b.5':'selbst eine Situation zu einem Term erzählen','2b.8':'Sätze mit zwei Schritten, z.B. «um 3 grösser als das Doppelte von r»','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben','9b.2':'selbst erklären, was die Oberfläche ist','9b.3':'selbst erklären, warum es Volumen oder Oberfläche ist'};
@@ -4210,11 +4707,11 @@ const gShow=(P,z)=>z[2].some(id=>unlocked(P,LV[id])||P.stars[id]!=null);
 function renderGoals(){const P=prof();let more=false,any=false;
   let h=`<h2>Deine Lernziele</h2><p class="mut">Klappe das Kapitel auf, an dem ihr gerade arbeitet. Du siehst, was schon sitzt und welche Tresore du noch üben kannst. Für die Prüfung brauchst du auch dein Lernzielblatt.</p>
     <div class="glk"><span><i style="background:${GLV[0][1]}"></i><b>Noch üben</b> 0 oder 1 Stern</span><span><i style="background:${GLV[1][1]}"></i><b>Schon gut</b> 2 Sterne</span><span><i style="background:${GLV[2][1]}"></i><b>Sitzt</b> 3 Sterne</span></div>`;
-  for(const G of GOALS){const rows=G.z.map((z,i)=>({z,nr:`${G.k}.${i+1}`,l:z[2].length?gLevel(P,z):null})).filter(r=>r.z[2].length&&(gShow(P,r.z)||(more=true,false)));if(!rows.length)continue;any=true;
+  for(const G of P.fil?[...GOALS.filter(G=>G.kl),...GOALS.filter(G=>!G.kl&&G.z.some(z=>z[2].some(id=>P.stars[id])))]:GOALS){const rows=G.z.map((z,i)=>({z,nr:`${G.k}.${i+1}`,l:z[2].length?gLevel(P,z):null})).filter(r=>r.z[2].length&&(gShow(P,r.z)||(more=true,false)));if(!rows.length)continue;any=true;
     const ids=uniq(rows.flatMap(r=>gCount(r.z))),shut=ids.some(id=>!areaOpen(P,LV[id].a)&&!P.preview),n=[0,1,2].map(l=>rows.filter(r=>r.l===l).length),open=P.gk===G.k;
     const todo=ids.filter(id=>unlocked(P,LV[id])&&(P.stars[id]||0)<3).sort((a,b)=>Math.max(1,P.stars[a]||0)-Math.max(1,P.stars[b]||0))[0]; /* zuerst «Noch üben», dann «Schon gut», sonst der Reihe nach */
     const chip=id=>{const L=LV[id],A=AREAS[L.a],un=unlocked(P,L);return `<span class="gtr"><button class="chip" data-act="glvl" data-v="${id}"${un?'':' disabled'}>${un?'':ic('lock')}<span>${esc(L.t)}${A.extra&&!gCountAll(G,id)?' <small class="mut">(freiwillig)</small>':''}<small class="mut gwo">${esc(BUILDS[bOf(L.a)].n)}, ${A.extra?'Modul':floorName(L.a)}, ${lvN(L)}</small></span>${starsHtml(P.stars[id]||0)}</button>${un&&L.lk?`<button class="glb" data-act="glk" data-v="${id}" title="Lernkarte lesen" aria-label="Lernkarte zu ${esc(L.t)} lesen">${ic('book')}</button>`:''}</span>`};
-    h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${G.k}</b><span class="gkt">${esc(G.n)}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
+    h+=`<details class="gk gme" data-mk="${G.k}"${open?' open':''}><summary><b class="gkn">${gKap(G)}</b><span class="gkt">${esc(G.n)}${G.kl?' <small class="mut">2. Sek</small>':''}</span><span class="gsum">${n[2]===rows.length?'alles sitzt':n[0]+n[1]+n[2]?`${n[2]} von ${rows.length} ${n[2]===1?'sitzt':'sitzen'}`:shut?ic('lock')+'noch gesperrt':'neu'}</span><span class="gbar" aria-hidden="true">${[2,1,0].map(l=>n[l]?`<i style="width:${n[l]/rows.length*100}%;background:${GLV[l][1]}"></i>`:'').join('')}</span></summary>
       ${todo?`<div class="gnext"><span>${P.stars[todo]==null?'Noch nicht gespielt':'Das lohnt sich jetzt'}: <b>${esc(LV[todo].t)}</b></span><button class="btn" data-act="glvl" data-v="${todo}">Üben</button></div>`:shut?'':'<div class="gnext"><span><b>Stark, hier sitzt alles!</b></span></div>'}
       ${shut?`<div class="gnext"><span class="mut">Gesperrte Tresore öffnen sich, sobald du im Gebäude so weit bist oder einen Code deiner Lehrperson eingibst.</span></div>`:''}
       <div class="glist">${rows.map(({z,nr,l})=>`<div class="goal gm" style="--gc:${l<0?'var(--line)':GLV[l][1]}"><div><p>${esc(z[1])}</p>${GNOT[nr]?`<p class="mut gnote">Nicht im Spiel: ${esc(GNOT[nr])}.</p>`:''}<div class="ovt">${z[2].map(chip).join('')}</div></div><span class="gst">${l<0?'':GLV[l][0]}</span></div>`).join('')}</div></details>`}
@@ -4231,13 +4728,14 @@ const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (St
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
     <li><b>Erfahrung und Stufen:</b> Erfahrung gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
-    <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}.</li>
+    <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}. In der 2. Sek: ${FTITEL}.</li>
+    <li><b>2. Sek:</b> Der Code FILIALE öffnet den eigenen Tresor (Brief, Rückblick). Danach wählen die Lernenden eine Stadt, richten mit Goldbarren ihr Büro ein und bekommen die Aufträge der 2. Sek. Die Aufträge der 1. Sek bleiben offen.</li>
     <li><b>Abzeichen:</b> ${BADGES.filter(b=>!b.old).length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>
   </ul></details>`;
 
 /* ---------- Lehrerbereich ---------- */
 let TPW=null,TCFG=null,TVIEW='codes',TSCR=0; /* TSCR: Stelle in der Lernziel-Liste, für die Rückkehr aus der Vorschau */
-const codeAreas=()=>AREAS.filter(A=>A.pre);
+const codeAreas=()=>[...AREAS.filter(A=>A.pre),...XCODES];
 function makeCfg(pw){return{teacher:teachHash(pw),codes:Object.fromEntries(codeAreas().map(A=>[A.id,codeHash(codeOf(pw,A))]))}}
 function renderTeach(){const T=$('teach');
   if(!TPW){
@@ -4249,10 +4747,10 @@ function renderTeach(){const T=$('teach');
   const nav=`<div class="row noprint tnav"><button class="btn" data-act="prevon">Vorschau öffnen</button><button class="btn ${TVIEW==='codes'?'':'alt'}" data-act="tview" data-v="codes">Codes</button><button class="btn ${TVIEW==='ziele'?'':'alt'}" data-act="tview" data-v="ziele">Lernziele</button></div>`;
   if(TVIEW==='ziele'){T.innerHTML=nav+goalsHtml()+extrasHtml();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
-  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return `<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
+  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return a<0?`<tr><td>${A.wo}</td><td>${esc(A.n)}</td><td>2. Sek</td><td class="code">${codeOf(TPW,A)}</td></tr>`:`<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}${A.m2?' (2. Sek)':''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
   T.innerHTML=nav+`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
-    <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Kapitel 1 und Kapitel 2c gehen nur mit dem Code auf; der Code für 2c öffnet auch «ggT, kgV, Primfaktoren». Der Code für 7a öffnet alle drei Stockwerke im Baubüro (Rechtecke, Vierecke, Dreiecke). Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
+    <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Kapitel 1 und Kapitel 2c gehen nur mit dem Code auf; der Code für 2c öffnet auch «ggT, kgV, Primfaktoren». Der Code für 7a öffnet alle drei Stockwerke im Baubüro (Rechtecke, Vierecke, Dreiecke). Für die 2. Sek zuerst den Code FILIALE geben: Er öffnet den eigenen Tresor mit Brief und Rückblick und führt in die neue Filiale. Erst danach gehen die Codes der 2. Sek. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>
     <div class="row"><button class="btn" data-act="print">Codes drucken</button><button class="btn alt" data-act="tlogout">Abmelden</button></div></div>
     <table class="clist"><thead><tr><th>Stockwerk</th><th>Bereich</th><th>Kapitel</th><th>Code</th></tr></thead><tbody>${rows}</tbody></table>`}
 function teachSubmit(){const p1=$('tp1').value,err=t=>{$('terr').textContent=t};
@@ -4287,7 +4785,7 @@ addEventListener('beforeprint',()=>{GF.pr=[...document.querySelectorAll('[data-g
 addEventListener('afterprint',()=>{(GF.pr||[]).forEach(d=>{d.open=false});setTimeout(()=>{GF.pr=null},50)});
 
 /* ---------- Ereignisse ---------- */
-function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id)});
+function startPreview(){const P=normP(newProfile('Vorschau'));Object.assign(P,{preview:true,placed:true,areas:AREAS.map(A=>A.id),seenB:BUILDS.map(B=>B.id).concat(AREAS.map(A=>A.id)),seenM:AREAS.map(A=>A.id),fil:{d:today(),ort:'luz'},gold:1500});
   PREV=P;BLD=null;home('map')}
 function endPreview(){PREV=null;RD=null;clearInterval(timerI);show('s-teach');renderTeach();if(TVIEW==='ziele')scrollTo(0,TSCR);TSCR=0}
 function enter(){const P=prof();BLD=null;if(!P.iv&&!P.ivd?.spaeter){showNora();return} /* zuerst das Interview, ein Code wartet solange */
@@ -4295,6 +4793,15 @@ function enter(){const P=prof();BLD=null;if(!P.iv&&!P.ivd?.spaeter){showNora();r
   home('map')}
 const ACT={
   ch:v=>choose(+v),
+  frf:v=>{if(RD&&!busy&&RD.st==='ask'&&RD.qs[RD.i].fr){RD.fi=+v;renderAns()}},
+  welt:v=>{const P=prof();BLD=+v===2?ai6():Math.max(0,BUILDS.findIndex((B,b)=>sekOf(b)===1&&bOpen(P,b)));home('map')},
+  ort:v=>{ORT=v;const y=scrollY;renderOrt();scrollTo(0,y)},
+  zurwahl:()=>{ORT=null;renderOrt();scrollTo(0,0)},
+  umzug:()=>umzug(),
+  filan:v=>filAn(v),
+  filstart:()=>filStart(),
+  moebel:v=>moebel(v),
+  brief:()=>showBrief(),
   pick:v=>{DB.cur=v;save();if(prof())enter()},
   export:()=>exportData(false),
   exportall:()=>exportData(true),
@@ -4306,10 +4813,10 @@ const ACT={
   prevoff:()=>endPreview(),
   tview:v=>{TVIEW=v;renderTeach()},
   gfil:v=>{GF.f=v;renderTeach()},
-  gkap:v=>{GF.k=v;if(v!=='all')GOALS.filter(G=>G.k[0]===v).forEach(G=>GF.op.add(G.k));renderTeach()},
+  gkap:v=>{GF.k=v;if(v!=='all')GOALS.filter(G=>gGrp(G)===v).forEach(G=>GF.op.add(G.k));renderTeach()},
   gopen:v=>document.querySelectorAll('[data-gk]').forEach(d=>{d.open=v==='1'}),
   learngo:()=>{const L=LV[LEARN.id];if(!L)return;const P=prof();if(!P.seenL.includes(L.id))P.seenL.push(L.id);save();if(LEARN.play){show('s-play');return}startRound('lvl',L.id,true)},
-  learn:()=>{if(RD&&RD.mode==='lvl')showLearn(RD.id,true)},
+  learn:()=>{if(RD&&RD.mode==='lvl')lkMh(LV[RD.id],()=>showLearn(RD.id,true))},
   learnback:()=>{if(LEARN.play){show('s-play');return}GFROM?home('goals'):goFloor(LV[LEARN.id].a)},
   nora:()=>showNora(),
   wrap:()=>showWrap(),
@@ -4329,8 +4836,8 @@ const ACT={
   seenb:v=>{const P=prof();const b=BUILDS.findIndex(B=>B.id===v);for(const id of[v,...(b<0?[]:nurFol(P,b)||[]).map(A=>A.id)])if(!P.seenB.includes(id))P.seenB.push(id);save();renderMap()},
   level:v=>{GFROM=false;if(LV[v])startRound('lvl',v)},
   glvl:v=>{if(LV[v]&&unlocked(prof(),LV[v])){GFROM=true;startRound('lvl',v)}},
-  glk:v=>{GFROM=true;if(LV[v]?.lk)showLearn(v,false)},
-  lkcard:v=>{GFROM=false;return LV[v]?.lk&&showLearn(v,false)},
+  glk:v=>{if(LV[v]?.lk)lkMh(LV[v],()=>{GFROM=true;showLearn(v,false)})},
+  lkcard:v=>{GFROM=false;if(LV[v]?.lk)lkMh(LV[v],()=>showLearn(v,false))},
   place:()=>startRound('place'),
   blitz:()=>startRound('blitz'),
   fix:()=>startRound('fix'),
@@ -4361,7 +4868,7 @@ addEventListener('keydown',e=>{
   if($('s-play').hidden||!RD)return;
   if(e.target.id==='winp'){if(e.key==='Enter'){e.preventDefault();key('ok')}else if(e.key==='Escape')ACT.quit();return}
   const cq=RD.qs[RD.i];if(cq&&cq.ch&&RD.st==='ask'){const n=+e.key;if(n>=1&&n<=cq.ch.length){choose(n-1);return}if(/^[jJ]$/.test(e.key)&&cq.ch.includes('Ja')){choose(cq.ch.indexOf('Ja'));return}if(/^[nN]$/.test(e.key)&&cq.ch.includes('Nein')){choose(cq.ch.indexOf('Nein'));return}}
-  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-'||e.key==='−')key('neg');else if(/^[|;, ]$/.test(e.key)){e.preventDefault();key('sep')}else if(e.key==='.')key('dot');else if(/^Arrow/.test(e.key)&&RD.qs[RD.i].tap&&RD.st==='ask'){e.preventDefault();moveTap({ArrowLeft:-1,ArrowRight:1}[e.key]||0,{ArrowUp:1,ArrowDown:-1}[e.key]||0)}else if(e.key==='Backspace')key('del');else if(e.key==='Enter'){e.preventDefault();key('ok')}else if(e.key==='Escape')ACT.quit()});
+  if(/^[0-9]$/.test(e.key))key(e.key);else if(e.key==='-'||e.key==='−')key('neg');else if(/^[|;, /]$/.test(e.key)||cq?.fr&&/^(ArrowUp|ArrowDown|Tab)$/.test(e.key)){e.preventDefault();key('sep')}else if(e.key==='.')key('dot');else if(/^Arrow/.test(e.key)&&RD.qs[RD.i].tap&&RD.st==='ask'){e.preventDefault();moveTap({ArrowLeft:-1,ArrowRight:1}[e.key]||0,{ArrowUp:1,ArrowDown:-1}[e.key]||0)}else if(e.key==='Backspace')key('del');else if(e.key==='Enter'){e.preventDefault();key('ok')}else if(e.key==='Escape')ACT.quit()});
 $('newf').addEventListener('submit',e=>{e.preventDefault();const n=$('newname').value.trim().slice(0,16);if(!n){$('newname').focus();return}
   const p=newProfile(n);DB.profiles.push(p);DB.cur=p.id;$('newname').value='';save();enter()});
 addEventListener('hashchange',()=>{readHash();if(!PEND)return;if(prof()&&!$('s-home').hidden){const c=PEND;PEND=null;redeem(c)}else if(!$('s-prof').hidden)renderProfiles()});
