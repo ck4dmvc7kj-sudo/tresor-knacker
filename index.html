@@ -3431,7 +3431,7 @@ const LK={
     <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: c = 60 : 5 : 3.</p>`,
 };
 function showLearn(id,play,hilf){const L=LV[id];LEARN={id,play,hilf}; /* hilf: nur lesen, dann den Merkheft-Auftrag selbst schreiben */
-  $('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=(hilf?`<div class="note"><b>So kommst du weiter</b><ol><li>Lies die Karte in Ruhe.</li><li>Schliess sie.</li><li>Schreib die Regel mit eigenen Worten und einem eigenen Beispiel auf (Merkheft-Auftrag ${L.mh}).</li></ol></div>`:'')+fra(L.lk);$('lgo').textContent=hilf?'Karte schliessen und schreiben':play?'Weiter üben':'Los geht’s';show('s-learn')}
+  $('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=(hilf?`<div class="note"><b>So kommst du weiter</b><ol><li>Lies die Karte in Ruhe.</li><li>Schliess sie.</li><li>Schreib mit eigenen Worten auf, was du brauchst (Merkheft-Auftrag ${L.mh}).</li></ol></div>`:'')+fra(L.lk);$('lgo').textContent=hilf?'Karte schliessen und schreiben':play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
@@ -3518,26 +3518,26 @@ Object.assign(LK,{
     <h3>So gehst du vor</h3><ol><li>Gleichnamig machen.</li><li>Nur die <b>Zähler</b> zusammenzählen oder abziehen. Der Nenner bleibt.</li><li>Wenn möglich kürzen.</li></ol>
     <div class="lex"><b>Beispiel: {1/2} + {1/3}</b>${UNT('{1/2} + {1/3}','{3/6} + {2/6}','{5/6}')}</div>
     <div class="lex"><b>Beispiel: {9/10} − {1/2}</b>${UNT('{9/10} − {1/2}','{9/10} − {5/10}','{4/10}','{2/5}')}</div>
-    <p class="mut"><b>Achtung:</b> Nie die Nenner zusammenzählen. {1/2} + {1/3} kann nicht {2/5} sein, das wäre weniger als {1/2}.</p>`,
+    <p class="mut"><b>Tipp:</b> Schätze zuerst. {1/2} + {1/3} ist mehr als {1/2} und weniger als 1. {5/6} passt.</p>`,
   bo4:`<h2>Malrechnen</h2>
     <p>{2/3} · {4/5} heisst: {2/3} <b>von</b> {4/5}. Im Rechteck ist das der dunkle Teil.</p>
     <div class="lfig kl">${figM(2,3,4,5)}</div>
     <p>Es gibt 3 · 5 = 15 Felder. Dunkel sind 2 · 4 = 8 Felder.</p>
     <div class="lex"><b>Zähler mal Zähler, Nenner mal Nenner</b>${UNT('{2/3} · {4/5}','{2 · 4/3 · 5}','{8/15}')}</div>
     <div class="lex"><b>Mit einer ganzen Zahl: 4 · {2/9}</b>${UNT('4 · {2/9}','{4 · 2/9}','{8/9}')}</div>
-    <p class="mut"><b>Achtung:</b> Beim Malrechnen brauchst du keinen gemeinsamen Nenner. Und das Resultat kann kleiner sein als die beiden Brüche.</p>`,
+    <p class="mut"><b>Tipp:</b> Hier geht es ohne gemeinsamen Nenner. Das Resultat ist kleiner als {4/5}, weil du nur einen Teil davon nimmst.</p>`,
   bo5:`<h2>Zuerst kürzen, dann mal</h2>
     <p>Kürze, <b>bevor</b> du rechnest. Dann bleiben die Zahlen klein.</p>
     <h3>So gehst du vor</h3><ol><li>Schreibe alles auf einen Bruchstrich.</li><li>Suche oben und unten je eine Zahl, die du durch das Gleiche teilen kannst.</li><li>Rechne erst jetzt mal.</li></ol>
     <div class="lex"><b>Beispiel: {5/12} · {9/10}</b>${UNT('{5/12} · {9/10}','{5 · 9/12 · 10}','{1 · 3/4 · 2}','{3/8}')}<br>5 und 10 durch 5, 9 und 12 durch 3.</div>
-    <p class="mut"><b>Achtung:</b> Das geht nur beim Malrechnen, nie bei plus und minus.</p>`,
+    <p class="mut"><b>Tipp:</b> Dieser Trick gehört zum Malrechnen. Bei plus und minus machst du zuerst gleichnamig.</p>`,
   bo6:`<h2>Geteilt durch einen Bruch</h2>
     <p>3 : {1/4} fragt: Wie oft hat {1/4} in 3 Platz? In 1 Ganzem 4-mal, in 3 Ganzen 12-mal. Also ist 3 : {1/4} das Gleiche wie 3 · 4.</p>
     <div class="lfig">${figS(12,1)}</div>
     <h3>Die Regel</h3><p>Durch einen Bruch teilen heisst: <b>mal den Kehrbruch</b> rechnen. Beim Kehrbruch tauschen Zähler und Nenner den Platz.</p>
     <div class="lex"><b>Beispiel: {2/5} : {3/4}</b>${UNT('{2/5} : {3/4}','{2/5} · {4/3}','{8/15}')}</div>
     <div class="lex"><b>Beispiel: {6/7} : 5</b>${UNT('{6/7} : 5','{6/7} · {1/5}','{6/35}')}</div>
-    <p class="mut"><b>Achtung:</b> Nur der <b>zweite</b> Bruch wird umgekehrt.</p>`,
+    <p class="mut"><b>Tipp:</b> Der erste Bruch bleibt stehen, der <b>zweite</b> wird umgekehrt.</p>`,
   bo7:`<h2>Welche Regel gilt?</h2>
     <p>Schau zuerst auf das Rechenzeichen.</p>
     <div class="lex"><b>+ und −</b><br>Gleichnamig machen, dann nur die Zähler rechnen.</div>
@@ -3566,14 +3566,14 @@ Object.assign(LK,{
     <div class="lfig kl">${figQ('196 m²')}</div>
     <div class="lex">Seite 14 m: 14² = 14 · 14 = <b>196</b> m²<br>Fläche 196 m²: √196 = <b>14</b> m</div>
     <p>√196 fragt: Welche Zahl gibt mal sich selbst 196?</p>
-    <p class="mut"><b>Achtung:</b> Die Wurzel ist nicht die Hälfte. √196 ist 14 und nicht 98.</p>`,
+    <p class="mut"><b>Kontrolle:</b> Rechne dein Resultat mal sich selbst. 14 · 14 = 196, also stimmt es.</p>`,
   wu2:`<h2>Wurzeln schätzen</h2>
     <p>Die meisten Wurzeln gehen nicht auf. Dann suchst du die Quadratzahlen links und rechts davon.</p>
     <div class="lex"><b>Beispiel: √28</b><br>5² = 25 und 6² = 36<br>√28 liegt zwischen 5 und 6, näher bei 5: <b>etwa 5.3</b></div>
     <h3>Mit dem Taschenrechner</h3><p>Schätze zuerst, tippe dann. So merkst du, wenn du dich vertippt hast.</p>
     <h3>Ein Term unter der Wurzel</h3><p>Zuerst <b>alles</b> unter der Wurzel ausrechnen, erst dann die Wurzel ziehen.</p>
     <div class="lex"><b>Beispiel: √(144 + 256)</b>${UNT('√(144 + 256)','√400','20')}</div>
-    <p class="mut"><b>Achtung:</b> 12 + 16 = 28 wäre falsch. Beim Taschenrechner muss der ganze Term unter der Wurzel stehen.</p>`
+    <p class="mut"><b>Tipp:</b> Beim Taschenrechner steht der ganze Term unter der Wurzel, sonst setzt du eine Klammer.</p>`
 });
 
 const T21A=['br-1','br-2','br-3','br-4','br-5','br-6','br-7'],T21B=['bo-1','bo-2','bo-3','bo-4','bo-5','bo-6','bo-7','bo-8']; /* 2. Sek, Kapitel 1: gleich wie Z6A */
@@ -3585,7 +3585,7 @@ Object.assign(LK,{ /* 2. Sek, Kapitel 2: Pythagoras */
     <p>Die <b>Hypotenuse</b> liegt gegenüber vom rechten Winkel. Sie ist immer die längste Seite.</p>
     <p>Die beiden <b>Katheten</b> bilden den rechten Winkel.</p>
     <h3>So gehst du vor</h3><ol><li>Suche den rechten Winkel.</li><li>Schau genau gegenüber: Dort ist die Hypotenuse.</li><li>Die anderen zwei Seiten sind die Katheten.</li></ol>
-    <p class="mut"><b>Achtung:</b> Das Dreieck kann gedreht sein und die Seiten können beliebige Buchstaben haben. Es zählt nur der rechte Winkel.</p>`,
+    <p class="mut"><b>Tipp:</b> Es ist egal, wie das Dreieck liegt und wie die Seiten heissen. Es zählt nur der rechte Winkel.</p>`,
   py2:`<h2>Der Satz des Pythagoras</h2>
     <p>In jedem rechtwinkligen Dreieck gilt: Die beiden Quadrate über den Katheten sind <b>zusammen gleich gross</b> wie das Quadrat über der Hypotenuse.</p>
     <div class="lfig">${pySq(4.6,3.4,['a²','b²','c²'])}</div>
@@ -3593,7 +3593,7 @@ Object.assign(LK,{ /* 2. Sek, Kapitel 2: Pythagoras */
     <p>Heissen die Seiten anders, heisst auch die Formel anders. Die Hypotenuse steht immer allein.</p>
     <div class="lfig">${pyDr(5,3,205,['m','k','n'])}</div>
     <div class="lex">Hier ist k die Hypotenuse: <b>m² + n² = k²</b></div>
-    <p class="mut"><b>Achtung:</b> Es geht um die Flächen der Quadrate. Die Längen darfst du nicht einfach zusammenzählen: Quer ist kürzer als aussen herum.</p>`,
+    <p class="mut"><b>Tipp:</b> Denk an das Bild. Du zählst die Flächen der beiden Quadrate zusammen.</p>`,
   py3:`<h2>Die Hypotenuse berechnen</h2>
     <p>Du kennst beide Katheten. Zähle ihre Quadrate <b>zusammen</b> und zieh am Schluss die Wurzel.</p>
     <div class="lfig">${pyDr(6,5,205,['6 cm','x','5 cm'])}</div>
@@ -3604,7 +3604,7 @@ Object.assign(LK,{ /* 2. Sek, Kapitel 2: Pythagoras */
     <p>Du kennst die Hypotenuse und eine Kathete. Schreibe den Satz wie immer auf. Dann bringst du die bekannte Kathete auf die andere Seite: Es wird <b>abgezogen</b>.</p>
     <div class="lfig">${pyDr(7,8.49,20,['7 cm','11 cm','x'])}</div>
     <div class="lex"><b>Beispiel</b>${UNT('x² + 7² = 11²','x² = 11² − 7²','x² = 121 − 49','x² = 72','x = √72','x ≈ 8.49 cm')}</div>
-    <p class="mut"><b>Kontrolle:</b> Eine Kathete ist immer kürzer als die Hypotenuse. Ist dein Resultat länger, hast du zusammengezählt statt abgezogen.</p>`,
+    <p class="mut"><b>Kontrolle:</b> Eine Kathete ist immer kürzer als die Hypotenuse. Hier: 8.49 cm ist kürzer als 11 cm, das passt.</p>`,
   py5:`<h2>Rechtwinklige Dreiecke in Figuren</h2>
     <p>Suche in der Figur ein rechtwinkliges Dreieck, in dem die gesuchte Strecke eine Seite ist. Zeichne es einzeln heraus.</p>
     <h3>Rechteck: die Diagonale</h3>
@@ -3613,7 +3613,7 @@ Object.assign(LK,{ /* 2. Sek, Kapitel 2: Pythagoras */
     <h3>Gleichseitiges und gleichschenkliges Dreieck: die Höhe</h3>
     <div class="lfig">${figSvg({P:[[0,0],[10,0],[5,8.66]],side:[0,1,2].map(i=>({i,t:'10 cm'})),h:[[5,8.66],[5,0],'h']})}</div>
     <div class="lex">Die Höhe halbiert die Grundlinie: 10 : 2 = 5 cm. h ist eine Kathete.${UNT('h² + 5² = 10²','h² = 100 − 25','h² = 75','h ≈ 8.66 cm')}</div>
-    <p class="mut"><b>Achtung:</b> Vergiss das Halbieren nicht. Ohne Halbieren käme hier 0 heraus.</p>`,
+    <p class="mut"><b>Tipp:</b> Zeichne das halbe Dreieck einzeln heraus. Dann siehst du die 5 cm sofort.</p>`,
   py6:`<h2>Satzaufgaben</h2>
     <ol><li><b>Lies</b> den Text zweimal. Was weisst du? Was ist gesucht?</li><li><b>Skizziere</b> ein rechtwinkliges Dreieck. Wo ist der rechte Winkel?</li><li><b>Beschrifte</b> die Längen, die gesuchte heisst x.</li><li><b>Rechne:</b> Ist x die Hypotenuse oder eine Kathete?</li><li><b>Antworte</b> mit einem ganzen Satz.</li></ol>
     <div class="lex"><b>Beispiel:</b> Eine 4 m lange Leiter lehnt an einer Wand. Unten steht sie 1.2 m davon entfernt. Wie hoch reicht sie?</div>
@@ -3899,11 +3899,11 @@ const AREAS=[
   ]},
   {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:7,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
     {id:'py-1',t:'Kathete oder Hypotenuse?',      mh:1,lk:LK.py1,g:gPy1},
-    {id:'py-2',t:'Der Satz des Pythagoras',       mh:2,lk:LK.py2,g:gPy2},
-    {id:'py-3',t:'Hypotenuse berechnen',          mh:3,lk:LK.py3,g:gPy3},
-    {id:'py-4',t:'Kathete berechnen',             mh:4,lk:LK.py4,g:gPy4},
-    {id:'py-5',t:'Dreiecke in Figuren',           mh:5,lk:LK.py5,g:gPy5},
-    {id:'py-6',t:'Satzaufgaben',                  mh:6,len:6,lk:LK.py6,g:gPy6},
+    {id:'py-2',t:'Der Satz des Pythagoras',       mh:1,lk:LK.py2,g:gPy2},
+    {id:'py-3',t:'Hypotenuse berechnen',          mh:2,lk:LK.py3,g:gPy3},
+    {id:'py-4',t:'Kathete berechnen',             mh:3,lk:LK.py4,g:gPy4},
+    {id:'py-5',t:'Dreiecke in Figuren',           mh:4,lk:LK.py5,g:gPy5},
+    {id:'py-6',t:'Satzaufgaben',                  len:6,lk:LK.py6,g:gPy6},
     {id:'py-7',t:'ZA: Zwei Dreiecke nacheinander',za:true,len:6,lk:LK.py7,g:gPy7},
     {id:'py-ex',t:'Abschlussprüfung 2, 10 Aufgaben',len:10,ex:true,of:T22,g:()=>Math.random()<.25?pick([gPy3,gPy4])():exam('pyth',T22)()}, /* Hypotenuse und Kathete kommen öfter vor */
   ]},
