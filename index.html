@@ -2301,7 +2301,11 @@ function gBr5(){const t=pick([0,1,1,2,2,3,4,4]);let a,b,h;const x=(p,q)=>p[0]*q[
 /* 6 Bruch, Dezimalzahl, Prozentzahl */
 const WRT=[[1,2],[1,4],[3,4],[1,5],[2,5],[3,5],[4,5],[1,10],[3,10],[7,10],[9,10],[1,20],[3,20],[9,20],[11,20],[1,25],[3,25],[1,100],[7,100]];
 const dz=v=>String(+v.toFixed(4));
+/* Welcher Weg passt: auf Hundertstel erweitern oder Zähler durch Nenner? */
+function gWegH(){const geht=Math.random()<.4,[a,b]=pick(geht?[[3,4],[2,5],[7,20],[4,25],[9,10],[11,50]]:[[1,3],[2,3],[1,6],[5,6],[2,9],[4,7],[5,11]]),A='auf Hundertstel erweitern',B=`schriftlich rechnen: ${a} : ${b}`;
+  return C(`Du brauchst {${a}/${b}} als Dezimalzahl. Welcher Weg passt?`,geht?A:B,[A,B],geht?`${b} passt in die 100: ${b} · ${100/b} = 100. Also <b>{${a}/${b}} = {${a*100/b}/100}</b>`:`${b} passt nicht in die 100. Darum rechnest du <b>Zähler durch Nenner: ${a} : ${b}</b>`,true)}
 function gBr6(){const[z,n]=pick(Math.random()<.6?WRT.slice(0,11):WRT.slice(11)),p=z*100/n,d=z/n,t=R(0,5),h100=n===100?`{${z}/100}`:`{${z}/${n}} = {${p}/100}`;
+  if(Math.random()<.12)return gWegH();
   const er=n===100?'':`Erweitere auf Hundertstel, oben und unten mal ${100/n}: `;
   if(t===0)return{...S(`Wie viele Prozent sind {${z}/${n}}?`,p,[],`${er}${h100}. Prozent heisst Hundertstel, also <b>${p} %</b>`)};
   if(t===1)return DS(`Schreibe {${z}/${n}} als Dezimalzahl.`,d,`${er}${h100}. ${p} Hundertstel sind <b>${dz(d)}</b>`);
@@ -3474,9 +3478,11 @@ Object.assign(LK,{
     <div class="lex"><b>Beispiel: {3/5} oder {5/8}?</b><br>{3/5} = {24/40}<br>{5/8} = {25/40}<br>Also <b>{3/5} &lt; {5/8}</b></div>
     <p class="mut"><b>Achtung:</b> Ein grosser Nenner heisst viele, also kleine Teile.</p>`,
   br6:`<h2>Bruch, Dezimalzahl, Prozent</h2>
-    <p>Alle drei können den gleichen Wert zeigen. Der Schlüssel sind die <b>Hundertstel</b>.</p>
+    <p>Alle drei können den gleichen Wert zeigen. Der Schlüssel sind meistens die <b>Hundertstel</b>.</p>
     <h3>So gehst du vor</h3><ol><li>Erweitere den Bruch, bis unten 100 steht.</li><li>Der Zähler ist die <b>Prozentzahl</b>.</li><li>Als Dezimalzahl sind das zwei Stellen nach dem Punkt.</li></ol>
     <div class="lex"><b>Beispiel: {13/20}</b><br>{13/20} = {65/100}<br>als Prozentzahl: <b>65 %</b><br>als Dezimalzahl: <b>0.65</b></div>
+    <h3>Wenn es mit Hundertsteln nicht geht</h3><p>Bei Dritteln, Sechsteln oder Neunteln passt der Nenner nicht in die 100. Dann rechnest du schriftlich: <b>Zähler durch Nenner</b>.</p>
+    <div class="lex"><b>Beispiel: {1/3}</b><br>1 : 3 = 0, Rest 1<br>10 : 3 = 3, Rest 1<br>10 : 3 = 3, Rest 1<br>Der Rest ist immer 1, es hört nie auf.<br>{1/3} = <b>0.333…</b> ≈ <b>33.3 %</b></div>
     <h3>Diese Werte brauchst du auswendig</h3>
     <div class="lex">{1/2} &nbsp; 0.5 &nbsp; 50 %<br>{1/4} &nbsp; 0.25 &nbsp; 25 %<br>{3/4} &nbsp; 0.75 &nbsp; 75 %<br>{1/5} &nbsp; 0.2 &nbsp; 20 %<br>{1/10} &nbsp; 0.1 &nbsp; 10 %<br>{1/100} &nbsp; 0.01 &nbsp; 1 %</div>
     <p class="mut"><b>Achtung:</b> 0.7 sind 7 Zehntel, also 70 % und nicht 7 %.</p>
