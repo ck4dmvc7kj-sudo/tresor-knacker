@@ -2543,6 +2543,180 @@ function gPy7(){const t=pick([0,1,2,2,3,4,4,5,5]);
   if(t===2)return{...C('Das zweite Dreieck steht senkrecht auf dem Boden. Welche Gleichung passt dazu?',`d² + ${h}² = x²`,[`d² + x² = ${h}²`,`d + ${h} = x`,`x² + ${h}² = d²`],`Der rechte Winkel ist hinten rechts am Boden, zwischen d und der Höhe. x liegt gegenüber: <b>d² + ${h}² = x²</b>`,false,im),bk:true};
   return{...S('Wie lang ist die Strecke x durch den Quader? (cm)',x,pyk(l,b,h),`Zuerst das Dreieck am Boden.${UNT(`${l}² + ${b}² = d²`,`${l*l} + ${b*b} = d²`,`d² = ${d}`)}<br>Dann das Dreieck im Raum. d² kennst du schon.${UNT(`d² + ${h}² = x²`,`${d} + ${h*h} = x²`,`${x*x} = x²`,`x = ${x} cm`)}`,im),dk:'rechnen r',bk:true}}
 
+/* ---------- 2. Sek, Kapitel 3: Zusammenhänge (3a) und Proportionalität (3bc) ----------
+   Verstehen vor Rechnen: pro Runde höchstens wenige Rechnungen, kleine Zahlen. dk = Art der Aufgabe, damit sich in einer Runde nichts wiederholt. */
+const BLU='#6fa8dc',N3=v=>+v.toFixed(1);
+const mal3=(l,cols=3,w=170,h=138)=>{const n=l.length,c=Math.min(cols,n),r=Math.ceil(n/c);return `<svg viewBox="0 0 ${c*w} ${r*h}" style="max-width:${c*w}px" aria-hidden="true">${l.map((s,i)=>`<svg x="${(i%c)*w}" y="${Math.floor(i/c)*h}" width="${w}" height="${h}" viewBox="0 0 170 138">${s}</svg>`).join('')}</svg>`};
+const tx3=(x,y,t,s=13,an='middle',c='currentColor')=>`<text x="${N3(x)}" y="${N3(y)}" text-anchor="${an}" font-size="${s}" font-weight="700" fill="${c}">${t}</text>`;
+const buS=i=>tx3(14,18,'ABCD'[i],18,'middle',WG);
+/* Skizze eines Graphen ohne Zahlen: K = [[Punkte 0..1, Farbe]], xl, yl = Beschriftung der Achsen, mk = [[x, y, Text]] */
+const skz=(K,xl='Inhalt',yl='Füllhöhe',mk=[])=>{const X=x=>36+x*112,Y=y=>112-y*88;return `<path d="M36 16V112H160M32 22l4 -7 4 7M153 108l7 4 -7 4" fill="none" stroke="currentColor" stroke-width="2"/>${tx3(44,17,yl,yl.length>14?10.5:12,'start')+tx3(160,130,xl,12,'end')}${K.map(([P,c])=>`<polyline points="${P.map(([x,y])=>`${N3(X(x))},${N3(Y(y))}`).join(' ')}" fill="none" stroke="${c||WG}" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>`).join('')}${mk.map(([x,y,t])=>`<circle cx="${N3(X(x))}" cy="${N3(Y(y))}" r="9" fill="#0b0d10" stroke="currentColor"/>${tx3(X(x),Y(y)+4.5,t,12,'middle','#fff')}`).join('')}`};
+/* Gefässe: Umriss = [[Höhe, halbe Breite]], rund gedacht. Der Füllgraph wird daraus berechnet. kn = Anzahl Knicke, w = Erklärung */
+const GFS={
+  zyl:{P:[[0,1.3],[4,1.3]],kn:0,w:'Die Wände sind gerade, das Gefäss ist überall gleich breit. Der Graph ist eine gerade Linie.'},
+  auf:{P:[[0,.6],[4,2]],kn:0,w:'Das Gefäss wird nach oben immer breiter. Das Wasser steigt immer langsamer, der Graph wird immer flacher.'},
+  zu:{P:[[0,2],[4,.6]],kn:0,w:'Das Gefäss wird nach oben immer schmaler. Das Wasser steigt immer schneller, der Graph wird immer steiler.'},
+  bs:{P:[[0,1.8],[1.9,1.8],[1.9,.7],[4,.7]],kn:1,w:'Unten breit: Der Graph ist zuerst flach. Oben schmal: Danach ist er steil. Die Stufe gibt einen Knick.'},
+  sb:{P:[[0,.7],[1.9,.7],[1.9,1.8],[4,1.8]],kn:1,w:'Unten schmal: Der Graph ist zuerst steil. Oben breit: Danach ist er flach. Die Stufe gibt einen Knick.'},
+  sand:{P:[[0,1.8],[2,.5],[4,1.8]],w:'Bis zur Mitte wird das Gefäss schmaler, der Graph wird steiler. Danach wird es breiter, der Graph wird flacher.'},
+  bauch:{P:[[0,.6],[2,1.9],[4,.6]],w:'Bis zur Mitte wird das Gefäss breiter, der Graph wird flacher. Danach wird es schmaler, der Graph wird steiler.'},
+  aufz:{P:[[0,.6],[2,1.7],[4,1.7]],w:'Unten wird das Gefäss breiter, der Graph wird flacher. Oben sind die Wände gerade, dort ist der Graph eine gerade Linie.'},
+  zauf:{P:[[0,.8],[2,.8],[4,2]],w:'Unten sind die Wände gerade, der Graph ist eine gerade, steile Linie. Oben wird das Gefäss breiter, der Graph wird flacher.'},
+  zuz:{P:[[0,2],[2,.7],[4,.7]],w:'Unten wird das Gefäss schmaler, der Graph wird steiler. Oben sind die Wände gerade, dort ist der Graph eine gerade, steile Linie.'},
+  zzu:{P:[[0,1.9],[2,1.9],[4,.5]],w:'Unten sind die Wände gerade, der Graph ist eine gerade, flache Linie. Oben wird das Gefäss schmaler, der Graph wird steiler.'},
+  drei:{P:[[0,2],[1.3,2],[1.3,1.25],[2.6,1.25],[2.6,.65],[4,.65]],kn:2,w:'Von unten nach oben: breit, mittel, schmal. Der Graph ist zuerst flach, dann steiler, dann sehr steil. Zwei Stufen geben zwei Knicke.'},
+  dreiU:{P:[[0,.65],[1.4,.65],[1.4,1.25],[2.7,1.25],[2.7,2],[4,2]],kn:2,w:'Von unten nach oben: schmal, mittel, breit. Der Graph ist zuerst sehr steil, dann flacher, dann ganz flach. Zwei Stufen geben zwei Knicke.'},
+  bsb:{P:[[0,1.8],[1.3,1.8],[1.3,.6],[2.7,.6],[2.7,1.8],[4,1.8]],kn:2,w:'Breit, schmal, breit: Der Graph ist flach, steil, flach. Zwei Stufen geben zwei Knicke.'},
+  sbs:{P:[[0,.7],[1.3,.7],[1.3,1.9],[2.7,1.9],[2.7,.7],[4,.7]],kn:2,w:'Schmal, breit, schmal: Der Graph ist steil, flach, steil. Zwei Stufen geben zwei Knicke.'}};
+Object.values(GFS).forEach(G=>{let V=0;const H=G.P[G.P.length-1][0],n=80,o=[[0,0]],w=y=>{for(let i=1;i<G.P.length;i++){const[a,x]=G.P[i-1],[b,z]=G.P[i];if(b>a&&y>=a&&y<=b)return x+(z-x)*(y-a)/(b-a)}};for(let i=0;i<n;i++){const y=(i+.5)*H/n;V+=w(y)**2;o.push([V,(i+1)/n])}G.G=o.map(([v,h])=>[v/V,h*.96])});
+const gfS=k=>{const s=24,l=GFS[k].P.map(([y,x])=>[85-x*s,122-y*s]),r=GFS[k].P.map(([y,x])=>[85+x*s,122-y*s]);return `<polyline points="${[...l.reverse(),...r].map(p=>p.map(N3).join(',')).join(' ')}" fill="${BLU}" fill-opacity=".18" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>`};
+const gfG=k=>skz([[GFS[k].G]]);
+const wahl3=(r,w,f)=>{const o=shuf([r,...w]);return{a:'ABC'[o.indexOf(r)],img:mal3(o.map((x,i)=>f(x)+buS(i)))}};
+/* 1 Je mehr, desto … : [Anfang, richtig, falsch, steigt?, Grösse 1, Grösse 2] */
+const JMD=[['Je mehr Liter Benzin du tankst','desto mehr bezahlst du','desto weniger bezahlst du',1,'Menge Benzin','Preis'],['Je schneller du mit dem Velo fährst','desto kürzer dauert die Fahrt','desto länger dauert die Fahrt',0,'Tempo','Fahrzeit'],['Je länger der Tee auf dem Tisch steht','desto kälter wird er','desto wärmer wird er',0,'Zeit','Temperatur vom Tee'],['Je höher du auf einen Berg steigst','desto kälter ist es meistens','desto wärmer ist es meistens',0,'Höhe','Temperatur'],['Je mehr Personen sich eine Pizza teilen','desto kleiner ist das Stück pro Person','desto grösser ist das Stück pro Person',0,'Anzahl Personen','Grösse vom Stück'],['Je länger du duschst','desto mehr Wasser brauchst du','desto weniger Wasser brauchst du',1,'Zeit unter der Dusche','Wasser'],['Je mehr Bücher im Rucksack sind','desto schwerer ist er','desto leichter ist er',1,'Anzahl Bücher','Gewicht vom Rucksack'],['Je grösser ein Zimmer ist','desto mehr Farbe brauchst du für die Wände','desto weniger Farbe brauchst du für die Wände',1,'Grösse vom Zimmer','Menge Farbe'],['Je mehr Seiten du im Buch gelesen hast','desto weniger Seiten bleiben übrig','desto mehr Seiten bleiben übrig',0,'gelesene Seiten','übrige Seiten'],['Je grösser die Gläser sind','desto weniger Gläser füllst du aus einer Flasche','desto mehr Gläser füllst du aus einer Flasche',0,'Grösse der Gläser','Anzahl Gläser']];
+const KZU=['Anzahl Geschwister und Körpergrösse','Preis der Turnschuhe und Temperatur draussen','Anzahl Buchstaben im Namen und Alter','Preis vom Znüni und Länge vom Schulweg','Anzahl Haustiere und Haarlänge'];
+function gGf1(){const t=pick([0,0,1,2,3,3,4]),i=R(0,JMD.length-1),[a,r,f,up,x,y]=JMD[i],P=l=>`${l[4]} und ${l[5]}`,dk=(q,k)=>({...q,dk:k});
+  if(t===0)return dk(C(`${a}, …`,r,[f],`${a}, <b>${r}</b>.`),'satz '+i);
+  if(t===1){const k=R(0,KZU.length-1),o=shuf(JMD.filter((_,j)=>j!==i)).slice(0,1);return dk(C('Wo gibt es keinen Zusammenhang?',KZU[k],[P(JMD[i]),P(o[0])],`<b>${KZU[k]}</b>: Das eine hat mit dem anderen nichts zu tun.`),'kein')}
+  if(t===2){const w=shuf(KZU).slice(0,2);return dk(C('Welche zwei Grössen hängen zusammen?',P(JMD[i]),w,`${a}, ${r}. Also: <b>${P(JMD[i])}</b>`),'paar')}
+  const G={auf:[[0,.08],[1,.92]],ab:[[0,.92],[1,.1]],flach:[[0,.5],[1,.5]]},m=wahl3(up?'auf':'ab',[up?'ab':'auf','flach'],k=>skz([[G[k]]],'',''));
+  if(t===3)return dk(C(`${a}, ${r}. Welcher Graph passt? Nach rechts: ${x}. Nach oben: ${y}.`,m.a,['A','B','C'],`Nach rechts wird die erste Grösse grösser. Die zweite wird ${up?'auch grösser, der Graph steigt':'kleiner, der Graph fällt'}: <b>${m.a}</b>`,true,m.img),'graph '+(i%2));
+  const[s,w,h]=pick([['Steigt der Graph, wird die zweite Grösse grösser.',1,'Nach oben heisst: Es wird mehr.'],['Fällt der Graph, gibt es keinen Zusammenhang.',0,'Es gibt einen Zusammenhang: je mehr, desto weniger.'],['Ist der Graph waagrecht, bleibt die zweite Grösse gleich.',1,'Nach oben oder unten passiert nichts, also bleibt sie gleich.'],['«Je mehr, desto weniger» ist auch ein Zusammenhang.',1,'Das eine verändert sich, wenn sich das andere verändert.']]);
+  return dk(C(`Stimmt das? ${s}`,w?'Ja':'Nein',['Ja','Nein'],h,true),'aussage')}
+/* 2 Gefäss und Graph */
+const GFL=['zyl','auf','zu','bs','sb','sand','bauch'];
+function gGf2(L=GFL){const r=pick(L),w=shuf(L.filter(k=>k!==r)).slice(0,2),zuG=Math.random()<.5,m=wahl3(r,w,zuG?gfG:gfS);
+  return{...C(zuG?'In dieses Gefäss fliesst gleichmässig Wasser. Welcher Graph passt?':'Welches Gefäss passt zu diesem Graphen?',m.a,['A','B','C'],`${GFS[r].w} <b>${m.a}</b>`,true,mal3([zuG?gfS(r):gfG(r)],1)+m.img),dk:(zuG?'G ':'F ')+r}}
+/* 3 Steil oder flach? */
+function gGf3(){const t=pick([0,0,1,1,2,2,3,4,4]);
+  if(t===0){const s=Math.random()<.5,nS=Math.random()<.5,G=x=>{const b=x?.45:1.7,H=92;return `<path d="M${85-b*24} 26V118H${85+b*24}V26" fill="${BLU}" fill-opacity=".18" stroke="currentColor" stroke-width="2.6"/>`},g=skz([[[[0,0],[s?.3:1,.95]],WG],[[[0,0],[s?1:.3,.95]],BLU]],'Inhalt','Füllhöhe',[[s?.24:.8,.62,'A'],[s?.8:.24,.62,'B']].map(([x,y,t])=>[x,x>.5?.76:.76,t])),a=(nS===s)?'Graph A':'Graph B';
+    return{...C(`Zwei gerade Gläser, eines ist schmal, eines ist breit. Welcher Graph gehört zum ${nS?'schmalen':'breiten'} Glas?`,a,['Graph A','Graph B'],`Im ${nS?'schmalen Glas steigt das Wasser schnell, der Graph ist steil':'breiten Glas steigt das Wasser langsam, der Graph ist flach'}: <b>${a}</b>`,true,mal3([G(1),G(0),g])),dk:'glas '+nS}}
+  if(t===1){const Z=pick([[.5,.9,.2],[.2,.5,1],[1,.22,.5],[.25,1,.5],[.55,.2,1],[.9,.5,.22]]),W=Z.reduce((a,b)=>a+b,0);let x=0,P=[[0,0]],mk=[];Z.forEach((d,i)=>{const x0=x;x+=d/W;P.push([x,(i+1)*.31]);mk.push([(x0+x)/2-.09,(i+.5)*.31+.1,i+1])});const sch=Math.random()<.5,k=Z.indexOf(sch?Math.min(...Z):Math.max(...Z));
+    return{...C(`Ein Gefäss hat drei Teile, von unten nach oben 1, 2 und 3. Welcher Teil ist am ${sch?'schmalsten':'breitesten'}?`,`Teil ${k+1}`,['Teil 1','Teil 2','Teil 3'],`Wo der Graph am ${sch?'steilsten ist, steigt das Wasser am schnellsten. Dort ist das Gefäss schmal':'flachsten ist, steigt das Wasser am langsamsten. Dort ist das Gefäss breit'}: <b>Teil ${k+1}</b>`,true,mal3([skz([[P]],'Inhalt','Füllhöhe',mk)],1,230,187)),dk:'teile '+sch}}
+  if(t===2){const[q,r,w,h,d]=pick([['Der Füllgraph wird immer steiler. Wie ist das Gefäss?','Es wird nach oben schmaler',['Es wird nach oben breiter','Es ist überall gleich breit'],'Das Wasser steigt immer schneller, also wird es enger','a'],['Der Füllgraph wird immer flacher. Wie ist das Gefäss?','Es wird nach oben breiter',['Es wird nach oben schmaler','Es ist überall gleich breit'],'Das Wasser steigt immer langsamer, also hat es mehr Platz','b'],['Der Füllgraph ist eine gerade Linie. Wie ist das Gefäss?','Es ist überall gleich breit',['Es wird nach oben schmaler','Es wird nach oben breiter'],'Das Wasser steigt immer gleich schnell','c'],['Ein Gefäss wird nach oben immer schmaler. Wie ist der Graph?','Er wird immer steiler',['Er wird immer flacher','Er ist eine gerade Linie'],'Das Wasser steigt immer schneller','d'],['Ein Gefäss wird nach oben immer breiter. Wie ist der Graph?','Er wird immer flacher',['Er wird immer steiler','Er ist eine gerade Linie'],'Das Wasser steigt immer langsamer','e']]);return{...C(q,r,w,`${h}: <b>${r}</b>`),dk:'wort '+d}}
+  if(t===3)return{...C('Der Füllgraph hat einen Knick. Woher kommt er?','von einer Stufe im Gefäss',['von einer schrägen Wand','vom Ende des Gefässes'],'Bei einer Stufe wird das Gefäss plötzlich breiter oder schmaler. Darum steigt das Wasser plötzlich langsamer oder schneller: <b>Stufe</b>'),dk:'knick'};
+  const[s,w,h]=pick([['Je kleiner die Wasserfläche, desto steiler der Graph.',1,'Auf einer kleinen Fläche steigt das Wasser schnell.'],['In einem breiten Gefäss steigt das Wasser schneller als in einem schmalen.',0,'Im breiten Gefäss verteilt sich das Wasser, es steigt langsamer.'],['Der Füllgraph sieht immer gleich aus wie die Wand vom Gefäss.',0,'Der Graph zeigt, wie hoch das Wasser steht, und nicht die Form vom Gefäss.'],['Schräge Wände geben einen gekrümmten Graphen.',1,'Das Gefäss wird nach und nach breiter oder schmaler.'],['Auf der Achse nach oben steht, wie viel Wasser im Gefäss ist.',0,'Nach oben steht die Füllhöhe, nach rechts der Inhalt.']]);
+  return{...C(`Stimmt das? ${s}`,w?'Ja':'Nein',['Ja','Nein'],h,true),dk:'aussage '+s.length}}
+/* Graph mit Zahlen: xm, ym = Ende der Achsen in Häuschen, dx, dy = Wert pro Häuschen, angeschrieben jedes zweite; K = [[Punkte in Häuschen, Farbe, Buchstabe]], hl = Hilfslinien */
+const grZ=(xm,ym,dx,dy,xl,yl,K,hl=[])=>{const v=200/ym,u=Math.min(300/xm,v*1.8),W=xm*u,H=ym*v,X=x=>46+x*u,Y=y=>26+H-y*v,l=(x1,y1,x2,y2,o)=>`<line x1="${N3(x1)}" y1="${N3(y1)}" x2="${N3(x2)}" y2="${N3(y2)}" ${o}/>`;let s='';
+  for(let i=0;i<=xm;i++)s+=l(X(i),Y(0),X(i),Y(ym),'stroke="currentColor" stroke-opacity=".2"')+(i&&i%2===0?tx3(X(i),Y(0)+16,+(i*dx).toFixed(2),12):'');for(let i=0;i<=ym;i++)s+=l(X(0),Y(i),X(xm),Y(i),'stroke="currentColor" stroke-opacity=".2"')+(i&&i%2===0?tx3(X(0)-6,Y(i)+4,+(i*dy).toFixed(2),12,'end'):'');
+  return `<svg viewBox="0 0 ${N3(W+72)} ${N3(H+66)}" style="max-width:${Math.round(W+72)}px" aria-hidden="true">${s}${tx3(X(0)-6,Y(0)+14,'0',12,'end')}<path d="M${X(0)} 14V${Y(0)}H${X(xm)+12}" fill="none" stroke="currentColor" stroke-width="2"/>${tx3(X(0)+6,15,yl,13,'start')+tx3(X(xm)+14,Y(0)+34,xl,13,'end')}${hl.map(P=>`<polyline points="${P.map(([x,y])=>N3(X(x))+','+N3(Y(y))).join(' ')}" fill="none" stroke="#fff" stroke-dasharray="5 4" stroke-width="2"/>`).join('')}${K.map(([P,c,b])=>{const e=P[P.length-1];return `<polyline points="${P.map(([x,y])=>N3(X(x))+','+N3(Y(y))).join(' ')}" fill="none" stroke="${c||WG}" stroke-width="3" stroke-linejoin="round"/>${b?tx3(X(e[0])+10,Y(e[1])+5,b,15,'middle',c):''}`}).join('')}</svg>`};
+/* 4 Aussagen zum Graphen: [Thema, y-Achse, Wert pro Häuschen, Einheit, steigt, bleibt gleich, fällt, am meisten] */
+const GKO=[['Der Graph zeigt, wie tief das Wasser in einem Aquarium ist.','Wassertiefe (cm)',5,'cm','Es läuft Wasser hinein.','Die Wassertiefe bleibt gleich.','Es läuft Wasser heraus.','Wie tief ist das Wasser'],['Der Graph zeigt, wie viele Personen in einem Museum sind.','Personen',20,'Personen','Es kommen mehr Personen hinein als hinaus.','Die Anzahl Personen bleibt gleich.','Es gehen mehr Personen hinaus als hinein.','Wie viele Personen sind im Museum'],['Der Graph zeigt, wie hoch ein Ballon fliegt.','Höhe (m)',50,'m','Der Ballon steigt.','Der Ballon bleibt auf gleicher Höhe.','Der Ballon sinkt.','Wie hoch ist der Ballon']];
+function gGf4(){const i=R(0,2),[T,yl,dy,e,st,gl,fa,wie]=GKO[i],IN=i===1?'':`(in ${e})`;let D,x=0;do{D=[R(2,4),R(2,4),R(2,3),R(2,3),R(2,4)]}while(D.reduce((a,b)=>a+b,0)>15);const h1=R(2,4),h2=h1+R(2,5),h3=R(0,h1-1),H=[0,h1,h1,h2,h2,h3],P=[[0,0]];D.forEach((d,j)=>{x+=d;P.push([x,H[j+1]])});const img=grZ(16,10,1,dy,'Zeit (min)',yl,[[P]]),t=pick([0,0,1,2,2,2,3,4]),q=(o,k)=>({...o,dk:k+(k==='aussage'?D.join('')+i:i)});
+  if(t===0){const j=pick([1,2,3,4,5]),[a,b]=P[j];if(!b)return gGf4();return q(S(`${T} ${wie} nach ${a} Minuten? ${IN}`,b*dy,[],`Geh bei ${a} Minuten nach oben bis zum Graphen und dann nach links zur Achse: <b>${b*dy} ${e}</b>`,img),'lesen ')}
+  if(t===1){const j=pick([1,3]);return q(S(`${T} ${j===1?'Beim ersten':'Beim zweiten'} waagrechten Stück: Wie viele Minuten dauert es?`,D[j],[],`Es beginnt bei ${P[j][0]} und endet bei ${P[j+1][0]} Minuten: ${P[j+1][0]} − ${P[j][0]} = <b>${D[j]}</b>`,img),'dauer ')}
+  if(t===3)return q(S(`${T} Was ist der höchste Wert? ${IN}`,h2*dy,[],`Der höchste Punkt vom Graphen liegt bei <b>${h2*dy} ${e}</b>.`,img),'max ');
+  const j=R(0,4),r=[st,gl,st,gl,fa][j],v=`Zwischen ${P[j][0]} und ${P[j+1][0]} Minuten`,zeig=[`Der Graph steigt`,`Der Graph ist waagrecht`,`Der Graph steigt`,`Der Graph ist waagrecht`,`Der Graph fällt`][j];
+  if(t===4)return q(C(`${T} Was passiert ${v.replace('Z','z')}?`,r,[st,gl,fa],`${zeig}: <b>${r}</b>`,false,img),'was ');
+  const ja=Math.random()<.5,s=ja?r:pick([st,gl,fa].filter(z=>z!==r));
+  return q(C(`${T} Stimmt das? ${v}: «${s}»`,ja?'Ja':'Nein',['Ja','Nein'],`${zeig}: ${r} <b>${ja?'Die Aussage stimmt.':'Die Aussage stimmt nicht.'}</b>`,true,img),'aussage')}
+/* 5 Geschichte und Graph. Code pro Abschnitt: S schnell weg, L langsam weg, P Pause, H nach Hause, R schnell nach Hause; ^ = Start weit weg */
+const WGC=c=>{let x=0,y=0;const P=[];if(c[0]==='^'){y=1.6;c=c.slice(1)}P.push([x,y]);[...c].forEach(z=>{const[dx,dy]={S:[.7,1.3],L:[1.7,.75],P:[1.1,0],H:[1.5,-y],R:[.6,-y]}[z];x+=dx;y+=dy;P.push([x,y])});const X=x,Y=Math.max(...P.map(p=>p[1]));return P.map(([a,b])=>[a/X*.97,b/Y*.93])};
+const WGT={S:'steil nach oben (schnell weg)',L:'flach nach oben (langsam weg)',P:'waagrecht (warten)',H:'nach unten bis zur Achse (nach Hause)',R:'steil nach unten bis zur Achse (schnell nach Hause)'};
+const WGS=[['LPS','Lena geht gemütlich los. Sie wartet auf den Bus. Dann fährt sie schnell weiter.',['SPL','LS','LPH']],['SPL','Tim rennt los. Er wartet auf einen Kollegen. Dann gehen sie gemütlich weiter.',['LPS','SL','SPH']],['SRPS','Elena rennt los. Sie hat den Turnsack vergessen und rennt nach Hause. Dort sucht sie ihn. Dann rennt sie wieder los.',['SPS','LPH','SPL']],['LPH','Ali geht zum Laden. Er kauft ein. Dann geht er wieder nach Hause.',['LPS','^PH','LH']],['^PH','Sara ist bei ihrer Tante. Sie bleibt noch eine Weile. Dann fährt sie nach Hause.',['LPH','PL','SPL']],['LS','Jan geht zu Fuss los. Unterwegs steigt er aufs Trottinett und fährt ohne Pause schnell weiter.',['SL','LPS','LH']],['SL','Nina fährt mit dem Velo los. Dann ist ihr Reifen platt, und sie geht ohne Pause langsam zu Fuss weiter.',['LS','SPL','SR']],['PL','Kai sitzt noch zu Hause und wartet. Dann geht er gemütlich los.',['LP','LPH','^PH']],['LH','Mira geht mit dem Hund bis zum Waldrand, dreht dort sofort um und geht nach Hause.',['LPH','LS','SPH']]];
+const wgG=c=>skz([[WGC(c)]],'Zeit','Distanz von zu Hause');
+function gGf5(){const i=R(0,WGS.length-1),[c,s,w]=WGS[i],t=pick([0,0,0,1,1,1,2,2,3]),cs=c.replace('^',''),er=(c[0]==='^'?'Der Graph beginnt oben, weit weg von zu Hause. ':'')+`Abschnitte: ${[...cs].map(z=>WGT[z]).join(', dann ')}.`,o=shuf(w).slice(0,2);
+  if(t===0){const m=wahl3(c,o,wgG);return{...C(`${s} Welcher Graph passt?`,m.a,['A','B','C'],`${er} <b>${m.a}</b>`,true,m.img),dk:'weg '+c}}
+  if(t===1){const ow=shuf(WGS.filter(z=>z[0]!==c)).slice(0,2);return{...C('Welche Geschichte passt zum Graphen?',s,ow.map(z=>z[1]),`${er} <b>${s}</b>`,false,mal3([wgG(c)],1,230,187)),dk:'weg '+c}}
+  if(t===2){const P=WGC(c),n=cs.length,j=R(0,n-1),z=cs[j],A={S:'Die Person geht weg von zu Hause.',L:'Die Person geht weg von zu Hause.',P:'Die Person bleibt am gleichen Ort.',H:'Die Person geht nach Hause.',R:'Die Person geht nach Hause.'},mk=[...cs].map((_,k)=>[(P[k][0]+P[k+1][0])/2,(P[k][1]+P[k+1][1])/2+(P[k][1]===P[k+1][1]?(P[k][1]>.8?-.14:.14):0),k+1]);
+    return{...C(`Was passiert im Abschnitt ${j+1}?`,A[z],uniq(Object.values(A)),`Die Linie geht ${WGT[z]}: <b>${A[z]}</b>`,false,mal3([skz([[P]],'Zeit','Distanz von zu Hause',mk)],1,230,187)),dk:'abschnitt '+(j%2)}}
+  const[a,ok,h]=pick([['Je steiler die Linie, desto schneller ist die Person.',1,'In der gleichen Zeit kommt sie weiter.'],['Eine waagrechte Linie heisst: Die Person geht auf einer flachen Strasse.',0,'Die Distanz bleibt gleich, also wartet die Person.'],['Geht die Linie nach unten, geht die Person den Berg hinunter.',0,'Die Distanz wird kleiner, also kommt sie näher nach Hause.'],['Beim Warten läuft die Zeit weiter.',1,'Darum geht die Linie nach rechts.'],['Beginnt der Graph oben, ist die Person am Anfang nicht zu Hause.',1,'Nach oben steht die Distanz von zu Hause.']]);
+  return{...C(`Ein Graph zeigt die Distanz von zu Hause. Stimmt das? ${a}`,ok?'Ja':'Nein',['Ja','Nein'],h,true),dk:'aussage'}}
+/* 6 ZA: genau überlegen */
+const UNM=[[[[0,0],[.45,.35],[.45,.85],[1,.9]],'Die Linie geht senkrecht nach oben: Man wäre ohne Zeit an einem anderen Ort.'],[[[0,0],[.7,.4],[.4,.7],[.95,.9]],'Die Linie geht nach links: Die Zeit kann nicht rückwärts laufen.'],[[[0,.5],[.4,.9],[.4,.2],[1,.2]],'Die Linie geht senkrecht nach unten: Man wäre ohne Zeit an einem anderen Ort.']];
+const MGL=[[[0,0],[.35,.6],[.7,.6],[1,.9]],[[0,.8],[.4,.8],[.95,0]],[[0,0],[.3,.5],[.55,0],[1,.9]],[[0,0],[.6,.3],[1,.9]]];
+function gGf6(){const t=pick([0,0,0,0,1,1,2,3,3]);if(t===0){const L=pick([['drei','bsb','sbs','dreiU'],['aufz','zauf','sand','sb'],['zuz','zzu','bauch','bs']]),q=gGf2(L);return{...q,dk:'z '+q.dk}}
+  if(t===1){const k=pick(['drei','bsb','sbs','dreiU','bs','sb','zyl','auf','zu']),n=GFS[k].kn;return{...S('Wie viele Knicke hat der Füllgraph von diesem Gefäss?',n,[],`${n?`Jede Stufe gibt einen Knick: <b>${n}</b>`:'Das Gefäss hat keine Stufe, also gibt es keinen Knick: <b>0</b>'}`,mal3([gfS(k)],1,230,187)),dk:'knicke '+n}}
+  const u=pick(UNM);if(t===2){const o=shuf(MGL).slice(0,2),m=wahl3(u[0],o,P=>skz([[P]],'Zeit','Distanz von zu Hause'));return{...C('Die Graphen zeigen die Distanz von zu Hause. Welcher ist unmöglich?',m.a,['A','B','C'],`${u[1]} <b>${m.a}</b>`,true,m.img),dk:'unm wahl'}}
+  const ja=Math.random()<.5,P=ja?pick(MGL):u[0];return{...C('Der Graph zeigt die Distanz von zu Hause. Ist er möglich?',ja?'Ja':'Nein',['Ja','Nein'],ja?'Zu jedem Zeitpunkt gibt es genau einen Ort: <b>möglich</b>':`${u[1]} <b>Unmöglich</b>`,true,mal3([skz([[P]],'Zeit','Distanz von zu Hause')],1,230,187)),dk:'unm '+ja}}
+
+/* ---------- 3bc ---------- */
+const tab3=(T,Z)=>`<table style="margin:0 auto 10px;border-collapse:collapse;font:700 17px/1.2 var(--hd)">${[T,...Z].map((z,i)=>`<tr>${z.map(x=>`<td style="border:1px solid currentColor;padding:6px 16px;text-align:center;${i?'':'background:#ffffff1c'}">${x}</td>`).join('')}</tr>`).join('')}</table>`;
+/* Das Kreuz: T = Titel, o und u = [links, rechts], art p / u zeichnet die Operation ein */
+const kz=(T,o,u,art)=>{const x1=46,x2=124,y1=54,y2=104,L=(a,b,c,d)=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" stroke="${WR}" stroke-width="3" stroke-linecap="round"/>`,pu=(x,y)=>`<circle cx="${x}" cy="${y}" r="3.2" fill="${WR}"/>`,g=s=>String(s).length>7?11.5:14;
+  return tx3(x1,24,T[0],T[0].length>9?10.5:12.5)+tx3(x2,24,T[1],T[1].length>9?10.5:12.5)+`<path d="M6 31H164" stroke="currentColor" stroke-width="1.4"/>`+tx3(x1,y1+5,o[0],g(o[0]))+tx3(x2,y1+5,o[1],g(o[1]))+tx3(x1,y2+5,u[0],g(u[0]))+tx3(x2,y2+5,u[1],g(u[1]))+(art==='p'?L(66,94,100,64)+L(66,64,83,79)+pu(96,80)+pu(68,74)+pu(68,82):art==='u'?L(70,66,102,66)+L(68,94,86,68)+pu(86,58)+pu(68,76)+pu(68,84):'')};
+/* Aufgaben fürs Kreuz: t = Text, T = Titel, u = Einheiten, j = je-desto-Satz, z = Zahlen [a, b, c] (a gehört zu b), art */
+const fE=(v,e)=>e?`${v} ${e}`:`${v}`;
+const KZP=[{t:(a,b,c)=>`${a} kg Pfirsiche kosten ${b} Fr. Wie viel kosten ${c} kg?`,T:['Gewicht','Preis'],u:['kg','Fr.'],j:'Je mehr Kilogramm, desto teurer',z:[[2,8,5],[3,12,5],[4,10,6],[3,15,4]]},{t:(a,b,c)=>`${a} m Seil kosten ${b} Fr. Wie viel kosten ${c} m?`,T:['Länge','Preis'],u:['m','Fr.'],j:'Je länger, desto teurer',z:[[2,6,7],[4,20,3],[5,10,8]]},{t:(a,b,c)=>`Eine Maschine füllt in ${a} Minuten ${b} Gläser. Wie viele Gläser füllt sie in ${c} Minuten?`,T:['Zeit','Gläser'],u:['min',''],j:'Je mehr Minuten, desto mehr Gläser',z:[[3,24,5],[2,14,5],[4,24,3]]},{t:(a,b,c)=>`Für ${a} Personen braucht es ${b} Eier. Wie viele Eier braucht es für ${c} Personen?`,T:['Personen','Eier'],u:['',''],j:'Je mehr Personen, desto mehr Eier',z:[[4,6,10],[2,3,8],[6,9,4]]},{t:(a,b,c)=>`Lara verdient in ${a} Stunden ${b} Fr. Wie viel verdient sie in ${c} Stunden?`,T:['Zeit','Lohn'],u:['h','Fr.'],j:'Je mehr Stunden, desto mehr Lohn',z:[[2,30,5],[3,45,4],[4,60,3]]},{t:(a,b,c)=>`Mit ${a} Litern Farbe streicht man ${b} m². Wie viele m² streicht man mit ${c} Litern?`,T:['Farbe','Fläche'],u:['l','m²'],j:'Je mehr Farbe, desto mehr Fläche',z:[[2,16,5],[3,21,5],[4,32,3]]}];
+const KZU3=[{t:(a,b,c)=>`${a} Personen stellen die Stühle in ${b} Minuten auf. Wie lange brauchen ${c} Personen?`,T:['Personen','Zeit'],u:['','min'],j:'Je mehr Personen, desto weniger Zeit',z:[[3,20,6],[2,15,3],[4,15,6],[5,12,4]]},{t:(a,b,c)=>`Ein Sack Futter reicht für ${a} Katzen ${b} Tage. Wie lange reicht er für ${c} Katzen?`,T:['Katzen','Zeit'],u:['','Tage'],j:'Je mehr Katzen, desto weniger Tage',z:[[2,12,4],[3,10,5],[4,9,6],[6,7,3]]},{t:(a,b,c)=>`${a} gleiche Pumpen leeren ein Becken in ${b} Stunden. Wie lange brauchen ${c} Pumpen?`,T:['Pumpen','Zeit'],u:['','h'],j:'Je mehr Pumpen, desto weniger Zeit',z:[[2,6,3],[3,8,4],[4,6,3]]},{t:(a,b,c)=>`${a} Kinder teilen Karten auf, jedes bekommt ${b}. Wie viele bekommt jedes bei ${c} Kindern?`,T:['Kinder','Karten'],u:['',''],j:'Je mehr Kinder, desto weniger Karten für jedes',z:[[4,9,6],[6,8,4],[3,12,4]]},{t:(a,b,c)=>`Auf ein Regal passen ${b} Bücher, wenn jedes ${a} cm dick ist. Wie viele passen, wenn jedes ${c} cm dick ist?`,T:['Dicke','Bücher'],u:['cm',''],j:'Je dicker die Bücher, desto weniger passen',z:[[2,30,3],[4,15,5],[3,20,2]]},{t:(a,b,c)=>`Ein Auto braucht mit ${a} km/h für eine Strecke ${b} Minuten. Wie lange braucht es mit ${c} km/h?`,T:['Tempo','Zeit'],u:['km/h','min'],j:'Je schneller, desto weniger Zeit',z:[[40,30,60],[50,30,30],[60,40,80]]}];
+const kzA=art=>{const L=art==='p'?KZP:KZU3,i=R(0,L.length-1),A=L[i],[a,b,c]=pick(A.z),x=art==='p'?c*b/a:a*b/c,rp=`${c} · ${b} : ${a}`,ru=`${a} · ${b} : ${c}`;return{A,i,a,b,c,x,txt:A.t(a,b,c),r:art==='p'?rp:ru,f:art==='p'?ru:rp,o:[fE(a,A.u[0]),fE(b,A.u[1])],un:[fE(c,A.u[0]),'?'],e:A.u[1]}};
+/* gemeinsame Aufgaben zum Kreuz (Tresore 3 und 5) */
+function gKz(art){const k=kzA(art),{A,a,b,c,x,txt,r,f,o,un,e}=k,t=pick([0,0,1,1,1,2,2,3,4,5]),T=A.T,regel=art==='p'?'Proportional: unten links mal oben rechts, dann durch oben links.':'Umgekehrt proportional: oben links mal oben rechts, dann durch unten links.',q=(Q,d)=>({...Q,dk:d});
+  if(t===0){const m=wahl3('r',['x','y'],s=>`<g transform="translate(0 20)">${s==='r'?kz(T,o,un):s==='x'?kz(T,[un[0],o[1]],[o[0],'?']):kz(T,[o[0],un[0]],[o[1],'?'])}</g>`);return q(C(`${txt} Welches Kreuz stimmt?`,m.a,['A','B','C'],`Oben stehen die zwei Werte, die zusammengehören: ${o[0]} und ${o[1]}${/\.$/.test(o[1])?'':'.'} Unten links steht ${un[0]}: <b>${m.a}</b>`,true,m.img),'anordnung '+k.i)}
+  if(t===1)return q(C(`${txt} Welche Rechnung stimmt?`,r,[f,`${a} · ${c} : ${b}`],`${A.j}. ${regel} <b>${r}</b>`,false,mal3([kz(T,o,un)],1,230,187)),'rechnung '+k.i);
+  if(t===2){const mehr=x>b;return q(C(`${txt} Ist das Resultat grösser oder kleiner als ${b}? Du musst nicht rechnen.`,mehr?`grösser als ${b}`:`kleiner als ${b}`,[`grösser als ${b}`,`kleiner als ${b}`],`${A.j}. ${c} ist ${c>a?'mehr':'weniger'} als ${a}, also <b>${mehr?'grösser':'kleiner'}</b>.`,true),'schätzen '+k.i%2)}
+  if(t===3)return q(C(`${txt} Was kommt im Kreuz oben hin?`,`${o[0]} und ${o[1]}`,[`${o[0]} und ${un[0]}`,`${un[0]} und ${o[1]}`],`Nach oben kommen die zwei Werte, die zusammengehören: <b>${o[0]} und ${o[1]}</b>`),'oben');
+  if(t===4){const m=wahl3(art,[art==='p'?'u':'p'],s=>`<g transform="translate(0 20)">${kz(['Grösse 1','Grösse 2'],['a','b'],['c','?'],s)}</g>`);return q(C(`Welche Operation gehört zu «${art==='p'?'proportional':'umgekehrt proportional'}»?`,m.a,['A','B'],`${regel} <b>${m.a}</b>`,true,m.img),'operation')}
+  return q(S(`${txt} Schreib dir das Kreuz auf.`,x,[],`${A.j}. ${regel}${UNT(r,String(x),fE(x,e))}`),'ausrechnen')}
+/* 1 Proportional: verdoppeln und halbieren */
+const PGR={p:[[0,0],[1,.92]],g:[[0,.28],[1,.92]],k:[...Array(21)].map((_,i)=>[i/20,(i/20)**2*.92]),u:[...Array(19)].map((_,i)=>{const x=.09+i*.05;return[x,.083/x]}),f:[[0,.9],[1,.1]]};
+const pgS=k=>skz([[PGR[k]]],'','');
+const PVO=[['Stifte','kosten','Fr.'],['Kisten','wiegen','kg'],['Ballone','kosten','Fr.'],['Joghurts','kosten','Fr.'],['Steinplatten','wiegen','kg']],pvP=e=>e==='kg'?'kg.':e;
+function gPp1(){const t=pick([0,0,1,2,2,3,4,5,5]),[w,v,e]=pick(PVO),n=pick([2,3,4,5,6]),p=pick([2,3,4,5]),b=n*p;
+  if(t===0){const m=pick([2,2,3,10]);return{...S(`${n} ${w} ${v} ${b} ${pvP(e)} Alle sind gleich. Wie viel ${v} ${n*m} ${w}? (in ${e})`,b*m,[],`${n*m} ist ${m===10?'zehnmal':m===3?'dreimal':'doppelt'} so viel wie ${n}, also auch beim ${v==='wiegen'?'Gewicht':'Preis'}: ${b} · ${m} = <b>${b*m}</b>`),dk:'mal'}}
+  if(t===1){const N=n*2;return{...S(`${N} ${w} ${v} ${N*p} ${pvP(e)} Alle sind gleich. Wie viel ${v} ${n} ${w}? (in ${e})`,n*p,[],`${n} ist halb so viel wie ${N}, also: ${N*p} : 2 = <b>${n*p}</b>`),dk:'halb'}}
+  if(t===2){const ja=Math.random()<.5,X=pick([[1,2,4],[2,4,8],[3,6,12]]),q=pick([3,4,5,6]),k=pick([1,2]),Z=X.map((x,i)=>[x,ja?x*q:x*q+(i&&k===1?-i*2:i?i*3:0)]);return{...C('Ist dieser Zusammenhang proportional?',ja?'Ja':'Nein',['Ja','Nein'],ja?`Immer doppelt und doppelt: ${Z[0][0]} gehört zu ${Z[0][1]}, ${Z[1][0]} zu ${Z[1][1]}, ${Z[2][0]} zu ${Z[2][1]}. <b>Ja</b>`:`Zu ${Z[0][0]} gehört ${Z[0][1]}. Zum Doppelten, ${Z[1][0]}, müsste ${Z[0][1]*2} gehören, es ist aber ${Z[1][1]}. <b>Nein</b>`,true,tab3(['Menge','Preis (Fr.)'],Z)),dk:'tab '+ja}}
+  if(t===3){const m=wahl3('p',shuf(['g','k','u','f']).slice(0,2),pgS);return{...C('Welcher Graph zeigt einen proportionalen Zusammenhang?',m.a,['A','B','C'],`Gerade Linie, die im Nullpunkt beginnt: <b>${m.a}</b>`,true,m.img),dk:'graph'}}
+  if(t===4){const f=pick([['doppelt','auch doppelt so gross',['halb so gross','gleich gross']],['dreimal','auch dreimal so gross',['ein Drittel so gross','doppelt so gross']],['halb','auch halb so gross',['doppelt so gross','gleich gross']]]);return{...C(`Zwei Grössen sind proportional. Die erste wird ${f[0]} so gross. Was passiert mit der zweiten?`,f[1],f[2],`Bei proportional verändern sich beide gleich: <b>${f[1]}</b>`),dk:'regel'}}
+  const[s,ok,h]=pick([['Der Graph einer Proportionalität beginnt im Nullpunkt.',1,'0 Stück kosten 0 Fr.'],['«Je mehr, desto mehr» heisst immer proportional.',0,'Es muss auch beim Verdoppeln aufgehen.'],['Kosten 3 Stück 12 Fr., dann kostet 1 Stück 4 Fr., wenn es proportional ist.',1,'Ein Drittel der Menge kostet ein Drittel vom Preis.'],['Mit Mengenrabatt ist der Preis nicht mehr proportional.',1,'Doppelt so viel kostet dann weniger als doppelt so viel.'],['Der Graph einer Proportionalität ist eine Kurve.',0,'Er ist eine gerade Linie.']]);
+  return{...C(`Stimmt das? ${s}`,ok?'Ja':'Nein',['Ja','Nein'],h,true),dk:'aussage '+s.length}}
+/* 2 Am Graphen ablesen */
+const WAR=['Oliven','Datteln','Kaffee','Mandeln','Trockenfleisch'];
+function gPp2(){const t=pick([0,0,0,1,1,1,2,2,3,4]),w=pick(WAR),p=pick([1,2]),q=3-p;/* Häuschen: 1 nach rechts = 0.5 kg, 1 nach oben = 2 Fr.; p = Häuschen hinauf pro Häuschen rechts */const G=(K,hl)=>grZ(8,p===2||K.length>1?16:10,.5,2,'Gewicht (kg)','Preis (Fr.)',K,hl),ln=p=>[[0,0],[8,8*p]],kg=p*4;
+  if(t<2){const x=R(2,7),y=x*p;return t===0?{...S(`Wie viel kosten ${x/2} kg ${w}? (in Fr.)`,y*2,[],`Geh bei ${x/2} kg nach oben bis zum Graphen, dann nach links: <b>${y*2} Fr.</b>`,G([[ln(p)]])),dk:'lies y '+x%2}:{...S(`Wie viele kg ${w} bekommst du für ${y*2} Fr.?`,x/2,[],`Geh bei ${y*2} Fr. nach rechts bis zum Graphen, dann nach unten: <b>${x/2} kg</b>`,G([[ln(p)]])),dec:true,dk:'lies x '+x%2}}
+  const s=Math.random()<.5,[A,B]=s?[2,1]:[1,2],K=[[ln(A),WG,'A'],[ln(B),BLU,'B']];
+  if(t===2){const te=Math.random()<.5,a=(te===(A>B))?'Sorte A':'Sorte B';return{...C(`Der Graph zeigt zwei Sorten ${w}. Welche ist ${te?'teurer':'günstiger'}?`,a,['Sorte A','Sorte B'],`Vergleiche bei 1 kg: A kostet ${A*4} Fr., B kostet ${B*4} Fr. Der ${te?'steilere':'flachere'} Graph gehört zur ${te?'teureren':'günstigeren'} Sorte: <b>${a}</b>`,true,G(K)),dk:'sorte '+te}}
+  if(t===3)return{...S(`Was kostet 1 kg ${w}? (in Fr.)`,kg,[],`Lies bei 1 kg ab: <b>${kg} Fr.</b>`,G([[ln(p)]])),dk:'pro kg'};
+  const[a,ok,h]=pick([['0 kg kosten 0 Fr., darum beginnt der Graph im Nullpunkt.',1,'Wer nichts kauft, bezahlt nichts.'],['Je teurer 1 kg ist, desto flacher ist der Graph.',0,'Je teurer 1 kg ist, desto steiler ist der Graph.'],['Zum Zeichnen genügt ein Punkt und der Nullpunkt.',1,'Der Graph ist eine gerade Linie, du verbindest die beiden Punkte mit dem Lineal.']]);
+  return{...C(`Gewicht und Preis sind proportional. Stimmt das? ${a}`,ok?'Ja':'Nein',['Ja','Nein'],h,true),dk:'aussage'}}
+/* 3 und 5 Das Kreuz */
+const gPp3=()=>gKz('p'),gPp5=()=>gKz('u');
+/* 4 Umgekehrt proportional: doppelt und halb */
+function gPp4(){const t=pick([0,0,1,2,2,3,4,5,5]),[w,z]=pick([['Personen','Stunden'],['Pumpen','Stunden'],['Maschinen','Minuten'],['Lastwagen','Tage']]),a=R(2,5),b=pick([6,12,18,24]);
+  if(t===0){const m=pick([2,2,3]);return{...S(`${a} ${w} brauchen für eine Arbeit ${b} ${z}. Wie viele ${z} brauchen ${a*m} ${w}?`,b/m,[],`${m===2?'Doppelt':'Dreimal'} so viele ${w} brauchen nur ${m===2?'halb so viel':'ein Drittel der'} Zeit: ${b} : ${m} = <b>${b/m}</b>`),dk:'mehr'}}
+  if(t===1){const n=a*2;return{...S(`${n} ${w} brauchen für eine Arbeit ${b} ${z}. Wie viele ${z} brauchen ${a} ${w}?`,b*2,[],`Halb so viele ${w} brauchen doppelt so viel Zeit: ${b} · 2 = <b>${b*2}</b>`),dk:'weniger'}}
+  if(t===2){const pr=pick([24,36,48]),ja=Math.random()<.5,X=pick([[2,4,6],[1,2,4],[3,6,12]]),f=pick([2,3]),Z=X.map((x,i)=>[x,ja?pr/x:i?pr/X[0]-i*f:pr/X[0]]);if(!ja&&Z.some((q,i)=>q[1]<=0||(i===1&&q[0]*q[1]===pr)))return gPp4();return{...C('Ist dieser Zusammenhang umgekehrt proportional?',ja?'Ja':'Nein',['Ja','Nein'],ja?`Links mal rechts gibt immer gleich viel: ${Z.map(q=>`${q[0]} · ${q[1]} = ${pr}`).join(', ')}. <b>Ja</b>`:`Zu ${Z[0][0]} gehört ${Z[0][1]}. Zum Doppelten, ${Z[1][0]}, müsste die Hälfte gehören, also ${Z[0][1]/2}. Es ist aber ${Z[1][1]}. <b>Nein</b>`,true,tab3(['Anzahl','Zeit'],Z)),dk:'tab '+ja}}
+  if(t===3){const m=wahl3('u',shuf(['p','f','g']).slice(0,2),pgS);return{...C('Welcher Graph zeigt einen umgekehrt proportionalen Zusammenhang?',m.a,['A','B','C'],`Eine Kurve, die zuerst steil und dann immer flacher fällt: <b>${m.a}</b>`,true,m.img),dk:'graph'}}
+  if(t===4){const f=pick([['doppelt','halb so gross',['auch doppelt so gross','gleich gross']],['dreimal','ein Drittel so gross',['auch dreimal so gross','halb so gross']],['halb','doppelt so gross',['auch halb so gross','gleich gross']]]);return{...C(`Zwei Grössen sind umgekehrt proportional. Die erste wird ${f[0]} so gross. Was passiert mit der zweiten?`,f[1],f[2],`Umgekehrt proportional heisst, das Gegenteil passiert: <b>${f[1]}</b>`),dk:'regel'}}
+  const[s,ok,h]=pick([['«Je mehr, desto weniger» heisst immer umgekehrt proportional.',0,'Es muss auch beim Verdoppeln aufgehen: doppelt und halb.'],['Bei umgekehrt proportional gibt links mal rechts immer gleich viel.',1,'Zum Beispiel 3 · 20 = 60 und 6 · 10 = 60.'],['Der Graph einer umgekehrten Proportionalität beginnt im Nullpunkt.',0,'Er ist eine Kurve und berührt die Achsen nie.'],['Länge und Breite von Rechtecken mit gleicher Fläche sind umgekehrt proportional.',1,'Ist die Länge doppelt so gross, ist die Breite halb so gross.']]);
+  return{...C(`Stimmt das? ${s}`,ok?'Ja':'Nein',['Ja','Nein'],h,true),dk:'aussage '+s.length}}
+/* 6 Welcher Zusammenhang? */
+const ART4=['proportional','umgekehrt proportional','anderer Zusammenhang','kein Zusammenhang'];
+const SI4=[['Anzahl Joghurts und Preis, jedes kostet gleich viel',0,'Doppelt so viele kosten doppelt so viel.'],['Anzahl Arbeitsstunden und Lohn, immer gleicher Stundenlohn',0,'Doppelt so viele Stunden geben doppelt so viel Lohn.'],['Anzahl gleiche Steine und Gewicht',0,'Doppelt so viele Steine sind doppelt so schwer.'],['Zeit und Distanz im Zug, immer gleiches Tempo',0,'In der doppelten Zeit kommt man doppelt so weit.'],
+ ['Anzahl Personen und Anteil pro Person für das gleiche Geschenk',1,'Doppelt so viele Personen bezahlen je halb so viel.'],['Tempo und Fahrzeit für die gleiche Strecke',1,'Doppelt so schnell heisst halb so lange unterwegs.'],['Anzahl Pumpen und Zeit, bis das gleiche Becken leer ist',1,'Doppelt so viele Pumpen brauchen halb so lange.'],['Grösse der Gläser und Anzahl Gläser, die ein Krug füllt',1,'Sind die Gläser doppelt so gross, füllt man halb so viele.'],
+ ['Alter und Körpergrösse eines Kindes',2,'Je älter, desto grösser. Aber doppelt so alt ist nicht doppelt so gross.'],['Strecke und Preis im Taxi, mit Grundgebühr',2,'Je weiter, desto teurer. Aber die Grundgebühr kommt nur einmal dazu, doppelt geht nicht auf.'],['Höhe über Meer und Temperatur',2,'Je höher, desto kälter. Aber doppelt so hoch ist nicht halb so warm.'],['Seitenlänge und Fläche eines Quadrats',2,'Je länger, desto grösser. Aber doppelt so lange Seiten geben die vierfache Fläche.'],
+ ['Körpergrösse und Anzahl Haustiere',3,'Das eine hat mit dem anderen nichts zu tun.'],['Preis vom Handy und Anzahl Geschwister',3,'Das eine hat mit dem anderen nichts zu tun.'],['Länge vom Schulweg und Lieblingszahl',3,'Das eine hat mit dem anderen nichts zu tun.']];
+function gPp6(){const t=pick([0,0,0,0,0,1,2,3]);
+  if(t===0){const i=R(0,SI4.length-1),[s,a,h]=SI4[i];return{...C(`${s}: Wie hängt das zusammen?`,ART4[a],ART4,`${h} <b>${ART4[a]}</b>`,true),dk:'sit '+i}}
+  if(t===1){const a=R(0,1),r=pick(SI4.filter(s=>s[1]===a)),w=shuf(SI4.filter(s=>s[1]!==a&&s[1]!==3)).slice(0,2);return{...C(`Welche Situation ist ${ART4[a]}?`,r[0],w.map(x=>x[0]),`${r[2]} <b>${r[0]}</b>`),dk:'suche '+a}}
+  if(t===2){const a=R(0,2),k=['p','u',pick(['g','k'])][a];return{...C('Was zeigt dieser Graph?',ART4[a],ART4.slice(0,3),[`Gerade Linie ab dem Nullpunkt: <b>proportional</b>`,`Eine Kurve, die zuerst steil und dann immer flacher fällt: <b>umgekehrt proportional</b>`,k==='g'?'Gerade, aber sie beginnt nicht im Nullpunkt: <b>anderer Zusammenhang</b>':'Eine Kurve, die immer steiler steigt: Beim Verdoppeln geht es nicht auf. <b>anderer Zusammenhang</b>'][a],true,mal3([pgS(k)],1,230,187)),dk:'graph'}}
+  const a=R(0,2),n=pick([2,3,5]),v=[[n,12],[n*2,24]],V=[[[n,12],[2*n,24]],[[n,12],[2*n,6]],[[n,12],[2*n,pick([16,18,20,9,10])]]][a];return{...C(`Zu ${V[0][0]} gehört ${V[0][1]}, zu ${V[1][0]} gehört ${V[1][1]}. Was kann es sein?`,ART4[a],ART4.slice(0,3),`${V[1][0]} ist doppelt so viel wie ${V[0][0]}. ${V[1][1]} ist ${['doppelt so viel wie 12','halb so viel wie 12','weder doppelt noch halb so viel wie 12'][a]}: <b>${ART4[a]}</b>`,true),dk:'zahlen'}}
+/* 7 Gemischt: [Text, Rechnung 1, Rechnung 2, warum nicht berechenbar] */
+const NBE=[['3 nasse T-Shirts trocknen nebeneinander an der Sonne in 2 Stunden. Wie lange brauchen 6 T-Shirts?','2 · 6 : 3','3 · 2 : 6','Alle trocknen gleichzeitig, es dauert gleich lange.'],['Mit 10 Jahren ist Leo 140 cm gross. Wie gross ist er mit 20 Jahren?','20 · 140 : 10','10 · 140 : 20','Man wächst nicht immer gleich viel und irgendwann gar nicht mehr.'],['Ein Läufer braucht für 100 m 12 Sekunden. Wie lange braucht er für 5000 m?','5000 · 12 : 100','100 · 12 : 5000','Niemand kann so lange sprinten.'],['Heute hat es 3 Stunden geregnet. Wie viele Stunden regnet es in 7 Tagen?','7 · 3 : 1','1 · 3 : 7','Es regnet nicht jeden Tag gleich lange.'],['Mia findet in 5 Minuten 2 Pilze. Wie viele findet sie in 60 Minuten?','60 · 2 : 5','5 · 2 : 60','Pilze findet man nicht regelmässig.'],['Ein Flug mit 80 Passagieren dauert 2 Stunden. Wie lange dauert er mit 160 Passagieren?','160 · 2 : 80','80 · 2 : 160','Der Flug dauert gleich lange, egal wie viele mitfliegen.']];
+function gPp7(){const t=pick([0,0,1,1,2,2,2,3,4]);
+  if(t===2){const i=R(0,NBE.length-1),[s,a,b,h]=NBE[i];return{...C(`${s} Was passt?`,'nicht berechenbar',[a,b],`${h} <b>nicht berechenbar</b>`),dk:'nicht '+i}}
+  const art=pick(['p','u']),k=kzA(t<2?(t?'u':'p'):art),wo=t<2?(t?'u':'p'):art,an=wo==='p'?'proportional':'umgekehrt proportional';
+  if(t<2)return{...C(`${k.txt} Was passt?`,k.r,[k.f,'nicht berechenbar'],`${k.A.j}: ${an}. <b>${k.r}</b>`),dk:wo+k.i};
+  if(t===3)return{...S(`${k.txt}`,k.x,[],`${k.A.j}: ${an}.${UNT(k.r,fE(k.x,k.e))}`),dk:'ausrechnen'};
+  return{...C(`${k.txt} Wie ist der Zusammenhang?`,an,ART4.slice(0,2).concat('nicht berechenbar'),`${k.A.j}, und beim Verdoppeln geht es auf: <b>${an}</b>`,true),dk:'art '+wo}}
+/* 8 ZA: Grundgebühr und steile Graphen */
+const GGB=[['Pedalo','Stunde','Stunden',10,5],['Skates','Stunde','Stunden',6,3],['Bowlingbahn','Spiel','Spiele',8,4],['E-Trottinett','Tag','Tage',20,10],['Karaokeraum','Stunde','Stunden',15,10]];
+function gPp8(){const t=pick([0,0,1,1,2,3,3,4,4]),[w,e1,e,g,p]=pick(GGB),n=R(2,5),T=`${w}: ${g} Fr. Grundgebühr und dazu ${p} Fr. pro ${e1}.`;
+  if(t===0)return{...S(`${T} Wie viel kosten ${n} ${e}? (in Fr.)`,g+n*p,[],`Die Grundgebühr kommt nur einmal dazu.${UNT(`${g} + ${n} · ${p}`,`${g} + ${n*p}`,String(g+n*p))}`),dk:'preis'};
+  if(t===1)return{...C(`${T} Welche Rechnung gibt den Preis für ${n} ${e}?`,`${g} + ${n} · ${p}`,[`${n} · (${g} + ${p})`,`${n} · ${g} + ${p}`],`${n}-mal ${p} Fr. und einmal ${g} Fr.: <b>${g} + ${n} · ${p}</b>`),dk:'rechnung'};
+  if(t===2){const m=wahl3('g',['p',pick(['u','f'])],pgS);return{...C(`${T} Welcher Graph passt?`,m.a,['A','B','C'],`Der Graph beginnt nicht im Nullpunkt, sondern bei ${g} Fr., und steigt dann gleichmässig: <b>${m.a}</b>`,true,m.img),dk:'graph'}}
+  if(t===3){const a=pick([3,4,5,6,8]);let b;do{b=pick([2,3,4,5,6,7,9])}while(b===a);const[x,y]=shuf([a,b]),s=Math.random()<.5,z=s?Math.max(x,y):Math.min(x,y);return{...C(`Zwei Sorten Tee: y = ${x} · x und y = ${y} · x. Welcher Graph ist ${s?'steiler':'flacher'}?`,`y = ${z} · x`,[`y = ${x} · x`,`y = ${y} · x`],`Die Zahl vor x sagt, wie viel 1 Stück oder 1 kg kostet. Je grösser sie ist, desto steiler ist der Graph: <b>y = ${z} · x</b>`,true),dk:'steil'}}
+  const[s,ok,h]=pick([['Ein Preis mit Grundgebühr ist proportional.',0,'Doppelt so viele Stunden kosten nicht doppelt so viel.'],['Einen Preis mit Grundgebühr kann man berechnen.',1,'Grundgebühr plus Anzahl mal Preis pro Stück.'],['Ohne Grundgebühr beginnt der Graph im Nullpunkt.',1,'Wer nichts mietet, bezahlt nichts.'],['Bei y = 3 · x kosten 2 Stück 6 Fr.',1,'3 · 2 = 6'],['Das Angebot ohne Grundgebühr ist immer günstiger.',0,'Bei vielen Stunden kann sich die Grundgebühr lohnen.']]);
+  return{...C(`Stimmt das? ${s}`,ok?'Ja':'Nein',['Ja','Nein'],h,true),dk:'aussage '+s.length}}
+/* 9 ZA: mehrere Schritte. [wer, macht, was, Zeit]; pro Person oder Maschine und Stunde s Stück */
+const MSW=[['Maschinen','füllen','Kisten','Stunden'],['Personen','falten','Schachteln','Minuten'],['Öfen','backen','Pizzas','Stunden'],['Drohnen','liefern','Pakete','Stunden'],['Roboter','bauen','Geräte','Tagen']];
+function gPp9(){const i=R(0,MSW.length-1),[w,v,s,z]=MSW[i],k=pick([2,3,5]),a=R(2,4),b=R(2,4);let c,d;do{c=R(2,6)}while(c===a);do{d=R(2,6)}while(d===b);const m=a*b*k,m1=c*b*k,x=c*d*k,T=`${a} ${w} ${v} in ${b} ${z} ${m} ${s}.`,t=pick([0,0,1,1,2,2,3]);
+  if(t===0)return{...S(`${T} Wie viele ${s} ${v} ${c} ${w} in ${b} ${z}?`,m1,[],`Die Zeit bleibt gleich. Nur die Anzahl ändert sich: ${c} · ${m} : ${a} = <b>${m1}</b>`),dk:'anzahl'};
+  if(t===1)return{...S(`${T} Wie viele ${s} ${v} ${a} ${w} in ${d} ${z}?`,a*d*k,[],`Die Anzahl ${w} bleibt gleich. Nur die Zeit ändert sich: ${d} · ${m} : ${b} = <b>${a*d*k}</b>`),dk:'zeit'};
+  if(t===2)return{...S(`${T} Wie viele ${s} ${v} ${c} ${w} in ${d} ${z}? Schreib dir die Schritte auf.`,x,[],`Immer nur eine Grösse aufs Mal ändern.${UNT(`${c} ${w} in ${b} ${z}: ${m1}`,`${c} ${w} in ${d} ${z}: ${x}`)}`),dk:'beides '+i%2};
+  return{...C(`${T} Gesucht ist, wie viele ${s} ${c} ${w} in ${d} ${z} ${v}. Was ist ein guter erster Schritt?`,`${c} ${w} in ${b} ${z} berechnen`,[`${m} · ${c} · ${d} rechnen`,`${a} + ${b} rechnen`],`Ändere zuerst nur eine Grösse und lass die andere gleich: <b>${c} ${w} in ${b} ${z}</b>`),dk:'schritt'}}
+
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 /* Bild wie das laminierte Blättchen «Masse Abfolge» der Lehrperson: Vorsilben, darunter die Einheiten, dazwischen die Stellen (rot).
    Es dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
@@ -3672,6 +3846,112 @@ Object.assign(LK,{ /* 2. Sek, Kapitel 2: Pythagoras */
     <p class="mut"><b>Tipp:</b> Zieh beim ersten Dreieck die Wurzel noch nicht. Du brauchst nachher d² und nicht d.</p>`
 });
 const T22=['py-1','py-2','py-3','py-4','py-5','py-6']; /* 2. Sek, Kapitel 2 */
+Object.assign(LK,{
+  gf1:`<h2>Je mehr, desto …</h2>
+    <p>Zwei Grössen hängen zusammen, wenn sich die eine verändert, sobald sich die andere verändert. Das sagst du mit <b>«Je …, desto …»</b>.</p>
+    <div class="lex"><b>Je länger</b> du telefonierst, <b>desto leerer</b> ist der Akku.</div>
+    <div class="lfig">${mal3([skz([[[[0,.08],[1,.92]]]],'',''),skz([[[[0,.92],[1,.1]]]],'',''),skz([[[[0,.5],[1,.5]]]],'','')])}</div>
+    <p>Links: je mehr, desto mehr. Mitte: je mehr, desto weniger. Rechts: Die zweite Grösse bleibt immer gleich.</p>
+    <p class="mut"><b>Tipp:</b> Findest du keinen sinnvollen Satz mit «Je …, desto …», gibt es keinen Zusammenhang.</p>`,
+  gf2:`<h2>Gefäss und Graph</h2>
+    <p>In ein Gefäss fliesst gleichmässig Wasser. Der Graph zeigt, <b>wie hoch</b> das Wasser steht.</p>
+    <div class="lfig">${mal3(['zyl','auf','zu'].map(gfS).concat(['zyl','auf','zu'].map(gfG)))}</div>
+    <ul><li><b>gerade Wände:</b> Das Wasser steigt immer gleich schnell, der Graph ist gerade.</li><li><b>wird breiter:</b> Das Wasser steigt immer langsamer, der Graph wird flacher.</li><li><b>wird schmaler:</b> Das Wasser steigt immer schneller, der Graph wird steiler.</li></ul>
+    <h3>Mit einer Stufe</h3>
+    <div class="lfig">${mal3([gfS('bs'),gfG('bs')])}</div>
+    <p>Eine Stufe im Gefäss gibt einen <b>Knick</b> im Graphen.</p>
+    <p class="mut"><b>Tipp:</b> Teile das Gefäss von unten nach oben in Teile. Überlege bei jedem Teil einzeln.</p>`,
+  gf3:`<h2>Steil oder flach?</h2>
+    <p>Je kleiner die Wasserfläche, desto schneller steigt das Wasser, desto <b>steiler</b> ist der Graph.</p>
+    <div class="lfig">${mal3([gfS('sb'),gfG('sb')])}</div>
+    <div class="lex">Unten schmal: <b>steil</b><br>Oben breit: <b>flach</b><br>Dazwischen eine Stufe: <b>Knick</b></div>
+    <p>So kannst du auch vom Graphen auf das Gefäss schliessen: Wo der Graph steil ist, ist das Gefäss schmal.</p>
+    <p class="mut"><b>Tipp:</b> Der Graph ist kein Bild vom Gefäss. Frag dich immer: Steigt das Wasser hier schnell oder langsam?</p>`,
+  gf4:`<h2>Einen Graphen lesen</h2>
+    <p>Schau zuerst, was auf den beiden Achsen steht.</p>
+    <div class="lfig">${grZ(12,8,1,10,'Zeit (min)','Wassertiefe (cm)',[[[[0,0],[4,5],[8,5],[11,1]]]],[[[4,0],[4,5],[0,5]]])}</div>
+    <h3>Einen Wert ablesen</h3><ol><li>Geh auf der unteren Achse zum Wert, zum Beispiel 4 Minuten.</li><li>Geh senkrecht nach oben bis zum Graphen.</li><li>Geh waagrecht nach links zur Achse: 50 cm.</li></ol>
+    <div class="lex"><b>nach oben:</b> Es wird mehr.<br><b>waagrecht:</b> Es bleibt gleich.<br><b>nach unten:</b> Es wird weniger.</div>
+    <p class="mut"><b>Tipp:</b> Zähle zuerst, wie viel ein Häuschen wert ist.</p>`,
+  gf5:`<h2>Ein Graph erzählt eine Geschichte</h2>
+    <p>Nach rechts läuft die Zeit. Nach oben steht, wie weit die Person von zu Hause entfernt ist.</p>
+    <div class="lfig">${mal3([skz([[[[0,0],[.25,.7],[.45,.7],[.65,.35],[1,.95]]]],'Zeit','Distanz von zu Hause',[[.08,.5,1],[.35,.85,2],[.62,.66,3],[.78,.8,4]])],1,300,244)}</div>
+    <ol><li><b>steil nach oben:</b> schnell weg von zu Hause</li><li><b>waagrecht:</b> eine Pause, die Zeit läuft weiter</li><li><b>nach unten:</b> zurück in Richtung zu Hause</li><li><b>weniger steil nach oben:</b> wieder weg, aber langsamer</li></ol>
+    <p class="mut"><b>Tipp:</b> Der Graph zeigt keine Landkarte und keinen Berg. Lies ihn Abschnitt für Abschnitt von links nach rechts.</p>`,
+  gf6:`<h2>Genau überlegen</h2>
+    <h3>Zusammengesetzte Gefässe</h3>
+    <div class="lfig">${mal3([gfS('zauf'),gfG('zauf')])}</div>
+    <p>Unten gerade und schmal: Der Graph ist gerade und steil. Oben wird es breiter: Der Graph wird immer flacher. Es gibt keine Stufe, also auch keinen Knick.</p>
+    <h3>Kann das sein?</h3>
+    <div class="lfig">${mal3([skz([[UNM[0][0]]],'Zeit','Distanz von zu Hause'),skz([[UNM[1][0]]],'Zeit','Distanz von zu Hause')])}</div>
+    <p>Beide Graphen sind unmöglich. Links wäre die Person ohne Zeit an einem anderen Ort. Rechts läuft die Zeit rückwärts.</p>
+    <p class="mut"><b>Tipp:</b> Fahr mit einem senkrechten Lineal von links nach rechts über den Graphen. Trifft es irgendwo mehr als einen Punkt, ist der Graph unmöglich.</p>`,
+  pp1:`<h2>Proportional</h2>
+    <p>Zwei Grössen sind <b>proportional</b>, wenn gilt: Die eine wird doppelt so gross, und die andere wird auch <b>doppelt</b> so gross.</p>
+    <div class="lfig">${tab3(['Anzahl Äpfel','Gewicht (g)'],[[2,300],[4,600],[8,1200]])}</div>
+    <div class="lex">doppelt → doppelt<br>halb → halb<br>dreimal → dreimal</div>
+    <div class="lfig">${mal3([pgS('p')],1,230,187)}</div>
+    <p>Der Graph ist eine <b>gerade Linie</b> und beginnt im <b>Nullpunkt</b>: 0 Äpfel wiegen 0 g.</p>
+    <p class="mut"><b>Tipp:</b> «Je mehr, desto mehr» genügt nicht. Prüfe immer das Verdoppeln.</p>`,
+  pp2:`<h2>Am Graphen ablesen</h2>
+    <p>1 kg Nüsse kostet 8 Fr. Der Graph ist gerade und beginnt im Nullpunkt.</p>
+    <div class="lfig">${grZ(8,16,.5,2,'Gewicht (kg)','Preis (Fr.)',[[[[0,0],[8,16]]]],[[[3,0],[3,6],[0,6]]])}</div>
+    <div class="lex"><b>Wie viel kosten 1.5 kg?</b><br>Bei 1.5 kg nach oben bis zum Graphen, dann nach links: 12 Fr.</div>
+    <div class="lex"><b>Wie viel bekommst du für 24 Fr.?</b><br>Bei 24 Fr. nach rechts bis zum Graphen, dann nach unten: 3 kg</div>
+    <p>Je teurer 1 kg ist, desto <b>steiler</b> ist der Graph.</p>
+    <p class="mut"><b>Selbst zeichnen:</b> Rechne einen Punkt aus, zum Beispiel 4 kg und 32 Fr., und verbinde ihn mit dem Nullpunkt.</p>`,
+  pp3:`<h2>Das Kreuz</h2>
+    <p>2.5 kg Trauben kosten 11 Fr. Wie viel kosten 4 kg?</p>
+    <div class="lfig">${mal3([kz(['Gewicht','Preis'],['2.5 kg','11 Fr.'],['4 kg','?'],'p')],1,300,244)}</div>
+    <ol><li><b>3 Werte suchen:</b> Die zwei Werte der gleichen Grösse kommen nach links, die zwei Werte, die zusammengehören, nach oben.</li><li><b>Titel</b> schreiben.</li><li>Zahlen sauber untereinander schreiben.</li><li><b>Operation</b> einzeichnen: unten links mal oben rechts, dann durch oben links.</li><li><b>Rechnen.</b></li><li><b>Runden</b> und Antwortsatz schreiben.</li></ol>
+    <div class="lex">${UNT('4 · 11 : 2.5','17.6')}4 kg kosten 17.60 Fr.</div>
+    <p class="mut"><b>Kontrolle:</b> 4 kg ist mehr als 2.5 kg, also muss es mehr als 11 Fr. kosten.</p>`,
+  pp4:`<h2>Umgekehrt proportional</h2>
+    <p>Zwei Grössen sind <b>umgekehrt proportional</b>, wenn gilt: Die eine wird doppelt so gross, und die andere wird <b>halb</b> so gross.</p>
+    <div class="lfig">${tab3(['Anzahl Personen','Zeit (h)'],[[2,12],[4,6],[8,3]])}</div>
+    <div class="lex">doppelt → halb<br>halb → doppelt<br>dreimal → ein Drittel</div>
+    <p>Links mal rechts gibt immer gleich viel: 2 · 12 = 24, 4 · 6 = 24 und 8 · 3 = 24.</p>
+    <div class="lfig">${mal3([pgS('u')],1,230,187)}</div>
+    <p>Der Graph ist eine <b>Kurve</b>. Sie fällt zuerst steil, dann immer flacher, und berührt die Achsen nie.</p>
+    <p class="mut"><b>Tipp:</b> «Je mehr, desto weniger» genügt nicht. Prüfe auch hier das Verdoppeln.</p>`,
+  pp5:`<h2>Das Kreuz bei umgekehrt proportional</h2>
+    <p>5 Personen brauchen 14 Stunden. Wie lange brauchen 4 Personen?</p>
+    <div class="lfig">${mal3([kz(['Personen','Zeit'],['5','14 h'],['4','?'],'u')],1,300,244)}</div>
+    <p>Die Zahlen stehen <b>genau gleich</b> wie beim anderen Kreuz. Nur die <b>Operation</b> ist anders: oben links mal oben rechts, dann durch unten links.</p>
+    <div class="lex">${UNT('5 · 14 : 4','17.5')}4 Personen brauchen 17.5 Stunden.</div>
+    <p class="mut"><b>Kontrolle:</b> Weniger Personen brauchen länger. 17.5 ist mehr als 14, das passt.</p>`,
+  pp6:`<h2>Vier Arten von Zusammenhängen</h2>
+    <p>Stell dir bei jeder Situation zwei Fragen: Wie heisst der Satz mit «Je …, desto …»? Was passiert, wenn ich <b>verdopple</b>?</p>
+    <div class="lfig">${mal3([pgS('p'),pgS('u'),pgS('g')])}</div>
+    <div class="lex"><b>proportional:</b> doppelt → doppelt<br>Anzahl Kinobesuche und Ausgaben</div>
+    <div class="lex"><b>umgekehrt proportional:</b> doppelt → halb<br>Anzahl Helfende und Zeit zum Aufräumen</div>
+    <div class="lex"><b>anderer Zusammenhang:</b> Verdoppeln geht nicht auf<br>Alter und Gewicht eines Hundes</div>
+    <div class="lex"><b>kein Zusammenhang:</b> hat nichts miteinander zu tun<br>Gewicht vom Hund und Anzahl Türen im Haus</div>
+    <p class="mut"><b>Tipp:</b> Probiere es mit einfachen Zahlen aus, zum Beispiel mit 2 und 4.</p>`,
+  pp7:`<h2>Zuerst entscheiden, dann rechnen</h2>
+    <ol><li>Kann man das überhaupt berechnen? Wenn nicht, bist du schon fertig.</li><li>Satz mit «Je …, desto …» sagen und verdoppeln.</li><li>Kreuz zeichnen und die passende Operation wählen.</li></ol>
+    <div class="lfig">${mal3([kz(['Grösse 1','Grösse 2'],['a','b'],['c','?'],'p'),kz(['Grösse 1','Grösse 2'],['a','b'],['c','?'],'u')])}</div>
+    <p>Links: proportional, c · b : a. Rechts: umgekehrt proportional, a · b : c.</p>
+    <div class="lex"><b>Nicht berechenbar:</b> Ein Ei kocht 6 Minuten. Drei Eier im gleichen Topf kochen auch 6 Minuten.</div>
+    <p class="mut"><b>Tipp:</b> Schreib dir bei Rechnungen das Kreuz auf ein Blatt.</p>`,
+  pp8:`<h2>Grundgebühr und steile Graphen</h2>
+    <p>Ein Boot kostet 12 Fr. Grundgebühr und dazu 7 Fr. pro Stunde.</p>
+    <div class="lex">${UNT('12 + 3 · 7','12 + 21','33')}3 Stunden kosten 33 Fr.</div>
+    <p>6 Stunden kosten 12 + 42 = 54 Fr., nicht doppelt so viel. Der Preis ist <b>nicht proportional, aber berechenbar</b>.</p>
+    <div class="lfig">${mal3([pgS('g'),pgS('p')])}</div>
+    <p>Links mit Grundgebühr: Der Graph beginnt nicht im Nullpunkt. Rechts ohne Grundgebühr.</p>
+    <h3>Steil oder flach?</h3>
+    <div class="lex">y = 7 · x heisst: 1 Stunde kostet 7 Fr., x Stunden kosten 7 · x Fr.</div>
+    <p class="mut"><b>Tipp:</b> Je grösser die Zahl vor x, desto steiler ist der Graph.</p>`,
+  pp9:`<h2>Mehrere Schritte</h2>
+    <p>3 Maschinen stellen in 2 Stunden 90 Teile her. Wie viele Teile stellen 5 Maschinen in 6 Stunden her?</p>
+    <p>Ändere immer nur <b>eine</b> Grösse aufs Mal.</p>
+    <div class="lfig">${tab3(['Maschinen','Stunden','Teile'],[[3,2,90],[5,2,150],[5,6,450]])}</div>
+    <div class="lex"><b>1. Anzahl Maschinen ändern:</b> 5 · 90 : 3 = 150<br><b>2. Zeit ändern:</b> 6 · 150 : 2 = 450</div>
+    <p>Es geht auch über 1 Maschine in 1 Stunde: 90 : 3 : 2 = 15 Teile. Dann 5 · 6 · 15 = 450.</p>
+    <p class="mut"><b>Tipp:</b> Schreib die Zwischenresultate auf.</p>`
+});
+const T23A=['gf-1','gf-2','gf-3','gf-4','gf-5'],T23B=['pp-1','pp-2','pp-3','pp-4','pp-5','pp-6','pp-7']; /* 2. Sek, Kapitel 3 */
 
 /* ---------- Stockwerke und Tresore ----------
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
@@ -3950,6 +4230,27 @@ const AREAS=[
     {id:'py-7',t:'ZA: Zwei Dreiecke nacheinander',za:true,lk:LK.py7,g:gPy7},
     {id:'py-ex',t:'Abschlussprüfung 2, 10 Aufgaben',len:10,ex:true,of:T22,g:()=>Math.random()<.25?pick([gPy3,gPy4])():exam('pyth',T22)()}, /* Hypotenuse und Kathete kommen öfter vor */
   ]},
+  {id:'zush',n:'Zusammenhänge und Graphen',kap:'3a',m2:true,lp:true,after:true,pre:'GRAPH',len:7,levels:[ /* Gefässe üben sie hier, Geschichten auch mit Brian */
+    {id:'gf-1',t:'Je mehr, desto …',lk:LK.gf1,g:gGf1},
+    {id:'gf-2',t:'Gefäss und Graph',mh:1,lk:LK.gf2,g:()=>gGf2()},
+    {id:'gf-3',t:'Steil oder flach?',mh:1,lk:LK.gf3,g:gGf3},
+    {id:'gf-4',t:'Stimmt die Aussage?',lk:LK.gf4,g:gGf4},
+    {id:'gf-5',t:'Geschichte und Graph',mh:2,lk:LK.gf5,g:gGf5},
+    {id:'gf-6',t:'ZA: Genau überlegen',za:true,lk:LK.gf6,g:gGf6},
+    {id:'gf-ex',t:'Abschlussprüfung 3a, 10 Aufgaben',len:10,ex:true,of:T23A,g:exam('zush',T23A)},
+  ]},
+  {id:'prop',n:'Proportional und umgekehrt proportional',kap:'3bc',m2:true,lp:true,after:true,pre:'PROPO',len:7,levels:[ /* höchstens wenige Rechnungen pro Runde, gerechnet wird mit Brian und auf Papier */
+    {id:'pp-1',t:'Verdoppeln und halbieren',mh:1,lk:LK.pp1,g:gPp1},
+    {id:'pp-2',t:'Am Graphen ablesen',mh:1,lk:LK.pp2,g:gPp2},
+    {id:'pp-3',t:'Das Kreuz',mh:2,lk:LK.pp3,g:gPp3},
+    {id:'pp-4',t:'Umgekehrt proportional',mh:3,lk:LK.pp4,g:gPp4},
+    {id:'pp-5',t:'Das andere Kreuz',mh:4,lk:LK.pp5,g:gPp5},
+    {id:'pp-6',t:'Welcher Zusammenhang?',mh:5,lk:LK.pp6,g:gPp6},
+    {id:'pp-7',t:'Gemischt',lk:LK.pp7,g:gPp7},
+    {id:'pp-8',t:'ZA: Welches Angebot?',za:true,lk:LK.pp8,g:gPp8},
+    {id:'pp-9',t:'ZA: Mehrere Schritte',za:true,lk:LK.pp9,g:gPp9},
+    {id:'pp-ex',t:'Abschlussprüfung 3bc, 10 Aufgaben',len:10,ex:true,of:T23B,g:exam('prop',T23B)},
+  ]},
 ];
 const LV={};AREAS.forEach((A,a)=>{let n=0;A.levels.forEach((L,i)=>{L.a=a;L.i=i;L.nr=L.ex?0:++n;LV[L.id]=L})}); /* nr = Nummer des Tresors, Prüfungen zählen nicht */
 const lvN=L=>L.ex?'Prüfung'+(L.kp?' '+L.kp:''):'Tresor '+L.nr;
@@ -3972,7 +4273,9 @@ const BUILDS=[
   {id:'gold',sek:2,n:'Goldschmiede',c:'#e3b53c',d:'Brüche, Prozente, Wurzeln',areas:['bru','brop','wurz'],
    t:'Deine erste Kundin mischt Gold mit Silber und Kupfer. Auf jedem Stück steht der Anteil: 18 Karat heisst, dass 18 von 24 Teilen reines Gold sind. Wer Brüche beherrscht, kommt hier an jeden Tresor.'},
   {id:'seil',sek:2,n:'Seilbahn',c:'#5fb8a8',d:'Rechtwinklige Dreiecke, Satz des Pythagoras',areas:['pyth'],
-   t:'Eine Seilbahn bekommt ein neues Seil. Die Höhe und die waagrechte Entfernung sind vermessen, aber wie lang muss das Seil sein? In rechtwinkligen Dreiecken findest du die Antwort.'}];
+   t:'Eine Seilbahn bekommt ein neues Seil. Die Höhe und die waagrechte Entfernung sind vermessen, aber wie lang muss das Seil sein? In rechtwinkligen Dreiecken findest du die Antwort.'},
+  {id:'markt',sek:2,n:'Markthalle',c:'#8fbf5a',d:'Zusammenhänge, Graphen, Proportionalität',areas:['zush','prop'],
+   t:'In der Markthalle wird gewogen, abgefüllt und verkauft. Doppelt so viel Ware, doppelt so teuer? Doppelt so viele Hände, halb so lange Arbeit? Wer Zusammenhänge erkennt, kommt hier an jeden Tresor.'}];
 /* Text zum Auftrag: Ist im Gebäude erst ein Folgeauftrag offen (9b vor Kapitel 7), gilt dessen Text */
 const nurFol=(P,b)=>{const o=bAreas(b).filter(a=>areaOpen(P,a));return o.length&&o.every(a=>AREAS[a].fol)?o.map(a=>AREAS[a]):null};
 const bText=(P,b)=>(nurFol(P,b)||[])[0]?.ft||BUILDS[b].t;
@@ -4001,7 +4304,8 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<path d="M40 30a20 20 0 0 1 40 0Z" fill="${c}"/><rect x="58" y="4" width="4" height="8" fill="${c}"/><rect x="28" y="30" width="64" height="6" fill="${c}"/>${[0,1,2,3,4].map(k=>`<rect x="${32+k*13}" y="38" width="5" height="34" fill="${c}"/>`).join('')}<rect x="24" y="72" width="72" height="10" fill="${c}"/>`,
   `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`,
   `<rect x="22" y="34" width="76" height="48" fill="${c}"/><path d="M16 34 24 16H96L104 34Z" fill="${c}" opacity=".7"/><rect x="28" y="42" width="38" height="28" fill="${w}"/><rect x="74" y="44" width="16" height="38" fill="${w}"/><circle cx="47" cy="60" r="7" fill="none" stroke="${c}" stroke-width="3"/><path d="M41 47h12l-3 6h-6Z" fill="${c}"/><circle cx="60" cy="25" r="5" fill="${w}"/>`,
-  `<path d="M6 82 44 52 62 60 112 26V82Z" fill="${c}" opacity=".55"/><path d="M8 62 112 12" stroke="${c}" stroke-width="3"/><path d="M20 82V56M100 82V18" stroke="${c}" stroke-width="5"/><path d="M58 38V48" stroke="${c}" stroke-width="3"/><rect x="42" y="47" width="32" height="22" rx="4" fill="${c}"/><rect x="46" y="51" width="10" height="9" fill="${w}"/><rect x="60" y="51" width="10" height="9" fill="${w}"/>`][b]||'';
+  `<path d="M6 82 44 52 62 60 112 26V82Z" fill="${c}" opacity=".55"/><path d="M8 62 112 12" stroke="${c}" stroke-width="3"/><path d="M20 82V56M100 82V18" stroke="${c}" stroke-width="5"/><path d="M58 38V48" stroke="${c}" stroke-width="3"/><rect x="42" y="47" width="32" height="22" rx="4" fill="${c}"/><rect x="46" y="51" width="10" height="9" fill="${w}"/><rect x="60" y="51" width="10" height="9" fill="${w}"/>`,
+  `<path d="M12 40a48 32 0 0 1 96 0Z" fill="${c}" opacity=".7"/><path d="M26 38a34 22 0 0 1 68 0Z" fill="${w}"/>${[0,1,2].map(k=>`<path d="M${43+k*17} 38V${k===1?18:22}" stroke="${c}" stroke-width="3"/>`).join('')}<rect x="12" y="38" width="96" height="6" fill="${c}"/><path d="M14 44h92v7${[0,1,2,3].map(()=>'a5.75 6 0 0 1 -11.5 0a5.75 6 0 0 1 -11.5 0').join('')}Z" fill="${c}"/><path d="M17 44V82M103 44V82" stroke="${c}" stroke-width="5"/><rect x="26" y="66" width="68" height="16" fill="${c}"/>${[36,50,70,84].map(x=>`<circle cx="${x}" cy="63" r="5" fill="${c}"/>`).join('')}<rect x="32" y="71" width="24" height="3" fill="${w}"/><rect x="64" y="71" width="24" height="3" fill="${w}"/>`][b]||'';
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return ls.length>0&&(ex.length>0&&ex.every(L=>(P.stars[L.id]||0)>=1)||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht (in der Werkstatt beide), auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
@@ -4038,6 +4342,7 @@ const titleOf=P=>{if(P.fil)return FTITEL;let i=0;while(i<BUILDS.length&&!BUILDS[
 function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const lo=RANKS[i][0],nx=RANKS[i+1]?.[0];return{i,n:RANKS[i][1],next:nx,pct:nx?Math.round((xp-lo)/(nx-lo)*100):100}}
 const ai6=()=>BUILDS.findIndex(B=>B.id==='gold');
 const ai7=()=>BUILDS.findIndex(B=>B.id==='seil');
+const ai8=()=>BUILDS.findIndex(B=>B.id==='markt');
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
 const BADGES=[
   {id:'b-start',s:'1',  n:'Erster Auftrag',   d:'Den ersten Tresor geprüft',            c:P=>P.rounds>=1},
@@ -4094,6 +4399,9 @@ const BADGES=[
   {id:'b-h6',   s:'G',  n:'Goldschmiede geprüft',d:'Den Auftrag Goldschmiede abgeschlossen',m2:true,c:P=>bDone(P,ai6())},
   {id:'b-py',   s:'⊿',  n:'Pythagoras-Expertin oder -Experte',d:'Alle Tresore beim Satz des Pythagoras geöffnet',m2:true,c:P=>areaDone(P,'pyth')},
   {id:'b-h7',   s:'S',  n:'Seilbahn geprüft', d:'Den Auftrag Seilbahn abgeschlossen',   m2:true,c:P=>bDone(P,ai7())},
+  {id:'b-gf',   s:'∿',  n:'Graphen-Leserin oder -Leser',d:'Alle Tresore bei den Zusammenhängen und Graphen geöffnet',m2:true,c:P=>areaDone(P,'zush')},
+  {id:'b-pp',   s:'×',  n:'Kreuz-Expertin oder -Experte',d:'Alle Tresore bei der Proportionalität geöffnet',m2:true,c:P=>areaDone(P,'prop')},
+  {id:'b-h8',   s:'M',  n:'Markthalle geprüft',d:'Den Auftrag Markthalle abgeschlossen',m2:true,c:P=>bDone(P,ai8())},
   {id:'b-shop', s:'A',  n:'Neue Ausrüstung',  d:'Etwas mit Goldbarren gekauft',         c:P=>P.own.some(id=>(SHOP[id[0]]?.find(x=>x.id===id)?.p||0)>0)},
 ];
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
@@ -4118,6 +4426,8 @@ const SHOP={
      {id:'w-ring',n:'Ring',p:220,a:'bru',s:'<circle cx="12" cy="15" r="7" fill="none" stroke="currentColor" stroke-width="2.8"/><path d="M8 2h8l2 3-6 5-6-5Z"/>'},
      {id:'w-feinw',n:'Goldwaage',p:240,a:'brop',s:'<rect x="4" y="15" width="16" height="6" rx="1.5"/><path d="M12 15V9" stroke="currentColor" stroke-width="2.4"/><path d="M4 7h16l-2 3H6Z"/><path d="M9.5 6l1-3.5h3l1 3.5Z"/>'},
      {id:'w-geo',n:'Geodreieck',p:240,a:'pyth',s:'<path d="M2 19 12 7l10 12Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 13v5M7 19v-2M17 19v-2" stroke="currentColor" stroke-width="1.8"/>'},
+     {id:'w-kolb',n:'Messkolben',p:240,a:'zush',s:'<path d="M9 2.5h6M10 3v6L4 19a1.6 1.6 0 0 0 1.4 2.5h13.2A1.6 1.6 0 0 0 20 19L14 9V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M8.2 15h7.6l2.4 4.5H5.8Z"/>'},
+     {id:'w-markt',n:'Marktkorb',p:240,a:'prop',s:'<path d="M5 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2.5 11h19l-2.4 10H4.9Z"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
 };
 SHOP.k=[
@@ -4904,7 +5214,23 @@ const GOALS=[
     ['t','Ich kann in Figuren rechtwinklige Dreiecke finden und damit Strecken berechnen, z.B. die Diagonale im Rechteck oder die Höhe im gleichseitigen Dreieck.',['py-5'],'Mit dem Taschenrechner in Brian und auf Papier.'],
     ['t','Ich kann Satzaufgaben lösen: Skizze zeichnen, rechnen, Antwortsatz schreiben.',['py-6'],'Im Spiel geht es ums Verstehen vom Text. Gerechnet wird in Brian und auf Papier.'],
     ['t','ZA: Ich kann in Körpern rechtwinklige Dreiecke einzeichnen und Strecken berechnen.',['py-7'],'Selbst einzeichnen nicht.'],
-    ['s','ZA: Ich kann Aufgaben lösen, bei denen ich zwei Dreiecke nacheinander brauche.',['py-7']]]}];
+    ['s','ZA: Ich kann Aufgaben lösen, bei denen ich zwei Dreiecke nacheinander brauche.',['py-7']]]},
+  {k:'M2.3a',kl:'3a',n:'Zusammenhänge und Graphen',z:[
+    ['t','Ich kann beschreiben, ob und wie zwei Grössen zusammenhängen, z.B. mit «je mehr, desto …».',['gf-1'],'Selbst beschreiben nicht.'],
+    ['t','Ich kann Gefässe und Füllgraphen einander zuordnen und Füllgraphen skizzieren.',['gf-2','gf-3'],'Skizzieren auf Papier, Grundlage sind die Wasserversuche.'],
+    ['s','Ich kann prüfen, ob eine Aussage zu einem Graphen stimmt, und Werte ablesen.',['gf-4']],
+    ['t','Ich kann zu einer Geschichte einen Graphen zeichnen und zu einem Graphen eine Geschichte erzählen.',['gf-5'],'Im Spiel zuordnen, zeichnen und erzählen mit Brian und auf Papier.'],
+    ['t','ZA: Ich kann bei zusammengesetzten Gefässen genau überlegen und erklären, warum ein Graph unmöglich ist.',['gf-6'],'Selbst erklären nicht.']]},
+  {k:'M2.3bc',kl:'3bc',n:'Proportionalität und umgekehrte Proportionalität',z:[
+    ['t','Ich kann entscheiden und begründen, ob ein Zusammenhang proportional, umgekehrt proportional oder keines von beiden ist.',['pp-6'],'Selbst begründen nicht. Sehr wichtig.'],
+    ['t','Ich kann die Eigenschaften der Proportionalität erklären, mit der Tabelle und mit dem Graphen.',['pp-1'],'Selbst erklären nicht.'],
+    ['t','Ich kann Werte aus einem Graphen ablesen und einen Graphen zeichnen.',['pp-2'],'Zeichnen auf Papier.'],
+    ['t','Ich kann Aufgaben zur Proportionalität lösen.',['pp-3'],'Im Spiel geht es vor allem um das Kreuz, mit dem Taschenrechner in Brian und auf Papier. Sehr wichtig.'],
+    ['t','Ich kann die Eigenschaften der umgekehrten Proportionalität erklären.',['pp-4'],'Selbst erklären nicht.'],
+    ['t','Ich kann Aufgaben zur umgekehrten Proportionalität lösen.',['pp-5'],'Im Spiel geht es vor allem um das Kreuz, mit dem Taschenrechner in Brian und auf Papier.'],
+    ['t','Ich kann gemischte Aufgaben lösen und erkennen, was man nicht berechnen kann.',['pp-7'],'Mit dem Taschenrechner in Brian und auf Papier.'],
+    ['t','ZA: Ich kann Preise mit Grundgebühr und verschieden steile Graphen vergleichen.',['pp-8'],'Angebote mit Zeichnung und Rechnung vergleichen auf Papier.'],
+    ['s','ZA: Ich kann Aufgaben mit mehreren Schritten lösen.',['pp-9']]]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
 const gKap=G=>G.kl||G.k,gGrp=G=>G.kl?'2. Sek':G.k[0]; /* Anzeige und Gruppe im Filter */
 const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${gKap(G)}.${i+1}`))));
@@ -4933,7 +5259,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||gGrp(G)===GF.k,sts=GOALS.filter(
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'M2.2.2':'den Satz selbst erklären','M2.2.3':'mit dem Taschenrechner rechnen und runden','M2.2.4':'mit dem Taschenrechner rechnen und runden','M2.2.5':'mit dem Taschenrechner rechnen und runden','M2.2.6':'Skizze und Antwortsatz','M2.2.7':'die Dreiecke selbst einzeichnen','M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'M2.3a.1':'selbst beschreiben','M2.3a.2':'Füllgraphen selbst skizzieren','M2.3a.4':'selbst zeichnen und erzählen','M2.3a.5':'selbst erklären, warum ein Graph unmöglich ist','M2.3bc.1':'die Antwort selbst begründen','M2.3bc.2':'die Eigenschaften selbst erklären','M2.3bc.3':'den Graphen selbst zeichnen','M2.3bc.4':'mit dem Taschenrechner rechnen und runden','M2.3bc.5':'die Eigenschaften selbst erklären','M2.3bc.6':'mit dem Taschenrechner rechnen und runden','M2.3bc.7':'mit dem Taschenrechner rechnen und runden','M2.3bc.8':'zwei Angebote mit Zeichnung und Rechnung vergleichen','M2.2.2':'den Satz selbst erklären','M2.2.3':'mit dem Taschenrechner rechnen und runden','M2.2.4':'mit dem Taschenrechner rechnen und runden','M2.2.5':'mit dem Taschenrechner rechnen und runden','M2.2.6':'Skizze und Antwortsatz','M2.2.7':'die Dreiecke selbst einzeichnen','M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.3':'selbst erklären, warum 5² nicht 10 ist','2a.6':'die Schritte selbst aufschreiben','2a.8':'den Term selbst schreiben','2b.1':'selbst erklären, was eine Variable und ein Term ist','2b.4':'das Bild zum Total selbst zeichnen','2b.5':'selbst eine Situation zu einem Term erzählen','2b.8':'Sätze mit zwei Schritten, z.B. «um 3 grösser als das Doppelte von r»','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben','9b.2':'selbst erklären, was die Oberfläche ist','9b.3':'selbst erklären, warum es Volumen oder Oberfläche ist'};

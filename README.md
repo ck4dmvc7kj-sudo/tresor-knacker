@@ -29,6 +29,8 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Goldschmiede | 1. Stock | Rechnen mit Brüchen (1b: gemeinsamer Nenner, plus und minus, mal, geteilt, welche Regel, Klammern; ZA: Klammern auflösen, fehlende Zahl) | nach der Prüfung darunter oder mit Code |
 | Goldschmiede | 2. Stock | Wurzeln (1c: Quadratzahlen und Wurzeln, Wurzeln schätzen) | nach der Prüfung darunter oder mit Code |
 | Seilbahn | Erdgeschoss | Satz des Pythagoras (2: Kathete und Hypotenuse, der Satz, beide Seiten berechnen, Figuren, Satzaufgaben; ZA: zwei Dreiecke nacheinander) | nach dem Auftrag Goldschmiede oder mit Code |
+| Markthalle | Erdgeschoss | Zusammenhänge und Graphen (3a: je mehr, desto …; Gefäss und Graph; steil oder flach; Aussagen prüfen; Geschichte und Graph; ZA: genau überlegen) | nach dem Auftrag Seilbahn oder mit Code |
+| Markthalle | 1. Stock | Proportional und umgekehrt proportional (3bc: verdoppeln, Graph ablesen, das Kreuz, umgekehrt proportional, Zusammenhänge erkennen, gemischt; ZA: Grundgebühr, mehrere Schritte) | nach dem Erdgeschoss oder mit Code |
 
 In einem offenen Stockwerk sind alle Tresore offen. Beim 1×1 kommt zuerst die Einstufung (erste Kachel), und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
 

@@ -17,7 +17,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | 9b | alle Unterlagen erstellt (30.12.2026, Abschnitt 4ag): «Die Verpackungsfirma», kein Lernplan, keine Prüfung | die Lehrperson schaut es durch; geplant für die letzten zwei Wochen vor den Sommerferien |
 | **2. Sek, Kapitel 1** (1a, 1b, 1c) | Spiel, Übergang «Der Tresor geht auf» und alle Unterlagen erstellt (31.12.2026, Abschnitt 4ak) | 1a ist abgeschlossen (01.01.2027); die Lehrperson schaut 1b und 1c an, umgebaut nach dem Muster von 1a |
 | **2. Sek, Kapitel 2** (Pythagoras) | Spiel (Seilbahn) und alle Unterlagen samt elf Brian-Dialogen erstellt (Abschnitt 4al), am 01.01.2027 mit der Lehrperson verfeinert | Sie testet noch Brian 1.3, 2.2, 3.2 und 4.3 (nur 1.1 ist getestet) und macht das in der **bisherigen** Konversation weiter. In anderen Konversationen die Brian-Dialoge nicht ändern |
-| **2. Sek, Kapitel 3** (Funktionale Zusammenhänge) | noch nichts gebaut; Ordner `M2G/3 Funktionale Zusammenhänge` mit Lehrmittel und ihren bisherigen Aufträgen liegt bereit | **beginnt in einer neuen Konversation**, siehe «Start Kapitel 3» unten |
+| **2. Sek, Kapitel 3** (Zusammenhänge, Proportionalität) | Spiel (Markthalle) und alle Unterlagen samt zehn Brian-Dialogen erstellt (01.01.2027, Abschnitt 4am) | Die Lehrperson schaut alles durch und testet Brian (zuerst 2.1 und 1.2). Sie schickt die CONFIG-Zeile mit den Codes GRAPH und PROPO |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -25,11 +25,11 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 
 **Einstieg der Klasse (Plan der Lehrperson, 23.12.2026):** Nach den Weihnachtsferien steigt die Klasse mit den Grundlagen 1×1 ins Spiel ein, während sie im Unterricht noch bei 3c ist. 3c wird nicht freigeschaltet, der erste Code kommt mit Kapitel 4. Unterlagen im OneDrive-Ordner «Einstieg Tresor Knacker»: `Einstieg_Ablauf` (Teil 1 45 Min. mit Noras Interview, Teil 2 25 Min. mit Figur und Ausrüstung, danach kurze Zeitfenster) und `Einstieg_Erste Schritte` (Blatt mit QR-Code). Block 1 im `4a_Ablauf` ist daran angepasst (Werkstatt öffnen 5 Min., Lernplan 20 Min.). Die GoodNotes 4a (Dossier und Lösungen, Seiten 2 und 3) sind ebenfalls angepasst: «Öffne dein Profil», «Alles fertig? Arbeite beim 1×1 an deinem Ziel weiter». Bei Gelegenheit nach den Erfahrungen fragen.
 
-**Start Kapitel 3 (2. Sek, Übergabe vom 01.01.2027):** Noch keine Entscheide gefallen, auch nicht zu Zeit, Kundin im Spiel oder Brian.
-1. Lesen: 4w (Vorgehen), 4ak (Vorlage 1a, Merkheft-Aufträge, Selbstständigkeit), 4al (Verstehen statt Rechnen im Spiel, Ton von Brian), `_werkzeuge/LIESMICH.md`.
-2. Ordner lesen, prüfen, ob das richtige Arbeitsheft für Niveau G drin liegt, und Übersicht zeigen: Lernziel, Arbeitsheft, Themenbuch, ihre Aufträge, Prüfung. Dann **Lernziele**, **Prüfung**, erst danach der Rest. Lektionen erfragen.
-3. Von Anfang an berücksichtigen, was sie bei Kapitel 2 nachträglich wünschte: im Spiel Verständnis prüfen (Bild, Text, Gleichung) und wenig rechnen, 5 Aufgaben pro Tresor mit 1 Stern bei zwei Fehlern (bei Kapitel 3 nachfragen), kleine Zahlen; keine Schaufiguren mit fertigen Massen, wenn etwas entdeckt werden soll; der allgemeine Satz steht in GoodNotes; jede Aufgabe ganz auf einer Seite; bei Auswahlantworten prüfen, dass keine falsche Antwort gleichwertig zur richtigen ist (vertauschte Summanden).
-4. Läuft die Konversation zu Brian gleichzeitig, nicht beide gleichzeitig `index.html` oder `CLAUDE.md` ändern: vor jeder Änderung `git status` und `git log` ansehen.
+**Nächstes Kapitel der 2. Sek (Übergabe vom 01.01.2027):** Vorgehen wie bei Kapitel 3.
+1. Lesen: 4w (Vorgehen), 4ak (Vorlage 1a, Merkheft-Aufträge), 4al (Verstehen statt Rechnen im Spiel, Ton von Brian), 4am (neuste Vorlage), `_werkzeuge/LIESMICH.md`.
+2. Ordner lesen, auch ihre GoodNotes und Lösungen, Arbeitsheft III prüfen, Übersicht zeigen und Fragen gebündelt stellen. Nach ihrem Go alles erstellen.
+3. Keine Schaufiguren mit fertigen Massen, wenn etwas entdeckt werden soll; der allgemeine Satz steht in GoodNotes; jede Aufgabe ganz auf einer Seite; keine falsche Antwort gleichwertig zur richtigen (vertauschte Faktoren).
+4. Läuft eine andere Konversation gleichzeitig, vor jeder Änderung an `index.html` oder `CLAUDE.md` `git status` und `git log` ansehen.
 
 **Nächster Schritt (31.12.2026):** Alle Kapitel der 1. Sek sind erstellt. Die Lehrperson spielt 9b, 2a, 2b und 2c in einer neuen Konversation durch und gibt Rückmeldungen. Diese umsetzen und überall nachführen; vorher den Abschnitt des Kapitels (4ag bis 4aj) und `_werkzeuge/LIESMICH.md` lesen.
 
@@ -713,6 +713,31 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Keine Zahlen über 15 bei den Seiten** (Wunsch der Lehrperson, 01.01.2027: 16 und 20 machen im Kopf keinen Sinn): nur die Tripel 3-4-5, 6-8-10, 5-12-13 und 9-12-15 (`PYT`), auch in der ZA (`PYZ`). Ausnahmen: einfache Zehnerzahlen in Satzaufgaben (30, 40, 50 und 60, 80, 100) und die ganze Grundlinie, die halbiert wird (höchstens 24).
 - **Höhe halbiert die Grundlinie nur im gleichseitigen und im gleichschenkligen Dreieck** (der Lehrperson wichtig, 01.01.2027): eigene GoodNotes-Seite «Wann halbiert die Höhe die Grundlinie?» vor «Die Höhe im Dreieck» (dort als Satz im Kasten), dazu in Merkheft-Auftrag 4, Ablauf, Lernkarte `LK.py5`, in den Tipps und als Ja/Nein-Aufgabe in Tresor 5 (`gPyHal`). Beim gleichschenkligen Dreieck ist die Seite zwischen den beiden gleich langen gemeint.
 - Zahlen der Lernkontrolle stehen in `_werkzeuge/pr/lk2p.py`: nicht als Beispiele verwenden.
+
+## 4am. 2. Sek, Kapitel 3: Zusammenhänge und Proportionalität (erstellt am 01.01.2027, noch nicht durchgesehen)
+
+- **Entscheide der Lehrperson:** Zwei Teile, 3a (6 bis 7 Lektionen) und 3bc (13 bis 14), je mit eigener Prüfung (32 + 8 Punkte, Noten wie bei 6 und 8; 3a ohne, 3bc mit Taschenrechner).
+  - **Wasserversuche in 3a unbedingt** (Rundkolben, Erlenmeyerkolben, AB 2): Grundlage für b und c. An 3a sonst nicht viel verändern.
+  - **Gefässe im Tresor üben, nicht mit Brian.** Brian in 3a nur für Geschichten und Graphen.
+  - **Rechenweg: nur das Kreuz, keine Tabelle** als Lösungsweg. Tabellen nur, um Eigenschaften zu zeigen.
+  - **Das Wort «linear» nie verwenden**, es kommt erst viel später. Preis mit Grundgebühr heisst «nicht proportional, aber berechenbar» (ZA).
+  - Forms-Umfragen fallen weg. Würfel wägen und Rechtecke mit 60 Häuschen sind kurze Einstiege, ihr nicht wichtig.
+  - Im Spiel so viele Aufgaben wie sonst: 7 pro Tresor, Prüfung 10, Sterne wie üblich.
+- **Alles Weitere ist von Claude entschieden**, bei Rückmeldungen offen ändern.
+- **Das Kreuz:** oben die zwei Werte, die zusammengehören, unten links der dritte. Proportional: unten links · oben rechts : oben links. Umgekehrt: oben links · oben rechts : unten links. Schritte a bis f nach ihrem Merkhefteintrag. Die Zahlen stehen bei beiden gleich, nur die Operation ist anders.
+- **Vier Arten:** proportional, umgekehrt proportional, anderer Zusammenhang, kein Zusammenhang. Begründen mit «Je …, desto …» und mit Verdoppeln.
+- **Lernziele** im Wortlaut in `GOALS` (`M2.3a`: 1 bis 4, ZA 5; `M2.3bc`: 1 bis 7, ZA 8 und 9). Wichtigste Ziele: 3bc.1 und 3bc.4.
+- **Blöcke 3a:** 1 Was hängt wovon ab?, 2 Wasserversuche, 3 Gefässe (Treffpunkt 1), 4 Aussagen und Geschichten, ZA (Treffpunkt 2), 5 Abschluss. **Blöcke 3bc:** 1 Proportional, 2 Kreuz (Treffpunkt 1), 3 Umgekehrt proportional, 4 Kreuz umgekehrt (Treffpunkt 2), 5 Karten sortieren und gemischt (Treffpunkt 3), 6 ZA, 7 Abschluss.
+- **Spiel:** Gebäude **Markthalle** (`markt`, `sek:2`), Abzeichen `b-gf`, `b-pp`, `b-h8`, Werkzeuge Messkolben und Marktkorb. Prüfsummen noch **nicht** in CONFIG.
+  - Erdgeschoss `zush` (3a, Code-Präfix `GRAPH`): 1 `gf-1` Je mehr, desto …, 2 `gf-2` Gefäss und Graph, 3 `gf-3` Steil oder flach?, 4 `gf-4` Stimmt die Aussage?, 5 `gf-5` Geschichte und Graph, 6 `gf-6` ZA Genau überlegen, Prüfung `gf-ex` aus 1 bis 5 (`T23A`).
+  - 1. Stock `prop` (3bc, `PROPO`): 1 `pp-1` Verdoppeln und halbieren, 2 `pp-2` Am Graphen ablesen, 3 `pp-3` Das Kreuz, 4 `pp-4` Umgekehrt proportional, 5 `pp-5` Das andere Kreuz, 6 `pp-6` Welcher Zusammenhang?, 7 `pp-7` Gemischt, 8 `pp-8` ZA Welches Angebot?, 9 `pp-9` ZA Mehrere Schritte, Prüfung `pp-ex` aus 1 bis 7 (`T23B`).
+  - Wenig rechnen: beim Kreuz höchstens eine Rechnung pro Runde, sonst Anordnung, Operation, passende Rechnung, grösser oder kleiner. Nur die ZA `pp-9` rechnet mehr.
+  - Code: `GFS` = Gefässe als Umriss, der Füllgraph wird daraus berechnet; `skz` Skizze ohne Zahlen, `grZ` Graph mit Zahlen, `kz` Kreuz, `mal3` mehrere Bilder nebeneinander, `WGS` Weggeschichten.
+  - Tresor-, Merkheft- und Brian-Nummern stehen auch in Lernplan, Ablauf, Lernkontrolle, Übersicht und GoodNotes.
+- **Brian-Kurs «Zusammenhänge»,** zehn Dialoge im Ton von 4al (`brian3.py`): 1.1 Geschichte zum Graphen, 1.2 Graph zur Geschichte, 2.1 Einkaufen, 2.2 Alltag, 3.1 Arbeit und Zeit, 3.2 Einteilen, 4.1 Welcher Zusammenhang, 4.2 Gemischt, 5 ZA, 6 Vor der Prüfung. Noch keiner ist ausprobiert.
+- **Unterlagen** (OneDrive, `M2G/3 Funktionale Zusammenhänge`): je Lernplan, Partnerauftrag («Wasserversuche», «Karten sortieren»), Merkheft-Aufträge, Lernziel-Blättchen, Ablauf, Prüfung, formative Lernkontrolle, GoodNotes (28 und 11 Seiten, 41 und 16 Seiten); zu 3bc auch «Aufgaben ohne Brian»; `Übersicht Lernziele 3`. Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Zahlen nicht als Beispiele verwenden:** Prüfungen `mkp3a.py`, `mkp3bc.py`, Lernkontrollen `lk3.py`, Aufgaben ohne Brian `u3bc.py`, Brian `brian3.py`.
+- Ihre Aufgabensammlung 3a und die Broschüre Proportionalität sind Wahl und bleiben im Ordner. Die übrigen alten Dateien sind noch nicht gelöscht: vorschlagen und nachfragen. Rechenfehler in ihrem Fensterbeispiel: 501 min sind 8 h 21 min, nicht 6 h 21 min.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
