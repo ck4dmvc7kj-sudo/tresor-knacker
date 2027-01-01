@@ -19,6 +19,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | **2. Sek, Kapitel 2** (Pythagoras) | Spiel (Seilbahn) und alle Unterlagen samt elf Brian-Dialogen erstellt (Abschnitt 4al), am 01.01.2027 mit der Lehrperson verfeinert | Sie testet noch Brian 1.3, 2.2, 3.2 und 4.3 (nur 1.1 ist getestet) und macht das in der **bisherigen** Konversation weiter. In anderen Konversationen die Brian-Dialoge nicht ändern |
 | **2. Sek, Kapitel 3** (Zusammenhänge, Proportionalität) | Spiel (Markthalle) und alle Unterlagen samt zehn Brian-Dialogen erstellt (01.01.2027, Abschnitt 4am) | Die Lehrperson schaut alles durch und testet Brian (zuerst 2.1 und 1.2). |
 | **2. Sek, Kapitel 4** (Prisma, Tiny House) | Spiel (Holzbau) und alle Unterlagen erstellt (01.01.2027, Abschnitt 4an), Projekt statt Prüfung | Die Lehrperson schaut alles nacheinander durch. Gewichtung der Beurteilung gemeinsam festlegen. |
+| **2. Sek, Kapitel 5** (Kaufen und Bezahlen) | Projektidee «Eigener Shop», Lernziele und Prüfung erstellt (01.01.2027, Abschnitt 4ao) | Die Lehrperson schaut die Prüfung an. Danach Lernplan, Excel-Vorlagen und alles Übrige, Fragen in 4ao zuerst klären. |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -755,6 +756,29 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Weggelassen:** Pyramide (4c), AH 4b 1.2, AH 4a 3.3.
 - Arbeitsheft ist Version III. Lösungsheft AH 4b 1.4c: richtig 2100 cm³ statt 2040. In ihrer alten Dreieckstabelle (Dossier, Prüfung) gibt es zwei Dreiecke nicht (a = 10, h = 4, u = 20 und a = 3.4, G = 15, u = 12.7): nicht übernehmen.
 - Alte Dateien am 01.01.2027 mit Einverständnis der Lehrperson gelöscht (11 Dateien). Ihr `Planungsinstrument` ist als «rollende Planung» im Portfolio.
+
+## 4ao. 2. Sek, Kapitel 5: Kaufen und Bezahlen, Projekt «Eigener Shop» (begonnen am 01.01.2027)
+
+- **Entscheide der Lehrperson:** unbedingt mit Excel arbeiten, einmal etwas anderes als ihre bisherige Schulreise. Der Shop mit fiktivem Verkauf, die Lernziele und eine kurze Prüfung zu den Zielen 1 bis 7 sind gutgeheissen. 5a und 5b werden zusammen ein Kapitel.
+- **Alles Weitere ist Vorschlag von Claude**, offen ändern.
+- **Lernziele** («Ich kann …»):
+  1. an einem Beispiel erklären, was Bruttopreis, Rabatt und Nettopreis bedeuten.
+  2. aus zwei dieser Angaben die dritte berechnen, in Franken und in Prozent. **(wichtigstes Ziel)**
+  3. die Mehrwertsteuer berechnen, wenn sie dazukommt und wenn sie im Preis schon drin ist.
+  4. auf einer Quittung den Steuersatz ablesen und die Beträge kontrollieren.
+  5. erklären, was ein Wechselkurs aussagt.
+  6. Beträge in eine andere Währung und zurück umrechnen.
+  7. ein Budget von Prozenten in Franken umrechnen und als Kreisdiagramm darstellen.
+  8. in Excel mit Formeln so rechnen, dass sich alles anpasst, wenn ich eine Zahl ändere. **(wichtigstes Ziel)**
+  9. Einnahmen und Ausgaben eines Shops nennen und dafür ein Budget erstellen.
+  10. mit meiner Datei Preise vergleichen und begründen, für welchen ich mich entscheide.
+  11. unseren Shop mit Zahlen und Diagrammen vorstellen.
+- **Ablauf, rund 18 Lektionen:** 1 Rabatt (2½), 2 Mehrwertsteuer (2), 3 Wechselkurse (1½), 4 Budget und Kreisdiagramm (2), Prüfung, 5 Gründen (2), 6 Datei bauen mit Freigabe (3), 7 Marktrunden (2), 8 Auswerten (1), 9 Vorstellen (2). In Block 1 bis 4 zuerst von Hand mit dem Kreuz, dann je einen Rechner in Excel bauen. Ihre Schuldisco bleibt gemeinsames Beispiel in Block 4, dazu eine Aufgabe mit dem Budget einer Schulreise.
+- **Gewinn:** alles fiktiv, nur die recherchierten Preise sind echt. Eine Kundentabelle legt fest, wie viel verkauft wird (Preis in % vom üblichen Preis: 125 % = 10 Stück, 100 % = 20, 75 % = 35, 50 % = 50). Pro Marktrunde eine Karte, die etwas ändert. Danach Budget und Ergebnis vergleichen. Die Höhe vom Gewinn zählt nicht für die Note, keine Rangliste. Pausenstand nur freiwillig.
+- **Beurteilung:** Datei, Entscheide und Vorstellung im Team; Prüfung und eine Überraschungskarte einzeln. Gewichtung gemeinsam festlegen.
+- **Prüfung** `5_Prüfung_neu` und `_Lösungen`: mit Taschenrechner, 32 Punkte, 4 bei 16, 6 ab 31, ohne ZA. Zahlen in `_werkzeuge/pr/mkp5.py`, nicht als Beispiele verwenden. Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Veraltet im Lehrmittel und in ihren Unterlagen:** Mehrwertsteuer 8 % und 7.7 %, richtig 8.1, 2.6 und 3.8 % (gelten 2027, Erhöhung am 29.11.2026 abgelehnt; vor der Durchführung nochmals prüfen). Wechselkurse 1.10 bis 1.53. Lösungsheft AH 1.9b: 1490 statt 1790.
+- **Noch zu klären:** zu zweit oder allein, Excel auf dem iPad und Vorkenntnisse, Anzahl Lektionen, Stockwerk im Spiel. Arbeitsheft ist Version III.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
