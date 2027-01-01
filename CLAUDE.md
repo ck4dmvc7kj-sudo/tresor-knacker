@@ -754,7 +754,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Beispielhaus** (2.4 m breit, Wände 2.5 m, 3.4 m hoch, 6 m lang) nur für die Lehrperson, nicht zeigen.
 - **Weggelassen:** Pyramide (4c), AH 4b 1.2, AH 4a 3.3.
 - Arbeitsheft ist Version III. Lösungsheft AH 4b 1.4c: richtig 2100 cm³ statt 2040. In ihrer alten Dreieckstabelle (Dossier, Prüfung) gibt es zwei Dreiecke nicht (a = 10, h = 4, u = 20 und a = 3.4, G = 15, u = 12.7): nicht übernehmen.
-- Ihre alten Dateien liegen noch im Ordner (Löschen erst nach ihrem Einverständnis). Ihr `Planungsinstrument` ist als «rollende Planung» im Portfolio.
+- Alte Dateien am 01.01.2027 mit Einverständnis der Lehrperson gelöscht (11 Dateien). Ihr `Planungsinstrument` ist als «rollende Planung» im Portfolio.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
