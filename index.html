@@ -3902,14 +3902,14 @@ const AREAS=[
     {id:'wu-1',t:'Quadratzahlen und Wurzeln',     mh:1,lk:LK.wu1,g:gWu1},
     {id:'wu-2',t:'Wurzeln schätzen',              mh:2,lk:LK.wu2,g:gWu2},
   ]},
-  {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:7,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
+  {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:5,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
     {id:'py-1',t:'Kathete oder Hypotenuse?',      mh:1,lk:LK.py1,g:gPy1},
     {id:'py-2',t:'Der Satz des Pythagoras',       mh:1,lk:LK.py2,g:gPy2},
-    {id:'py-3',t:'Hypotenuse berechnen',          len:5,mh:2,lk:LK.py3,g:gPy3},
-    {id:'py-4',t:'Kathete berechnen',             len:5,mh:3,lk:LK.py4,g:gPy4},
+    {id:'py-3',t:'Hypotenuse berechnen',          mh:2,lk:LK.py3,g:gPy3},
+    {id:'py-4',t:'Kathete berechnen',             mh:3,lk:LK.py4,g:gPy4},
     {id:'py-5',t:'Dreiecke in Figuren',           mh:4,lk:LK.py5,g:gPy5},
-    {id:'py-6',t:'Satzaufgaben',                  len:6,lk:LK.py6,g:gPy6},
-    {id:'py-7',t:'ZA: Zwei Dreiecke nacheinander',za:true,len:6,lk:LK.py7,g:gPy7},
+    {id:'py-6',t:'Satzaufgaben',                  lk:LK.py6,g:gPy6},
+    {id:'py-7',t:'ZA: Zwei Dreiecke nacheinander',za:true,lk:LK.py7,g:gPy7},
     {id:'py-ex',t:'Abschlussprüfung 2, 10 Aufgaben',len:10,ex:true,of:T22,g:()=>Math.random()<.25?pick([gPy3,gPy4])():exam('pyth',T22)()}, /* Hypotenuse und Kathete kommen öfter vor */
   ]},
 ];
