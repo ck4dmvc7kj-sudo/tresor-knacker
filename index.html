@@ -2450,8 +2450,9 @@ function gPy2(){const t=pick([0,0,1,1,2,3,4]);
 /* 3 Hypotenuse berechnen */
 const pyT=()=>pick(Math.random()<.8?PYT.slice(0,4):PYT.slice(4));
 const pyM=(x,e)=>`${x} ${e}`;
+const pyD=(a,b)=>'tripel '+Math.min(a,b)+' '+Math.max(a,b); /* gleiches Dreieck nur einmal pro Runde, auch wenn es gedreht ist oder eine andere Einheit hat */
 function gPy3(){const t=pick([0,0,0,1,1,2,3]),e=pick(['cm','m','mm']);
-  if(t===0){let[a,b,c]=pyT();if(Math.random()<.5)[a,b]=[b,a];return{...S(`Wie lang ist x? (${e})`,c,pyk(a,b),`x ist die Hypotenuse: Quadrate zusammenzählen, dann die Wurzel ziehen.${pyH(a,b,c,e)}`,pyDr(a,b,pyG(),[pyM(a,e),'x',pyM(b,e)])),bk:true}}
+  if(t===0){let[a,b,c]=pyT();if(Math.random()<.5)[a,b]=[b,a];return{...S(`Wie lang ist x? (${e})`,c,pyk(a,b),`x ist die Hypotenuse: Quadrate zusammenzählen, dann die Wurzel ziehen.${pyH(a,b,c,e)}`,pyDr(a,b,pyG(),[pyM(a,e),'x',pyM(b,e)])),dk:pyD(a,b),bk:true}}
   if(t===1){const{n,p,q}=pyFl();return{...S('Wie lang ist die Hypotenuse c? (cm)',n,[],`Zuerst das blaue Quadrat, dann die Wurzel.${UNT(`${p} + ${q} = c²`,`${n*n} = c²`,`c = ${n} cm`)}`,pySq(Math.sqrt(p),Math.sqrt(q),[p+' cm²',q+' cm²','c²'],0)),bk:true}}
   let a,b,s;do{a=R(3,9);b=R(3,9);s=a*a+b*b}while(a===b||Number.isInteger(Math.sqrt(s)));const im=pyDr(a,b,pyG(),[pyM(a,'cm'),'x',pyM(b,'cm')]);
   if(t===2)return{...C('Mit welcher Gleichung findest du x?',`${a}² + ${b}² = x²`,[`x² + ${Math.min(a,b)}² = ${Math.max(a,b)}²`,`${a} + ${b} = x`,`x² + ${Math.max(a,b)}² = ${Math.min(a,b)}²`],`x liegt gegenüber vom rechten Winkel, x ist also die Hypotenuse und steht allein: <b>${a}² + ${b}² = x²</b>`,false,im),bk:true};
@@ -2459,8 +2460,8 @@ function gPy3(){const t=pick([0,0,0,1,1,2,3]),e=pick(['cm','m','mm']);
 /* 4 Kathete berechnen */
 function gPy4(){const t=pick([0,0,0,1,1,2,3,4]),e=pick(['cm','m','mm']);
   if(t===0||t===4){let[a,b,c]=pyT();if(Math.random()<.5)[a,b]=[b,a];
-    if(t===4){const hy=Math.random()<.4;if(hy)return{...S(`Wie lang ist x? (${e})`,c,pyk(a,b),`Achtung, hier ist x die Hypotenuse. Also zusammenzählen.${pyH(a,b,c,e)}`,pyDr(a,b,pyG(),[pyM(a,e),'x',pyM(b,e)])),bk:true}}
-    return{...S(`Wie lang ist x? (${e})`,b,pyk(a,b),`x ist eine Kathete, die Hypotenuse ist ${c} ${e}. Also wird abgezogen.${pyK(c,a,b,e)}`,pyDr(a,b,pyG(),[pyM(a,e),pyM(c,e),'x'])),bk:true}}
+    if(t===4){const hy=Math.random()<.4;if(hy)return{...S(`Wie lang ist x? (${e})`,c,pyk(a,b),`Achtung, hier ist x die Hypotenuse. Also zusammenzählen.${pyH(a,b,c,e)}`,pyDr(a,b,pyG(),[pyM(a,e),'x',pyM(b,e)])),dk:pyD(a,b),bk:true}}
+    return{...S(`Wie lang ist x? (${e})`,b,pyk(a,b),`x ist eine Kathete, die Hypotenuse ist ${c} ${e}. Also wird abgezogen.${pyK(c,a,b,e)}`,pyDr(a,b,pyG(),[pyM(a,e),pyM(c,e),'x'])),dk:pyD(a,b),bk:true}}
   if(t===1){let n,q;do{n=R(4,11);q=R(10,60)}while(Number.isInteger(Math.sqrt(q))||Number.isInteger(Math.sqrt(q+n*n))||q*4<n*n||n*n*4<q);return{...S('Wie lang ist die Kathete a? (cm)',n,[],`Vom blauen Quadrat das bekannte wegnehmen, dann die Wurzel.${UNT(`a² = ${q+n*n} − ${q}`,`a² = ${n*n}`,`a = ${n} cm`)}`,pySq(n,Math.sqrt(q),['a²',q+' cm²',q+n*n+' cm²'],0)),bk:true}}
   let a,c,s;do{c=R(6,12);a=R(3,c-2);s=c*c-a*a}while(Number.isInteger(Math.sqrt(s)));const im=pyDr(a,Math.sqrt(s),pyG(),[pyM(a,'cm'),pyM(c,'cm'),'x']);
   if(t===2)return{...C('Mit welcher Gleichung findest du x?',`x² = ${c}² − ${a}²`,[`x² = ${a}² + ${c}²`,`x = ${c} − ${a}`,`x² = ${a}² − ${c}²`],`Die Hypotenuse ist ${c} cm. x² + ${a}² = ${c}², also <b>x² = ${c}² − ${a}²</b>`,false,im),bk:true};
@@ -3900,8 +3901,8 @@ const AREAS=[
   {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:7,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
     {id:'py-1',t:'Kathete oder Hypotenuse?',      mh:1,lk:LK.py1,g:gPy1},
     {id:'py-2',t:'Der Satz des Pythagoras',       mh:1,lk:LK.py2,g:gPy2},
-    {id:'py-3',t:'Hypotenuse berechnen',          mh:2,lk:LK.py3,g:gPy3},
-    {id:'py-4',t:'Kathete berechnen',             mh:3,lk:LK.py4,g:gPy4},
+    {id:'py-3',t:'Hypotenuse berechnen',          len:5,mh:2,lk:LK.py3,g:gPy3},
+    {id:'py-4',t:'Kathete berechnen',             len:5,mh:3,lk:LK.py4,g:gPy4},
     {id:'py-5',t:'Dreiecke in Figuren',           mh:4,lk:LK.py5,g:gPy5},
     {id:'py-6',t:'Satzaufgaben',                  len:6,lk:LK.py6,g:gPy6},
     {id:'py-7',t:'ZA: Zwei Dreiecke nacheinander',za:true,len:6,lk:LK.py7,g:gPy7},
@@ -4504,7 +4505,7 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
 let RD=null,LAST=null,timerI=null,busy=false;
 /* Keine doppelten Aufgaben: Pro Platz werden bis zu 60 Aufgaben ausprobiert, und die mit den wenigsten Wiederholungen gewinnt.
    Am stärksten zählt dieselbe Aufgabe samt Bild, dann gleiche Frage mit gleicher Antwort (3 · 4 gilt wie 4 · 3), zuletzt nur der gleiche Fragetext. */
-const simKey=q=>{const m=/^(\d+) · (\d+)$/.exec(q.q);return m?[+m[1],+m[2]].sort((x,y)=>x-y).join('·'):q.q+'|'+(q.bk||q.ch?.includes('Ja')?q.img||'':JSON.stringify(q.a))}; /* Ja/Nein und bk: das Bild zählt, sonst würden sich Ja und Nein durchschaubar abwechseln */
+const simKey=q=>{if(q.dk)return q.dk;const m=/^(\d+) · (\d+)$/.exec(q.q);return m?[+m[1],+m[2]].sort((x,y)=>x-y).join('·'):q.q+'|'+(q.bk||q.ch?.includes('Ja')?q.img||'':JSON.stringify(q.a))}; /* Ja/Nein und bk: das Bild zählt, sonst würden sich Ja und Nein durchschaubar abwechseln */
 const fullKey=q=>simKey(q)+'|'+(q.gp?JSON.stringify(q.gp):q.img||'');
 function dupScore(q,prev){const s=simKey(q),f=fullKey(q);let v=0;prev.forEach((p,i)=>{const near=i>=prev.length-2;if(fullKey(p)===f)v+=1000;if(simKey(p)===s)v+=near?200:100;if(p.q===q.q)v+=near?2:1});return v}
 function freshQ(g,prev){let best=null,bv=Infinity;for(let t=0;t<60&&bv>0;t++){const q=g(),v=dupScore(q,prev);if(v<bv){best=q;bv=v}}return best}

@@ -698,6 +698,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - Alte Dateien am 31.12.2026 mit Einverständnis der Lehrperson gelöscht (16 Dateien); behalten: Übungsblätter 1 bis 4, Film «Pythagoras Berechnungen», «Räumlichkeit».
 - **Partnerauftrag «Drei Quadrate» angepasst** (Rückmeldung der Lehrperson, 01.01.2027): Teil 1 nur drei Dreiecke. Teil 2 mit zwei Dreiecken in wahrer Grösse (`mess1`, `mess2` in `fig2u.py`, nie skalieren, zu 100 % drucken): rechten Winkel prüfen, Seiten messen, rechnen. **Grundsatz: keine Schaufiguren mit fertigen Massen, wenn die Lernenden etwas selbst entdecken sollen.** Sie ist nicht sicher, ob der Auftrag zu schwierig ist, und probiert ihn aus: danach fragen. Zur Not genügen die Teile 1 bis 3 (steht im Ablauf).
 - **Der allgemeine Satz steht in GoodNotes** (Wunsch der Lehrperson, 01.01.2027): Seite «Der Satz als Formel», im Kasten über dem Bild: «Die Quadrate über den beiden Katheten sind zusammen gleich gross wie das Quadrat über der Hypotenuse.» Erst nach dem Entdecken, vor der Formel. Gleicher Wortlaut in allen Lösungen.
+- **Tresore 3 und 4 nur 5 Aufgaben** (Wunsch der Lehrperson, 01.01.2027): Es gibt zu wenige Zahlentripel, die aufgehen. Das gleiche Tripel kommt in einer Runde nur einmal vor, auch gedreht oder mit anderer Einheit (`dk` an der Aufgabe, `pyD`), ebenso in der Abschlussprüfung.
 - Zahlen der Lernkontrolle stehen in `_werkzeuge/pr/lk2p.py`: nicht als Beispiele verwenden.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
