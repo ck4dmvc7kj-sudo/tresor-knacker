@@ -4481,6 +4481,13 @@ function filAn(v){WRAP=null;ORT=null;BLD=BUILDS.findIndex(b=>b.sek===2);home(v)}
 
 /* ---------- Büro: feste Plätze, Einrichtung mit Goldbarren ----------
    Pro Platz ist immer genau ein Stück ausgewählt (P.bu[Platz]); gekaufte Stücke stehen in P.own. Szene 640 × 340, Boden ab y = 250. */
+/* Sideboard im Stil des Schweizer Klassikers aus Stahlrohr und Kugeln, bewusst ohne Markennamen (Spiel ist öffentlich).
+   Farben c, fa:true = einmal gekauft, alle Farben dieses Platzes gehören dazu */
+const sbSvg=c=>{const X=[436,478,520],Y=[212,243,274],t='stroke="#dfe5eb" stroke-width="3.2" stroke-linecap="round"';
+  return `<path d="M436 274V284M478 274V284M520 274V284" ${t}/><g stroke="#0003" stroke-width="1"><rect x="436" y="212" width="42" height="31" fill="${c}"/><rect x="436" y="243" width="42" height="31" fill="${c}"/><rect x="478" y="243" width="42" height="31" fill="${c}"/><rect x="478" y="212" width="42" height="31" fill="#1d232b"/></g>
+    <path d="M483 241V221h5V241ZM489 241V218h6V241Z" fill="#e6e1d6"/><path d="M496 241V223h5V241Z" fill="#d9a441"/><path d="M503 241L509 222l5 1.6L508 241Z" fill="#7fa6c9"/>
+    <g fill="#eef2f5" stroke="#0005" stroke-width=".8"><circle cx="457" cy="218" r="2.3"/><circle cx="457" cy="249" r="2.3"/><circle cx="499" cy="249" r="2.3"/></g>
+    <path d="${X.map(x=>`M${x} 212V274`).join('')}${Y.map(y=>`M436 ${y}H520`).join('')}" ${t} fill="none"/><g fill="#f7f9fb" stroke="#7a8592" stroke-width="1">${X.flatMap(x=>Y.map(y=>`<circle cx="${x}" cy="${y}" r="3.4"/>`)).join('')}</g>`};
 const BUERO=[
   {id:'wa',n:'Wandfarbe',l:[{id:'o-wa0',n:'Grau',p:0,c:'#4a535f'},{id:'o-wa1',n:'Salbei',p:60,c:'#6f8a78'},{id:'o-wa2',n:'Nachtblau',p:60,c:'#2f4666'},{id:'o-wa3',n:'Terrakotta',p:60,c:'#a8644a'},{id:'o-wa4',n:'Sandstein',p:60,c:'#b9a27e'}]},
   {id:'pu',n:'Pult',l:[
@@ -4493,6 +4500,9 @@ const BUERO=[
     {id:'o-st1',n:'Bürostuhl',p:80,s:'<rect x="142" y="178" width="46" height="52" rx="9" fill="#2f6f8f"/><rect x="142" y="234" width="58" height="12" rx="6" fill="#2f6f8f"/><path d="M170 246V270M148 284L170 270 192 284" stroke="#20262e" stroke-width="6" fill="none"/>'},
     {id:'o-st2',n:'Sitzball',p:60,s:'<circle cx="170" cy="252" r="34" fill="#c9566a"/><path d="M146 236Q170 222 194 236" stroke="#ffffff66" stroke-width="4" fill="none"/>'},
     {id:'o-st3',n:'Ledersessel',p:240,s:'<path d="M126 184Q126 170 140 170H186Q200 170 200 184V280H126Z" fill="#6b3f28"/><rect x="118" y="222" width="18" height="60" rx="8" fill="#87522f"/><rect x="190" y="222" width="18" height="60" rx="8" fill="#87522f"/><rect x="136" y="236" width="54" height="20" rx="6" fill="#9b6239"/>'}]},
+  {id:'sb',n:'Sideboard',h:'Ein Schweizer Klassiker aus Stahlrohr und Kugeln. Einmal gekauft, wechselst du die Farbe gratis.',fa:true,l:[
+    {id:'o-sb0',n:'Nichts',p:0,s:''},
+    ...[['Goldgelb','#f0b310'],['Enzianblau','#1f4f96'],['Rubinrot','#a81f2b'],['Grün','#2e7d4f'],['Reinweiss','#f1f2ee'],['Schwarz','#2a2e34']].map(([n,c],i)=>({id:'o-sb'+(i+1),n,p:900,s:sbSvg(c)}))]},
   {id:'li',n:'Licht',l:[
     {id:'o-li0',n:'Glühbirne',p:0,s:'<path d="M322 0V44" stroke="#0c1015" stroke-width="3"/><circle cx="322" cy="54" r="10" fill="#ffe7a8"/>'},
     {id:'o-li1',n:'Pendelleuchte',p:70,s:'<path d="M322 0V34" stroke="#0c1015" stroke-width="3"/><path d="M286 68Q290 34 322 34T358 68Z" fill="#d9a441"/><ellipse cx="322" cy="69" rx="24" ry="5" fill="#fff0c2"/>'},
@@ -4514,17 +4524,18 @@ const BUERO=[
     {id:'o-ex1',n:'Teestation',p:100,s:'<rect x="548" y="214" width="66" height="70" fill="#7d5029"/><rect x="544" y="208" width="74" height="8" fill="#a9713f"/><path d="M558 208V186Q572 176 586 186V208Z" fill="#c9d2dc"/><path d="M586 192q12 0 10 12" stroke="#c9d2dc" stroke-width="4" fill="none"/><rect x="598" y="196" width="12" height="12" fill="#e88c7d"/>'},
     {id:'o-ex2',n:'Eigener Tresor',p:160,s:'<rect x="542" y="206" width="78" height="78" rx="6" fill="#38414d"/><rect x="549" y="213" width="64" height="64" rx="4" fill="#5b6878"/><circle cx="581" cy="245" r="17" fill="none" stroke="#cfd6de" stroke-width="5"/><path d="M581 232V258M568 245H594" stroke="#cfd6de" stroke-width="4"/>'},
     {id:'o-ex3',n:'Töggelikasten',p:380,s:'<rect x="530" y="214" width="92" height="28" rx="3" fill="#2f7a4c" stroke="#7d5029" stroke-width="6"/><path d="M540 242V288M612 242V288" stroke="#5b3b20" stroke-width="8"/><path d="M552 206V250M576 206V250M600 206V250" stroke="#cfd6de" stroke-width="3"/><g fill="#d0493f"><rect x="548" y="222" width="8" height="12"/><rect x="596" y="222" width="8" height="12"/></g><rect x="572" y="222" width="8" height="12" fill="#3f74b0"/>'}]}];
+const buOwn=(P,B,it)=>!it.p||P.own.includes(it.id)||!!B.fa&&B.l.some(x=>P.own.includes(x.id));
 const buItem=(P,B)=>B.l.find(x=>x.id===P.bu?.[B.id])||B.l[0];
 function bueroSvg(P){const g=Object.fromEntries(BUERO.map(B=>[B.id,buItem(P,B)])),o=ortOf(P),y=g.pu.y||0;
   return `<svg viewBox="0 0 640 340" role="img" aria-label="Dein Büro in ${o.n}"><rect width="640" height="252" fill="${g.wa.c}"/><rect y="250" width="640" height="90" fill="#8a6846"/><path d="M0 268H640M0 292H640M0 320H640" stroke="#0002" stroke-width="2"/><rect y="246" width="640" height="6" fill="#0004"/>
     <svg x="214" y="82" width="216" height="104" viewBox="60 0 520 240" preserveAspectRatio="xMidYMid slice">${himmel('hb')}${o.s}</svg><path d="M214 82H430V186H214ZM322 82V186" fill="none" stroke="#e8ecf0" stroke-width="6"/>
-    ${g.li.s}${g.bi.s}${g.pf.s}${g.ex.s}${g.st.s}${g.pu.s}<g transform="translate(0 ${y})"><rect x="296" y="164" width="60" height="36" rx="3" fill="#1b222b"/><rect x="300" y="168" width="52" height="28" fill="#46f08c" opacity=".75"/><path d="M286 200H366L372 206H280Z" fill="#a7b0bb"/></g></svg>`}
+    ${g.li.s}${g.bi.s}${g.pf.s}${g.ex.s}${g.sb.s}${g.st.s}${g.pu.s}<g transform="translate(0 ${y})"><rect x="296" y="164" width="60" height="36" rx="3" fill="#1b222b"/><rect x="300" y="168" width="52" height="28" fill="#46f08c" opacity=".75"/><path d="M286 200H366L372 206H280Z" fill="#a7b0bb"/></g></svg>`}
 function renderBuero(){const P=prof();if(!P.fil)return home('map');
   $('p-buero').innerHTML=`<h2>Dein Büro in ${ortOf(P).n}</h2><div class="bueb">${bueroSvg(P)}</div><p class="mut">Richte dich ein, wie es dir gefällt. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p>${P.iv&&P.auf?'<p><button class="chip" data-act="brief">Brief aus deinem Tresor nochmals lesen</button></p>':''}
-    ${BUERO.map(B=>`<h3>${B.n}</h3><div class="shop">${B.l.map(it=>{const own=!it.p||P.own.includes(it.id),on=buItem(P,B).id===it.id,ok=own||it.a==null||areaDone(P,it.a);
-      return `<button class="item${on?' eq':''}${ok?'':' lock'}" data-act="moebel" data-v="${B.id}:${it.id}"><span class="mob">${it.c?`<i style="background:${it.c}"></i>`:`<svg viewBox="${{pu:'206 170 232 114',st:'112 162 104 130',li:'200 0 244 80',bi:'430 76 124 108',pf:'4 120 124 176',ex:'520 170 112 124'}[B.id]}" aria-hidden="true">${it.s||''}</svg>`}</span><b>${it.n}</b><small>${on?'Steht im Büro':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+`«${esc(AREAS[ai(it.a)].n)}» fertig`}</small></button>`}).join('')}</div>`).join('')}`}
-function moebel(v){const P=prof(),[b,id]=v.split(':'),it=BUERO.find(B=>B.id===b)?.l.find(x=>x.id===id);if(!it)return;
-  if(it.p&&!P.own.includes(id)){if(it.a!=null&&!areaDone(P,it.a)){toast(`Zuerst «${AREAS[ai(it.a)].n}» fertig machen`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin()}
+    ${BUERO.map(B=>`<h3>${B.n}</h3>${B.h?`<p class="mut">${B.h}</p>`:''}<div class="shop">${B.l.map(it=>{const own=buOwn(P,B,it),on=buItem(P,B).id===it.id,ok=own||it.a==null||areaDone(P,it.a);
+      return `<button class="item${on?' eq':''}${ok?'':' lock'}" data-act="moebel" data-v="${B.id}:${it.id}"><span class="mob">${it.c?`<i style="background:${it.c}"></i>`:`<svg viewBox="${{pu:'206 170 232 114',st:'112 162 104 130',li:'200 0 244 80',bi:'430 76 124 108',pf:'4 120 124 176',ex:'520 170 112 124',sb:'424 196 108 98'}[B.id]}" aria-hidden="true">${it.s||''}</svg>`}</span><b>${it.n}</b><small>${on?'Steht im Büro':own?'Auswählen':ok?`<span class="gold">${ic('bar')}</span>${it.p}`:ic('lock')+`«${esc(AREAS[ai(it.a)].n)}» fertig`}</small></button>`}).join('')}</div>`).join('')}`}
+function moebel(v){const P=prof(),[b,id]=v.split(':'),B=BUERO.find(B=>B.id===b),it=B?.l.find(x=>x.id===id);if(!it)return;
+  if(!buOwn(P,B,it)){if(it.a!=null&&!areaDone(P,it.a)){toast(`Zuerst «${AREAS[ai(it.a)].n}» fertig machen`);return}if(P.gold<it.p){toast(`Dir fehlen noch ${it.p-P.gold} Goldbarren`);return}P.gold-=it.p;P.own.push(id);sWin()}
   P.bu={...P.bu,[b]:id};const nb=checkBadges(P);save();renderTop();renderBuero();if(nb.length)toast('Neues Abzeichen: '+nb.map(x=>x.n).join(', '))}
 function showBrief(){const P=prof();if(!P.iv)return;show('s-nora');$('nora').innerHTML=`<div class="nora"><div class="pbar"><button class="ghost" data-act="tab" data-v="buero">Zurück</button><b>Dein Brief</b></div><div class="brief">${briefHtml(P)}</div></div>`;scrollTo(0,0)}
 
