@@ -469,6 +469,7 @@ body.fil{background:radial-gradient(80% 60% at 85% -5%,#8a5a4a55 0%,transparent 
    - g:  Funktion, die eine Aufgabe {q, a, k, h} liefert
          q = Aufgabentext, a = Lösung (Zahl), k = 1×1-Kernaufgaben, h = Tipp
    - len: optional, Anzahl Aufgaben (Standard 10)
+   - st1 (am Stockwerk): optional, Anteil richtig für 1 Stern (Standard .7), gilt nicht für die Prüfung
    - kap: optional, Kapitel im Lehrmittel (wird auf der Karte angezeigt)
    Neues Stockwerk: ein Objekt in AREAS mit fester id und Code-Präfix pre.
    Danach im Lehrerbereich anmelden: er zeigt die fehlende Prüfsumme an.
@@ -3902,7 +3903,7 @@ const AREAS=[
     {id:'wu-1',t:'Quadratzahlen und Wurzeln',     mh:1,lk:LK.wu1,g:gWu1},
     {id:'wu-2',t:'Wurzeln schätzen',              mh:2,lk:LK.wu2,g:gWu2},
   ]},
-  {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:5,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
+  {id:'pyth',n:'Satz des Pythagoras',kap:'2',m2:true,lp:true,after:true,pre:'PYTHA',len:5,st1:.6,levels:[ /* Kopfrechnen, der Rest läuft mit Brian und auf Papier */
     {id:'py-1',t:'Kathete oder Hypotenuse?',      mh:1,lk:LK.py1,g:gPy1},
     {id:'py-2',t:'Der Satz des Pythagoras',       mh:1,lk:LK.py2,g:gPy2},
     {id:'py-3',t:'Hypotenuse berechnen',          mh:2,lk:LK.py3,g:gPy3},
@@ -4596,9 +4597,9 @@ function nextQ(){RD.i++;RD.inp='';RD.st='ask';
   renderQ()}
 function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=rankOf(P.xp).i,t0=titleOf(P),a0=AREAS.map((A,a)=>areaOpen(P,a)),b0=BUILDS.map((B,b)=>bOpen(P,b)),v0=availCount(P);RD=null;
   const info={stars:null,rows:[],btns:[],badges:[],open:false};
-  if(rd.mode==='lvl'){const L=LV[rd.id],f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=.7?1:0,prev=P.stars[L.id]||0,u0=new Set(openLevels(P).map(l=>l.id));histL(P,L,s,rd);
+  if(rd.mode==='lvl'){const L=LV[rd.id],m1=!L.ex&&AREAS[L.a].st1||.7,f=rd.ok/rd.n,s=f>=1?3:f>=.9||rd.n-rd.ok<=1?2:f>=m1?1:0,prev=P.stars[L.id]||0,u0=new Set(openLevels(P).map(l=>l.id));histL(P,L,s,rd);
     P.stars[L.id]=Math.max(s,prev);P.last=AREAS[L.a].id; /* 0 = gespielt, aber noch nicht geknackt */if(!rd.done){rd.xp+=s*15;rd.gold+=s*5}P.rounds++;info.stars=s;info.open=s>0;
-    const need=Math.ceil(rd.n*.7);
+    const need=Math.ceil(rd.n*m1);
     info.title=s?(L.ex?'Prüfung bestanden!':'Tresor geöffnet!'):'Noch verschlossen';
     info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Erfahrung pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
     const nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
@@ -4911,7 +4912,7 @@ const gCountAll=(G,id)=>G.z.some(z=>z[2].includes(id)&&gCount(z).includes(id));
 const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (Sterne, Blitzrunde, Ausrüstung …)</summary><ul class="ovx">
 <li>Knacknuss «Mehrere Grössen mit x» (8b, Tresor 11): freiwillig, kein Lernziel, in der Prüfung nur als Bonusaufgabe</li>
     <li><b>Einstufung:</b> erste Kachel beim 1×1, 20 Aufgaben. Danach sind dort alle Tresore offen; was sicher sitzt, hat schon 1 Stern.</li>
-    <li><b>Sterne:</b> 1 Stern ab 70 %, 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Beim 1×1 kommt zuerst die Einstufung. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
+    <li><b>Sterne:</b> 1 Stern ab 70 % (beim Satz des Pythagoras schon ab 3 von 5), 2 ab 90 % oder bei einem Fehler, 3 bei allem richtig. Alle Tresore eines offenen Stockwerks sind offen, die Prüfung erst, wenn jeder Tresor 1 Stern hat. Beim 1×1 kommt zuerst die Einstufung. Wiederholen mit 3 Sternen gibt kaum Belohnung.</li>
     <li><b>Wochenziel:</b> an ${WEEKD} Tagen pro Woche (Montag bis Sonntag) geübt. Ein Tag zählt ab ${DAYN} richtigen Antworten, auch im Unterricht. Geschaffte Wochen gehen nie verloren, mehr üben gibt dafür keine zusätzliche Belohnung.</li>
     <li><b>Blitzrunde:</b> 60 Sekunden reines 1×1 aus geknackten Tresoren (Reiter «1×1»), eigener Rekord.</li>
     <li><b>1×1-Tafel:</b> zeigt jede 1×1-Aufgabe farbig nach Stand. «Wartung» übt die wackligen Felder.</li>
