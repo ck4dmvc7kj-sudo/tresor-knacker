@@ -3426,7 +3426,7 @@ const LK={
     <p class="mut"><b>Tipp:</b> Du kannst auch nacheinander teilen: c = 60 : 5 : 3.</p>`,
 };
 function showLearn(id,play,hilf){const L=LV[id];LEARN={id,play,hilf}; /* hilf: nur lesen, dann den Merkheft-Auftrag selbst schreiben */
-  $('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=(hilf?`<div class="note"><b>So kommst du weiter</b><ol><li>Lies die Karte in Ruhe.</li><li>Schliess sie.</li><li>Schreib die Regel mit eigenen Worten und einem eigenen Beispiel ins Merkheft (Auftrag ${L.mh}).</li></ol></div>`:'')+fra(L.lk);$('lgo').textContent=hilf?'Karte schliessen und schreiben':play?'Weiter üben':'Los geht’s';show('s-learn')}
+  $('ltitle').textContent=`${fullFloor(L.a)} · Lernkarte`;$('lbody').innerHTML=(hilf?`<div class="note"><b>So kommst du weiter</b><ol><li>Lies die Karte in Ruhe.</li><li>Schliess sie.</li><li>Schreib die Regel mit eigenen Worten und einem eigenen Beispiel auf (Merkheft-Auftrag ${L.mh}).</li></ol></div>`:'')+fra(L.lk);$('lgo').textContent=hilf?'Karte schliessen und schreiben':play?'Weiter üben':'Los geht’s';show('s-learn')}
 let LEARN={};
 
 const exam=(id,of)=>()=>pick(AREAS.find(A=>A.id===id).levels.filter(L=>of?of.includes(L.id):!L.ex)).g(); /* of = nur diese Tresore */
@@ -3864,7 +3864,7 @@ const AREAS=[
     {id:'br-1',t:'Bruch am Bild',                 mh:1,lk:LK.br1,g:gBr1},
     {id:'br-2',t:'Erweitern und kürzen',          mh:2,lk:LK.br2,g:gBr2},
     {id:'br-3',t:'So weit wie möglich kürzen',    mh:2,lk:LK.br3,g:gBr3},
-    {id:'br-4',t:'Bruchteile von Grössen',        mh:3,lk:LK.br4,g:gBr4},
+    {id:'br-4',t:'Bruchteile von Grössen',        lk:LK.br4,g:gBr4},
     {id:'br-5',t:'Brüche vergleichen',            mh:4,lk:LK.br5,g:gBr5},
     {id:'br-6',t:'Bruch, Dezimalzahl, Prozent',   mh:5,len:10,lk:LK.br6,g:gBr6},
     {id:'br-7',t:'Zahlengerade und ordnen',       mh:6,lk:LK.br7,g:gBr7},
@@ -3934,7 +3934,7 @@ const fullFloor=x=>`${BUILDS[bOf(x)].n}, ${floorName(x)}`;
 /* Lernkarte erst nach dem eigenen Merkheft-Auftrag (2. Sek): mh = Nummer des Auftrags.
    «Ich komme nicht weiter» öffnet die Karte zum Lesen (go(true)). Sie gilt dann nicht als gesehen: Beim nächsten Mal fragt das Spiel wieder, zum Vergleichen. */
 function lkMh(L,go){const P=prof();if(!L.mh||P.seenL.includes(L.id)||P.preview){go();return}
-  dlg({t:`Hast du deinen Merkheft-Auftrag ${L.mh} schon geschrieben? Zuerst kommt deine eigene Regel. Danach vergleichst du sie mit der Lernkarte und verbesserst mit Grün.`,yes:'Ja, vergleichen',no:'Noch nicht',alt:'Ich komme nicht weiter',altFn:()=>go(true),fn:()=>{P.seenL.push(L.id);save();go()}})}
+  dlg({t:`Hast du deinen Merkheft-Auftrag ${L.mh} schon gemacht? Zuerst kommt deine eigene Regel. Danach vergleichst du sie mit der Lernkarte und verbesserst mit Grün.`,yes:'Ja, vergleichen',no:'Noch nicht',alt:'Ich komme nicht weiter',altFn:()=>go(true),fn:()=>{P.seenL.push(L.id);save();go()}})}
 const newMods=P=>AREAS.filter((A,a)=>A.extra&&A.levels.length&&areaOpen(P,a)&&!P.seenM.includes(A.id));
 /* Stand der Weiterbildungsmodule: fertig, offen (noch nicht fertig), gesperrt */
 const modStat=P=>{const ms=AREAS.map((A,a)=>[A,a]).filter(([A])=>A.extra&&A.levels.length);const d=ms.filter(([A,a])=>areaDone(P,a)).length,o=ms.filter(([A,a])=>areaOpen(P,a)&&!areaDone(P,a)).length;return{n:ms.length,d,o,l:ms.length-d-o}};
