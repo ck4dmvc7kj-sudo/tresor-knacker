@@ -2717,6 +2717,145 @@ function gPp9(){const i=R(0,MSW.length-1),[w,v,s,z]=MSW[i],k=pick([2,3,5]),a=R(2
   if(t===2)return{...S(`${T} Wie viele ${s} ${v} ${c} ${w} in ${d} ${z}? Schreib dir die Schritte auf.`,x,[],`Immer nur eine Grösse aufs Mal ändern.${UNT(`${c} ${w} in ${b} ${z}: ${m1}`,`${c} ${w} in ${d} ${z}: ${x}`)}`),dk:'beides '+i%2};
   return{...C(`${T} Gesucht ist, wie viele ${s} ${c} ${w} in ${d} ${z} ${v}. Was ist ein guter erster Schritt?`,`${c} ${w} in ${b} ${z} berechnen`,[`${m} · ${c} · ${d} rechnen`,`${a} + ${b} rechnen`],`Ändere zuerst nur eine Grösse und lass die andere gleich: <b>${c} ${w} in ${b} ${z}</b>`),dk:'schritt'}}
 
+/* ---------- 2. Sek, Kapitel 4: Prisma und Tiny House ----------
+   Ein Prisma entsteht aus einem Querschnitt SEK (Ecken im Gegenuhrzeigersinn) und einer Länge. Lage: v = Grundfläche vorne, r = Grundfläche rechts, s = steht auf der Grundfläche.
+   Neue Form = nur die Ecken eintragen, Ansichten, Netz und Schrägbild werden daraus berechnet. */
+const SEK={haus:[[0,0],[4,0],[4,2.4],[2,4],[0,2.4]],zelt:[[0,0],[3.6,0],[1.8,2.8]],keil:[[0,0],[3.6,0],[0,2.7]],pult:[[0,0],[3.2,0],[3.2,1.8],[0,3.2]],
+  trep:[[0,0],[3,0],[3,1],[2,1],[2,2],[1,2],[1,3],[0,3]],ell:[[0,0],[3.2,0],[3.2,1.1],[1.1,1.1],[1.1,3.2],[0,3.2]],trap:[[0,0],[4,0],[3,2.2],[.8,2.2]],sechs:[[.9,0],[2.5,0],[3.4,1.4],[2.5,2.8],[.9,2.8],[0,1.4]],
+  schief:[[0,0],[4,0],[4,1.7],[1.2,3.7],[0,2.6]],knick:[[0,0],[4,0],[4,1.8],[3.2,3.2],[.8,3.2],[0,1.8]]};
+const SEKN={haus:'Fünfeck',zelt:'Dreieck',keil:'Dreieck',pult:'Viereck',trep:'Achteck',ell:'Sechseck',trap:'Viereck',sechs:'Sechseck',schief:'Fünfeck',knick:'Sechseck'};
+/* liegt die Grundfläche rechts, schaut die schräge Seite nach vorne (gespiegelt) */
+const sek=(k,o)=>{const P=SEK[k];if(o!=='r')return P;const m=Math.max(...P.map(p=>p[0]));return P.map(([u,v])=>[+(m-u).toFixed(3),v]).reverse()};
+const LGE={v:(u,v,t)=>[u,v,t],r:(u,v,t)=>[t,v,u],s:(u,v,t)=>[u,t,v]};
+const prF=(P,L,o)=>{const m=LGE[o],n=P.length,f=[{g:1,p:P.map(([u,v])=>m(u,v,0)),n:m(0,0,-1)},{g:1,p:P.map(([u,v])=>m(u,v,L)),n:m(0,0,1)}];
+  P.forEach((a,i)=>{const b=P[(i+1)%n];f.push({i,p:[m(...a,0),m(...b,0),m(...b,L),m(...a,L)],n:m(b[1]-a[1],a[0]-b[0],0)})});return f};
+/* Körper, die kein Prisma sind: Ecken und Flächen */
+const koF=(V,F)=>{const c=[0,1,2].map(i=>V.reduce((s,v)=>s+v[i],0)/V.length);return F.map(f=>{const p=f.map(i=>V[i]),a=[0,1,2].map(i=>p[1][i]-p[0][i]),b=[0,1,2].map(i=>p[2][i]-p[0][i]);let n=[a[1]*b[2]-a[2]*b[1],a[2]*b[0]-a[0]*b[2],a[0]*b[1]-a[1]*b[0]];if(n.reduce((s,x,i)=>s+x*(p[0][i]-c[i]),0)<0)n=n.map(x=>-x);return{p,n}})};
+const B4=[[0,1,2,3],[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[4,5,6,7]];
+const KEIN={
+  pyr:{f:()=>koF([[0,0,0],[3.4,0,0],[3.4,0,3.4],[0,0,3.4],[1.7,3.4,1.7]],[[0,1,2,3],[0,1,4],[1,2,4],[2,3,4],[3,0,4]]),w:'Oben ist nur eine Spitze. Es gibt keine Deckfläche.'},
+  pyr3:{f:()=>koF([[0,0,1.4],[2.2,0,0],[3.8,0,2.4],[1.9,3.4,1.3]],[[0,1,2],[0,1,3],[1,2,3],[2,0,3]]),w:'Oben ist nur eine Spitze. Es gibt keine Deckfläche.'},
+  stumpf:{f:()=>koF([[0,0,0],[3.8,0,0],[3.8,0,3.8],[0,0,3.8],[1,2.4,1],[2.8,2.4,1],[2.8,2.4,2.8],[1,2.4,2.8]],B4),w:'Die Flächen unten und oben sind verschieden gross.'},
+  walm:{f:()=>koF([[0,0,0],[4.4,0,0],[4.4,0,3],[0,0,3],[0,1.7,0],[4.4,1.7,0],[4.4,1.7,3],[0,1.7,3],[1.2,3.2,1.5],[3.2,3.2,1.5]],[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[0,1,2,3],[4,5,9,8],[5,6,9],[6,7,8,9],[7,4,8]]),w:'Das Dach ist auf allen vier Seiten schräg. Es gibt keine zwei gleichen Flächen, die nur durch Rechtecke verbunden sind.'},
+  turm:{f:()=>koF([[0,0,0],[2.4,0,0],[2.4,0,2.4],[0,0,2.4],[0,2.2,0],[2.4,2.2,0],[2.4,2.2,2.4],[0,2.2,2.4],[1.2,4.2,1.2]],[[0,1,5,4],[1,2,6,5],[2,3,7,6],[3,0,4,7],[0,1,2,3],[4,5,8],[5,6,8],[6,7,8],[7,4,8]]),w:'Oben läuft der Körper in eine Spitze. Es gibt keine Deckfläche.'}};
+/* Schrägbild, passend in w × h: o.g = Grundflächen gelb, o.i = diese Mantelfläche gelb, o.lab = Buchstaben auf den sichtbaren Flächen, o.ms = [[Ecke, Ecke, Text, dx, dy]], o.ln = gestrichelte Linien */
+const K3=.42,proP=([x,y,z])=>[x+K3*z,-(y+K3*z)],sicht=f=>-K3*f.n[0]-K3*f.n[1]+f.n[2]<-1e-9;
+const mitte=p=>[0,1,2].map(i=>p.reduce((s,v)=>s+v[i],0)/p.length);
+const koer=(F,o={})=>{const W=o.w||170,H=o.h||138,m=o.m??12,al=F.flatMap(f=>f.p.map(proP)),xs=al.map(a=>a[0]),ys=al.map(a=>a[1]),x0=Math.min(...xs),y0=Math.min(...ys),bw=Math.max(...xs)-x0,bh=Math.max(...ys)-y0,s=Math.min((W-2*m)/bw,(H-2*m-(o.t||0))/bh,o.s||99),ox=(W-s*bw)/2,oy=(H+(o.t||0)-s*bh)/2,
+  P=p=>{const[a,b]=proP(p);return[ox+s*(a-x0),oy+s*(b-y0)]},tief=f=>{const c=mitte(f.p);return c[2]-K3*(c[0]+c[1])};
+  return F.filter(sicht).sort((a,b)=>tief(b)-tief(a)).map(f=>{const l=Math.hypot(...f.n),hell=f.n[1]/l>.25?0:f.n[2]/l<-.5?1:2,y=o.g&&f.g||o.i!=null&&f.i===o.i;return `<polygon points="${f.p.map(p=>P(p).map(N3).join(',')).join(' ')}" fill="${(y?['#f2cf7a','#d9a441','#b98728']:['#a9b6c9','#7d8ba3','#5b6880'])[hell]}" stroke="#0c1015" stroke-width="2" stroke-linejoin="round"/>`}).join('')
+    +(o.ln||[]).map(([a,b])=>{const p=P(a),q=P(b);return `<line x1="${N3(p[0])}" y1="${N3(p[1])}" x2="${N3(q[0])}" y2="${N3(q[1])}" stroke="#0c1015" stroke-width="2" stroke-dasharray="5 4"/>`}).join('')
+    +(o.kt||[]).map(([a,b,c])=>{const p=P(a),q=P(b);return `<line x1="${N3(p[0])}" y1="${N3(p[1])}" x2="${N3(q[0])}" y2="${N3(q[1])}" stroke="${c}" stroke-width="6" stroke-linecap="round"/>`}).join('')
+    +(o.ms||[]).map(([a,b,t,dx=0,dy=0,an='middle',c])=>{const p=P(a),q=P(b);return tx3((p[0]+q[0])/2+dx,(p[1]+q[1])/2+dy,t,o.fs||14,an,c||'currentColor')}).join('')
+    +(o.lab||[]).map(([f,t])=>{const p=P(mitte(f.p));return `<circle cx="${N3(p[0])}" cy="${N3(p[1])}" r="11" fill="#0b0d10"/>${tx3(p[0],p[1]+5,t,14,'middle','#fff')}`}).join('')};
+const einz=(s,w=230,h=170)=>`<svg viewBox="0 0 ${w} ${h}" style="max-width:${Math.round(w*1.25)}px" aria-hidden="true">${s}</svg>`;
+const prB=(k,o,L=4.4,x={})=>koer(prF(sek(k,o),L,o),x);
+const dK=(q,k)=>({...q,dk:k});
+/* 1 Prisma oder nicht? */
+const PAL=[['Ein Zelt: vorne und hinten ein gleiches Dreieck, dazwischen Rechtecke.',1],['Ein Joghurtbecher, der oben breiter ist als unten.',0],['Ein neuer, noch nicht gespitzter Bleistift mit sechs Kanten.',1],['Ein Fussball.',0],['Ein Ziegelstein.',1],['Eine Treppe aus Beton, die überall gleich breit ist.',1],['Ein Ei.',0],['Ein spitzer Kirchturm.',0],['Eine Schokoladenschachtel: vorne und hinten ein gleiches Dreieck, dazwischen Rechtecke.',1]];
+function gTi1(){const t=pick([0,0,0,0,1,1,2,3]),pk=pick(Object.keys(SEK)),nk=pick(Object.keys(KEIN)),o=pick(['v','r','s']),hp=k=>`<b>Ja.</b> Zwei gleiche Flächen (${SEKN[k]}) liegen sich gegenüber. Dazwischen sind nur Rechtecke.${einz(prB(k,o,4,{g:1,w:190,h:140}),190,140)}`;
+  if(t===0){const ja=Math.random()<.55;return ja?dK(JN('Ist das ein gerades Prisma?',true,hp(pk),einz(prB(pk,o,4,{w:230,h:170}))),'ja '+pk):dK(JN('Ist das ein gerades Prisma?',false,`<b>Nein.</b> ${KEIN[nk].w}`,einz(koer(KEIN[nk].f(),{w:230,h:170}))),'nein '+nk)}
+  if(t===1){const nein=Math.random()<.5;if(nein){const w=shuf(Object.keys(SEK)).slice(0,2),m=wahl3(nk,w,k=>KEIN[k]?koer(KEIN[k].f()):prB(k,pick(['v','r','s'])));return dK(C('Welcher Körper ist kein Prisma?',m.a,['A','B','C'],`${KEIN[nk].w} <b>${m.a}</b>`,true,m.img),'kein '+nk)}
+    const w=shuf(Object.keys(KEIN)).slice(0,2),m=wahl3(pk,w,k=>KEIN[k]?koer(KEIN[k].f()):prB(k,o));return dK(C('Welcher Körper ist ein Prisma?',m.a,['A','B','C'],`Zwei gleiche Flächen liegen sich gegenüber, dazwischen sind nur Rechtecke. <b>${m.a}</b>`,true,m.img),'wahl '+pk)}
+  if(t===2){const i=R(0,PAL.length-1),[q,a]=PAL[i];return dK(JN(`Hat dieser Gegenstand die Form von einem Prisma? ${q}`,!!a,a?'<b>Ja.</b> Zwei gleiche Flächen liegen sich gegenüber, dazwischen sind nur Rechtecke.':'<b>Nein.</b> Es gibt keine zwei gleichen Flächen, die nur durch Rechtecke verbunden sind.'),'alltag '+(i%3))}
+  const[q,a,w,h]=pick([['Woran erkennst du ein gerades Prisma?','zwei gleiche Flächen, dazwischen Rechtecke',['eine Spitze, dazu Dreiecke','lauter gleich grosse Flächen'],'Die zwei gleichen Flächen heissen Grundfläche und Deckfläche.'],['Ein Körper hat vorne und hinten ein gleiches Dreieck, dazwischen drei Rechtecke. Was ist es?','ein Dreiecksprisma',['eine Dreieckspyramide','ein Quader'],'Der Name kommt von der Grundfläche.'],['Warum ist auch ein Quader ein Prisma?','Zwei gleiche Rechtecke liegen sich gegenüber, dazwischen sind Rechtecke.',['Er hat acht Ecken.','Alle seine Flächen sind gleich gross.'],'Beim Quader ist die Grundfläche ein Rechteck.']]);
+  return dK(C(q,a,w,`${h} <b>${a}</b>`),'warum')}
+/* 2 Grundfläche, Mantel und Höhe, auch wenn das Prisma liegt */
+const TSA=[['Die Grundfläche ist immer die Fläche, auf der das Prisma steht.',0,'Wenn ein Prisma liegt, ist die Grundfläche vorne, hinten oder auf der Seite.'],['Grundfläche und Deckfläche sind genau gleich gross.',1,'Sie haben die gleiche Form und die gleiche Grösse.'],['Der Mantel besteht nur aus Rechtecken.',1,'Zu jeder Seite der Grundfläche gehört ein Rechteck.'],['Die Höhe vom Prisma ist der Abstand von der Grundfläche zur Deckfläche.',1,'Bei einem liegenden Prisma ist das die Länge.'],['Bei einem Haus mit Giebeldach ist der Boden die Grundfläche vom Prisma.',0,'Die Grundfläche ist die Giebelwand. Der Boden ist ein Rechteck und gehört zum Mantel.'],['Kippt man ein Prisma, bleibt die Grundfläche die gleiche Fläche.',1,'Sie liegt danach einfach an einem anderen Ort.']];
+function gTi2(){const t=pick([0,0,0,1,1,2,3,4]),k=pick(Object.keys(SEK)),o=pick(['v','v','r','r','s']),F=prF(sek(k,o),4.2,o),vis=F.filter(sicht),wo={v:'vorne',r:'auf der rechten Seite',s:'oben, denn dieses Prisma steht'}[o];
+  const einfach=vis.filter(f=>{const q=f.p.map(proP),A=Math.abs(q.reduce((s,a,i)=>{const b=q[(i+1)%q.length];return s+a[0]*b[1]-a[1]*b[0]},0)/2);return A>1.4});
+  if(/trep|ell/.test(k)&&(t===0||t===2))return gTi2();
+  if(t===0){const gg=vis.find(f=>f.g),an=shuf(einfach.filter(f=>!f.g)).slice(0,2);if(an.length<2)return gTi2();const ls=shuf([gg,...an]),L='ABC',a=L[ls.indexOf(gg)];return dK(C('Welche Fläche ist eine Grundfläche vom Prisma?',a,['A','B','C'],`Die Grundfläche und die Deckfläche sind die zwei gleichen Flächen, zwischen denen nur Rechtecke liegen. Hier siehst du eine davon ${wo}: <b>${a}</b>${einz(koer(F,{g:1,w:190,h:140}),190,140)}`,true,einz(koer(F,{w:240,h:180,lab:ls.map((f,i)=>[f,L[i]])}),240,180)),'grund '+k)}
+  if(t===1){const P=sek(k,o),m=LGE[o],fr=o==='v'?0:4.2,E=P.map((a,i)=>[a,P[(i+1)%P.length]]).filter(([a,b])=>Math.hypot(a[0]-b[0],a[1]-b[1])>1.3),col=[WG,'#5aa9e6','#7bd389'],un=F.filter(f=>f.i!=null&&sicht(f));if(!un.length)return gTi2();
+    const hf=pick(un),ho=[hf.p[1],hf.p[2]],an=shuf(E).slice(0,2).map(([a,b])=>[m(...a,fr),m(...b,fr)]),ls=shuf([[ho,1],...an.map(e=>[e,0])]),N=['gelb','blau','grün'],a=N[ls.findIndex(x=>x[1])];
+    return dK(C('Welche Kante zeigt die Höhe vom Prisma?',a,N,`Die Höhe verbindet die Grundfläche mit der Deckfläche: <b>${a}</b>. ${o==='s'?'Dieses Prisma steht.':'Dieses Prisma liegt, darum ist die Höhe waagrecht.'}`,true,einz(koer(F,{w:240,h:180,m:16,kt:ls.map(([e],i)=>[...e,col[i]])}),240,180)),'hoehe '+k)}
+  if(t===2){const ja=Math.random()<.5,f=ja?pick(einfach.filter(x=>!x.g)):vis.find(x=>x.g);return dK(JN('Gehört die gelbe Fläche zum Mantel?',ja,ja?'<b>Ja.</b> Sie ist ein Rechteck zwischen Grundfläche und Deckfläche.':'<b>Nein.</b> Das ist eine Grundfläche.',einz(koer(ja?F:F,{w:240,h:180,...(ja?{i:f.i}:{g:1})}),240,180)),'mantel '+(ja?1:0))}
+  if(t===3){const n=SEK[k].length;return dK(S('Aus wie vielen Rechtecken besteht der Mantel von diesem Prisma?',n,[],`Die Grundfläche ist gelb. Sie hat ${n} Seiten, zu jeder Seite gehört ein Rechteck: <b>${n}</b>`,einz(koer(F,{w:240,h:180,g:1}),240,180)),'anzahl')}
+  const i=R(0,TSA.length-1),[q,a,h]=TSA[i];return dK(JN(`Stimmt das? ${q}`,!!a,`${a?'<b>Ja.</b>':'<b>Nein.</b>'} ${h}`),'aussage '+(i%3))}
+/* 3 Netz: Mantel als Streifen, Grund- und Deckfläche an den Rechtecken ju und jo angehängt */
+const seiL=P=>P.map((a,i)=>{const b=P[(i+1)%P.length];return Math.hypot(b[0]-a[0],b[1]-a[1])});
+const netz=(P,L,jo,ju,x={})=>{const l=x.l||seiL(P),n=P.length,X=[0];l.forEach(v=>X.push(X[X.length-1]+v));
+  const an=(Q,j,unten)=>{const a=Q[j],b=Q[(j+1)%n],w=Math.hypot(b[0]-a[0],b[1]-a[1]),c=(b[0]-a[0])/w,s=(b[1]-a[1])/w;return Q.map(p=>{const dx=p[0]-a[0],dy=p[1]-a[1],u=dx*c+dy*s,v=-dx*s+dy*c;return[X[j]+u,unten?L+v:-v]})};
+  const rs=l.map((v,i)=>[[X[i],0],[X[i+1],0],[X[i+1],L],[X[i],L]]).filter((_,i)=>i!==x.ohne),po=[...rs.map(p=>({p})),...(x.nurU?[]:[{p:an(P,jo,0),g:1}]),{p:an(x.Q||P,ju,1),g:1},...(x.nurU?[{p:an(P,(ju+(x.ab||2))%n,1),g:1}]:[])];return po};
+const netS=(po,W=170,H=138,m=8,t=16)=>{const a=po.flatMap(q=>q.p),x0=Math.min(...a.map(p=>p[0])),y0=Math.min(...a.map(p=>p[1])),bw=Math.max(...a.map(p=>p[0]))-x0,bh=Math.max(...a.map(p=>p[1]))-y0,s=Math.min((W-2*m)/bw,(H-2*m-t)/bh),ox=(W-s*bw)/2,oy=(H+t-s*bh)/2;
+  return po.map(q=>`<polygon points="${q.p.map(p=>N3(ox+s*(p[0]-x0))+','+N3(oy+s*(p[1]-y0))).join(' ')}" fill="${q.g?WG:BLU}" fill-opacity=".4" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>`).join('')};
+const NZK=['haus','zelt','keil','pult','trap','sechs'];
+const lngst=P=>{const l=seiL(P);return l.indexOf(Math.max(...l))};
+function gTi3(){const t=pick([0,0,1,1,2,2,3,4]),k=pick(NZK),P=SEK[k],j=lngst(P),n=P.length,L=3;
+  if(t===0){const w=shuf(NZK.filter(x=>SEK[x].length!==n)).slice(0,2),m=wahl3(k,w,x=>netS(netz(SEK[x],L,lngst(SEK[x]),lngst(SEK[x]))));return dK(C('Welches Netz gehört zu diesem Prisma?',m.a,['A','B','C'],`Die Grundfläche ist ein ${SEKN[k]}. Im Netz kommt sie zweimal vor, dazu ${n} Rechtecke für den Mantel: <b>${m.a}</b>`,true,einz(prB(k,pick(['v','r']),3.6,{w:190,h:140}),190,140)+m.img),'netz '+k)}
+  if(t===1){const w=shuf(NZK.filter(x=>SEK[x].length!==n)).slice(0,2),m=wahl3(k,w,x=>prB(x,'v',3.4));return dK(C('Welches Prisma entsteht aus diesem Netz?',m.a,['A','B','C'],`Die gelben Flächen sind Grund- und Deckfläche, hier ein ${SEKN[k]}: <b>${m.a}</b>`,true,einz(netS(netz(P,L,j,j),220,170,8,0),220,170)+m.img),'koerper '+k)}
+  if(t===2){const f=pick([0,0,1,2,3]),Q=f===2?P.map(p=>[p[0]*.62,p[1]*.62]):P,ab=Math.max(1,Math.floor(n/2)),po=f===0?netz(P,L,j,j):f===1?netz(P,L,j,j,{ohne:j===n-1?0:n-1}):f===2?netz(P,L,j,j,{Q}):netz(P,L,j,0,{nurU:1,ab:n===3?1:2});
+    const h=['<b>Ja.</b> Zwei gleiche Flächen, auf jeder Seite vom Streifen eine, und zu jeder Seite ein Rechteck.',`<b>Nein.</b> Die Grundfläche hat ${n} Seiten, es braucht also ${n} Rechtecke. Eines fehlt.`,'<b>Nein.</b> Grundfläche und Deckfläche sind verschieden gross.','<b>Nein.</b> Beide Grundflächen sind auf der gleichen Seite. Beim Falten bleibt die andere Seite offen.'][f];
+    if(f===3&&!['zelt','keil','trap'].includes(k))return gTi3();return dK(JN('Kann man daraus ein Prisma falten?',!f,h,einz(netS(po,240,180,8,0),240,180)),'falten '+f)}
+  if(t===3){const[a,b,c]=pick([[3,4,5],[6,8,10],[5,12,13]]);return dK(S(`Die Grundfläche ist ein Dreieck mit den Seiten ${a} cm, ${b} cm und ${c} cm. Du legst den Mantel flach als einen Streifen hin. Wie lang ist der Streifen? (in cm)`,a+b+c,[],`Die Rechtecke liegen nebeneinander. Der Streifen ist so lang wie der Umfang der Grundfläche: ${a} + ${b} + ${c} = <b>${a+b+c}</b>`),'streifen')}
+  const[q,a,w,h]=pick([['Warum sind die Rechtecke im Mantel oft verschieden breit?','weil die Seiten der Grundfläche verschieden lang sind',['weil das Prisma liegt','weil man ungenau gezeichnet hat'],'Jedes Rechteck ist so breit wie die Seite der Grundfläche, an die es stösst.'],['Was ist bei allen Rechtecken vom Mantel gleich?','die Höhe vom Prisma',['die Breite','die Fläche'],'Alle Rechtecke gehen von der Grundfläche bis zur Deckfläche.'],['Wie oft kommt die Grundfläche in einem Netz vor?','zweimal',['einmal','viermal'],'Einmal als Grundfläche und einmal als Deckfläche.']]);
+  return dK(C(q,a,w,`${h} <b>${a}</b>`),'wissen')}
+/* 4 Ansichten: Umriss und sichtbare Kanten werden aus dem Querschnitt berechnet */
+const xBei=(P,y,a=0,b=1)=>P.flatMap((p,i)=>{const q=P[(i+1)%P.length];return p[b]===q[b]?(p[b]===y?[p[a],q[a]]:[]):(y-p[b])*(y-q[b])<=0?[p[a]+(q[a]-p[a])*(y-p[b])/(q[b]-p[b])]:[]});
+const kant=(P,b,si)=>{const a=1-b,v=P.map(p=>p[b]),mi=Math.min(...v),ma=Math.max(...v);return uniq(P.filter(p=>p[b]>mi+1e-6&&p[b]<ma-1e-6&&Math.abs(p[a]-(si>0?Math.max(...xBei(P,p[b],a,b)):Math.min(...xBei(P,p[b],a,b))))<1e-6).map(p=>p[b]-mi)).sort((x,y)=>x-y)};
+const ans=(P,L,o,d)=>{const X=Math.max(...P.map(p=>p[0])),Y=Math.max(...P.map(p=>p[1])),re=(w,h,z)=>({w,h,p:[[0,0],[w,0],[w,h],[0,h]],z}),wg=(w,h,ys)=>re(w,h,ys.map(y=>[0,y,w,y])),sk=(w,h,xs)=>re(w,h,xs.map(x=>[x,0,x,h]));
+  if(o==='v')return d==='vorne'?{w:X,h:Y,p:P,z:[]}:d==='rechts'?wg(L,Y,kant(P,1,1)):sk(X,L,kant(P,0,1));
+  return d==='rechts'?{w:X,h:Y,p:P,z:[]}:d==='vorne'?wg(L,Y,kant(P,1,-1)):wg(L,X,kant(P,0,1))};
+const anS=v=>{const s=Math.min(25,140/v.w,106/v.h),x=85-v.w*s/2,y=76+v.h*s/2,X=a=>N3(x+a*s),Y=b=>N3(y-b*s);return `<polygon points="${v.p.map(p=>X(p[0])+','+Y(p[1])).join(' ')}" fill="#a9b6c9" fill-opacity=".3" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round"/>${v.z.map(z=>`<line x1="${X(z[0])}" y1="${Y(z[1])}" x2="${X(z[2])}" y2="${Y(z[3])}" stroke="currentColor" stroke-width="2.6"/>`).join('')}`};
+const anK=v=>[v.w,v.h,...v.p.flat(),...v.z.flat()].map(x=>x.toFixed(2)).join();
+const anB=(k,o,L,w=240,h=185)=>{const F=prF(sek(k,o),L,o);return koer(F,{w,h,m:26,t:-6})+tx3(w*.34,h-6,'vorne',14)+tx3(w-4,h*.74,'rechts',14,'end')};
+const ANF=['haus','zelt','keil','pult','trep','schief','knick'];
+function gTi4(){const k=pick(ANF),o=pick(['v','r']),L=pick([4.6,5]),P=sek(k,o),D=['vorne','rechts','oben'],d=pick(D),r=ans(P,L,o,d),sp=v=>({...v,z:v.z.map(z=>z[1]===z[3]?[z[0],v.h-z[1],z[2],v.h-z[3]]:[v.w-z[0],z[1],v.w-z[2],z[3]])});
+  if(Math.random()<.22){const e=pick(D.filter(x=>x!==({v:'vorne',r:'rechts'})[o])),ja=Math.random()<.5,f=ja?({v:'vorne',r:'rechts'})[o]:e;return dK(JN(`Siehst du die ganze Giebelfläche (gelb), wenn du genau von ${f} schaust?`,ja,ja?`<b>Ja.</b> Die gelbe Fläche ist ${o==='v'?'vorne':'auf der rechten Seite'}.`:`<b>Nein.</b> Von ${f} siehst du nur Rechtecke. Die gelbe Fläche ist ${o==='v'?'vorne':'auf der rechten Seite'}.`,einz(koer(prF(P,L,o),{w:240,h:185,m:26,t:-6,g:1})+tx3(82,179,'vorne',14)+tx3(236,137,'rechts',14,'end'),240,185)),'giebel '+(ja?1:0))}
+  const c=[...D.filter(x=>x!==d).map(x=>ans(P,L,o,x)),{...r,z:[]},...(r.z.length?(r.z.some(z=>Math.abs(2*(z[1]===z[3]?z[1]/r.h:z[0]/r.w)-1)>.35)?[sp(r)]:[]):[{...r,z:r.p.length===4?[[0,r.h*.6,r.w,r.h*.6]]:[[0,r.h*.5,r.w,r.h*.5]]}])],w=[],s=new Set([anK(r)]);
+  for(const v of shuf(c)){if(r.p===P&&v.p===P)continue;const K=anK(v);if(!s.has(K)){s.add(K);w.push(v)}}
+  if(w.length<2)return gTi4();const m=wahl3(r,w.slice(0,2),anS),li=r.z.length;
+  return dK(C(`Welches Bild zeigt dieses Prisma von ${d}?`,m.a,['A','B','C'],`${r.p===P?`Von ${d} siehst du die Grundfläche.`:`Von ${d} siehst du ${li+1===1?'ein Rechteck. Es gibt dort keine Kante dazwischen.':li+1+' Rechtecke nebeneinander. Wo zwei Flächen zusammenstossen, siehst du eine Kante.'}`} <b>${m.a}</b>`,true,einz(anB(k,o,L),240,185)+m.img),d+' '+k)}
+/* 5 Kippen und drehen: die Grundflächen bleiben gelb */
+const kiF=(F,k)=>{const G=F.map(f=>({...f,p:f.p.map(MOVE[k][1]),n:MOVE[k][1](f.n)})),m=[0,1,2].map(i=>Math.min(...G.flatMap(f=>f.p.map(p=>p[i]))));return G.map(f=>({...f,p:f.p.map(p=>p.map((x,i)=>x-m[i]))}))};
+const kiK=F=>F.filter(sicht).map(f=>(f.g?'g':'')+f.p.map(p=>proP(p).map(x=>x.toFixed(1)).join()).sort().join(';')).sort().join('|');
+const KWO={H:'Was oben war, ist jetzt hinten.',V:'Was oben war, ist jetzt vorne.',L:'Was oben war, ist jetzt links.',R:'Was oben war, ist jetzt rechts.',U:'Das Prisma steht noch auf der gleichen Fläche.',G:'Das Prisma steht noch auf der gleichen Fläche.'};
+function gTi5(){const t=pick([0,0,0,1,1,1,2]),k=pick(['haus','keil','pult','ell','schief']),o=pick(['v','r']),F=prF(sek(k,o),4.4,o),ks=Object.keys(MOVE),z=pick(ks),T=x=>`${x}: ${MOVE[x][0]}`,se=new Set([kiK(F),kiK(kiF(F,z))]),w=[];
+  for(const x of shuf(ks)){const K=kiK(kiF(F,x));if(!se.has(K)){se.add(K);w.push(x)}}
+  if(t<2&&w.length<2||kiK(F)===kiK(kiF(F,z)))return gTi5();
+  if(t===0){const m=wahl3(z,w.slice(0,2),x=>koer(kiF(F,x),{g:1}));return dK(C(`Du sollst das Prisma ${MOVE[z][0].replace(/kippen$/,'kippen').replace(/drehen$/,'drehen')}. Welches Bild stimmt danach?`,m.a,['A','B','C'],`${KWO[z]} <b>${m.a}</b>`,true,einz(koer(F,{g:1,w:190,h:140}),190,140)+m.img),'bild '+z)}
+  if(t===1)return dK(C('Wie wurde das Prisma bewegt?',T(z),w.slice(0,2).map(T),`${KWO[z]} <b>${T(z)}</b>`,false,`<svg viewBox="0 0 380 150" style="max-width:420px" aria-hidden="true">${koer(F,{g:1,w:170,h:150})}${bPfeil(190,75)}<g transform="translate(210,0)">${koer(kiF(F,z),{g:1,w:170,h:150})}</g></svg>`),'weg '+z);
+  const[q,a,h]=pick([['Ein Prisma wird gekippt. Ändert sich das Volumen?',0,'Es ist immer noch der gleiche Körper.'],['Ein stehendes Prisma wird gekippt, jetzt liegt es. Ist die Grundfläche noch die gleiche Fläche?',1,'Sie ist jetzt einfach auf der Seite.'],['Ein Prisma liegt. Kann man es so kippen, dass es auf der Grundfläche steht?',1,'Die Grundfläche ist eine ebene Fläche, darauf kann es stehen.']]);
+  return dK(JN(q,!!a,`${a?'<b>Ja.</b>':'<b>Nein.</b>'} ${h}`),'frage')}
+/* Häuser mit Massen: b = Breite, w = Wand, d = Dachhöhe, s = Dachschräge, l = Länge. gi = Giebeldach, pu = Pultdach */
+const HGI=[[6,4,5],[8,3,5],[12,8,10]],HPU=[[4,3,5],[8,6,10]];
+const hsG=(typ,b,w,d)=>typ==='gi'?[[0,0],[b,0],[b,w],[b/2,w+d],[0,w]]:typ==='pu'?[[0,0],[b,0],[b,w],[0,w+d]]:[[0,0],[b,0],[0,d]];
+/* Schrägbild mit Massen; ms: welche angeschrieben werden */
+const hsB=(typ,b,w,d,s,l,z,W=270,H=210)=>{const P=hsG(typ,b,w,d),hh=Math.max(b,w+d),Lz=Math.min(Math.max(l,hh*.7),hh*1.3),F=prF(P,Lz,'v'),ms=[],ln=[];
+  if(z.b)ms.push([[0,0,0],[b,0,0],`${z.b===1?b+' cm':z.b}`,0,20]);
+  if(z.w&&typ!=='dr')ms.push([[b,0,0],[b,w,0],`${w} cm`,-7,5,'end','#0c1015']);
+  if(z.l)ms.push([[b,0,0],[b,0,Lz],`${z.l===1?l+' cm':z.l}`,9,16,'start']);
+  if(z.s)ms.push(typ==='gi'?[[0,w,0],[b/2,w+d,0],z.s===1?s+' cm':z.s,-9,-5,'end']:[[0,typ==='pu'?w+d:d,0],[b,typ==='pu'?w:0,0],z.s===1?s+' cm':z.s,7,-5,'start','#0c1015']);
+  if(z.d){const x=typ==='gi'?b/2:0;if(typ==='dr')ms.push([[0,0,0],[0,d,0],`${d} cm`,-8,5,'end']);else{ln.push([[0,w,0],[b,w,0]]);if(typ==='gi')ln.push([[x,w,0],[x,w+d,0]]);ms.push(typ==='gi'?[[x,w,0],[x,w,0],`${d} cm`,4,-4,'start','#0c1015']:[[0,w,0],[0,w+d,0],`${d} cm`,-8,5,'end'])}}
+  return einz(koer(F,{w:W,h:H,m:32,g:1,ms,ln,fs:13}),W,H)};
+const hWahl=(t=pick(['gi','gi','pu','dr']))=>{const[b,d,s]=t==='gi'?pick(HGI.slice(0,2)):pick(HPU.slice(0,2)),w=t==='dr'?0:t==='pu'&&b<5?pick([2,3]):pick([2,3,4,5]);return{t,b,d,s,w,G:b*w+b*d/2,U:t==='gi'?b+2*w+2*s:t==='pu'?b+w+(w+d)+s:b+d+s}};
+const hNm={gi:'Giebeldach',pu:'Pultdach',dr:''};
+/* 6 Die Grundfläche: fehlende Länge und zerlegen */
+function gTi6(){const t=pick([0,0,1,1,2,3,3,4,5]),H=hWahl(t===3?pick(['gi','pu']):undefined),{t:y,b,d,s,w,G}=H,h2=b/2;
+  if(t===0){const r=y==='gi'?`√(${h2}² + ${d}²)`:`√(${b}² + ${d}²)`,f=y==='gi'?[`√(${b}² + ${d}²)`,`${h2} + ${d}`]:[`√(${Math.max(b,d)}² − ${Math.min(b,d)}²)`,`${b} + ${d}`];return dK(C('Mit welcher Rechnung findest du die gesuchte Länge x? (in cm)',r,f,`x ist die Hypotenuse in einem rechtwinkligen Dreieck. Die Katheten sind ${y==='gi'?`die halbe Breite, ${h2} cm,`:`${b} cm`} und ${d} cm: <b>${r}</b>`,false,hsB(y,b,w,d,s,8,{b:1,d:1,s:'x'})),'pyth '+y)}
+  if(t===1)return dK(S('Wie lang ist x? (in cm)',s,[],`${y==='gi'?`Die Katheten sind die halbe Breite, ${h2} cm, und ${d} cm.`:`Die Katheten sind ${b} cm und ${d} cm.`}${UNA('x',`√(${y==='gi'?h2:b}² + ${d}²)`,`√${(y==='gi'?h2:b)**2+d*d}`,s)}`,hsB(y,b,w,d,s,8,{b:1,d:1,s:'x'})),'rechnen x');
+  if(t===2){const M={gi:['Rechteck und Dreieck','zwei Rechtecke','zwei gleiche Dreiecke'],pu:['Rechteck und Dreieck','zwei Rechtecke','zwei gleiche Dreiecke'],dr:['Dreieck','Rechteck und Dreieck','zwei Rechtecke']}[y];return dK(C('In welche einfachen Figuren teilst du die gelbe Grundfläche?',M[0],M.slice(1),`${y==='dr'?'Die Grundfläche ist schon eine einfache Figur':'Unten ist ein Rechteck, darüber ein Dreieck'}: <b>${M[0]}</b>`,false,hsB(y,b,w,d,s,8,{})),'teilen '+y)}
+  if(t===3){const r=`${b} · ${w} + ${b} · ${d} : 2`;return dK(C('Mit welcher Rechnung findest du die gelbe Grundfläche? (in cm²)',r,[`${b} · ${w} + ${b} · ${d}`,`${b} · ${w+d}`],`Rechteck: ${b} · ${w}. Dreieck: ${b} · ${d} : 2. Zusammen: <b>${r}</b>`,false,hsB(y,b,w,d,s,8,{b:1,w:1,d:1})),'rechnung '+y)}
+  if(t===4)return dK(S('Wie gross ist die gelbe Grundfläche? (in cm²)',G,[],y==='dr'?`Das ist ein rechtwinkliges Dreieck.${UNT(`${b} · ${d} : 2`,`${b*d} : 2`,G)}`:`Rechteck und Dreieck zusammen.${UNT(`${b} · ${w} + ${b} · ${d} : 2`,`${b*w} + ${b*d/2}`,G)}`,hsB(y,b,w,d,s,8,{b:1,w:1,d:1})),'rechnen G');
+  const[q,a,f,h]=pick([['Was brauchst du für die Fläche der Giebelwand nicht?','die Länge vom Haus',['die Breite vom Haus','die Höhe der Wände'],'Die Giebelwand ist gleich gross, egal wie lang das Haus ist.'],['Wozu brauchst du beim Giebeldach die halbe Breite?','für die Dachschräge',['für das Volumen','für die Länge vom Haus'],'Das rechtwinklige Dreieck im Dach reicht nur bis zur Mitte.'],['Wo ist beim Giebeldach der rechte Winkel, den du für Pythagoras brauchst?','zwischen Dachhöhe und halber Breite',['zuoberst am First','zwischen Wand und Dachschräge'],'Die Dachhöhe steht senkrecht.']]);
+  return dK(C(q,a,f,`${h} <b>${a}</b>`),'wissen')}
+/* 7 Volumen */
+function gTi7(){const t=pick([0,0,1,2,2,3,4,4,5,6]),H=hWahl(),{t:y,b,d,s,w,G}=H,l=pick([7,9,10,11].filter(x=>![b,w,d].includes(x)));
+  if(t===0){const g=R(6,12),h=R(4,9),li=Math.random()<.5;return dK(S(`${li?'Ein Prisma liegt auf der Seite.':'Ein Prisma steht.'} Grundfläche ${g} cm², Höhe vom Prisma ${h} cm. Wie gross ist das Volumen? (in cm³)`,g*h,[[g,h]],`Grundfläche mal Höhe, egal wie das Prisma liegt.${UNA('V',`${g} · ${h}`,g*h)}`),'rechnen V')}
+  if(t===1)return dK(C('Welche Länge ist die Höhe von diesem Prisma?',`${l} cm`,uniq([`${b} cm`,y==='dr'?`${d} cm`:`${w} cm`]),`Die Grundfläche ist gelb. Die Höhe geht von dort bis zur Deckfläche: <b>${l} cm</b>`,false,hsB(y,b,w,d,s,l,{b:1,w:1,d:y==='dr',l:1})),'hoehe '+y);
+  if(t===2){const g=y==='dr'?`${b} · ${d} : 2`:`${b} · ${w} + ${b} · ${d} : 2`,r=`G · ${l}`;return dK(C('Du hast die gelbe Grundfläche G berechnet. Wie geht es weiter zum Volumen?',r,[`G + ${l}`,`2 · G + ${l}`],`Volumen = Grundfläche mal Höhe. Die Höhe vom Prisma ist ${l} cm: <b>${r}</b>`,false,hsB(y,b,w,d,s,l,{b:1,w:1,d:1,l:1})),'weiter '+y)}
+  if(t===3){const g=R(6,12),h=R(3,8);return dK(C(`Auf der Grundfläche haben ${g} Würfel mit 1 cm Kante Platz. Das Prisma ist ${h} cm hoch. Was bedeutet ${g} · ${h}?`,`${h} Schichten mit je ${g} Würfeln`,[`${g} Würfel und dazu ${h} Würfel`,`${h} Würfel in jeder Ecke`],`Jede Schicht ist 1 cm hoch. Es sind <b>${h} Schichten mit je ${g} Würfeln</b>`),'schichten')}
+  if(t===4){const[q,a,f,h]=pick([['Ein Prisma wird doppelt so hoch, die Grundfläche bleibt gleich. Was passiert mit dem Volumen?','Es wird doppelt so gross.',['Es bleibt gleich.','Es wird viermal so gross.'],'Es hat doppelt so viele Schichten.'],['Die Grundfläche wird halb so gross, die Höhe bleibt gleich. Was passiert mit dem Volumen?','Es wird halb so gross.',['Es bleibt gleich.','Es wird doppelt so gross.'],'In jeder Schicht hat es halb so viel Platz.'],['Zwei Prismen sind gleich hoch und haben gleich grosse Grundflächen: ein Dreieck und ein Rechteck. Was stimmt?','Beide haben das gleiche Volumen.',['Das mit dem Rechteck hat mehr Volumen.','Das mit dem Dreieck hat mehr Volumen.'],'Es zählen nur Grundfläche und Höhe.']]);return dK(C(q,a,f,`${h} <b>${a}</b>`),'gedanke '+q[4])}
+  if(t===5){const[q,a,f,h]=pick([['Wofür brauchst du das Volumen von einem Haus?','Wie viel Luft muss die Heizung wärmen?',['Wie viel Farbe braucht die Fassade?','Wie lang ist die Dachrinne?'],'Das Volumen sagt, wie viel in einem Körper Platz hat.'],['Wofür brauchst du das Volumen von einer Schachtel?','Wie viel passt hinein?',['Wie viel Karton braucht es?','Wie lang ist die Schnur darum herum?'],'Das Volumen sagt, wie viel in einem Körper Platz hat.']]);return dK(C(q,a,f,`${h} <b>${a}</b>`),'wofuer')}
+  const g=R(5,12),dl=R(2,4);return dK(S(`Die Giebelwand von einem Haus ist ${g} m² gross. Das Haus wird ${dl} m länger gebaut als geplant. Um wie viele m³ wird das Volumen grösser?`,g*dl,[[g,dl]],`Dazu kommt ein Stück mit der gleichen Giebelwand und ${dl} m Länge: ${g} · ${dl} = <b>${g*dl}</b>`),'rechnen V')}
+/* 8 Mantel und Oberfläche */
+function gTi8(){const t=pick([0,0,1,1,2,3,3,4,4,5]),H=hWahl(),{t:y,b,d,s,w,G,U}=H,l=pick([5,10]),z={b:1,w:1,s:1};
+  if(t===0){const u=R(5,12)*2,h=pick([3,4,5,10]);return dK(S(`Die Grundfläche hat einen Umfang von ${u} cm, das Prisma ist ${h} cm hoch. Wie gross ist der Mantel? (in cm²)`,u*h,[],`Flach hingelegt ist der Mantel ein grosses Rechteck: Umfang mal Höhe.${UNA('M',`${u} · ${h}`,u*h)}`),'rechnen M')}
+  if(t===1){const r=y==='gi'?`${b} + ${w} + ${s} + ${s} + ${w}`:y==='pu'?`${b} + ${w} + ${s} + ${w+d}`:`${b} + ${d} + ${s}`,f=y==='gi'?[`${b} + ${w} + ${s}`,`${b} + ${w} + ${s} + ${s}`]:y==='pu'?[`${b} + ${w} + ${s}`,`${b} + ${w+d}`]:[`${b} + ${d}`,`2 · ${b} + 2 · ${d}`];return dK(C('Wie findest du den Umfang der gelben Grundfläche? (in cm)',r,f,`Geh einmal rundherum und zähle jede Seite dazu: <b>${r}</b>`,false,hsB(y,b,w,d,s,8,{b:1,w:1,d:y!=='gi',s:1})),'umfang '+y)}
+  if(t===2){const g=R(4,12),m=R(5,12)*10;return dK(S(`Grundfläche ${g} cm², Mantel ${m} cm². Wie gross ist die Oberfläche? (in cm²)`,2*g+m,[],`Grundfläche und Deckfläche, dazu der Mantel.${UNA('S',`2 · ${g} + ${m}`,`${2*g} + ${m}`,2*g+m)}`),'rechnen S')}
+  if(t===3){const[q,a,f,h]=pick([['Wie berechnest du die Oberfläche von einem Prisma?','zweimal die Grundfläche und dazu der Mantel',['Grundfläche mal Höhe','einmal die Grundfläche und dazu der Mantel'],'Im Netz siehst du Grundfläche, Deckfläche und den Streifen vom Mantel.'],['Der Mantel wird flach hingelegt. Welche Masse hat das grosse Rechteck?','Umfang der Grundfläche und Höhe vom Prisma',['Fläche der Grundfläche und Höhe vom Prisma','Breite und Länge vom Boden'],'Jede Seite der Grundfläche wird ein Stück vom Streifen.'],['Ein Haus wird länger gebaut, die Giebelwand bleibt gleich. Was wird grösser?','nur der Mantel, die Giebelwände bleiben gleich',['nur die Giebelwände','gar nichts'],'Die Wände an der Seite, das Dach und der Boden werden länger.'],['Ein Prisma wird doppelt so hoch. Was passiert mit dem Mantel?','Er wird doppelt so gross.',['Er bleibt gleich.','Er wird viermal so gross.'],'Der Streifen ist gleich lang, aber doppelt so breit.']]);return dK(C(q,a,f,`${h} <b>${a}</b>`),'wissen '+q.slice(0,7))}
+  if(t===4){const[q,a,h]=pick([['Du willst ein Geschenk in Form von einem Prisma ganz einpacken. Wie viel Papier brauchst du mindestens?','die Oberfläche','Alle Flächen werden eingepackt.'],['Bei einem Zelt ohne Boden sind vorne und hinten offen. Was sagt dir, wie viel Stoff es braucht?','einen Teil vom Mantel','Die zwei Dreiecke und der Boden fehlen. Es bleiben zwei Rechtecke vom Mantel.'],['Ein Aquarium in Form von einem Prisma wird gefüllt. Was sagt dir, wie viel Wasser hineinpasst?','das Volumen','Gefragt ist der Platz im Innern.'],['Eine Schachtel bekommt rundherum ein Etikett, Grund- und Deckfläche bleiben frei. Wie gross ist das Etikett?','der Mantel','Der Mantel ist alles ausser Grund- und Deckfläche.']]);return dK(C(q,a,shuf(['die Oberfläche','das Volumen','der Mantel'].filter(x=>x!==a&&!(a==='einen Teil vom Mantel'&&x==='der Mantel'))).slice(0,2),`${h} <b>${a}</b>`),'situation '+a[0]+a[4])}
+  const u=R(8,15),dl=R(2,3);return dK(S(`Die Giebelwand von einem Haus hat einen Umfang von ${u} m. Das Haus wird ${dl} m länger gebaut als geplant. Um wie viele m² wird der Mantel grösser?`,u*dl,[],`Der Streifen wird um ${dl} m breiter: ${u} · ${dl} = <b>${u*dl}</b>`),'rechnen dM')}
 /* ---------- Lernkarten (Theorie zum Selbststudium) ---------- */
 /* Bild wie das laminierte Blättchen «Masse Abfolge» der Lehrperson: Vorsilben, darunter die Einheiten, dazwischen die Stellen (rot).
    Es dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
@@ -3952,6 +4091,63 @@ Object.assign(LK,{
     <p class="mut"><b>Tipp:</b> Schreib die Zwischenresultate auf.</p>`
 });
 const T23A=['gf-1','gf-2','gf-3','gf-4','gf-5'],T23B=['pp-1','pp-2','pp-3','pp-4','pp-5','pp-6','pp-7']; /* 2. Sek, Kapitel 3 */
+Object.assign(LK,{
+  ti1:`<h2>Was ist ein Prisma?</h2>
+    <p>Ein gerades Prisma hat <b>zwei gleiche Flächen</b>, die sich gegenüberliegen. Dazwischen sind nur <b>Rechtecke</b>.</p>
+    <div class="lfig">${mal3([prB('zelt','s',3.4,{g:1}),prB('ell','v',3.4,{g:1}),prB('haus','r',4,{g:1})])}</div>
+    <p>Gelb ist eine der zwei gleichen Flächen. Ein Prisma darf stehen oder liegen.</p>
+    <h3>Kein Prisma</h3>
+    <div class="lfig">${mal3([koer(KEIN.pyr.f()),koer(KEIN.stumpf.f()),koer(KEIN.turm.f())])}</div>
+    <p>Links und rechts gibt es oben nur eine Spitze. In der Mitte sind die Flächen unten und oben verschieden gross.</p>
+    <p class="mut"><b>Tipp:</b> Stell dir vor, du schneidest den Körper wie ein Brot in Scheiben. Sind alle Scheiben gleich, ist es ein Prisma.</p>`,
+  ti2:`<h2>Grundfläche, Mantel und Höhe</h2>
+    <div class="lfig">${einz(koer(prF(SEK.zelt,3.6,'s'),{w:190,h:150,g:1,kt:[[[3.6,0,0],[3.6,3.6,0],'#e5534b']]})+`<g transform="translate(190,0)">${koer(prF(SEK.haus,5,'v'),{w:190,h:150,g:1,kt:[[[4,0,0],[4,0,5],'#e5534b']]})}</g>`,380,150)}</div>
+    <ul><li><b>Grundfläche und Deckfläche</b> (gelb): die zwei gleichen Flächen, die sich gegenüberliegen</li><li><b>Mantel</b> (grau): alle Rechtecke dazwischen</li><li><b>Höhe vom Prisma</b> (rot): der Abstand von der Grundfläche zur Deckfläche</li></ul>
+    <p>Das linke Prisma steht, das rechte <b>liegt</b>. Beim liegenden Prisma ist die Grundfläche vorne und die Höhe waagrecht.</p>
+    <p class="mut"><b>Tipp:</b> Such zuerst die zwei gleichen Flächen. Danach ist alles andere klar.</p>`,
+  ti3:`<h2>Das Netz</h2>
+    <p>Klappst du alle Flächen von einem Prisma auf, entsteht das Netz.</p>
+    <div class="lfig">${einz(koer(prF(SEK.haus,4,'v'),{w:160,h:190,g:1})+`<g transform="translate(160,0)">${netS(netz(SEK.haus,4,0,0),240,190,8,0)}</g>`,400,190)}</div>
+    <ul><li><b>Mantel</b> (blau): ein Streifen aus Rechtecken. Zu jeder Seite der Grundfläche gehört ein Rechteck.</li><li><b>Grund- und Deckfläche</b> (gelb): auf jeder Seite vom Streifen eine.</li></ul>
+    <p>Alle Rechtecke sind gleich hoch wie das Prisma. Jedes ist so breit wie die Seite, an die es stösst.</p>
+    <p class="mut"><b>Tipp:</b> Zähle die Seiten der Grundfläche. So viele Rechtecke braucht es.</p>`,
+  ti4:`<h2>Ansichten</h2>
+    <p>Eine Ansicht zeigt das Prisma genau von einer Seite, ohne Tiefe.</p>
+    <div class="lfig">${einz(anB('haus','v',5),240,185)}${mal3(['vorne','rechts','oben'].map((d,i)=>anS(ans(SEK.haus,5,'v',d))+tx3(85,14,'von '+d,14)))}</div>
+    <ul><li><b>von vorne:</b> die Giebelwand</li><li><b>von rechts:</b> unten die Wand, darüber das Dach. Die Linie ist die Kante dazwischen.</li><li><b>von oben:</b> zwei Dachflächen. Die Linie ist der First.</li></ul>
+    <p class="mut"><b>Tipp:</b> Zeichne zuerst den Umriss. Frag dich dann: Wo stossen zwei Flächen zusammen, die ich sehe? Dort kommt eine Linie hin.</p>`,
+  ti5:`<h2>Kippen und drehen</h2>
+    <div class="lfig">${mal3([koer(prF(SEK.pult,4.4,'v'),{g:1}),koer(kiF(prF(SEK.pult,4.4,'v'),'R'),{g:1}),koer(kiF(prF(SEK.pult,4.4,'v'),'U'),{g:1})])}</div>
+    <p>Links der Start. In der Mitte wurde nach rechts <b>gekippt</b>: Das Prisma steht auf einer anderen Fläche. Rechts wurde im Uhrzeigersinn <b>gedreht</b>: Es steht noch auf der gleichen Fläche.</p>
+    <p>H = nach hinten, V = nach vorne, L = nach links, R = nach rechts kippen. U = im Uhrzeigersinn, G = im Gegenuhrzeigersinn drehen.</p>
+    <p>Grundfläche, Höhe und Volumen bleiben dabei gleich.</p>
+    <p class="mut"><b>Tipp:</b> Merk dir eine Fläche, zum Beispiel die oberste, und überlege, wo sie danach ist.</p>`,
+  ti6:`<h2>Die Grundfläche berechnen</h2>
+    <div class="lfig">${hsB('gi',8,4,3,5,9,{b:1,w:1,d:1,s:'x'})}</div>
+    <h3>Die Dachschräge mit Pythagoras</h3>
+    <p>Im Dach steckt ein rechtwinkliges Dreieck. Die Katheten sind die <b>halbe Breite</b> (4 cm) und die Dachhöhe (3 cm).</p>
+    <div class="lex">${UNA('x','√(4² + 3²)','√25',5)}</div>
+    <h3>Die Fläche zerlegen</h3>
+    <p>Unten ist ein Rechteck, darüber ein Dreieck.</p>
+    <div class="lex">${UNA('G','8 · 4 + 8 · 3 : 2','32 + 12',44)}</div>
+    <p class="mut"><b>Tipp:</b> Für die Fläche brauchst du die Dachhöhe, für den Umfang die Dachschräge.</p>`,
+  ti7:`<h2>Das Volumen</h2>
+    <div class="lex"><b>Volumen = Grundfläche · Höhe</b></div>
+    <div class="lfig">${einz([0,1,2].map(i=>`<g transform="translate(0,${78-i*34})">${koer(prF([[0,0],[4,0],[4,3],[0,3]],.9,'s'),{w:210,h:90,m:6})}</g>`).join(''),210,170)}</div>
+    <p>Denk an Schichten: Auf der Grundfläche haben 12 Würfel mit 1 cm Kante Platz. Das ist die erste Schicht. Ist das Prisma 3 cm hoch, sind es 3 Schichten.</p>
+    <div class="lex">${UNA('V','12 · 3',36)}</div>
+    <p>Das gilt für jede Grundfläche, auch für ein Dreieck oder eine Giebelwand.</p>
+    <h3>Wenn das Prisma liegt</h3>
+    <p>Die Höhe vom Prisma ist dann waagrecht. Beim Haus ist es die Länge.</p>
+    <p class="mut"><b>Tipp:</b> Schreib immer zuerst G auf, dann V.</p>`,
+  ti8:`<h2>Mantel und Oberfläche</h2>
+    <div class="lfig">${einz(netS(netz(SEK.haus,4,0,0),300,200,8,0),300,200)}</div>
+    <p>Flach hingelegt ist der Mantel (blau) ein grosses Rechteck. Es ist so lang wie der <b>Umfang der Grundfläche</b> und so breit wie die Höhe vom Prisma.</p>
+    <div class="lex"><b>Mantel = Umfang der Grundfläche · Höhe</b><br><b>Oberfläche = 2 · Grundfläche + Mantel</b></div>
+    <h3>Beispiel</h3><p>Grundfläche 44 cm², Umfang 26 cm, Höhe 10 cm</p>
+    <div class="lex">${UNA('M','26 · 10',260)}${UNA('S','2 · 44 + 260','88 + 260',348)}</div>
+    <p class="mut"><b>Tipp:</b> Geh beim Umfang mit dem Finger einmal rund um die Grundfläche und zähle die Seiten.</p>`});
+const T24=['ti-1','ti-2','ti-3','ti-4','ti-5','ti-6','ti-7','ti-8']; /* 2. Sek, Kapitel 4 */
 
 /* ---------- Stockwerke und Tresore ----------
    open:true = von Anfang an offen; after:true = öffnet sich, wenn das Stockwerk davor fertig ist (Zusatzräume zählen nicht).
@@ -4251,6 +4447,17 @@ const AREAS=[
     {id:'pp-9',t:'ZA: Mehrere Schritte',za:true,lk:LK.pp9,g:gPp9},
     {id:'pp-ex',t:'Abschlussprüfung 3bc, 10 Aufgaben',len:10,ex:true,of:T23B,g:exam('prop',T23B)},
   ]},
+  {id:'pris',n:'Prismen',kap:'4',m2:true,lp:true,after:true,pre:'PRISMA',len:7,levels:[ /* Grundlagen für das Projekt Tiny House, gebaut und berechnet wird im Portfolio */
+    {id:'ti-1',t:'Prisma oder nicht?',lk:LK.ti1,g:gTi1},
+    {id:'ti-2',t:'Grundfläche, Mantel, Höhe',mh:1,lk:LK.ti2,g:gTi2},
+    {id:'ti-3',t:'Netze',lk:LK.ti3,g:gTi3},
+    {id:'ti-4',t:'Ansichten',lk:LK.ti4,g:gTi4},
+    {id:'ti-5',t:'Kippen und drehen',len:5,lk:LK.ti5,g:gTi5},
+    {id:'ti-6',t:'Die Grundfläche berechnen',lk:LK.ti6,g:gTi6},
+    {id:'ti-7',t:'Volumen',mh:2,lk:LK.ti7,g:gTi7},
+    {id:'ti-8',t:'Mantel und Oberfläche',mh:3,lk:LK.ti8,g:gTi8},
+    {id:'ti-ex',t:'Abschlussprüfung 4, 10 Aufgaben',len:10,ex:true,of:T24,g:exam('pris',T24)},
+  ]},
 ];
 const LV={};AREAS.forEach((A,a)=>{let n=0;A.levels.forEach((L,i)=>{L.a=a;L.i=i;L.nr=L.ex?0:++n;LV[L.id]=L})}); /* nr = Nummer des Tresors, Prüfungen zählen nicht */
 const lvN=L=>L.ex?'Prüfung'+(L.kp?' '+L.kp:''):'Tresor '+L.nr;
@@ -4275,7 +4482,9 @@ const BUILDS=[
   {id:'seil',sek:2,n:'Seilbahn',c:'#5fb8a8',d:'Rechtwinklige Dreiecke, Satz des Pythagoras',areas:['pyth'],
    t:'Eine Seilbahn bekommt ein neues Seil. Die Höhe und die waagrechte Entfernung sind vermessen, aber wie lang muss das Seil sein? In rechtwinkligen Dreiecken findest du die Antwort.'},
   {id:'markt',sek:2,n:'Markthalle',c:'#8fbf5a',d:'Zusammenhänge, Graphen, Proportionalität',areas:['zush','prop'],
-   t:'In der Markthalle wird gewogen, abgefüllt und verkauft. Doppelt so viel Ware, doppelt so teuer? Doppelt so viele Hände, halb so lange Arbeit? Wer Zusammenhänge erkennt, kommt hier an jeden Tresor.'}];
+   t:'In der Markthalle wird gewogen, abgefüllt und verkauft. Doppelt so viel Ware, doppelt so teuer? Doppelt so viele Hände, halb so lange Arbeit? Wer Zusammenhänge erkennt, kommt hier an jeden Tresor.'},
+  {id:'holz',sek:2,n:'Holzbau',c:'#d08a55',d:'Prismen: Netz, Ansichten, Volumen, Oberfläche',areas:['pris'],
+   t:'Eine Zimmerei baut Tiny Houses, kleine Häuser auf Rädern. Wie viel Holz braucht die Fassade? Wie viel Luft ist im Haus? Wer Prismen versteht, kommt hier an jeden Tresor und kann danach ein eigenes Haus entwerfen.'}];
 /* Text zum Auftrag: Ist im Gebäude erst ein Folgeauftrag offen (9b vor Kapitel 7), gilt dessen Text */
 const nurFol=(P,b)=>{const o=bAreas(b).filter(a=>areaOpen(P,a));return o.length&&o.every(a=>AREAS[a].fol)?o.map(a=>AREAS[a]):null};
 const bText=(P,b)=>(nurFol(P,b)||[])[0]?.ft||BUILDS[b].t;
@@ -4305,7 +4514,8 @@ function bldSvg(b,cl=''){const c=BUILDS[b].c,w='#0c1015',body=[
   `<rect x="26" y="30" width="68" height="52" fill="${c}"/>${[0,1,2].map(r=>[0,1,2,3].map(k=>`<rect x="${32+k*15}" y="${36+r*13}" width="11" height="8" fill="${w}"/>`).join('')).join('')}<path d="M18 30 60 8l42 22Z" fill="${c}" opacity=".75"/><path d="M48 24h24l-12-10Z" fill="${w}"/><rect x="54" y="72" width="12" height="10" fill="${w}"/>`,
   `<rect x="22" y="34" width="76" height="48" fill="${c}"/><path d="M16 34 24 16H96L104 34Z" fill="${c}" opacity=".7"/><rect x="28" y="42" width="38" height="28" fill="${w}"/><rect x="74" y="44" width="16" height="38" fill="${w}"/><circle cx="47" cy="60" r="7" fill="none" stroke="${c}" stroke-width="3"/><path d="M41 47h12l-3 6h-6Z" fill="${c}"/><circle cx="60" cy="25" r="5" fill="${w}"/>`,
   `<path d="M6 82 44 52 62 60 112 26V82Z" fill="${c}" opacity=".55"/><path d="M8 62 112 12" stroke="${c}" stroke-width="3"/><path d="M20 82V56M100 82V18" stroke="${c}" stroke-width="5"/><path d="M58 38V48" stroke="${c}" stroke-width="3"/><rect x="42" y="47" width="32" height="22" rx="4" fill="${c}"/><rect x="46" y="51" width="10" height="9" fill="${w}"/><rect x="60" y="51" width="10" height="9" fill="${w}"/>`,
-  `<path d="M12 40a48 32 0 0 1 96 0Z" fill="${c}" opacity=".7"/><path d="M26 38a34 22 0 0 1 68 0Z" fill="${w}"/>${[0,1,2].map(k=>`<path d="M${43+k*17} 38V${k===1?18:22}" stroke="${c}" stroke-width="3"/>`).join('')}<rect x="12" y="38" width="96" height="6" fill="${c}"/><path d="M14 44h92v7${[0,1,2,3].map(()=>'a5.75 6 0 0 1 -11.5 0a5.75 6 0 0 1 -11.5 0').join('')}Z" fill="${c}"/><path d="M17 44V82M103 44V82" stroke="${c}" stroke-width="5"/><rect x="26" y="66" width="68" height="16" fill="${c}"/>${[36,50,70,84].map(x=>`<circle cx="${x}" cy="63" r="5" fill="${c}"/>`).join('')}<rect x="32" y="71" width="24" height="3" fill="${w}"/><rect x="64" y="71" width="24" height="3" fill="${w}"/>`][b]||'';
+  `<path d="M12 40a48 32 0 0 1 96 0Z" fill="${c}" opacity=".7"/><path d="M26 38a34 22 0 0 1 68 0Z" fill="${w}"/>${[0,1,2].map(k=>`<path d="M${43+k*17} 38V${k===1?18:22}" stroke="${c}" stroke-width="3"/>`).join('')}<rect x="12" y="38" width="96" height="6" fill="${c}"/><path d="M14 44h92v7${[0,1,2,3].map(()=>'a5.75 6 0 0 1 -11.5 0a5.75 6 0 0 1 -11.5 0').join('')}Z" fill="${c}"/><path d="M17 44V82M103 44V82" stroke="${c}" stroke-width="5"/><rect x="26" y="66" width="68" height="16" fill="${c}"/>${[36,50,70,84].map(x=>`<circle cx="${x}" cy="63" r="5" fill="${c}"/>`).join('')}<rect x="32" y="71" width="24" height="3" fill="${w}"/><rect x="64" y="71" width="24" height="3" fill="${w}"/>`,
+  `<path d="M14 36 40 12H100L106 36Z" fill="${c}" opacity=".7"/><rect x="18" y="36" width="84" height="34" fill="${c}"/>${[0,1,2].map(r=>`<rect x="18" y="${43+r*9}" width="84" height="1.6" fill="${w}"/>`).join('')}<rect x="28" y="43" width="18" height="14" fill="${w}"/><rect x="74" y="43" width="14" height="27" fill="${w}"/><rect x="8" y="70" width="104" height="5" fill="${c}"/><circle cx="48" cy="77" r="6.5" fill="${c}"/><circle cx="66" cy="77" r="6.5" fill="${c}"/><circle cx="48" cy="77" r="2.4" fill="${w}"/><circle cx="66" cy="77" r="2.4" fill="${w}"/>`][b]||'';
   return `<svg class="bsvg ${cl}" viewBox="0 0 120 86" aria-hidden="true">${body}</svg>`}
 const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return ls.length>0&&(ex.length>0&&ex.every(L=>(P.stars[L.id]||0)>=1)||ls.every(L=>(P.stars[L.id]||0)>=1))}; /* bestandene Prüfung reicht (in der Werkstatt beide), auch wenn später ein Tresor dazukommt */
 /* Ein Stockwerk öffnet sich, wenn das Stockwerk darunter ganz geöffnet ist (Zusatzräume zählen dabei nicht mit).
@@ -4343,6 +4553,7 @@ function rankOf(xp){let i=0;while(i+1<RANKS.length&&xp>=RANKS[i+1][0])i++;const 
 const ai6=()=>BUILDS.findIndex(B=>B.id==='gold');
 const ai7=()=>BUILDS.findIndex(B=>B.id==='seil');
 const ai8=()=>BUILDS.findIndex(B=>B.id==='markt');
+const ai9=()=>BUILDS.findIndex(B=>B.id==='holz');
 const rowDone=(P,r)=>TEN.every(b=>status(P.facts[fk(r,b)])===3);
 const BADGES=[
   {id:'b-start',s:'1',  n:'Erster Auftrag',   d:'Den ersten Tresor geprüft',            c:P=>P.rounds>=1},
@@ -4402,6 +4613,8 @@ const BADGES=[
   {id:'b-gf',   s:'∿',  n:'Graphen-Leserin oder -Leser',d:'Alle Tresore bei den Zusammenhängen und Graphen geöffnet',m2:true,c:P=>areaDone(P,'zush')},
   {id:'b-pp',   s:'×',  n:'Kreuz-Expertin oder -Experte',d:'Alle Tresore bei der Proportionalität geöffnet',m2:true,c:P=>areaDone(P,'prop')},
   {id:'b-h8',   s:'M',  n:'Markthalle geprüft',d:'Den Auftrag Markthalle abgeschlossen',m2:true,c:P=>bDone(P,ai8())},
+  {id:'b-ti',   s:'△',  n:'Prismen-Kennerin oder -Kenner',d:'Alle Tresore bei den Prismen geöffnet',m2:true,c:P=>areaDone(P,'pris')},
+  {id:'b-h9',   s:'H',  n:'Holzbau geprüft',d:'Den Auftrag Holzbau abgeschlossen',m2:true,c:P=>bDone(P,ai9())},
   {id:'b-shop', s:'A',  n:'Neue Ausrüstung',  d:'Etwas mit Goldbarren gekauft',         c:P=>P.own.some(id=>(SHOP[id[0]]?.find(x=>x.id===id)?.p||0)>0)},
 ];
 function checkBadges(P){const nb=BADGES.filter(b=>!P.badges.includes(b.id)&&b.c(P));nb.forEach(b=>P.badges.push(b.id));return nb}
@@ -4428,6 +4641,7 @@ const SHOP={
      {id:'w-geo',n:'Geodreieck',p:240,a:'pyth',s:'<path d="M2 19 12 7l10 12Z" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"/><path d="M12 13v5M7 19v-2M17 19v-2" stroke="currentColor" stroke-width="1.8"/>'},
      {id:'w-kolb',n:'Messkolben',p:240,a:'zush',s:'<path d="M9 2.5h6M10 3v6L4 19a1.6 1.6 0 0 0 1.4 2.5h13.2A1.6 1.6 0 0 0 20 19L14 9V3" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" stroke-linecap="round"/><path d="M8.2 15h7.6l2.4 4.5H5.8Z"/>'},
      {id:'w-markt',n:'Marktkorb',p:240,a:'prop',s:'<path d="M5 11a7 7 0 0 1 14 0" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M2.5 11h19l-2.4 10H4.9Z"/>'},
+     {id:'w-tiny',n:'Tiny House',p:240,a:'pris',s:'<path d="M2 11 7.5 4h12L22 11Z"/><path d="M4 11.5h16V18H4Z" fill="none" stroke="currentColor" stroke-width="2"/><path d="M14 12.5h3V18h-3Z"/><circle cx="9" cy="20" r="2.2"/><circle cx="14.5" cy="20" r="2.2"/>'},
      {id:'w-krone',n:'Krone',p:1000,r:6,s:'<path d="M3 8l4.5 4L12 5l4.5 7L21 8l-2 10H5Z"/><rect x="5" y="19" width="14" height="2.5" rx="1"/>'}]
 };
 SHOP.k=[
@@ -5230,7 +5444,20 @@ const GOALS=[
     ['t','Ich kann Aufgaben zur umgekehrten Proportionalität lösen.',['pp-5'],'Im Spiel geht es vor allem um das Kreuz, mit dem Taschenrechner in Brian und auf Papier.'],
     ['t','Ich kann gemischte Aufgaben lösen und erkennen, was man nicht berechnen kann.',['pp-7'],'Mit dem Taschenrechner in Brian und auf Papier.'],
     ['t','ZA: Ich kann Preise mit Grundgebühr und verschieden steile Graphen vergleichen.',['pp-8'],'Angebote mit Zeichnung und Rechnung vergleichen auf Papier.'],
-    ['s','ZA: Ich kann Aufgaben mit mehreren Schritten lösen.',['pp-9']]]}];
+    ['s','ZA: Ich kann Aufgaben mit mehreren Schritten lösen.',['pp-9']]]},
+  {k:'M2.4',kl:'4',n:'Prisma und Tiny House',z:[
+    ['t','Ich kann gerade Prismen im Alltag und auf Bildern erkennen und begründen, warum es eines ist oder nicht.',['ti-1'],'Selbst begründen nicht.'],
+    ['s','Ich kann bei jedem Prisma Grundfläche, Deckfläche, Mantel und Höhe zeigen, auch wenn es liegt.',['ti-2'],'Sehr wichtig für das Projekt.'],
+    ['t','Ich kann das Netz eines Prismas erkennen und zeichnen.',['ti-3'],'Zeichnen auf Papier.'],
+    ['t','Ich kann ein Prisma von vorne, von rechts und von oben skizzieren.',['ti-4'],'Im Spiel auswählen, skizzieren auf Papier.'],
+    ['t','Ich kann beschreiben, wie ein Prisma gekippt oder gedreht wurde.',['ti-5'],'Im Spiel auswählen.'],
+    ['t','Ich kann fehlende Längen mit Pythagoras berechnen und die Grundfläche in einfache Figuren zerlegen.',['ti-6'],'Zahlen, die nicht aufgehen, auf Papier mit dem Taschenrechner.'],
+    ['t','Ich kann das Volumen berechnen und erklären, warum man Grundfläche mal Höhe rechnet.',['ti-7'],'Selbst erklären nicht. Sehr wichtig.'],
+    ['t','Ich kann Mantel und Oberfläche berechnen und am Netz erklären.',['ti-8'],'Selbst erklären nicht. Sehr wichtig.'],
+    ['u','Ich kann ein Haus nach Vorgaben entwerfen und im Massstab zeichnen.',[],'Projekt, Portfolio.'],
+    ['u','Ich kann mein Haus vollständig berechnen und damit eine Frage aus der Praxis beantworten.',[],'Projekt, Portfolio.'],
+    ['u','Ich kann nach meinem Plan ein genaues Modell bauen.',[],'Projekt, Modell.'],
+    ['u','Ich kann mein Haus vorstellen und erklären, was sich bei einem Umbau ändert und was gleich bleibt.',[],'Projekt, Hausmesse und Umbaukarte.']]}];
 /* Tresor-id → Nummern der Lernziele (für die Vorschau) */
 const gKap=G=>G.kl||G.k,gGrp=G=>G.kl?'2. Sek':G.k[0]; /* Anzeige und Gruppe im Filter */
 const GOALOF={};GOALS.forEach(G=>G.z.forEach((z,i)=>z[2].forEach(id=>(GOALOF[id]=GOALOF[id]||[]).push(`${gKap(G)}.${i+1}`))));
@@ -5259,7 +5486,7 @@ function goalsHtml(){const inK=G=>GF.k==='all'||gGrp(G)===GF.k,sts=GOALS.filter(
    Sterne sinken nie, also sinkt auch die Stufe nie. Ziele ohne Tresor kommen nicht vor (Lernzielblatt im Merkheft). */
 const GLV=[['Noch üben','#ffb454'],['Schon gut','#7db8f0'],['Sitzt','#46f08c']];
 /* Was bei teilweisen Zielen im Spiel fehlt */
-const GNOT={'M2.3a.1':'selbst beschreiben','M2.3a.2':'Füllgraphen selbst skizzieren','M2.3a.4':'selbst zeichnen und erzählen','M2.3a.5':'selbst erklären, warum ein Graph unmöglich ist','M2.3bc.1':'die Antwort selbst begründen','M2.3bc.2':'die Eigenschaften selbst erklären','M2.3bc.3':'den Graphen selbst zeichnen','M2.3bc.4':'mit dem Taschenrechner rechnen und runden','M2.3bc.5':'die Eigenschaften selbst erklären','M2.3bc.6':'mit dem Taschenrechner rechnen und runden','M2.3bc.7':'mit dem Taschenrechner rechnen und runden','M2.3bc.8':'zwei Angebote mit Zeichnung und Rechnung vergleichen','M2.2.2':'den Satz selbst erklären','M2.2.3':'mit dem Taschenrechner rechnen und runden','M2.2.4':'mit dem Taschenrechner rechnen und runden','M2.2.5':'mit dem Taschenrechner rechnen und runden','M2.2.6':'Skizze und Antwortsatz','M2.2.7':'die Dreiecke selbst einzeichnen','M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
+const GNOT={'M2.4.1':'selbst begründen','M2.4.3':'das Netz selbst zeichnen','M2.4.4':'die Ansichten selbst skizzieren','M2.4.5':'die Bewegung selbst beschreiben','M2.4.6':'mit Zahlen rechnen, die nicht aufgehen','M2.4.7':'selbst erklären, warum man Grundfläche mal Höhe rechnet','M2.4.8':'am Netz selbst erklären','M2.3a.1':'selbst beschreiben','M2.3a.2':'Füllgraphen selbst skizzieren','M2.3a.4':'selbst zeichnen und erzählen','M2.3a.5':'selbst erklären, warum ein Graph unmöglich ist','M2.3bc.1':'die Antwort selbst begründen','M2.3bc.2':'die Eigenschaften selbst erklären','M2.3bc.3':'den Graphen selbst zeichnen','M2.3bc.4':'mit dem Taschenrechner rechnen und runden','M2.3bc.5':'die Eigenschaften selbst erklären','M2.3bc.6':'mit dem Taschenrechner rechnen und runden','M2.3bc.7':'mit dem Taschenrechner rechnen und runden','M2.3bc.8':'zwei Angebote mit Zeichnung und Rechnung vergleichen','M2.2.2':'den Satz selbst erklären','M2.2.3':'mit dem Taschenrechner rechnen und runden','M2.2.4':'mit dem Taschenrechner rechnen und runden','M2.2.5':'mit dem Taschenrechner rechnen und runden','M2.2.6':'Skizze und Antwortsatz','M2.2.7':'die Dreiecke selbst einzeichnen','M2.1a.1':'Brüche selbst einzeichnen','M2.1a.2':'mit einem Bild erklären, warum der Wert gleich bleibt','M2.1a.4':'die Antwort begründen','M2.1a.6':'die Zahlen selbst einzeichnen','M2.1b.3':'selbst mit einem Rechteck zeigen, warum die Regel stimmt','M2.1b.4':'selbst erklären, was 3 : 1/4 bedeutet','M2.1b.6':'die Schritte aufschreiben','M2.1c.1':'selbst mit einem Quadrat erklären','M2.1c.4':'mit dem Taschenrechner rechnen und runden','3c.5':'selbst erklären, wie gross 1 a, 1 ha und 1 km² sind','1.1':'selbst erklären, was achsensymmetrisch heisst','1.2':'selbst erklären, was punktsymmetrisch heisst','6a.1':'selbst an der Zahlengeraden einzeichnen','6a.2':'den Lösungsweg selbst aufschreiben oder zeichnen','6a.3':'selbst erklären, was eine Gegenzahl ist','6a.5':'aufzählen und auf der Zahlengeraden markieren','6a.6':'das Muster selbst beschreiben','6c.2':'selbst erklären, warum der Kontostand steigt oder sinkt','6c.5':'den Unterschied selbst erklären','6c.7':'die Schritte aufschreiben und schwierigere Terme','1a.1':'Achsen einzeichnen','1a.3':'ganze Figuren ergänzen und verändern','1b.1':'den Drehpunkt einzeichnen','1b.2':'Figuren überprüfen und den Drehwinkel messen','1b.3':'ganze Figuren ergänzen','1b.5':'den Drehpunkt konstruieren','1c.5':'mit dem Geodreieck spiegeln','1c.6':'die Spiegelachse konstruieren','1d.4':'mit dem Geodreieck spiegeln','1d.5':'das Spiegelzentrum konstruieren',
   '2a.3':'selbst erklären, warum 5² nicht 10 ist','2a.6':'die Schritte selbst aufschreiben','2a.8':'den Term selbst schreiben','2b.1':'selbst erklären, was eine Variable und ein Term ist','2b.4':'das Bild zum Total selbst zeichnen','2b.5':'selbst eine Situation zu einem Term erzählen','2b.8':'Sätze mit zwei Schritten, z.B. «um 3 grösser als das Doppelte von r»','2c.3':'die ganze Zerlegung selbst aufschreiben','2c.4':'die Regel für 6','3a.4':'Aussagen formulieren, auch mit Brüchen','3a.6':'die Werte in einer Tabelle darstellen','3a.7':'Veränderungen mit Worten beschreiben','3b.6':'selbst erklären, was Prozent heisst',
   '4a.3':'Körper an den einzelnen Flächen erkennen','4a.4':'erklären, warum es kein Würfelnetz ist','4b.4':'die Ansichten selbst skizzieren','4b.5':'die Kanten selbst einzeichnen','4b.7':'die Sternchen selbst einzeichnen','4b.8':'Ansichten und Körper selbst einzeichnen','6b.4':'die ganze Figur selbst zeichnen','6b.6':'die ganze Figur selbst zeichnen',
   '8a.1':'selbst eine Situation erzählen','8a.3':'die Variable selbst beschreiben','8a.5':'selbst erklären, warum beide Terme stimmen','8b.1':'selbst erklären, warum du auf beiden Seiten das Gleiche machst','8b.3':'die Schritte selbst aufschreiben','8b.7':'die Gleichung selbst aufschreiben','8b.8':'Probe und Schlusssatz aufschreiben','9b.2':'selbst erklären, was die Oberfläche ist','9b.3':'selbst erklären, warum es Volumen oder Oberfläche ist'};
