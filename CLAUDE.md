@@ -739,6 +739,13 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Zahlen nicht als Beispiele verwenden:** Prüfungen `mkp3a.py`, `mkp3bc.py`, Lernkontrollen `lk3.py`, Aufgaben ohne Brian `u3bc.py`, Brian `brian3.py`.
 - Alte Dateien am 01.01.2027 mit Einverständnis der Lehrperson gelöscht (41 Dateien, sie hat sie noch anderswo). Behalten: Aufgabensammlung 3a und Broschüre Proportionalität (Wahl, je mit Lösung), AB 2 (Wasserversuche). Rechenfehler in ihrem Fensterbeispiel: 501 min sind 8 h 21 min, nicht 6 h 21 min.
 
+## 4an. 2. Sek, Kapitel 4: Prisma, «Tiny House» (in Planung, 01.01.2027)
+
+- **Entscheide der Lehrperson:** Keine klassische Prüfung nötig. Von drei Vorschlägen hat sie das **Tiny House** gewählt. Zylinder (Kapitel 8) weglassen. In der 2. Sek sind die Lernenden fix im Niveau G, Umstufungen gelingen nur noch ganz wenigen. Die Gewichtung der Bestandteile legt ihr später gemeinsam fest.
+- **Konzept von Claude, noch nicht gutgeheissen:** rund 16 Lektionen (6 Grundlagen, 8 Projekt, 2 Abschluss), Haus zu zweit, Portfolio und Gespräch einzeln. Haus = liegendes Prisma, Grundfläche = Giebelwand (nicht der Boden). Zuerst Papiermodell 1 : 50, dann Karton 1 : 25.
+- **Offen:** Pyramide (4c), Lektionenzahl, Gewichtung, Material.
+- Arbeitsheft ist Version III. Lösungsheft AH 1.4c: richtig 2100 cm³ statt 2040. In ihrer alten Dreieckstabelle (Dossier, Prüfung) gibt es zwei Dreiecke nicht (a = 10, h = 4, u = 20 und a = 3.4, G = 15, u = 12.7): nicht übernehmen.
+
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
 - Alle freiwilligen Bereiche (`extra:true`) sind **Weiterbildungsmodule in der Zentrale**: Teiler (`teil`), ggT/kgV (`teilx`), Prozente (`proz`), Aren und Hektaren (`flur`, früher «Grundstücke»; Tresor-id `f-2` behalten), Werkstatt (`werk`). Sie stehen in `BUILDS[0].areas`, auf der Karte unter der Überschrift «Weiterbildung», Bezeichnung «Modul».
