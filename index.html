@@ -4494,7 +4494,7 @@ const BUERO=[
     {id:'o-pu0',n:'Umzugskisten',p:0,s:'<path d="M250 214H318V272H250ZM326 214H394V272H326Z" fill="#b08a58"/><path d="M250 214H318V224H250ZM326 214H394V224H326Z" fill="#94713f"/><rect x="244" y="206" width="156" height="8" fill="#d8c19a"/>'},
     {id:'o-pu1',n:'Holzpult',p:90,s:'<rect x="222" y="204" width="200" height="11" rx="2" fill="#a9713f"/><path d="M232 215H242V276H232ZM402 215H412V276H402Z" fill="#7d5029"/><rect x="346" y="215" width="56" height="40" fill="#8f5d32"/><path d="M366 235H382" stroke="#e0b87a" stroke-width="3"/>'},
     {id:'o-pu2',n:'Glaspult',p:220,s:'<rect x="216" y="204" width="212" height="8" rx="3" fill="#a9dcea" opacity=".85"/><path d="M236 212L226 276M408 212L418 276M236 212L262 276M408 212L382 276" stroke="#c6ced8" stroke-width="5"/>'},
-    {id:'o-pu3',n:'Stehpult',p:320,s:'<rect x="222" y="182" width="200" height="11" rx="3" fill="#e9edf1"/><path d="M258 193H270V270H258ZM374 193H386V270H374Z" fill="#7a8592"/><path d="M240 270H288V277H240ZM356 270H404V277H356Z" fill="#5b6572"/>',y:-22}]},
+    {id:'o-pu3',n:'Stehpult',p:320,s:'<rect x="222" y="188" width="200" height="11" rx="3" fill="#d3a871"/><path d="M258 199H270V270H258ZM374 199H386V270H374Z" fill="#7a8592"/><path d="M240 270H288V277H240ZM356 270H404V277H356Z" fill="#5b6572"/>',y:-16}]},
   {id:'st',n:'Stuhl',l:[
     {id:'o-st0',n:'Klappstuhl',p:0,s:'<path d="M148 200H188M148 236H192M152 200L190 286M190 236L150 286" stroke="#9aa5b2" stroke-width="6" stroke-linecap="round" fill="none"/>'},
     {id:'o-st1',n:'Bürostuhl',p:80,s:'<rect x="142" y="178" width="46" height="52" rx="9" fill="#2f6f8f"/><rect x="142" y="234" width="58" height="12" rx="6" fill="#2f6f8f"/><path d="M170 246V270M148 284L170 270 192 284" stroke="#20262e" stroke-width="6" fill="none"/>'},
@@ -4528,7 +4528,7 @@ const buOwn=(P,B,it)=>!it.p||P.own.includes(it.id)||!!B.fa&&B.l.some(x=>P.own.in
 const buItem=(P,B)=>B.l.find(x=>x.id===P.bu?.[B.id])||B.l[0];
 function bueroSvg(P){const g=Object.fromEntries(BUERO.map(B=>[B.id,buItem(P,B)])),o=ortOf(P),y=g.pu.y||0;
   return `<svg viewBox="0 0 640 340" role="img" aria-label="Dein Büro in ${o.n}"><rect width="640" height="252" fill="${g.wa.c}"/><rect y="250" width="640" height="90" fill="#8a6846"/><path d="M0 268H640M0 292H640M0 320H640" stroke="#0002" stroke-width="2"/><rect y="246" width="640" height="6" fill="#0004"/>
-    <svg x="214" y="82" width="216" height="104" viewBox="60 0 520 240" preserveAspectRatio="xMidYMid slice">${himmel('hb')}${o.s}</svg><path d="M214 82H430V186H214ZM322 82V186" fill="none" stroke="#e8ecf0" stroke-width="6"/>
+    <svg x="226" y="80" width="192" height="89" viewBox="60 0 520 240" preserveAspectRatio="xMidYMid slice">${himmel('hb')}${o.s}</svg><path d="M226 80H418V169H226ZM322 80V169" fill="none" stroke="#e8ecf0" stroke-width="6"/>
     ${g.li.s}${g.bi.s}${g.pf.s}${g.ex.s}${g.sb.s}${g.st.s}${g.pu.s}<g transform="translate(0 ${y})"><rect x="296" y="164" width="60" height="36" rx="3" fill="#1b222b"/><rect x="300" y="168" width="52" height="28" fill="#46f08c" opacity=".75"/><path d="M286 200H366L372 206H280Z" fill="#a7b0bb"/></g></svg>`}
 function renderBuero(){const P=prof();if(!P.fil)return home('map');
   $('p-buero').innerHTML=`<h2>Dein Büro in ${ortOf(P).n}</h2><div class="bueb">${bueroSvg(P)}</div><p class="mut">Richte dich ein, wie es dir gefällt. Du hast <b class="gold">${P.gold}</b> Goldbarren.</p>${P.iv&&P.auf?'<p><button class="chip" data-act="brief">Brief aus deinem Tresor nochmals lesen</button></p>':''}
