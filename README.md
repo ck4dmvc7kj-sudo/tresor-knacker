@@ -32,6 +32,7 @@ Ein Kopfrechentrainer für die 1. Sekundarschule (Niveau G). Die Lernenden sind 
 | Markthalle | Erdgeschoss | Zusammenhänge und Graphen (3a: je mehr, desto …; Gefäss und Graph; steil oder flach; Aussagen prüfen; Geschichte und Graph; ZA: genau überlegen) | nach dem Auftrag Seilbahn oder mit Code |
 | Markthalle | 1. Stock | Proportional und umgekehrt proportional (3bc: verdoppeln, Graph ablesen, das Kreuz, umgekehrt proportional, Zusammenhänge erkennen, gemischt; ZA: Grundgebühr, mehrere Schritte) | nach dem Erdgeschoss oder mit Code |
 | Holzbau | Erdgeschoss | Prismen (4: Prisma oder nicht, Grundfläche und Höhe, Netze, Ansichten, kippen und drehen, Grundfläche berechnen, Volumen, Mantel und Oberfläche), Grundlagen für das Projekt «Tiny House» | nach dem Auftrag Markthalle oder mit Code |
+| Handelshaus | Erdgeschoss | Kaufen und Bezahlen (5: Brutto, Rabatt, Netto, was sind 100 %, Formeln in Excel, Angebote vergleichen, Mehrwertsteuer, Quittungen prüfen, Wechselkurse, Budget und Kreisdiagramm), Grundlagen für das Projekt «Eigener Shop» | nach dem Auftrag Holzbau oder mit Code |
 
 In einem offenen Stockwerk sind alle Tresore offen. Beim 1×1 kommt zuerst die Einstufung (erste Kachel), und die Prüfung öffnet sich, wenn jeder Tresor mindestens 1 Stern hat.
 
