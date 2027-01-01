@@ -737,7 +737,7 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Brian-Kurs «Zusammenhänge»,** zehn Dialoge im Ton von 4al (`brian3.py`): 1.1 Geschichte zum Graphen, 1.2 Graph zur Geschichte, 2.1 Einkaufen, 2.2 Alltag, 3.1 Arbeit und Zeit, 3.2 Einteilen, 4.1 Welcher Zusammenhang, 4.2 Gemischt, 5 ZA, 6 Vor der Prüfung. Noch keiner ist ausprobiert.
 - **Unterlagen** (OneDrive, `M2G/3 Funktionale Zusammenhänge`): je Lernplan, Partnerauftrag («Wasserversuche», «Karten sortieren»), Merkheft-Aufträge, Lernziel-Blättchen, Ablauf, Prüfung, formative Lernkontrolle, GoodNotes (28 und 11 Seiten, 41 und 16 Seiten); zu 3bc auch «Aufgaben ohne Brian»; `Übersicht Lernziele 3`. Nur in der Vorschau geprüft, nicht in Word geöffnet.
 - **Zahlen nicht als Beispiele verwenden:** Prüfungen `mkp3a.py`, `mkp3bc.py`, Lernkontrollen `lk3.py`, Aufgaben ohne Brian `u3bc.py`, Brian `brian3.py`.
-- Ihre Aufgabensammlung 3a und die Broschüre Proportionalität sind Wahl und bleiben im Ordner. Die übrigen alten Dateien sind noch nicht gelöscht: vorschlagen und nachfragen. Rechenfehler in ihrem Fensterbeispiel: 501 min sind 8 h 21 min, nicht 6 h 21 min.
+- Alte Dateien am 01.01.2027 mit Einverständnis der Lehrperson gelöscht (41 Dateien, sie hat sie noch anderswo). Behalten: Aufgabensammlung 3a und Broschüre Proportionalität (Wahl, je mit Lösung), AB 2 (Wasserversuche). Rechenfehler in ihrem Fensterbeispiel: 501 min sind 8 h 21 min, nicht 6 h 21 min.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
