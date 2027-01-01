@@ -18,6 +18,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | **2. Sek, Kapitel 1** (1a, 1b, 1c) | Spiel, Übergang «Der Tresor geht auf» und alle Unterlagen erstellt (31.12.2026, Abschnitt 4ak) | 1a ist abgeschlossen (01.01.2027); die Lehrperson schaut 1b und 1c an, umgebaut nach dem Muster von 1a |
 | **2. Sek, Kapitel 2** (Pythagoras) | Spiel (Seilbahn) und alle Unterlagen samt elf Brian-Dialogen erstellt (Abschnitt 4al), am 01.01.2027 mit der Lehrperson verfeinert | Sie testet noch Brian 1.3, 2.2, 3.2 und 4.3 (nur 1.1 ist getestet) und macht das in der **bisherigen** Konversation weiter. In anderen Konversationen die Brian-Dialoge nicht ändern |
 | **2. Sek, Kapitel 3** (Zusammenhänge, Proportionalität) | Spiel (Markthalle) und alle Unterlagen samt zehn Brian-Dialogen erstellt (01.01.2027, Abschnitt 4am) | Die Lehrperson schaut alles durch und testet Brian (zuerst 2.1 und 1.2). Sie schickt die CONFIG-Zeile mit den Codes GRAPH und PROPO |
+| **2. Sek, Kapitel 4** (Prisma, Tiny House) | Spiel (Holzbau) und alle Unterlagen erstellt (01.01.2027, Abschnitt 4an), Projekt statt Prüfung | Die Lehrperson schaut alles nacheinander durch. Gewichtung der Beurteilung gemeinsam festlegen. CONFIG-Zeile mit dem Code PRISMA |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -739,12 +740,21 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Zahlen nicht als Beispiele verwenden:** Prüfungen `mkp3a.py`, `mkp3bc.py`, Lernkontrollen `lk3.py`, Aufgaben ohne Brian `u3bc.py`, Brian `brian3.py`.
 - Alte Dateien am 01.01.2027 mit Einverständnis der Lehrperson gelöscht (41 Dateien, sie hat sie noch anderswo). Behalten: Aufgabensammlung 3a und Broschüre Proportionalität (Wahl, je mit Lösung), AB 2 (Wasserversuche). Rechenfehler in ihrem Fensterbeispiel: 501 min sind 8 h 21 min, nicht 6 h 21 min.
 
-## 4an. 2. Sek, Kapitel 4: Prisma, «Tiny House» (in Planung, 01.01.2027)
+## 4an. 2. Sek, Kapitel 4: Prisma, Projekt «Tiny House» (erstellt am 01.01.2027, noch nicht durchgesehen)
 
-- **Entscheide der Lehrperson:** Keine klassische Prüfung nötig. Von drei Vorschlägen hat sie das **Tiny House** gewählt. Zylinder (Kapitel 8) weglassen. In der 2. Sek sind die Lernenden fix im Niveau G, Umstufungen gelingen nur noch ganz wenigen. Die Gewichtung der Bestandteile legt ihr später gemeinsam fest.
-- **Konzept von Claude, noch nicht gutgeheissen:** rund 16 Lektionen (6 Grundlagen, 8 Projekt, 2 Abschluss), Haus zu zweit, Portfolio und Gespräch einzeln. Haus = liegendes Prisma, Grundfläche = Giebelwand (nicht der Boden). Zuerst Papiermodell 1 : 50, dann Karton 1 : 25.
-- **Offen:** Pyramide (4c), Lektionenzahl, Gewichtung, Material.
-- Arbeitsheft ist Version III. Lösungsheft AH 1.4c: richtig 2100 cm³ statt 2040. In ihrer alten Dreieckstabelle (Dossier, Prüfung) gibt es zwei Dreiecke nicht (a = 10, h = 4, u = 20 und a = 3.4, G = 15, u = 12.7): nicht übernehmen.
+- **Entscheide der Lehrperson:** Keine klassische Prüfung, dafür Portfolio, Modell und Vorstellung. Von drei Vorschlägen hat sie das **Tiny House** gewählt, Konzept und Lernziele sind gutgeheissen. Zylinder fällt ganz weg. In der 2. Sek sind die Lernenden fix im Niveau G, darum keine ZA mehr, nur freiwillige Extras. **Gewichtung noch offen**, sie legt sie mit Claude fest.
+- **Alles Weitere ist von Claude entschieden**, bei Rückmeldungen offen ändern.
+- **16 Lektionen:** Blöcke 1 bis 4 Grundlagen (je 1½): Prisma erkennen; Netz, Ansichten, Kippen; Grundfläche und Volumen; Mantel und Oberfläche. Projekt: 5 Entwerfen (2), 6 Planen und rechnen (3, mit Freigabe), 7 Bauen (3), 8 Vorstellen (2). Treffpunkte nach Block 2 und 4. Kein Partnerauftrag, kein Brian, keine Lernkontrolle.
+- **Schlüssel:** Das Haus ist ein liegendes Prisma, die Grundfläche ist die Giebelwand, nicht der Boden. In den Grundlagen wird das erarbeitet, im Projekt nicht mehr vorweggenommen (Hinweise nur im Ablauf).
+- **Vorgaben:** Prisma, aber kein Quader; höchstens 2.5 m breit, 3.4 m hoch, 8 m lang; Wände mindestens 2 m; eine Tür, zwei Fenster. Papiermodell 1 : 50, Kartonmodell 1 : 25 (Karton 50 × 70 cm).
+- **Einzeln und im Team:** Haus, Modell und Vorstellung zu zweit. Portfolio (12 Seiten) und Umbaukarte (8 Karten, etwa 3 Minuten) einzeln. Zehn Kriterien im Dreischritt, im Portfolio ohne Punkte. Der Vorschlag (28 Punkte, davon 22 einzeln) mit Notentabelle steht in `4_Beispiel und Beurteilung`.
+- **Lernziele** im Wortlaut in `GOALS` (`M2.4`, 1 bis 12; 9 bis 12 sind das Projekt). Wichtigste Ziele: 7 und 8.
+- **Spiel:** Gebäude **Holzbau** (`holz`, `sek:2`), Stockwerk `pris`, Code-Präfix `PRISMA`, Prüfsumme noch **nicht** in CONFIG. Tresore: 1 `ti-1` Prisma oder nicht?, 2 `ti-2` Grundfläche, Mantel, Höhe, 3 `ti-3` Netze, 4 `ti-4` Ansichten, 5 `ti-5` Kippen und drehen, 6 `ti-6` Die Grundfläche berechnen, 7 `ti-7` Volumen, 8 `ti-8` Mantel und Oberfläche, Prüfung `ti-ex` (`T24`). Wenig rechnen, viel verstehen. Abzeichen `b-ti`, `b-h9`, Werkzeug `w-tiny`. Die Nummern stehen auch in Lernplan, Ablauf, Übersicht und GoodNotes.
+- **Unterlagen** (OneDrive, `M2G/4 Prisma`): `4_Lernplan`, `4_Portfolio Tiny House`, `4_Umbaukarten` mit Lösung, `4_Merkheft-Aufträge` mit Lösung, `4_Lernziele`, `4_Ablauf`, `4_Beispiel und Beurteilung`, `Übersicht Lernziele 4`, GoodNotes (37 und 11 Seiten). Nur in der Vorschau geprüft, nicht in Word geöffnet.
+- **Beispielhaus** (2.4 m breit, Wände 2.5 m, 3.4 m hoch, 6 m lang) nur für die Lehrperson, nicht zeigen.
+- **Weggelassen:** Pyramide (4c), AH 4b 1.2, AH 4a 3.3.
+- Arbeitsheft ist Version III. Lösungsheft AH 4b 1.4c: richtig 2100 cm³ statt 2040. In ihrer alten Dreieckstabelle (Dossier, Prüfung) gibt es zwei Dreiecke nicht (a = 10, h = 4, u = 20 und a = 3.4, G = 15, u = 12.7): nicht übernehmen.
+- Ihre alten Dateien liegen noch im Ordner (Löschen erst nach ihrem Einverständnis). Ihr `Planungsinstrument` ist als «rollende Planung» im Portfolio.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
