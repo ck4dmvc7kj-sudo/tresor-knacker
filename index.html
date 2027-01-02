@@ -2967,14 +2967,17 @@ function gSh8(){const t=pick([0,1,2,2,3,4,4,5,6,7]),B=pick(BUD),L=['A','B','C','
    Es dient nur zum Zählen der Stellen, darum Bögen ohne Pfeilspitze: Der Weg läuft umgekehrt zum Komma.
    von/bis (optional) = Einheiten, zwischen denen gezählt wird */
 const UVS=['m','c','d','','(da)','h','k','M'],UST=[1,1,1,1,1,1,3];
-const UEH={len:['mm','cm','dm','m','','','km',''],gew:['mg','','','g','','','kg','t'],hohl:['ml','cl','dl','l','','hl','','']};
-function unitSvg(k,von,bis){const L=UEH[k],w=n=>n===3?66:38,x=n=>3+n*38+(n>3?28:0),cx=n=>x(n)+w(n)/2,[i,j]=[L.indexOf(von),L.indexOf(bis)].sort((a,b)=>a-b),c='#d9a441',sum=UST.slice(i,j),tot=sum.reduce((a,b)=>a+b,0);
+const UEH={len:['mm','cm','dm','m','','','km',''],gew:['mg','','','g','','','kg','t'],hohl:['ml','cl','dl','l','','hl','',''],
+  fl:['mm²','cm²','dm²','m²','','','km²',''],vol:['mm³','cm³','dm³','m³','','','km³','']}; /* fl, vol: gleiche Stellen wie bei den Längen, am Schluss mal 2 oder mal 3 */
+function unitSvg(k,von,bis){const L=UEH[k],w=n=>n===3?66:38,x=n=>3+n*38+(n>3?28:0),cx=n=>x(n)+w(n)/2,[i,j]=[L.indexOf(von),L.indexOf(bis)].sort((a,b)=>a-b),c='#d9a441',sum=UST.slice(i,j),tot=sum.reduce((a,b)=>a+b,0),d=dimOf(L[0]),W=(sum.length>1?sum.join(' + ')+' = ':'')+st(tot)+(d>1?`, mal ${d} = ${st(tot*d)}`:'');
   const T=(X,Y,t,f,o='')=>`<text x="${X}" y="${Y}" text-anchor="middle" font-size="${f}" fill="currentColor" ${o}>${t}</text>`;
-  return `<svg viewBox="0 0 338 ${von?134:108}" role="img" aria-label="${von?`Von ${von} bis ${bis}: ${sum.length>1?sum.join(' + ')+' = ':''}${st(tot)}`:'Vorsilben m, c, d, Grundmasseinheit, da, h, k, M. Einheiten: '+L.filter(Boolean).join(', ')}">${UVS.map((v,n)=>`<rect x="${x(n)}" y="3" width="${w(n)}" height="28" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="${x(n)}" y="31" width="${w(n)}" height="32" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.5:L[n]?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${n===3?T(cx(n),15,'Grundmass-',10.5)+T(cx(n),26,'einheit',10.5):T(cx(n),22,v,14)}${L[n]?T(cx(n),53,L[n],16,'font-weight="700"'):''}`).join('')}${UST.map((z,n)=>{const on=!von||n>=i&&n<j,a=cx(n)+3,b=cx(n+1)-3;return `<g opacity="${on?1:.3}"><path d="M${a} 67Q${(a+b)/2} 87 ${b} 67" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><text x="${(a+b)/2}" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="${WR}">${z}</text></g>`}).join('')}${von?T(169,126,(sum.length>1?sum.join(' + ')+' = ':'')+st(tot),16,'font-weight="700"'):''}</svg>`}
+  return `<svg viewBox="0 0 338 ${von?134:108}" role="img" aria-label="${von?`Von ${von} bis ${bis}: ${W}`:'Vorsilben m, c, d, Grundmasseinheit, da, h, k, M. Einheiten: '+L.filter(Boolean).join(', ')}">${UVS.map((v,n)=>`<rect x="${x(n)}" y="3" width="${w(n)}" height="28" fill="none" stroke="currentColor" stroke-opacity=".4"/><rect x="${x(n)}" y="31" width="${w(n)}" height="32" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.5:L[n]?.15:0}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/>${n===3?T(cx(n),15,'Grundmass-',10.5)+T(cx(n),26,'einheit',10.5):T(cx(n),22,v,14)}${L[n]?T(cx(n),53,L[n],d>1?14:16,'font-weight="700"'):''}`).join('')}${UST.map((z,n)=>{const on=!von||n>=i&&n<j,a=cx(n)+3,b=cx(n+1)-3;return `<g opacity="${on?1:.3}"><path d="M${a} 67Q${(a+b)/2} 87 ${b} 67" fill="none" stroke="${c}" stroke-width="2.2" stroke-linecap="round"/><text x="${(a+b)/2}" y="98" text-anchor="middle" font-size="17" font-weight="700" fill="${WR}">${z}</text></g>`}).join('')}${von?T(169,126,W,16,'font-weight="700"'):''}</svg>`}
 /* Zeit-Reihe: s, min, h, d mit den Zahlen dazwischen (60, 60, 24). Bei der Zeit gilt der Komma-Code nicht. */
 const zeitSvg=()=>{const x=n=>6+n*84,c='#d9a441';return `<svg viewBox="0 0 332 104" role="img" aria-label="s, min, h, d. Dazwischen 60, 60 und 24.">${['s','min','h','d'].map((u,n)=>`<rect x="${x(n)}" y="3" width="68" height="36" rx="4" fill="${c}" fill-opacity=".18" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/><text x="${x(n)+34}" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${u}</text>`).join('')}${[60,60,24].map((z,n)=>`<path d="M${x(n)+38} 44Q${x(n)+76} 72 ${x(n)+114} 44" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><text x="${x(n)+76}" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="${WR}">${z}</text>`).join('')}</svg>`};
 /* Flächenmasse: Quadrat mit 10 · 10 Häuschen, und die Treppe m², a, ha, km² (von/bis hebt den Weg hervor) */
 const hunSvg=(f,s,k)=>`<svg viewBox="0 0 130 172" role="img" aria-label="${f}: Quadrat mit der Seite ${s}, ein Häuschen ist ${k}"><rect x="10" y="4" width="110" height="110" fill="#d9a441" fill-opacity=".16"/><rect x="10" y="4" width="11" height="11" fill="#d9a441"/>${[...Array(11)].map((_,i)=>`<path d="M${10+i*11} 4v110M10 ${4+i*11}h110" stroke="currentColor" stroke-opacity="${i%10?.35:.9}" stroke-width="${i%10?.8:1.8}"/>`).join('')}<text x="65" y="133" text-anchor="middle" font-size="15" fill="currentColor">${s}</text><text x="65" y="153" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${f}</text><text x="65" y="169" text-anchor="middle" font-size="13" fill="currentColor">Häuschen = ${k}</text></svg>`;
+/* Volumen und Hohlmasse: drei Paare, die gleich viel sind */
+const vlSvg=()=>`<svg viewBox="0 0 332 126" role="img" aria-label="1 cm³ ist gleich viel wie 1 ml, 1 dm³ wie 1 l, 1 m³ wie 1000 l. Von einem Paar zum nächsten sind es 3 Stellen.">${[['1 cm³','1 ml'],['1 dm³','1 l'],['1 m³','1000 l']].map(([a,b],n)=>{const x=6+n*116;return `<rect x="${x}" y="3" width="88" height="74" rx="4" fill="#d9a441" fill-opacity="${n===1?.5:.18}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/><text x="${x+44}" y="25" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${a}</text><text x="${x+44}" y="46" text-anchor="middle" font-size="17" fill="currentColor">=</text><text x="${x+44}" y="68" text-anchor="middle" font-size="17" font-weight="700" fill="currentColor">${b}</text>`}).join('')}${[0,1].map(n=>{const a=54+n*116,b=a+108;return `<path d="M${a} 82Q${(a+b)/2} 106 ${b} 82" fill="none" stroke="#d9a441" stroke-width="2.4" stroke-linecap="round"/><text x="${(a+b)/2}" y="119" text-anchor="middle" font-size="18" font-weight="700" fill="${WR}">3</text>`}).join('')}</svg>`;
 const stufSvg=(von,bis)=>{const U=['m²','a','ha','km²'],x=n=>6+n*84,c='#d9a441',[i,j]=von?[U.indexOf(von),U.indexOf(bis)].sort((a,b)=>a-b):[0,3];return `<svg viewBox="0 0 332 92" role="img" aria-label="m², a, ha, km². Dazwischen immer 2 Stellen.">${U.map((u,n)=>`<rect x="${x(n)}" y="3" width="68" height="36" rx="4" fill="${c}" fill-opacity="${von&&(n===i||n===j)?.5:.18}" stroke="currentColor" stroke-opacity=".6" stroke-width="1.3"/><text x="${x(n)+34}" y="27" text-anchor="middle" font-size="18" font-weight="700" fill="currentColor">${u}</text>`).join('')}${[0,1,2].filter(n=>n>=i&&n<j).map(n=>`<path d="M${x(n)+38} 44Q${x(n)+76} 72 ${x(n)+114} 44" fill="none" stroke="${c}" stroke-width="2.4" stroke-linecap="round"/><text x="${x(n)+76}" y="82" text-anchor="middle" font-size="18" font-weight="700" fill="${WR}">2</text>`).join('')}</svg>`};
 const LK={
   z1:`<h2>Rechnen an der Zahlengeraden</h2>
@@ -3280,6 +3283,74 @@ const LK={
     <h3>Stunden mit Komma</h3>
     <div class="lex">0.5 h = eine halbe Stunde = <b>30 min</b><br>0.25 h = eine Viertelstunde = <b>15 min</b><br>0.75 h = drei Viertelstunden = <b>45 min</b><br>0.1 h = ein Zehntel von 60 min = <b>6 min</b></div>
     <p class="mut"><b>Achtung:</b> 1.5 h sind nicht 1 h 50 min. Es sind 1 h und eine halbe Stunde, also 60 min + 30 min = 90 min.</p>`,
+  gkv:`<h2>Vorsilben</h2>
+    <p>Die Vorsilbe steht <b>vor</b> der Grundmasseinheit, zum Beispiel vor Meter, Gramm oder Liter. Sie sagt, wie viel davon gemeint ist.</p>
+    <div class="lfig">${unitSvg('len')}</div>
+    <div class="lex"><b>kilo (k)</b> = 1000-mal<br><b>hekto (h)</b> = 100-mal<br><b>dezi (d)</b> = ein Zehntel<br><b>centi (c)</b> = ein Hundertstel<br><b>milli (m)</b> = ein Tausendstel</div>
+    <p>Eine Vorsilbe heisst überall das Gleiche:</p>
+    <div class="lex"><b>kilo:</b> 1 km = 1000 m, 1 kg = 1000 g<br><b>milli:</b> 1000 mm = 1 m, 1000 ml = 1 l</div>
+    <h3>So gehst du vor</h3><ol><li>Suche die Vorsilbe in der Einheit.</li><li>Überlege, was sie bedeutet.</li><li>Ist es ein Teil (Zehntel, Hundertstel, Tausendstel), braucht es 10, 100 oder 1000 davon für das Ganze.</li></ol>
+    <div class="lex"><b>Beispiel: Wie viele mg sind 1 g?</b><br>milli heisst ein Tausendstel.<br>Es braucht also <b>1000</b> mg für 1 g.</div>
+    <p class="mut"><b>Tipp:</b> Cent kennst du vom Geld: 100 Cent sind 1 Euro. So sind auch 100 cm = 1 m.</p>`,
+  gkm:`<h2>Gemischt: 3 m 45 cm</h2>
+    <p>Hier stehen zwei Einheiten nebeneinander. Du schreibst alles mit <b>einer</b> Einheit.</p>
+    <h3>So gehst du vor</h3><ol><li>Welche Einheit ist gesucht?</li><li>Rechne nur den Teil um, der noch eine andere Einheit hat.</li><li>Zähle beide Teile zusammen.</li></ol>
+    <div class="lex"><b>Beispiel: 3 m 45 cm = □ cm</b><br>3 m umrechnen, Code <b>2 →</b>: 300 cm${UNT('300 cm + 45 cm','345 cm')}</div>
+    <div class="lex"><b>Beispiel: 3 m 45 cm = □ m</b><br>45 cm umrechnen, Code <b>← 2</b>: 0.45 m${UNT('3 m + 0.45 m','3.45 m')}</div>
+    <div class="lex"><b>Beispiel: 2 km 80 m = □ km</b><br>80 m umrechnen, Code <b>← 3</b><br>Nullen vorne auffüllen: 0080.<br>3 Stellen nach links: 0.080 km${UNT('2 km + 0.08 km','2.08 km')}</div>
+    <p class="mut"><b>Tipp:</b> Schreib den umgerechneten Teil zuerst allein auf. Dann siehst du, an welche Stelle die Ziffern gehören.</p>`,
+  gkd:`<h2>Einfacher Dreisatz</h2>
+    <p>Du weisst, wie viel mehrere Dinge zusammen kosten oder wiegen, und suchst es für eine andere Anzahl. Der Weg geht immer <b>über 1</b>.</p>
+    <h3>So gehst du vor</h3><ol><li>Schreib auf, was du weisst.</li><li>Berechne, wie viel es für <b>1</b> Stück ist: <b>geteilt</b>.</li><li>Berechne, wie viel es für die gesuchte Anzahl ist: <b>mal</b>.</li></ol>
+    <div class="lex"><b>Beispiel: 4 Hefte kosten 12 Fr. Wie viel kosten 7 Hefte?</b><br>4 Hefte kosten 12 Fr.<br>1 Heft kostet 12 : 4 = 3 Fr.<br>7 Hefte kosten 7 · 3 = <b>21 Fr.</b></div>
+    <div class="lex"><b>Beispiel: 5 Pakete wiegen 30 kg. Wie viel wiegen 3 Pakete?</b><br>5 Pakete wiegen 30 kg.<br>1 Paket wiegt 30 : 5 = 6 kg.<br>3 Pakete wiegen 3 · 6 = <b>18 kg</b></div>
+    <p class="mut"><b>Kontrolle:</b> Mehr Hefte kosten mehr, weniger Pakete wiegen weniger. Passt dein Resultat dazu?</p>`,
+  fvc:`<h2>Code bilden mit ² und ³</h2>
+    <p>Du bildest den Code wie bei den Längen. Neu kommt am Schluss noch ein Schritt dazu: bei <b>Flächen mal 2</b>, bei <b>Volumen mal 3</b>.</p>
+    <div class="lbod">${hunSvg('1 dm²','1 dm','1 cm²')}</div>
+    <p>Warum? In 1 dm² haben 10 · 10 = 100 cm² Platz, das sind <b>2</b> Stellen. In 1 dm³ haben 10 · 10 · 10 = 1000 cm³ Platz, das sind <b>3</b> Stellen.</p>
+    <h3>So gehst du vor</h3><ol><li>Zähle auf dem Blättchen «Masse Abfolge» die <b>roten Zahlen</b> zusammen, wie bei den Längen.</li><li>Steht eine <b>²</b>? Rechne <b>mal 2</b>. Steht eine <b>³</b>? Rechne <b>mal 3</b>.</li><li><b>Pfeil:</b> Einheit wird grösser, Zahl wird kleiner: <b>←</b><br>Einheit wird kleiner, Zahl wird grösser: <b>→</b></li></ol>
+    <div class="lex"><b>Beispiel: cm² → m²</b><div class="lfig">${unitSvg('fl','cm²','m²')}</div>Die Einheit wird grösser, die Zahl wird kleiner.<br>Code: <b>← 4</b></div>
+    <div class="lex"><b>Beispiel: dm³ → cm³</b><div class="lfig">${unitSvg('vol','dm³','cm³')}</div>Die Einheit wird kleiner, die Zahl wird grösser.<br>Code: <b>3 →</b></div>
+    <p class="mut"><b>Tipp:</b> Die kleine Hochzahl sagt dir gleich, womit du mal rechnest: ² mal 2, ³ mal 3.</p>`,
+  fvf:`<h2>Flächen umrechnen</h2>
+    <p>Zuerst bildest du den Code, dann verschiebst du das Komma. Bei Flächen zählen die Stellen <b>doppelt</b>.</p>
+    <div class="lfig">${unitSvg('fl')}</div>
+    <h3>So gehst du vor</h3><ol><li>Zähle die Stellen zwischen den Einheiten und rechne <b>mal 2</b>.</li><li>Bestimme den Pfeil und schreibe den <b>Code</b> auf.</li><li>Suche das <b>Komma</b> und fülle mit <b>Nullen</b> auf.</li><li>Verschiebe das Komma.</li></ol>
+    <div class="lex"><b>Beispiel: 640 mm² = □ cm²</b><br>1 Stelle, mal 2 = 2 Stellen. Code: <b>← 2</b><br>Komma suchen: 640.<br>2 Stellen nach links: <b>6.40 cm²</b>, also 6.4 cm²</div>
+    <div class="lex"><b>Beispiel: 3.5 m² = □ cm²</b><br>2 Stellen, mal 2 = 4 Stellen. Code: <b>4 →</b><br>Nullen hinten auffüllen: 3.5000<br>4 Stellen nach rechts: <b>35 000 cm²</b></div>
+    <p class="mut"><b>Kontrolle:</b> Ist die Einheit grösser geworden? Dann muss die Zahl kleiner sein.</p>`,
+  fvv:`<h2>Volumen umrechnen</h2>
+    <p>Der Weg bleibt gleich wie bei den Flächen. Beim Volumen rechnest du die Stellen <b>mal 3</b>.</p>
+    <div class="lfig">${unitSvg('vol')}</div>
+    <h3>So gehst du vor</h3><ol><li>Zähle die Stellen zwischen den Einheiten und rechne <b>mal 3</b>.</li><li>Bestimme den Pfeil und schreibe den <b>Code</b> auf.</li><li>Suche das <b>Komma</b> und fülle mit <b>Nullen</b> auf.</li><li>Verschiebe das Komma.</li></ol>
+    <div class="lex"><b>Beispiel: 2.4 dm³ = □ cm³</b><br>1 Stelle, mal 3 = 3 Stellen. Code: <b>3 →</b><br>Nullen hinten auffüllen: 2.400<br>3 Stellen nach rechts: <b>2400 cm³</b></div>
+    <div class="lex"><b>Beispiel: 80 000 cm³ = □ m³</b><br>2 Stellen, mal 3 = 6 Stellen. Code: <b>← 6</b><br>Nullen vorne auffüllen: 0080000.<br>6 Stellen nach links: <b>0.080000 m³</b>, also 0.08 m³</div>
+    <p class="mut"><b>Tipp:</b> Schreib die Zahl auf ein Blatt und zeichne für jede Stelle einen Bogen.</p>`,
+  fvl:`<h2>Volumen und Liter</h2>
+    <p>In einen Würfel mit der Kante 1 dm passt genau <b>1 Liter</b>. Darum kannst du Volumen und Hohlmasse ineinander umrechnen.</p>
+    <div class="lfig">${boxSvg(1,1,1,'1 dm','1 dm','1 dm')}</div>
+    <div class="lfig">${vlSvg()}</div>
+    <h3>So gehst du vor</h3><ol><li>Suche das passende Paar: <b>1 dm³ = 1 l</b> oder <b>1 cm³ = 1 ml</b>.</li><li>Wechsle dort von Volumen zu Hohlmass (oder umgekehrt). Die Zahl bleibt gleich.</li><li>Ist eine andere Einheit gesucht, rechne mit dem Code weiter.</li></ol>
+    <div class="lex"><b>Beispiel: 1200 cm³ = □ l</b><br>1200 cm³ = 1200 ml<br>ml → l, Code <b>← 3</b><br>1200 ml = <b>1.2 l</b></div>
+    <div class="lex"><b>Beispiel: 3 m³ = □ hl</b><br>m³ → dm³, Code <b>3 →</b><br>3 m³ = 3000 dm³<br>3000 dm³ = 3000 l<br>l → hl, Code <b>← 2</b><br>3000 l = <b>30 hl</b></div>
+    <p class="mut"><b>Tipp:</b> Denk an eine Milchpackung: 1 Liter ist gleich viel wie 1 dm³.</p>`,
+  fvr:`<h2>Rechteck und Quadrat</h2>
+    <p>Die <b>Fläche</b> sagt, wie viele kleine Quadrate Platz haben, zum Beispiel cm².</p>
+    <div class="lfig">${rectSvg(7,4,'7 cm','4 cm')}</div>
+    <div class="lex"><b>Rechteck: Fläche = Länge · Breite</b>${UNA('Fläche','7 · 4','28 cm²')}</div>
+    <div class="lex"><b>Quadrat: Fläche = Seite · Seite</b> (alle Seiten gleich lang)<br>Seite = 6 cm${UNA('Fläche','6 · 6','36 cm²')}</div>
+    <h3>Eine Seite fehlt</h3>
+    <p>Kennst du die Fläche und eine Seite, rechnest du <b>geteilt</b>.</p>
+    <div class="lex"><b>Beispiel: Fläche 40 m², Länge 8 m</b>${UNA('Breite','40 : 8','5 m')}</div>
+    <p class="mut"><b>Kontrolle:</b> Rechne zurück: 8 · 5 = 40. Flächen haben immer ein ² bei der Einheit, Längen nicht.</p>`,
+  fvq:`<h2>Quader und Würfel</h2>
+    <p>Das <b>Volumen</b> sagt, wie viele kleine Würfel Platz haben, zum Beispiel cm³.</p>
+    <div class="lfig">${boxSvg(6,3,2,'6 cm','3 cm','2 cm')}</div>
+    <h3>So gehst du vor</h3><ol><li>Rechne zuerst die Schicht am Boden: Länge · Breite.</li><li>Rechne dann mal die Höhe. So viele Schichten liegen aufeinander.</li></ol>
+    <div class="lex"><b>Quader: Volumen = Länge · Breite · Höhe</b>${UNA('Volumen','6 · 3 · 2','18 · 2','36 cm³')}</div>
+    <div class="lex"><b>Würfel: Volumen = Kante · Kante · Kante</b> (alle Kanten gleich lang)<br>Kante = 5 cm${UNA('Volumen','5 · 5 · 5','25 · 5','125 cm³')}</div>
+    <p class="mut"><b>Tipp:</b> Du darfst die Reihenfolge tauschen. Statt 5 · 7 · 2 rechnest du einfacher 5 · 2 · 7, also 10 · 7 = 70.</p>`,
   pzs:`<h2>Was heisst Prozent?</h2>
     <p><b>Prozent</b> heisst «von Hundert». 30&nbsp;% heisst: 30 von 100. <b>100&nbsp;% ist das Ganze.</b></p>
     <p>An einem Stab siehst du das gut. Der ganze Stab ist 100&nbsp;%.</p>
@@ -4406,9 +4477,9 @@ const AREAS=[
     {id:'m-2', t:'Gewichte: mg, g, kg, t',      lk:LK.gkg,g:gGew},
     {id:'m-3', t:'Hohlmasse: ml, cl, dl, l, hl',lk:LK.gkh,g:gHohl},
     {id:'m-4', t:'Zeit: s, min, h, d',          lk:LK.gkz,g:gZeit},
-    {id:'m-5', t:'Vorsilben: kilo, milli …',    g:gVors},
-    {id:'m-6', t:'Gemischt: 3 m 45 cm',         g:gMix},
-    {id:'m-7', t:'Einfacher Dreisatz',          g:gDrei},
+    {id:'m-5', t:'Vorsilben: kilo, milli …',    lk:LK.gkv,g:gVors},
+    {id:'m-6', t:'Gemischt: 3 m 45 cm',         lk:LK.gkm,g:gMix},
+    {id:'m-7', t:'Einfacher Dreisatz',          lk:LK.gkd,g:gDrei},
     {id:'m-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('groe')},
   ]},
   {id:'proz',n:'Prozente',kap:'3b',after:true,extra:true,with:'groe',pre:'PROZ',len:6,levels:[ /* öffnet mit 3b oder mit dem eigenen Code (für Lernende, die das Niveau wechseln) */
@@ -4423,12 +4494,12 @@ const AREAS=[
     {id:'pz-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,of:PZT,g:exam('proz',PZT)},
   ]},
   {id:'flvo',n:'Flächen und Volumen',kap:'3c',after:true,pre:'RAUM',len:6,levels:[
-    {id:'f-c', t:'Code bilden mit ² und ³',     g:gCode2},
-    {id:'f-1', t:'Flächen: mm², cm², dm², m², km²',g:gFl},
-    {id:'f-3', t:'Volumen: mm³, cm³, dm³, m³, km³',g:gVol},
-    {id:'f-4', t:'Volumen und Liter',           g:gVL},
-    {id:'f-5', t:'Rechteck und Quadrat',        g:gRect},
-    {id:'f-6', t:'Quader und Würfel',           g:gQuader},
+    {id:'f-c', t:'Code bilden mit ² und ³',     lk:LK.fvc,g:gCode2},
+    {id:'f-1', t:'Flächen: mm², cm², dm², m², km²',lk:LK.fvf,g:gFl},
+    {id:'f-3', t:'Volumen: mm³, cm³, dm³, m³, km³',lk:LK.fvv,g:gVol},
+    {id:'f-4', t:'Volumen und Liter',           lk:LK.fvl,g:gVL},
+    {id:'f-5', t:'Rechteck und Quadrat',        lk:LK.fvr,g:gRect},
+    {id:'f-6', t:'Quader und Würfel',           lk:LK.fvq,g:gQuader},
     {id:'f-ex',t:'Abschlussprüfung, 10 Aufgaben',len:10,ex:true,g:exam('flvo')},
   ]},
   {id:'flur',n:'Aren und Hektaren',kap:'3c',after:true,extra:true,with:'flvo',pre:'HEKTAR',len:8,levels:[ /* öffnet mit 3c oder mit dem eigenen Code (für Lernende, die das Niveau wechseln) */
