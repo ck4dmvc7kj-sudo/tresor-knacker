@@ -523,7 +523,7 @@ const prof=()=>PREV||DB.profiles.find(p=>p.id===DB.cur);
    l = pro Tresor: d zuerst gespielt, n Runden, r erste Runde [richtig, alle], o zuerst geknackt, on in welcher Runde, s3 zuerst 3 Sterne, u = war schon vor dem Verlauf geknackt,
    g = Lernziel sitzt seit (leer = schon vorher), pl = erste Einstufung */
 const newHist=()=>({d:today(),old:false,e:{},m:{},l:{},g:{},pl:null});
-function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',hist:newHist(),iv:null,ivd:null,auf:null,fil:null,bu:{},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
+function newProfile(name){return{id:'p'+Date.now().toString(36)+R(100,999),name,xp:0,gold:0,stars:{},facts:{},best:0,total:0,blitz:0,bz:1,rounds:0,repairs:0,placed:false,areas:[],daily:{date:'',n:0,ok:false},week:{m:'',d:0},weeks:0,warm:'',hist:newHist(),iv:null,ivd:null,auf:null,fil:null,rep:null,bu:{},seenL:[],looks:{},seenB:['zent'],seenM:[],badges:[],own:['d-stahl','l-gruen','w-key','k-stahl','j-pulli','h-ohne'],eq:{d:'d-stahl',l:'l-gruen',w:'w-key',k:'k-stahl',j:'j-pulli',h:'h-ohne'},ava:{s:1,c:1,h:0,g:0}}}
 /* Jeder geöffnete Tresor behält das Tresor-Design und die Lichtfarbe, die beim Öffnen ausgerüstet waren. */
 function stampLooks(P){for(const id in P.stars)if(P.stars[id]>0&&!P.looks[id])P.looks[id]={d:P.eq.d,l:P.eq.l}}
 const normP=p=>{const n=Object.assign(newProfile(p.name),p);delete n.chal;delete n.days;if(AREAS[0].levels.some(L=>n.stars[L.id]))n.placed=true; /* ältere Spielstände: 1×1 schon begonnen */
@@ -4709,6 +4709,7 @@ const areaDone=(P,a)=>{const ls=AREAS[ai(a)].levels,ex=ls.filter(L=>L.ex);return
 const kapTag=A=>A.kap?`<span class="kap">Kapitel ${A.kap}</span>`:'';
 const prevFloor=a=>{if(AREAS[a].nach)return ai(AREAS[a].nach);let p=a-1;while(p>0&&AREAS[p].extra)p--;return p};
 const areaOpen=(P,a)=>{const A=AREAS[a];if(P.fil&&!A.m2&&!A.extra)return true; /* mit eigener Filiale sind alle Stockwerke der 1. Sek offen, zum Wiederholen */
+  if(P.rep&&!A.m2)return true; /* Code REPETITION: die ganze 1. Sek samt Weiterbildung */
   if(A.extra)return P.areas.includes(A.id)||(!!A.with&&areaOpen(P,ai(A.with))); /* Weiterbildungsmodul öffnet mit seinem Stockwerk (with); ohne «with» nur mit dem Code */
   if(A.mit&&areaOpen(P,ai(A.mit)))return true; /* mit = öffnet zusammen mit diesem Stockwerk (Baubüro: ein Code für alle drei) */
   return!!A.open||P.areas.includes(A.id)||(!!A.after&&a>0&&areaDone(P,prevFloor(a)))};
@@ -4784,7 +4785,7 @@ const BADGES=[
   {id:'b-z1',   s:'◫',  n:'Zertifikat Symmetrie',d:'Weiterbildung «Symmetrie und Spiegeln» abgeschlossen',c:P=>areaDone(P,'kong')},
   {id:'b-z4',   s:'▣',  n:'Zertifikat Werkstatt',d:'Beide Prüfungen in der «Werkstatt» bestanden',c:P=>areaDone(P,'werk')},
   {id:'b-extra',s:'+',  n:'Freiwillig mehr',  d:'Ein Weiterbildungsmodul abgeschlossen',      c:P=>['kong','teil','teilx','proz','flur','werk'].some(id=>areaDone(P,id))},
-  {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1},
+  {id:'b-code', s:'QR', n:'Neues Stockwerk',  d:'Ein Stockwerk mit Code freigeschaltet',c:P=>P.areas.length>=1||!!P.rep},
   {id:'b-tafel',s:'★',  n:'Goldene Tafel',    d:'Das ganze 1×1 gemeistert',             c:P=>TEN.every(r=>rowDone(P,r))},
   {id:'b-bl15', s:'15', n:'Schnell',          d:'15 richtige in einer Blitzrunde',      c:P=>P.blitz>=15},
   {id:'b-bl25', s:'25', n:'Blitzschnell',     d:'25 richtige in einer Blitzrunde',      c:P=>P.blitz>=25},
@@ -5153,7 +5154,8 @@ function buy(id){const P=prof(),k=id[0],it=SHOP[k]?.find(x=>x.id===id);if(!it)re
 /* ---------- 2. Sek: Der Tresor geht auf, dann leitet man eine eigene Filiale ----------
    Ablauf: Code FILIALE (XCODES) → P.auf → Brief und Rückblick (wrapPages) → Noras Angebot → Stadt wählen → Umzug → P.fil={d,ort}.
    Danach zeigt die Karte zuerst die Aufträge der Filiale (Gebäude mit sek:2). Die Aufträge der 1. Sek bleiben über den Umschalter erreichbar. */
-const XCODES=[{id:'filiale',pre:'FILIALE',n:'Der Tresor geht auf, die eigene Filiale beginnt',wo:'Übergang in die 2. Sek oder Direkteinstieg'}];
+const XCODES=[{id:'repe',pre:'REPETITION',n:'Die ganze 1. Sek ist offen, samt Weiterbildung',wo:'Repetition der 1. Sek',kap:'alle'},
+  {id:'filiale',pre:'FILIALE',n:'Der Tresor geht auf, die eigene Filiale beginnt',wo:'Übergang in die 2. Sek oder Direkteinstieg',kap:'2. Sek'}];
 const STARTK=200; /* Startkapital für das Büro */
 const sekOf=b=>BUILDS[b]?.sek||1;
 const FHAUS=(l,h=226)=>l.map(([x,w,t,c='#22344a'],i)=>`<rect x="${x}" y="${t}" width="${w}" height="${h-t}" fill="${c}"/><g fill="#f6cf6b" opacity=".85">${[10,w-19].map((d,k)=>`<rect x="${x+d}" y="${t+12+((i+k)%2)*14}" width="7" height="9"/>`).join('')}</g>`).join('');
@@ -5260,6 +5262,10 @@ function redeem(raw){const P=prof(),c=normCode(raw);if(!P||!c)return;
   if(!Object.keys(CONFIG.codes).length){dlg({t:'Die Codes sind noch nicht eingerichtet. Deine Lehrperson muss das zuerst im Lehrerbereich machen.'});return}
   const h=codeHash(c);
   if(CONFIG.codes.filiale===h){if(P.fil){dlg({t:'Deine Filiale ist schon eröffnet.'});return}P.auf=P.auf||today();save();filStart();return} /* der eigene Tresor geht auf */
+  if(CONFIG.codes.repe===h){ /* Repetition in der 2. Sek: alles aus der 1. Sek offen, ohne Auftragskarten; der eigene Tresor bleibt zu */
+    if(P.rep){dlg({t:'Für dich ist schon alles aus der 1. Sek offen.'});return}
+    P.rep=today();const s1=AREAS.filter(A=>!A.m2);P.seenB=uniq([...P.seenB,...BUILDS.filter(B=>B.sek!==2).map(B=>B.id),...s1.map(A=>A.id)]);P.seenM=uniq([...P.seenM,...s1.filter(A=>A.extra).map(A=>A.id)]);
+    checkBadges(P);save();if(!$('s-home').hidden)home();sWin();burst();dlg({t:'Freigeschaltet: Alle Gebäude und Module der 1. Sek sind offen. Du kannst jetzt jedes Thema repetieren.'});return}
   const a=AREAS.findIndex(A=>A.pre&&CONFIG.codes[A.id]===h);
   if(a<0){sBad();dlg({t:`Der Code «${c}» passt zu keinem Stockwerk. Prüfe die Schreibweise.`});return}
   const A=AREAS[a];
@@ -5366,7 +5372,7 @@ function finish(){clearInterval(timerI);const P=prof(),rd=RD,g0=goalsDone(P),r0=
     info.sub=`${rd.ok} von ${rd.n} beim ersten Versuch richtig. `+(s===0?`Zum Öffnen brauchst du ${need} von ${rd.n}. Du schaffst das!`:s<3?`Für ${s+1} Sterne: ${s===1?Math.min(Math.ceil(rd.n*.9),rd.n-1):rd.n} von ${rd.n}.`:'Perfekt, alles richtig!')+(rd.done?' Dieser Tresor hatte schon 3 Sterne, darum gibt es nur 1 Erfahrung pro Aufgabe und keine Goldbarren. Neue Tresore und die Blitzrunde bringen mehr.':'');
     const nw=AREAS[L.a].levels.find(l=>!u0.has(l.id)&&unlocked(P,l));
     if(nw)info.sub+=` Neu geöffnet: ${nw.ex?'die ':''}${lvN(nw)}.`;
-    info.plan=s>0&&AREAS[L.a].lp;
+    info.plan=s>0&&(P.rep&&!AREAS[L.a].m2?'auf deinem Blatt':AREAS[L.a].lp);
     info.btns.push(['Nochmal','again',null,'alt']);info.btns.push(GFROM?['Zu den Lernzielen','tab','goals']:['Zurück zum Stockwerk','floor',AREAS[L.a].id])}
   else if(rd.mode==='place'){const pass=PLACE.findIndex((g,gi)=>rd.fails.includes(gi)||!rd.qs.some(q=>q.grp===gi)),c=pass<0?PLACE.length:pass;
     const pi=PLACE.slice(0,c).flatMap(G=>G.ids).filter(id=>!P.stars[id]);pi.forEach(id=>{P.stars[id]=1});if(!P.placed)P.hist.pl={d:today(),ok:rd.ok,n:rd.res.filter(Boolean).length,ids:pi};P.placed=true;P.rounds++;info.open=c>0;info.cheer=c>0;
@@ -5722,6 +5728,7 @@ const extrasHtml=()=>`<details class="note noprint"><summary>Extras im Spiel (St
     <li><b>Erfahrung und Stufen:</b> Erfahrung gibt es für jede richtige Antwort. Die Stufen 1–${RANKS.length} schalten Ausrüstung frei.</li>
     <li><b>Goldbarren und Ausrüstung:</b> Tresor-Designs, Bedienfelder, Licht und Werkzeuge. Saison-Specials zu Weihnachten, Fasnacht, Frühling, Sommer und Herbst.</li>
     <li><b>Titel:</b> ${TITLES.map(esc).join(' → ')}. In der 2. Sek: ${FTITEL}.</li>
+    <li><b>Repetition der 1. Sek:</b> Der Code REPETITION öffnet alle Gebäude und Module der 1. Sek auf einmal. Die Lernenden beginnen wie üblich mit Nora und dem Interview, den Code geben sie danach ein. Der eigene Tresor bleibt zu, bis der Code FILIALE kommt.</li>
     <li><b>2. Sek:</b> Der Code FILIALE öffnet den eigenen Tresor (Brief, Rückblick). Danach wählen die Lernenden eine Stadt, richten mit Goldbarren ihr Büro ein und bekommen die Aufträge der 2. Sek. Die Aufträge der 1. Sek bleiben offen. <b>Direkteinstieg:</b> Wer noch nie gespielt hat, legt ein Profil an und tippt bei Nora auf «2. Sek: Code eingeben». Dann fallen Interview und Rückblick weg.</li>
     <li><b>Abzeichen:</b> ${BADGES.filter(b=>!b.old).length} Stück, zum Beispiel für fertige Stockwerke, Aufträge und Module.</li>
   </ul></details>`;
@@ -5740,7 +5747,7 @@ function renderTeach(){const T=$('teach');
   const nav=`<div class="row noprint tnav"><button class="btn" data-act="prevon">Vorschau öffnen</button><button class="btn ${TVIEW==='codes'?'':'alt'}" data-act="tview" data-v="codes">Codes</button><button class="btn ${TVIEW==='ziele'?'':'alt'}" data-act="tview" data-v="ziele">Lernziele</button></div>`;
   if(TVIEW==='ziele'){T.innerHTML=nav+goalsHtml()+extrasHtml();return}
   const need=TCFG&&(TCFG.teacher!==CONFIG.teacher||codeAreas().some(A=>CONFIG.codes[A.id]!==TCFG.codes[A.id]));
-  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return a<0?`<tr><td>${A.wo}</td><td>${esc(A.n)}</td><td>2. Sek</td><td class="code">${codeOf(TPW,A)}</td></tr>`:`<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}${A.m2?' (2. Sek)':''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
+  const rows=codeAreas().map(A=>{const a=AREAS.indexOf(A);return a<0?`<tr><td>${A.wo}</td><td>${esc(A.n)}</td><td>${A.kap}</td><td class="code">${codeOf(TPW,A)}</td></tr>`:`<tr><td>${fullFloor(a)}</td><td>${esc(A.n)}${A.levels.length?'':' <span class="mut">(noch ohne Tresore)</span>'}</td><td>${A.kap||''}${A.m2?' (2. Sek)':''}</td><td class="code">${codeOf(TPW,A)}</td></tr>`}).join('');
   T.innerHTML=nav+`<h2>Freischalt-Codes</h2>
     ${need?`<div class="note noprint"><h3>${CONFIG.teacher?'Neue Prüfsummen nötig':'Fast fertig'}</h3><p>${CONFIG.teacher?'Für mindestens ein Stockwerk fehlt die Prüfsumme im Spiel.':'Damit die Codes funktionieren, muss diese Zeile ins Spiel. Sie enthält nur Prüfsummen, kein Passwort.'} Kopiere den Text und schick ihn Claude; er ersetzt damit die Zeile <b>const CONFIG</b> in index.html.</p><textarea class="cfg" id="cfgt" readonly>const CONFIG=${esc(JSON.stringify(TCFG))};</textarea><div class="row" style="margin-top:10px"><button class="btn" data-act="copycfg">Text kopieren</button></div></div>`:''}
     <div class="note noprint"><p><b>So funktioniert’s:</b> Die Stockwerke öffnen sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist. Mit einem Code öffnest du ein Stockwerk früher, zum Beispiel wenn jemand unten noch nicht fertig ist. Kapitel 1 und Kapitel 2c gehen nur mit dem Code auf; der Code für 2c öffnet auch «ggT, kgV, Primfaktoren». Der Code für 7a öffnet alle drei Stockwerke im Baubüro (Rechtecke, Vierecke, Dreiecke). Für die 2. Sek zuerst den Code FILIALE geben: Er öffnet den eigenen Tresor mit Brief und Rückblick und führt in die neue Filiale. Erst danach gehen die Codes der 2. Sek. Die lernende Person tippt den Code im Spiel unter «Code eingeben» ein; er gilt für das Profil, mit dem sie gerade spielt.</p><p class="mut">Grenze: In einer reinen Webseite kann eine sehr geschickte Person die Sperre über die Entwicklerwerkzeuge umgehen. Für den Unterricht reicht der Schutz.</p>

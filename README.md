@@ -55,7 +55,7 @@ Dazu: Einstufung als erste Kachel beim 1×1, Sterne, Titel pro Auftrag, Erfahrun
 
 ## Nora und der eigene Tresor
 
-Beim ersten Öffnen eines Profils stellt sich die Ausbildnerin Nora vor und führt ein kurzes Interview (Freizeit, Stärken, Berufswunsch, Ziele, Mathe). Die Antworten werden im Tresor mit dem eigenen Namen in der Zentrale eingeschlossen. Er geht am Ende der Ausbildung auf (noch nicht gebaut). Damit es dann einen persönlichen Rückblick gibt, zeichnet das Spiel im Hintergrund den Verlauf auf (1×1 pro Monat, Tresore, Lernziele). Alles bleibt im Spielstand auf dem Gerät.
+Beim ersten Öffnen eines Profils stellt sich die Ausbildnerin Nora vor und führt ein kurzes Interview (Freizeit, Stärken, Berufswunsch, Ziele, Mathe). Die Antworten werden im Tresor mit dem eigenen Namen in der Zentrale eingeschlossen. Er geht mit dem Code FILIALE auf. Damit es dann einen persönlichen Rückblick gibt, zeichnet das Spiel im Hintergrund den Verlauf auf (1×1 pro Monat, Tresore, Lernziele). Alles bleibt im Spielstand auf dem Gerät.
 
 ## Lehrerbereich und Codes
 
@@ -64,6 +64,8 @@ Die Stockwerke sind auf Gebäude verteilt, und jedes Gebäude ist ein Auftrag de
 Auf der Karte steht bei jedem Stockwerk das Kapitel im Lehrmittel (z.B. «Kapitel 2c»).
 
 Jedes Stockwerk öffnet sich von selbst, sobald die Abschlussprüfung im Stockwerk darunter bestanden ist (Zusatzräume muss man dafür nicht machen). Ausnahme: Kapitel 7 im Baubüro öffnet nur mit dem Code. Mit einem Code kann die Lehrperson ein Stockwerk früher öffnen, zum Beispiel wenn jemand unten noch nicht fertig ist, die Klasse aber schon weiter ist.
+
+Der Code REPETITION öffnet alle Gebäude und Module der 1. Sek auf einmal, zum Repetieren in der 2. Sek. Nora, das Interview und der eigene Tresor bleiben gleich wie in der 1. Sek; der Tresor geht erst mit dem Code FILIALE auf.
 
 Im Lehrerbereich (Link auf der Startseite) legt die Lehrperson einmal ein Passwort fest. Das Spiel zeigt dann eine Zeile `const CONFIG=…` mit Prüfsummen. Diese Zeile ersetzt die gleichnamige Zeile in `index.html`. Danach zeigt der Lehrerbereich alle Codes als Liste (Stockwerk, Kapitel, Code) zum Drucken. QR-Codes gibt es seit 19.12.2026 nicht mehr; früher verteilte QR-Links funktionieren weiterhin.
 

@@ -20,6 +20,7 @@ Dieses Dokument ist der Startpunkt für eine neue Konversation. Es fasst zusamme
 | **2. Sek, Kapitel 3** (Zusammenhänge, Proportionalität) | Spiel (Markthalle) und alle Unterlagen samt zehn Brian-Dialogen erstellt (01.01.2027, Abschnitt 4am) | Die Lehrperson schaut alles durch und testet Brian (zuerst 2.1 und 1.2). |
 | **2. Sek, Kapitel 4** (Prisma, Tiny House) | Spiel (Holzbau) und alle Unterlagen erstellt (01.01.2027, Abschnitt 4an), Projekt statt Prüfung | Die Lehrperson schaut alles nacheinander durch. Gewichtung der Beurteilung gemeinsam festlegen. |
 | **2. Sek, Kapitel 5** (Kaufen und Bezahlen) | Projekt «Eigener Shop»: Lernziele, Prüfung, Spiel (Handelshaus), Excel-Vorlagen und Lernplan erstellt (01.01.2027, Abschnitt 4ao) | Die Lehrperson testet die Excel-Vorlagen auf dem iPad, schaut Prüfung und Lernplan an und schickt die CONFIG-Zeile für den Code SHOP. Danach die übrigen Unterlagen (Liste in 4ao). |
+| **Repetition der 1. Sek** (jetzige 2. Sek) | Code REPETITION gebaut, Einführung und Konzept für 20 Wochen erstellt (02.01.2027, Abschnitt 4ap) | Die Lehrperson schickt die CONFIG-Zeile und schaut die Unterlagen an. Die Kapitel der 2. Sek haben keinen Zeitdruck mehr. |
 | 7 (Niveauwechsel) | alle Unterlagen erstellt (22.12.2026, Abschnitt 4aa) | die Lehrperson spielt den Lernplan durch, noch nicht durchgeführt |
 | 7 (Klasse, 2. Sek) | fertig, von der Lehrperson durchgesehen, «für mich stimmt es jetzt so» (28.12.2026, Abschnitt 4ab) | noch nicht mit der Klasse durchgeführt; sie schaut es dann nochmals durch: nach den Erfahrungen fragen (Zeit in Etappe 1 und 3, Punkteverteilung) |
 
@@ -791,6 +792,13 @@ Zum gemeinsamen Weiterdenken. Die 3. Sek hat drei Teile:
 - **Lernplan** `5_Lernplan`: Seite 1 Blöcke 1 bis 4 mit Treffpunkten nach 2 und 4, Seite 2 das Projekt mit Freigabe nach Block 6. Merkheft-Aufträge: 1 Was sind 100 %?, 2 Die erste Formel, 3 Dazu oder schon drin?, 4 Was sagt der Kurs? Freiwilliges heisst «Extra». Im Arbeitsheft gilt der alte Steuersatz, der dort steht (mit * markiert).
 - **GoodNotes-Seiten, im Lernplan genannt:** «Was sind 100 %?», «Die erste Formel», «Dazu oder schon drin?», «Was sagt der Kurs?», «Die Schuldisco», «Vom Budget zum Kreis».
 - **Fehlt noch:** Merkheft-Aufträge 1 bis 4, Shop-Mappe (Quellen, Entscheid pro Runde, Auswertung, Vorstellung, Rückblick), Marktkarten, Überraschungskarten, Beurteilung, Blättchen, Ablauf, GoodNotes, Übersicht. Danach ihre alten Dateien zum Löschen vorschlagen.
+
+## 4ap. Repetition der 1. Sek in der jetzigen 2. Sek (02.01.2027)
+
+- **Entscheid der Lehrperson:** Mit den Kapiteln der 2. Sek startet sie vorerst nicht (zu kurzfristig), sie arbeitet in Ruhe daran weiter. Die jetzige 2. Sek braucht das Spiel zum Repetieren: 1 Lektion alle 2 Wochen, rund 20 Wochen, abwechselnd Thema von ihr und eigene Wahl, ohne Note. Kapitel 7 hatte die Klasse schon.
+- **Code REPETITION** (`XCODES`, id `repe`, `P.rep` = Datum): öffnet alle Gebäude und Module der 1. Sek, auch Kapitel 7, 9b, Symmetrie und Teiler, ohne Auftragskarten. Nora, Interview und Einstufung bleiben, der eigene Tresor geht erst mit FILIALE auf. Nach einem Tresor heisst es «Schau auf deinem Blatt». **Die Prüfsumme in CONFIG fehlt noch** (die Lehrperson schickt die Zeile, zusammen mit SHOP).
+- **Unterlagen** (OneDrive, `M2G/Repetition 1. Sek`): `1 Einführung` (Ablauf für 2 Lektionen, Erste Schritte), `2 Repetition` (Konzept 20 Wochen, Mein Repetitionsblatt). Themen: Woche 4 Negative Zahlen, 8 Terme, 12 Flächen, 16 Prozente, dazwischen eigene Wahl, 20 Abschluss; zum Tauschen Grössen und Gleichungen. Themenwahl, Kurzgespräche und Abschluss sind Vorschläge von Claude. Tresor-Nummern stehen im Konzept und auf dem Repetitionsblatt: bei Änderungen nachführen (`rep.py`).
+- **Speichern am Schluss jeder Lektion** ist hier wichtig: Safari kann den Spielstand nach etwa einer Woche ohne Besuch löschen.
 
 ## 4i. Weiterbildung in der Zentrale (19.12.2026)
 
